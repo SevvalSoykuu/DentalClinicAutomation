@@ -116,26 +116,17 @@
             this.cmb_Unit.FormattingEnabled = true;
             this.cmb_Unit.Items.AddRange(new object[] {
             "Adet",
-            "",
             "Kutu",
-            "",
             "Paket",
-            "",
             "Şişe",
-            "",
             "Tüp",
-            "",
             "ml",
-            "",
             "Litre",
-            "",
             "Gram",
-            "",
             "Kilogram",
-            "",
             "Rulo",
-            "",
-            "Çift"});
+            "Çift",
+            "Şırınga"});
             this.cmb_Unit.Location = new System.Drawing.Point(521, 141);
             this.cmb_Unit.Name = "cmb_Unit";
             this.cmb_Unit.Size = new System.Drawing.Size(111, 28);
@@ -164,6 +155,11 @@
             // 
             this.nupd_Count.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.nupd_Count.Location = new System.Drawing.Point(521, 60);
+            this.nupd_Count.Maximum = new decimal(new int[] {
+            100000,
+            0,
+            0,
+            0});
             this.nupd_Count.Name = "nupd_Count";
             this.nupd_Count.Size = new System.Drawing.Size(111, 27);
             this.nupd_Count.TabIndex = 10;
@@ -172,6 +168,11 @@
             // 
             this.nupd_PurchasePrise.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.nupd_PurchasePrise.Location = new System.Drawing.Point(521, 185);
+            this.nupd_PurchasePrise.Maximum = new decimal(new int[] {
+            9999999,
+            0,
+            0,
+            0});
             this.nupd_PurchasePrise.Name = "nupd_PurchasePrise";
             this.nupd_PurchasePrise.Size = new System.Drawing.Size(111, 27);
             this.nupd_PurchasePrise.TabIndex = 11;
@@ -242,6 +243,11 @@
             // 
             this.nupd_MinCount.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.nupd_MinCount.Location = new System.Drawing.Point(521, 101);
+            this.nupd_MinCount.Maximum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
             this.nupd_MinCount.Name = "nupd_MinCount";
             this.nupd_MinCount.Size = new System.Drawing.Size(111, 27);
             this.nupd_MinCount.TabIndex = 51;

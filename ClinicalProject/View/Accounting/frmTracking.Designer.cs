@@ -108,7 +108,7 @@
             // btn_Kaydet
             // 
             this.btn_Kaydet.Font = new System.Drawing.Font("Tahoma", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Kaydet.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(62)))), ((int)(((byte)(76)))), ((int)(((byte)(89)))));
+            this.btn_Kaydet.ForeColor = System.Drawing.Color.Black;
             this.btn_Kaydet.Location = new System.Drawing.Point(298, 426);
             this.btn_Kaydet.Name = "btn_Kaydet";
             this.btn_Kaydet.Size = new System.Drawing.Size(130, 40);
@@ -157,7 +157,7 @@
             // cmb_FinishHour
             // 
             this.cmb_FinishHour.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.cmb_FinishHour.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(62)))), ((int)(((byte)(76)))), ((int)(((byte)(89)))));
+            this.cmb_FinishHour.ForeColor = System.Drawing.Color.Black;
             this.cmb_FinishHour.FormattingEnabled = true;
             this.cmb_FinishHour.Items.AddRange(new object[] {
             "09:00",

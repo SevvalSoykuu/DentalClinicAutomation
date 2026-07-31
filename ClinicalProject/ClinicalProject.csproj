@@ -226,5 +226,11 @@
   <ItemGroup>
     <None Include="Resources\embleminsyncsyncing_103746.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\searchmagnifierinterfacesymbol_79894 %281%291.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\trash_full_recycle_delete_delete_9751.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

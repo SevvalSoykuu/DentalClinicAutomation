@@ -118,11 +118,29 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="3592853-align-employee-general-human-human-list-list-member_107786" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\3592853-align-employee-general-human-human-list-list-member_107786.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="crowd_patient_icon_140521" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\crowd_patient_icon_140521.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="icon-icons (1)" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\icon-icons (1).png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="day25ondailycalendarpage_80777" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\day25ondailycalendarpage_80777.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="embleminsyncsyncing_103746" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\embleminsyncsyncing_103746.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ChatGPT Image 15 Tem 2026 16_27_59" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ChatGPT Image 15 Tem 2026 16_27_59.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="user_84308" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\user_84308.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="searchmagnifierinterfacesymbol_79894 (1)1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\searchmagnifierinterfacesymbol_79894 (1)1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="shining_shine_symbol_dental_hygiene_whitening_tooth_icon_255252" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\shining_shine_symbol_dental_hygiene_whitening_tooth_icon_255252.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="searchmagnifierinterfacesymbol_79894 (1)" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\searchmagnifierinterfacesymbol_79894 (1).png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -130,28 +148,16 @@
   <data name="bill_payment_note_icon_143263" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\bill_payment_note_icon_143263.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="user_84308" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\user_84308.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="dental_checkup_odontology_dentist_dental_treatment_icon_226796 (1)" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\dental_checkup_odontology_dentist_dental_treatment_icon_226796 (1).png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="3592853-align-employee-general-human-human-list-list-member_107786" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\3592853-align-employee-general-human-human-list-list-member_107786.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="home_page_house_icon_262074" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\home_page_house_icon_262074.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="day25ondailycalendarpage_80777" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\day25ondailycalendarpage_80777.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="crowd_patient_icon_140521" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\crowd_patient_icon_140521.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="dental_checkup_odontology_dentist_dental_treatment_icon_226796 (1)" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\dental_checkup_odontology_dentist_dental_treatment_icon_226796 (1).png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="shining_shine_symbol_dental_hygiene_whitening_tooth_icon_255252" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\shining_shine_symbol_dental_hygiene_whitening_tooth_icon_255252.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="ChatGPT Image 15 Tem 2026 16_27_59" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ChatGPT Image 15 Tem 2026 16_27_59.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="embleminsyncsyncing_103746" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\embleminsyncsyncing_103746.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="trash_full_recycle_delete_delete_9751" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\trash_full_recycle_delete_delete_9751.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

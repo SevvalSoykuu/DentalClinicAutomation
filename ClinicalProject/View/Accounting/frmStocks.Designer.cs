@@ -30,21 +30,31 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmStocks));
             this.panel1 = new System.Windows.Forms.Panel();
+            this.pb_Delete = new System.Windows.Forms.PictureBox();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.txt_StockNameSearch = new System.Windows.Forms.TextBox();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.m_checkDeleted = new System.Windows.Forms.CheckBox();
             this.m_checkActive = new System.Windows.Forms.CheckBox();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
             this.btn_Duzenle = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pb_Delete)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.pb_Delete);
+            this.panel1.Controls.Add(this.pictureBox2);
+            this.panel1.Controls.Add(this.label1);
+            this.panel1.Controls.Add(this.txt_StockNameSearch);
             this.panel1.Controls.Add(this.pictureBox1);
             this.panel1.Controls.Add(this.m_checkDeleted);
             this.panel1.Controls.Add(this.m_checkActive);
@@ -55,7 +65,57 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1220, 89);
             this.panel1.TabIndex = 0;
-            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
+            // 
+            // pb_Delete
+            // 
+            this.pb_Delete.Image = global::ClinicalProject.Properties.Resources.trash_full_recycle_delete_delete_9751;
+            this.pb_Delete.Location = new System.Drawing.Point(512, 30);
+            this.pb_Delete.Name = "pb_Delete";
+            this.pb_Delete.Size = new System.Drawing.Size(37, 36);
+            this.pb_Delete.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pb_Delete.TabIndex = 47;
+            this.pb_Delete.TabStop = false;
+            this.pb_Delete.Click += new System.EventHandler(this.pb_Delete_Click);
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.Image = global::ClinicalProject.Properties.Resources.searchmagnifierinterfacesymbol_79894__1_1;
+            this.pictureBox2.Location = new System.Drawing.Point(882, 37);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(30, 27);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox2.TabIndex = 46;
+            this.pictureBox2.TabStop = false;
+            this.pictureBox2.Click += new System.EventHandler(this.pictureBox2_Click);
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label1.Location = new System.Drawing.Point(591, 40);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(71, 20);
+            this.label1.TabIndex = 45;
+            this.label1.Text = "Stok Adı";
+            // 
+            // txt_StockNameSearch
+            // 
+            this.txt_StockNameSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_StockNameSearch.Location = new System.Drawing.Point(672, 37);
+            this.txt_StockNameSearch.Name = "txt_StockNameSearch";
+            this.txt_StockNameSearch.Size = new System.Drawing.Size(204, 27);
+            this.txt_StockNameSearch.TabIndex = 44;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::ClinicalProject.Properties.Resources.embleminsyncsyncing_103746;
+            this.pictureBox1.Location = new System.Drawing.Point(459, 30);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(37, 36);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 1;
+            this.pictureBox1.TabStop = false;
+            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
             // m_checkDeleted
             // 
@@ -126,17 +186,6 @@
             this.dataGridView1.Size = new System.Drawing.Size(1220, 586);
             this.dataGridView1.TabIndex = 0;
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::ClinicalProject.Properties.Resources.embleminsyncsyncing_103746;
-            this.pictureBox1.Location = new System.Drawing.Point(464, 26);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(42, 40);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 1;
-            this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
-            // 
             // frmStocks
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -149,9 +198,11 @@
             this.Load += new System.EventHandler(this.frmStocks_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pb_Delete)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -166,5 +217,9 @@
         private System.Windows.Forms.CheckBox m_checkActive;
         private System.Windows.Forms.CheckBox m_checkDeleted;
         private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.PictureBox pictureBox2;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.TextBox txt_StockNameSearch;
+        private System.Windows.Forms.PictureBox pb_Delete;
     }
 }

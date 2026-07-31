@@ -108,8 +108,6 @@ Order by PatienId desc ", Baglanti);
             m_txtName.Focus();
             m_txtName.Select();
         }
-
-
         void KayitSil(int PatienId)
         {
             Baglanti.Open();
@@ -117,7 +115,6 @@ Order by PatienId desc ", Baglanti);
             komut.Parameters.AddWithValue("@PatienId", PatienId); // parametre ekler // id'ye id değeri atanır // id değeri fonksiyonun parametresidir
             komut.ExecuteNonQuery();
             Baglanti.Close();
-
         }
 
 

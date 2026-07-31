@@ -163,9 +163,29 @@ namespace ClinicalProject.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap searchmagnifierinterfacesymbol_79894__1_1 {
+            get {
+                object obj = ResourceManager.GetObject("searchmagnifierinterfacesymbol_79894 (1)1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap shining_shine_symbol_dental_hygiene_whitening_tooth_icon_255252 {
             get {
                 object obj = ResourceManager.GetObject("shining_shine_symbol_dental_hygiene_whitening_tooth_icon_255252", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap trash_full_recycle_delete_delete_9751 {
+            get {
+                object obj = ResourceManager.GetObject("trash_full_recycle_delete_delete_9751", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

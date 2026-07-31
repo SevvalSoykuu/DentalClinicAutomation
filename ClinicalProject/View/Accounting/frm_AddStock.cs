@@ -61,6 +61,7 @@ namespace ClinicalProject.View.Accounting
             nupd_Count.Value = 0;
             nupd_PurchasePrise.Value = 0;
             txt_ProductCode.Text = "";
+            nupd_MinCount.Value = 0;
         }
           
         private void btn_Kaydet_Click(object sender, EventArgs e)
@@ -73,6 +74,7 @@ namespace ClinicalProject.View.Accounting
             if (!string.IsNullOrEmpty(txtStockId.Text))
             {
                 Update();
+                
             }
             else
             {
@@ -104,8 +106,13 @@ namespace ClinicalProject.View.Accounting
         
         private void AddStockInfo()
         {
+            if (StockId <= 0)
+                return;
+
+
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
+           
 
             DataTable dt = new DataTable();
             SqlDataAdapter Da = new SqlDataAdapter("Select * From Stock where StockId =@StockId",Connection);
@@ -130,6 +137,7 @@ namespace ClinicalProject.View.Accounting
         }
         private void frm_AddStock_Load(object sender, EventArgs e)
         {
+            txtStockId.Text = "";
             AddStockLoad();
             AddStockInfo();
 
