@@ -123,6 +123,16 @@ namespace ClinicalProject.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap embleminsyncsyncing_103746 {
+            get {
+                object obj = ResourceManager.GetObject("embleminsyncsyncing_103746", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap home_page_house_icon_262074 {
             get {
                 object obj = ResourceManager.GetObject("home_page_house_icon_262074", resourceCulture);

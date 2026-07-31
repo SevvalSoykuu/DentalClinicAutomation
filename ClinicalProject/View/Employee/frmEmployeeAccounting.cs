@@ -200,7 +200,7 @@ namespace ClinicalProject.View.Employee
             }
             using (var WorkBook = new XLWorkbook())
             {
-                var worksheet = WorkBook.Worksheets.Add("Tracking");
+                var worksheet = WorkBook.Worksheets.Add("EmployeeAccounting");
                 for (int colmn = 0; colmn < dataGridView1.Columns.Count; colmn++)
                 {
                     worksheet.Cell(1, colmn + 1).Value = dataGridView1.Columns[colmn].HeaderText;
@@ -222,7 +222,7 @@ namespace ClinicalProject.View.Employee
 
                 SaveFileDialog saveDialog = new SaveFileDialog();
                 saveDialog.Filter = "Excel Dosyası|*.xlsx"; 
-                saveDialog.FileName = $"Tracking_{DateTime.Now:yyyyMMdd_HHmm}.xlsx";
+                saveDialog.FileName = $"EmployeeAccointing_{DateTime.Now:yyyyMMdd_HHmm}.xlsx";
 
 
                 if (saveDialog.ShowDialog() == DialogResult.OK)
@@ -245,12 +245,10 @@ namespace ClinicalProject.View.Employee
                 }
             }
         }
-
         private void btn_Listele_Click(object sender, EventArgs e)
         {
             VerileriGoster();
         }
-
         private void m_checkDateFilter_CheckedChanged(object sender, EventArgs e)
         {
             if (m_checkDateFilter.Checked)

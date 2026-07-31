@@ -293,7 +293,7 @@ namespace ClinicalProject.View
             }
             using (var WorkBook = new XLWorkbook())
             {
-                var worksheet = WorkBook.Worksheets.Add("Tracking");
+                var worksheet = WorkBook.Worksheets.Add("Expenses");
                 for (int colmn = 0; colmn < dataGridView1.Columns.Count; colmn++)
                 {
                     worksheet.Cell(1, colmn + 1).Value = dataGridView1.Columns[colmn].HeaderText;
@@ -313,7 +313,7 @@ namespace ClinicalProject.View
 
                 SaveFileDialog saveDialog = new SaveFileDialog();
                 saveDialog.Filter = "Excel Dosyası|*.xlsx";  
-                saveDialog.FileName = $"Tracking_{DateTime.Now:yyyyMMdd_HHmm}.xlsx";
+                saveDialog.FileName = $"Expenses_{DateTime.Now:yyyyMMdd_HHmm}.xlsx";
 
                 if (saveDialog.ShowDialog() == DialogResult.OK)
                 {

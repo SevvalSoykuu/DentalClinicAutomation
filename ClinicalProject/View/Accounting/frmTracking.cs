@@ -34,7 +34,7 @@ DT.StartDateTime As 'Başlama Saati',
 DT.EndDateTime AS 'Bitiş Saati'
 from DailyTracking As DT
 where DT.Status = 1 
-AND(@checkDateFilter=0 OR DT.StartDateTime >= @StartTime and DT.EndDateTime<= @EndTime),
+AND(@checkDateFilter=0 OR DT.StartDateTime >= @StartTime and DT.EndDateTime<= @EndTime)
 Order by DT.DailyTrackingId desc
 ", Connection);
             Da.SelectCommand.Parameters.AddWithValue("@checkDateFilter", m_checkDateFilter.Checked ? 1 : 0);

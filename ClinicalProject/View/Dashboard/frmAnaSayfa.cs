@@ -1,4 +1,4 @@
-﻿using DevExpress.Utils.Extensions;
+﻿
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -10,7 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Drawing;
-
+using ClinicalProject.View.Accounting;
 namespace ClinicalProject.View
 {
     public partial class frmAnaSayfa : Form
@@ -37,9 +37,6 @@ namespace ClinicalProject.View
 
         //    Connection.Close();
         //}
-        private void frmAnaSayfa_Load(object sender, EventArgs e)
-        {
-        }
 
         private Form  aktifForm = null;
         private void FormYukle(Form yeniForm)
@@ -70,11 +67,6 @@ namespace ClinicalProject.View
         {
            FormYukle(new frmTracking());
         }
-
-        private void bttn_AnaSayfa_Click(object sender, EventArgs e)
-        {
-           
-        }
         private void giderToolStripMenuItem_Click(object sender, EventArgs e)
         {
             FormYukle(new frmExpenses());
@@ -87,9 +79,6 @@ namespace ClinicalProject.View
         {
             FormYukle(new frmPatien());
         }
-        private void gelirToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-        }
 
         private void toolStripMenuItem1_Click(object sender, EventArgs e)
         {
@@ -100,9 +89,19 @@ namespace ClinicalProject.View
                 aktifForm.Dispose();
                 aktifForm = null;
             }
-
             pnlAnaSayfaIcerik1.Visible = true;
             pnlAnaSayfaIcerik1.BringToFront();
+        }
+
+        private void stokGirişToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormYukle(new frmStocks());
+        }
+
+        private void stokEkleToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form form = new frm_AddStock();
+            form.ShowDialog();
 
         }
     }

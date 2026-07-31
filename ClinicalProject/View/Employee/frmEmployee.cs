@@ -266,6 +266,7 @@ Order By EmployeeId asc", Connection);
                     MessageBox.Show("Hasta bilgileri başarıyla getirildi.");
                 }
             }
+            Connection.Close();
         }
         private void Kaydet_bttn_Click_1(object sender, EventArgs e)
         {
@@ -386,7 +387,7 @@ Order By EmployeeId asc", Connection);
             }
             using (var WorkBook = new XLWorkbook())
             {
-                var worksheet = WorkBook.Worksheets.Add("Tracking");
+                var worksheet = WorkBook.Worksheets.Add("Employees");
                 for (int colmn = 0; colmn < dataGridView1.Columns.Count; colmn++)
                 {
                     worksheet.Cell(1, colmn + 1).Value = dataGridView1.Columns[colmn].HeaderText;
@@ -408,7 +409,7 @@ Order By EmployeeId asc", Connection);
 
                 SaveFileDialog saveDialog = new SaveFileDialog();
                 saveDialog.Filter = "Excel Dosyası|*.xlsx";  // Sadece Excel dosyası olarak kaydetme seçeneği
-                saveDialog.FileName = $"Tracking_{DateTime.Now:yyyyMMdd_HHmm}.xlsx"; // Varsayılan dosya adı tarih ve saat ile oluşturulur  
+                saveDialog.FileName = $"Employees_{DateTime.Now:yyyyMMdd_HHmm}.xlsx"; // Varsayılan dosya adı tarih ve saat ile oluşturulur  
 
                 if (saveDialog.ShowDialog() == DialogResult.OK)
                 {

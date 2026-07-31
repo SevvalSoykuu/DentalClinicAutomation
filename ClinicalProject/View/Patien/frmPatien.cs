@@ -386,7 +386,7 @@ Order by PatienId desc ", Baglanti);
             }
             using (var WorkBook = new XLWorkbook())
             {
-                var worksheet = WorkBook.Worksheets.Add("Tracking");
+                var worksheet = WorkBook.Worksheets.Add("Patien");
                 for (int colmn = 0; colmn < dataGridView1.Columns.Count; colmn++)
                 {
                     worksheet.Cell(1, colmn + 1).Value = dataGridView1.Columns[colmn].HeaderText;
@@ -408,7 +408,7 @@ Order by PatienId desc ", Baglanti);
 
                 SaveFileDialog saveDialog = new SaveFileDialog();
                 saveDialog.Filter = "Excel Dosyası|*.xlsx";  // Sadece Excel dosyası olarak kaydetme seçeneği
-                saveDialog.FileName = $"Tracking_{DateTime.Now:yyyyMMdd_HHmm}.xlsx"; // Varsayılan dosya adı tarih ve saat ile oluşturulur  
+                saveDialog.FileName = $"Patien_{DateTime.Now:yyyyMMdd_HHmm}.xlsx"; // Varsayılan dosya adı tarih ve saat ile oluşturulur  
 
 
                 if (saveDialog.ShowDialog() == DialogResult.OK)
