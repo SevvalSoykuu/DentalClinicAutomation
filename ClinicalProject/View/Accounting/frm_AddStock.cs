@@ -142,5 +142,35 @@ namespace ClinicalProject.View.Accounting
             AddStockInfo();
 
         }
+        private void KategorileriYukle()
+        {
+            DataTable dt = new DataTable();
+            using (SqlConnection conn = new SqlConnection(DbHelper.ConnStr))
+            {
+                SqlDataAdapter da = new SqlDataAdapter(
+                    " Select StockTypeId ,TypeName from StockType  Where Status=1 Order By StockTypeId Asc", conn);
+                da.Fill(dt);
+            }
+
+            cmb_StockType.DataSource = null;
+            cmb_StockType.DataSource = dt;
+            cmb_StockType.DisplayMember = "TypeName";
+            cmb_StockType.ValueMember = "StockTypeId";
+         
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+            var config = new LookupConfig(
+      tableName: "StockType",
+      idColumn: "StockTypeId",
+      nameColumn: "TypeName",
+      statusColumn: "Status",
+      title: "Stok Kategorileri",
+      fieldLabel: "Stok Kategorisi");
+            using (var frm = new frmLookupEditor(config))
+                frm.ShowDialog();
+            KategorileriYukle();
+        }
     }
 }

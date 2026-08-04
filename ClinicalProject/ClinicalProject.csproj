@@ -97,6 +97,7 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="View\DbHelper.cs" />
     <Compile Include="View\Accounting\frmStocks.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -109,6 +110,7 @@
     <Compile Include="View\Accounting\frm_AddStock.Designer.cs">
       <DependentUpon>frm_AddStock.cs</DependentUpon>
     </Compile>
+    <Compile Include="View\LookupConfig.cs" />
     <Compile Include="View\Dashboard\frmAnaSayfa.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -132,6 +134,12 @@
     </Compile>
     <Compile Include="View\Employee\frmEmployeeAccounting.Designer.cs">
       <DependentUpon>frmEmployeeAccounting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\frmLookupEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\frmLookupEditor.Designer.cs">
+      <DependentUpon>frmLookupEditor.cs</DependentUpon>
     </Compile>
     <Compile Include="View\Patien\frmPatien.cs">
       <SubType>Form</SubType>
@@ -172,6 +180,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="View\Employee\frmEmployeeAccounting.resx">
       <DependentUpon>frmEmployeeAccounting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\frmLookupEditor.resx">
+      <DependentUpon>frmLookupEditor.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="View\Patien\frmPatien.resx">
       <DependentUpon>frmPatien.cs</DependentUpon>
@@ -231,6 +242,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\trash_full_recycle_delete_delete_9751.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\DocumentEdit_40924.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

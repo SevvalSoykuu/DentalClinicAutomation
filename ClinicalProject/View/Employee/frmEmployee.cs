@@ -1,4 +1,5 @@
-﻿using ClinicalProject.View.Employee;
+﻿using ClinicalProject.View.Accounting;
+using ClinicalProject.View.Employee;
 using ClosedXML.Excel;
 using DocumentFormat.OpenXml.Office2010.Excel;
 using System;
@@ -473,6 +474,37 @@ Order By EmployeeId asc", Connection);
                 dtp_BeginTime.Enabled = false;
                 dtp_EndTime.Enabled = false;
             }
+        }
+        private void KategorileriYukle()
+        {
+            DataTable dt = new DataTable();
+            using (SqlConnection conn = new SqlConnection(DbHelper.ConnStr))
+            {
+                SqlDataAdapter da = new SqlDataAdapter(
+                    " Select EmployeeTypeId ,TypeName from EmployeeTypes  Where Status=1 Order By EmployeeTypeId Asc", conn);
+                da.Fill(dt);
+            }
+
+            cmb_EmployeeType.DataSource = null;
+            cmb_EmployeeType.DataSource = dt;
+            cmb_EmployeeType.DisplayMember = "TypeName";
+            cmb_EmployeeType.ValueMember = "EmployeeTypeId";
+        }
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
+         var config = new LookupConfig(
+      tableName: "EmployeeTypes",
+      idColumn: "EmployeeTypeId",
+      nameColumn: "TypeName",
+      statusColumn: "Status",
+      title: "Çalışan Kategorileri",
+      fieldLabel: "Çalışan Kategorisi");
+
+            using (var frm = new frmLookupEditor(config))
+                frm.ShowDialog();
+
+            KategorileriYukle();
         }
     }
 }

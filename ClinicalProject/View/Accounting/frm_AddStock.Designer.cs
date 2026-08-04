@@ -48,9 +48,11 @@
             this.txtStockId = new System.Windows.Forms.TextBox();
             this.nupd_MinCount = new System.Windows.Forms.NumericUpDown();
             this.label9 = new System.Windows.Forms.Label();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_Count)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_PurchasePrise)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_MinCount)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // txt_StockName
@@ -94,7 +96,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label3.Location = new System.Drawing.Point(455, 63);
+            this.label3.Location = new System.Drawing.Point(479, 63);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(55, 20);
             this.label3.TabIndex = 4;
@@ -104,7 +106,7 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label4.Location = new System.Drawing.Point(460, 145);
+            this.label4.Location = new System.Drawing.Point(484, 145);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(49, 20);
             this.label4.TabIndex = 5;
@@ -127,7 +129,7 @@
             "Rulo",
             "Çift",
             "Şırınga"});
-            this.cmb_Unit.Location = new System.Drawing.Point(521, 141);
+            this.cmb_Unit.Location = new System.Drawing.Point(545, 141);
             this.cmb_Unit.Name = "cmb_Unit";
             this.cmb_Unit.Size = new System.Drawing.Size(111, 28);
             this.cmb_Unit.TabIndex = 7;
@@ -154,7 +156,7 @@
             // nupd_Count
             // 
             this.nupd_Count.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.nupd_Count.Location = new System.Drawing.Point(521, 60);
+            this.nupd_Count.Location = new System.Drawing.Point(545, 60);
             this.nupd_Count.Maximum = new decimal(new int[] {
             100000,
             0,
@@ -167,7 +169,7 @@
             // nupd_PurchasePrise
             // 
             this.nupd_PurchasePrise.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.nupd_PurchasePrise.Location = new System.Drawing.Point(521, 185);
+            this.nupd_PurchasePrise.Location = new System.Drawing.Point(545, 185);
             this.nupd_PurchasePrise.Maximum = new decimal(new int[] {
             9999999,
             0,
@@ -181,7 +183,7 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label6.Location = new System.Drawing.Point(427, 186);
+            this.label6.Location = new System.Drawing.Point(451, 186);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(82, 20);
             this.label6.TabIndex = 12;
@@ -190,7 +192,7 @@
             // txt_ProductCode
             // 
             this.txt_ProductCode.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_ProductCode.Location = new System.Drawing.Point(521, 235);
+            this.txt_ProductCode.Location = new System.Drawing.Point(545, 235);
             this.txt_ProductCode.Name = "txt_ProductCode";
             this.txt_ProductCode.Size = new System.Drawing.Size(148, 27);
             this.txt_ProductCode.TabIndex = 13;
@@ -199,7 +201,7 @@
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label7.Location = new System.Drawing.Point(423, 238);
+            this.label7.Location = new System.Drawing.Point(447, 238);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(88, 20);
             this.label7.TabIndex = 14;
@@ -209,7 +211,7 @@
             // 
             this.btn_Kaydet.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_Kaydet.ForeColor = System.Drawing.Color.Black;
-            this.btn_Kaydet.Location = new System.Drawing.Point(521, 290);
+            this.btn_Kaydet.Location = new System.Drawing.Point(545, 290);
             this.btn_Kaydet.Name = "btn_Kaydet";
             this.btn_Kaydet.Size = new System.Drawing.Size(148, 40);
             this.btn_Kaydet.TabIndex = 46;
@@ -242,7 +244,7 @@
             // nupd_MinCount
             // 
             this.nupd_MinCount.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.nupd_MinCount.Location = new System.Drawing.Point(521, 101);
+            this.nupd_MinCount.Location = new System.Drawing.Point(545, 101);
             this.nupd_MinCount.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -256,17 +258,29 @@
             // 
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label9.Location = new System.Drawing.Point(384, 103);
+            this.label9.Location = new System.Drawing.Point(408, 103);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(129, 20);
             this.label9.TabIndex = 50;
             this.label9.Text = "Min Stok Miktarı";
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::ClinicalProject.Properties.Resources.DocumentEdit_40924;
+            this.pictureBox1.Location = new System.Drawing.Point(359, 113);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(29, 28);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 52;
+            this.pictureBox1.TabStop = false;
+            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
             // frm_AddStock
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(784, 431);
+            this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.nupd_MinCount);
             this.Controls.Add(this.label9);
             this.Controls.Add(this.txtStockId);
@@ -294,6 +308,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.nupd_Count)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_PurchasePrise)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_MinCount)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -320,5 +335,6 @@
         private System.Windows.Forms.TextBox txtStockId;
         private System.Windows.Forms.NumericUpDown nupd_MinCount;
         private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }
