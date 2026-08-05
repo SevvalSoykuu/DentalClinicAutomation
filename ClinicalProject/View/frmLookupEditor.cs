@@ -1,4 +1,5 @@
 ﻿using ClinicalProject.View.Accounting;
+using DocumentFormat.OpenXml.Office2010.Excel;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -21,8 +22,6 @@ namespace ClinicalProject.View
         }
         private readonly LookupConfig _config;
         private readonly string _connStr = "Data Source=SEVVALL\\MSSQLSERVER2;Initial Catalog=Hastane;Integrated Security=True";
-        private int _seciliId = 0; // 0 => yeni kayıt, dolu => güncelleme
-
         public frmLookupEditor(LookupConfig config)
         {
             InitializeComponent();
@@ -100,44 +99,24 @@ namespace ClinicalProject.View
         {
             try
             {
-                datagridcolumnayarla();
-
-                if (dataGridView1.CurrentRow != null && dataGridView1.CurrentRow.Cells[2].Value.ToString().Trim() != "")
+                if (e.RowIndex < 0) return;
+                var row = dataGridView1.Rows[e.RowIndex];
+                if (e.ColumnIndex == col_Guncelle.Index)
                 {
-                    if (e.ColumnIndex == col_Guncelle.Index) /// buton indexi
-                    {
-                      //  Guncelle();
-                    }
-                    else if (e.ColumnIndex == col_SilGeriYukle.Index) /// buton indexi
-                    {
-                      // SilVeyaGeriYukle()
-                    }
-
+                    txt_Id.Text = row.Cells["iId"].Value.ToString();
+                    txt_Deger.Text= row.Cells["Ad"].Value.ToString();
                 }
-                //m_txtRaporTuru.Focus();
-                //m_txtRaporTuru.Select();
+                else if (e.ColumnIndex == col_SilGeriYukle.Index)
+                {
+                    int id = Convert.ToInt32(row.Cells["Id"].Value);
+                    bool aktifMi = Convert.ToBoolean(row.Cells["Durum"].Value);
+                    SilVeyaGeriYukle(id, aktifMi);
+                }
             }
             catch (Exception hata)
             {
-                MessageBox.Show(hata.Message);
+                MessageBox.Show($"Hata: {hata.Message}");
             }
-
-            //if (e.RowIndex < 0) return;
-            //if (dataGridView1.Rows.Count == 0) return;
-
-            //var row = dataGridView1.Rows[e.RowIndex];
-
-            //if (dataGridView1.Columns[e.ColumnIndex].Name == "Guncelle")
-            //{
-            //    _seciliId = Convert.ToInt32(row.Cells["Id"].Value);
-            //    txt_Deger.Text = row.Cells["Ad"].Value.ToString();
-            //}
-            //else if (dataGridView1.Columns[e.ColumnIndex].Name == "SilGeriYukle")
-            //{
-            //    int id = Convert.ToInt32(row.Cells["Id"].Value);
-            //    bool aktifMi = Convert.ToBoolean(row.Cells["Durum"].Value);
-            //    SilVeyaGeriYukle(id, aktifMi);
-            //}
         }
 
 
@@ -188,6 +167,11 @@ namespace ClinicalProject.View
 
         private void Guncelle()
         {
+            if(!int.TryParse(txt_Id.Text,out int id))             {
+                MessageBox.Show("Geçersiz ID.");
+                return;
+            }
+
             using (SqlConnection conn = new SqlConnection(_connStr))
             {
                 string sorgu = $@"UPDATE {_config.TableName} 
@@ -195,7 +179,7 @@ namespace ClinicalProject.View
                                WHERE {_config.IdColumn} = @Id";
                 SqlCommand cmd = new SqlCommand(sorgu, conn);
                 cmd.Parameters.AddWithValue("@Ad", txt_Deger.Text.Trim());
-                cmd.Parameters.AddWithValue("@Id", _seciliId);
+                cmd.Parameters.AddWithValue("@Id", id);
                 conn.Open();
                 cmd.ExecuteNonQuery();
             }
@@ -206,8 +190,7 @@ namespace ClinicalProject.View
         private void Temizle()
         {
             txt_Deger.Clear();
-            _seciliId = 0;
-            btn_Kaydet.Text = "Kaydet";
+            txt_Id.Clear();
         }
         private void frmLookupEditor_Load(object sender, EventArgs e)
         {
@@ -243,7 +226,7 @@ namespace ClinicalProject.View
                 return;
             }
 
-            if (_seciliId == 0)
+            if (string.IsNullOrWhiteSpace(txt_Id.Text))
                 Kaydet();
             else
                 Guncelle();
