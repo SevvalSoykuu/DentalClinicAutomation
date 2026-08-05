@@ -50,6 +50,10 @@
             this.panel4 = new System.Windows.Forms.Panel();
             this.label11 = new System.Windows.Forms.Label();
             this.panel5 = new System.Windows.Forms.Panel();
+            this.label2 = new System.Windows.Forms.Label();
+            this.cmb_strtHourFilter = new System.Windows.Forms.ComboBox();
+            this.cmb_FnshHourFilter = new System.Windows.Forms.ComboBox();
+            this.m_checkHourFilter = new System.Windows.Forms.CheckBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel3.SuspendLayout();
@@ -107,7 +111,7 @@
             // 
             // btn_Kaydet
             // 
-            this.btn_Kaydet.Font = new System.Drawing.Font("Tahoma", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Kaydet.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_Kaydet.ForeColor = System.Drawing.Color.Black;
             this.btn_Kaydet.Location = new System.Drawing.Point(298, 426);
             this.btn_Kaydet.Name = "btn_Kaydet";
@@ -130,7 +134,7 @@
             // 
             // cmb_startHour
             // 
-            this.cmb_startHour.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_startHour.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.cmb_startHour.FormattingEnabled = true;
             this.cmb_startHour.Items.AddRange(new object[] {
             "09:00",
@@ -151,12 +155,12 @@
             "17:00"});
             this.cmb_startHour.Location = new System.Drawing.Point(4, 436);
             this.cmb_startHour.Name = "cmb_startHour";
-            this.cmb_startHour.Size = new System.Drawing.Size(101, 30);
+            this.cmb_startHour.Size = new System.Drawing.Size(101, 28);
             this.cmb_startHour.TabIndex = 8;
             // 
             // cmb_FinishHour
             // 
-            this.cmb_FinishHour.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_FinishHour.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.cmb_FinishHour.ForeColor = System.Drawing.Color.Black;
             this.cmb_FinishHour.FormattingEnabled = true;
             this.cmb_FinishHour.Items.AddRange(new object[] {
@@ -178,13 +182,13 @@
             "17:00"});
             this.cmb_FinishHour.Location = new System.Drawing.Point(153, 436);
             this.cmb_FinishHour.Name = "cmb_FinishHour";
-            this.cmb_FinishHour.Size = new System.Drawing.Size(101, 30);
+            this.cmb_FinishHour.Size = new System.Drawing.Size(101, 28);
             this.cmb_FinishHour.TabIndex = 9;
             // 
             // bttn_Sil
             // 
             this.bttn_Sil.Dock = System.Windows.Forms.DockStyle.Right;
-            this.bttn_Sil.Font = new System.Drawing.Font("Tahoma", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.bttn_Sil.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.bttn_Sil.ForeColor = System.Drawing.Color.Black;
             this.bttn_Sil.Location = new System.Drawing.Point(745, 0);
             this.bttn_Sil.Name = "bttn_Sil";
@@ -264,8 +268,12 @@
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.Silver;
+            this.panel3.Controls.Add(this.m_checkHourFilter);
+            this.panel3.Controls.Add(this.label2);
             this.panel3.Controls.Add(this.m_checkDateFilter);
             this.panel3.Controls.Add(this.btn_ExceldeAc);
+            this.panel3.Controls.Add(this.cmb_strtHourFilter);
+            this.panel3.Controls.Add(this.cmb_FnshHourFilter);
             this.panel3.Controls.Add(this.dtp_BeginTime);
             this.panel3.Controls.Add(this.label1);
             this.panel3.Controls.Add(this.btn_Temizle);
@@ -335,6 +343,85 @@
             this.panel5.Size = new System.Drawing.Size(875, 471);
             this.panel5.TabIndex = 4;
             // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label2.ForeColor = System.Drawing.Color.Black;
+            this.label2.Location = new System.Drawing.Point(454, 44);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(95, 20);
+            this.label2.TabIndex = 18;
+            this.label2.Text = "Saat Aralığı";
+            // 
+            // cmb_strtHourFilter
+            // 
+            this.cmb_strtHourFilter.Enabled = false;
+            this.cmb_strtHourFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_strtHourFilter.FormattingEnabled = true;
+            this.cmb_strtHourFilter.Items.AddRange(new object[] {
+            "09:00",
+            "09:30",
+            "10:00",
+            "10:30",
+            "11:00",
+            "11:30",
+            "12:00",
+            "13:00",
+            "13:30",
+            "14:00",
+            "14:30",
+            "15:00",
+            "15:30",
+            "16:00",
+            "16:30",
+            "17:00"});
+            this.cmb_strtHourFilter.Location = new System.Drawing.Point(556, 39);
+            this.cmb_strtHourFilter.Name = "cmb_strtHourFilter";
+            this.cmb_strtHourFilter.Size = new System.Drawing.Size(101, 28);
+            this.cmb_strtHourFilter.TabIndex = 15;
+            // 
+            // cmb_FnshHourFilter
+            // 
+            this.cmb_FnshHourFilter.Enabled = false;
+            this.cmb_FnshHourFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_FnshHourFilter.ForeColor = System.Drawing.Color.Black;
+            this.cmb_FnshHourFilter.FormattingEnabled = true;
+            this.cmb_FnshHourFilter.Items.AddRange(new object[] {
+            "09:00",
+            "09:30",
+            "10:00",
+            "10:30",
+            "11:00",
+            "11:30",
+            "12:00",
+            "13:00",
+            "13:30",
+            "14:00",
+            "14:30",
+            "15:00",
+            "15:30",
+            "16:00",
+            "16:30",
+            "17:00"});
+            this.cmb_FnshHourFilter.Location = new System.Drawing.Point(663, 39);
+            this.cmb_FnshHourFilter.Name = "cmb_FnshHourFilter";
+            this.cmb_FnshHourFilter.Size = new System.Drawing.Size(101, 28);
+            this.cmb_FnshHourFilter.TabIndex = 16;
+            // 
+            // m_checkHourFilter
+            // 
+            this.m_checkHourFilter.AutoSize = true;
+            this.m_checkHourFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.m_checkHourFilter.ForeColor = System.Drawing.Color.Black;
+            this.m_checkHourFilter.Location = new System.Drawing.Point(556, 9);
+            this.m_checkHourFilter.Name = "m_checkHourFilter";
+            this.m_checkHourFilter.Size = new System.Drawing.Size(172, 24);
+            this.m_checkHourFilter.TabIndex = 45;
+            this.m_checkHourFilter.Text = "Saate Göre Filtrele";
+            this.m_checkHourFilter.UseVisualStyleBackColor = true;
+            this.m_checkHourFilter.CheckedChanged += new System.EventHandler(this.m_checkHourFilter_CheckedChanged);
+            // 
             // frmTracking
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -384,5 +471,9 @@
         private System.Windows.Forms.Button btn_ExceldeAc;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.CheckBox m_checkDateFilter;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.ComboBox cmb_strtHourFilter;
+        private System.Windows.Forms.ComboBox cmb_FnshHourFilter;
+        private System.Windows.Forms.CheckBox m_checkHourFilter;
     }
 }

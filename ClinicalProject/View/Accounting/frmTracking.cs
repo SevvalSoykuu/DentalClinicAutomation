@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using ClosedXML.Excel;
 using System.IO;
+using DevExpress.Utils;
 namespace ClinicalProject.View
 {
     public partial class frmTracking : Form
@@ -21,65 +22,91 @@ namespace ClinicalProject.View
 
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
      
-        private void VerileriGoster(DateTime StartTime,DateTime EndTime)
+        private void VerileriGoster(DateTime StartTime,DateTime EndTime, TimeSpan StartHour, TimeSpan EndHour)
         {
             if (Connection.State == ConnectionState.Closed)
             {
                 Connection.Open();
             }
-            SqlDataAdapter Da = new SqlDataAdapter(@"Select DT.DailyTrackingId AS 'Id' 
-,DT.Description As 'Açıklama',
-DT.InsertDateTime As 'Kayıt Tarihi' ,
-DT.StartDateTime As 'Başlama Saati',
-DT.EndDateTime AS 'Bitiş Saati'
-from DailyTracking As DT
-where DT.Status = 1 
-AND(@checkDateFilter=0 OR DT.StartDateTime >= @StartTime and DT.EndDateTime<= @EndTime)
-Order by DT.DailyTrackingId desc
-", Connection);
+            SqlDataAdapter Da = new SqlDataAdapter(@"SELECT DT.DailyTrackingId AS 'Id',
+       DT.Description AS 'Açıklama',
+       DT.InsertDateTime AS 'Kayıt Tarihi',
+       DT.StartDateTime AS 'Başlama Saati',
+       DT.EndDateTime AS 'Bitiş Saati',
+       DATEDIFF(MINUTE, DT.StartDateTime, DT.EndDateTime) AS 'ToplamDakika',
+       CAST(DATEDIFF(MINUTE, DT.StartDateTime, DT.EndDateTime) / 60.0 * 35 AS DECIMAL(10,2)) AS 'Tutar'
+       FROM DailyTracking AS DT
+       WHERE DT.Status = 1
+       AND (@checkDateFilter = 0 OR (DT.StartDateTime <= @EndTime AND DT.EndDateTime >= @StartTime))
+       AND (@checkHourFilter = 0 OR (CAST(DT.StartDateTime AS TIME) <= @EndHour AND CAST(DT.EndDateTime AS TIME) >= @StartHour))
+       ORDER BY DT.DailyTrackingId DESC
+       ", Connection);
             Da.SelectCommand.Parameters.AddWithValue("@checkDateFilter", m_checkDateFilter.Checked ? 1 : 0);
+            Da.SelectCommand.Parameters.AddWithValue("@checkHourFilter", m_checkHourFilter.Checked ? 1 : 0);
             Da.SelectCommand.Parameters.AddWithValue("@StartTime",StartTime);
             Da.SelectCommand.Parameters.AddWithValue("@EndTime",EndTime);
+            Da.SelectCommand.Parameters.AddWithValue("@StartHour", StartHour);
+            Da.SelectCommand.Parameters.AddWithValue("@EndHour", EndHour);
 
             DataTable dt = new DataTable();
             Da.Fill(dt);
             dataGridView1.DataSource = dt;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.Columns["Id"].FillWeight = 40;
-            dataGridView1.Columns["Açıklama"].FillWeight = 150;
-            dataGridView1.Columns["Kayıt Tarihi"].FillWeight = 90;
-            dataGridView1.Columns["Başlama Saati"].FillWeight = 70;
-            dataGridView1.Columns["Bitiş Saati"].FillWeight = 70;
-
             Connection.Close();
+
+            dt.Columns.Add("Çalışma Süresi", typeof(string));
+            foreach (DataRow row in dt.Rows)
+            {
+                if (row["ToplamDakika"] == DBNull.Value)
+                {
+                    row["Çalışma Süresi"] = "";
+                    continue;
+                }
+                int dakika = Convert.ToInt32(row["ToplamDakika"]);
+                TimeSpan sure = TimeSpan.FromMinutes(dakika);
+                row["Çalışma Süresi"] = $"{(int)sure.TotalHours} saat{sure.Minutes} dk";  
+            }
+            
+            int toplamDakika = 0;
+            decimal toplamTutar = 0;
+            foreach (DataRow row in dt.Rows)
+            {
+                if (row["ToplamDakika"] != DBNull.Value)
+                    toplamDakika += Convert.ToInt32(row["ToplamDakika"]);
+
+                if (row["Tutar"] != DBNull.Value)
+                    toplamTutar += Convert.ToDecimal(row["Tutar"]);
+            }
+            TimeSpan toplamSure = TimeSpan.FromMinutes(toplamDakika);
+            string toplamSureText = $"{(int)toplamSure.TotalHours} sa {toplamSure.Minutes} dk";
 
             int toplamKayit = dt.Rows.Count;
             DataRow toplamSatir = dt.NewRow();
             toplamSatir["Açıklama"] = $"Kayıt Sayısı: {toplamKayit}";
+            toplamSatir["Çalışma Süresi"]= toplamSureText;
+            toplamSatir["Tutar"] = toplamTutar;
             dt.Rows.Add(toplamSatir);
+
 
             dataGridView1.AutoGenerateColumns = true;
             dataGridView1.DataSource = dt;
             dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView1.Columns["Id"].FillWeight = 40;
+            dataGridView1.Columns["Açıklama"].FillWeight = 150;
+            dataGridView1.Columns["Kayıt Tarihi"].FillWeight = 90;
+            dataGridView1.Columns["Çalışma Süresi"].FillWeight = 90;
+            dataGridView1.Columns["Tutar"].FillWeight = 70;
+            dataGridView1.Columns["Başlama Saati"].Visible = false;
+            dataGridView1.Columns["Bitiş Saati"].Visible = false;
+            dataGridView1.Columns["ToplamDakika"].Visible = false;
         }
         private void btn_Listele_Click(object sender, EventArgs e)
         {
-            if (cmb_startHour.SelectedItem == null)
-            {
-                MessageBox.Show("Lütfen başlangıç saatini seçin.");
-                return;
-            }
-            if (cmb_FinishHour.SelectedItem == null)
-            {
-                MessageBox.Show("Lütfen bitiş saatini seçin.");
-                return;
-            }
             DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
             DateTime BitisTarihi = dtp_EndTime.Value.Date;
-            TimeSpan BaslangicSaat = cmb_startHour.SelectedItem != null ? TimeSpan.Parse(cmb_startHour.SelectedItem.ToString()) : TimeSpan.Zero;
-            TimeSpan BitisSaati = cmb_FinishHour.SelectedItem != null ? TimeSpan.Parse(cmb_FinishHour.SelectedItem.ToString()) : TimeSpan.Zero;
-
-            DateTime Baslangic = BaslangicTarihi.Add(BaslangicSaat);
+            TimeSpan BaslangicSaati = cmb_strtHourFilter.SelectedItem != null ? TimeSpan.Parse(cmb_startHour.SelectedItem.ToString()) : TimeSpan.Zero;
+            TimeSpan BitisSaati = cmb_FnshHourFilter.SelectedItem != null ? TimeSpan.Parse(cmb_FinishHour.SelectedItem.ToString()) : TimeSpan.Zero;
+            DateTime Baslangic = BaslangicTarihi.Add(BaslangicSaati);
             DateTime Bitis = BitisTarihi.Add(BitisSaati);
 
             if (Baslangic > Bitis)
@@ -87,7 +114,7 @@ Order by DT.DailyTrackingId desc
                 MessageBox.Show("Başlangıç tarihi/saati, bitiş tarihinden büyük olamaz.");
                 return;
             }
-            VerileriGoster(Baslangic,Bitis);
+            VerileriGoster(Baslangic,Bitis,BaslangicSaati,BitisSaati);
         }
         private void Clean()
         {
@@ -96,6 +123,8 @@ Order by DT.DailyTrackingId desc
             cmb_FinishHour.SelectedIndex = -1;
             cmb_startHour.SelectedIndex = -1;
             txt_Description.Clear();
+            cmb_strtHourFilter.SelectedIndex = -1;
+            cmb_FinishHour.SelectedIndex = -1;
         }
         private void btn_Temizle_Click(object sender, EventArgs e)
         {
@@ -188,6 +217,7 @@ Order by DT.DailyTrackingId desc
             if (secim == DialogResult.Yes)
             {
                     Sil(id);
+                VerileriGoster(dtp_BeginTime.Value.Date, dtp_EndTime.Value.Date, cmb_strtHourFilter.SelectedItem != null ? TimeSpan.Parse(cmb_strtHourFilter.SelectedItem.ToString()) : TimeSpan.Zero, cmb_FnshHourFilter.SelectedItem != null ? TimeSpan.Parse(cmb_FnshHourFilter.SelectedItem.ToString()) : TimeSpan.Zero);
             }
             else
             {
@@ -256,6 +286,13 @@ Order by DT.DailyTrackingId desc
                 dtp_BeginTime.Enabled = false;
                 dtp_EndTime.Enabled = false;
             }
+        }
+
+        private void m_checkHourFilter_CheckedChanged(object sender, EventArgs e)
+        {
+            bool aktif = m_checkHourFilter.Checked;
+            cmb_strtHourFilter.Enabled = aktif;
+            cmb_FnshHourFilter.Enabled = aktif;
         }
     }
 }
