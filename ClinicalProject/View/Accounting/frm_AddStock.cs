@@ -19,7 +19,6 @@ namespace ClinicalProject.View.Accounting
         }
         public int StockId { get; set; }
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog=Hastane;Integrated Security=True;Connect Timeout=30");
-
         private void Save()
         {
             if (Connection.State == ConnectionState.Closed)
@@ -63,7 +62,6 @@ namespace ClinicalProject.View.Accounting
             txt_ProductCode.Text = "";
             nupd_MinCount.Value = 0;
         }
-          
         private void btn_Kaydet_Click(object sender, EventArgs e)
         {
             if (cmb_StockType.SelectedIndex == -1)
@@ -81,11 +79,8 @@ namespace ClinicalProject.View.Accounting
                 Save();
                 MessageBox.Show("Stok başarıyla eklendi!", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            Clean();
-
-           
+            Clean();  
         }
-
         private void Update()
         {
             if(Connection.State == ConnectionState.Closed)
