@@ -67,7 +67,6 @@ namespace ClinicalProject.View
                 AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
         }
-
         private void VerileriGoster()
         {
             DataTable dt = new DataTable();
@@ -82,16 +81,12 @@ namespace ClinicalProject.View
                               FROM {_config.TableName}
                               {statusFiltre}
                               ORDER BY {_config.NameColumn}";
-
                 SqlDataAdapter da = new SqlDataAdapter(sorgu, conn);
                 da.Fill(dt);
             }
-
             dataGridView1.AutoGenerateColumns = false;
             dataGridView1.DataSource = dt;
-
         }
-
         private void dataGridView1_CellClick_1(object sender, DataGridViewCellEventArgs e)
         {
             try
@@ -112,7 +107,6 @@ namespace ClinicalProject.View
                 }
                 else if (dataGridView1.Columns[e.ColumnIndex].Name == "Guncelle")
                 {
- 
                 }
             }
             catch (Exception hata)
@@ -121,19 +115,17 @@ namespace ClinicalProject.View
             }
         }
 
-
         public void datagridcolumnayarla()
         {
             if (dataGridView1.CurrentRow != null && dataGridView1.CurrentRow.Cells[2].Value.ToString().Trim() != "")
             {
-                dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader; // boyut ayarlama
+                dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader; 
             }
             else
             {
-                dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None; // boyut ayarlama
+                dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None; 
             }
         }
-
         private void SilVeyaGeriYukle(int id, bool aktifMi)
         {
             int yeniDurum = aktifMi ? 0 : 1;
@@ -151,7 +143,6 @@ namespace ClinicalProject.View
             }
             VerileriGoster();
         }
-
         private void Kaydet()
         {
             using (SqlConnection conn = new SqlConnection(_connStr))
@@ -166,8 +157,7 @@ namespace ClinicalProject.View
             Temizle();
             VerileriGoster();
         }
-
-        private void Guncelle()
+        private void Update()
         {
             if (!int.TryParse(txt_Id.Text, out int id))
             {
@@ -178,13 +168,15 @@ namespace ClinicalProject.View
             using (SqlConnection conn = new SqlConnection(_connStr))
             {
                 string sorgu = $@"UPDATE {_config.TableName} 
-                               SET {_config.NameColumn} = @Ad 
+                               SET {_config.NameColumn} = @Ad ,
+                               UpdateDateTime = @UpdateDateTime
                                WHERE {_config.IdColumn} = @Id";
-                SqlCommand cmd = new SqlCommand(sorgu, conn);
-                cmd.Parameters.AddWithValue("@Ad", txt_Deger.Text.Trim());
-                cmd.Parameters.AddWithValue("@Id", id);
+                SqlCommand komut = new SqlCommand(sorgu, conn);
+                komut.Parameters.AddWithValue("@Ad", txt_Deger.Text.Trim());
+                komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
+                komut.Parameters.AddWithValue("@Id", id);
                 conn.Open();
-                cmd.ExecuteNonQuery();
+                komut.ExecuteNonQuery();
             }
             Temizle();
             VerileriGoster();
@@ -233,7 +225,7 @@ namespace ClinicalProject.View
             if (string.IsNullOrWhiteSpace(txt_Id.Text))
                 Kaydet();
             else
-                Guncelle();
+                Update();
         }
 
 

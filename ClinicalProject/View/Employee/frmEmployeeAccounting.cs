@@ -71,6 +71,7 @@ namespace ClinicalProject.View.Employee
         ,EP.PaymentDate As 'Ödeme Tarihi'
         ,EP.EmployeePaymentId As 'Id'
         ,EP.InsertDateTime As 'Kayıt Tarihi'
+        ,EP.UpdateDateTime As 'Güncelleme Tarihi'
         From EmployeePayments As EP
         Left Join Employees As emp On EP.EmployeeId = emp.EmployeeId
         Left Join EmployeePaymentTypes As ept On EP.PaymentTypeId = ept.PaymentTypeId
@@ -292,6 +293,13 @@ namespace ClinicalProject.View.Employee
                 frm.ShowDialog();
 
             KategorileriYukle();
+        }
+
+       
+
+        private void bttn_Duzenle_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

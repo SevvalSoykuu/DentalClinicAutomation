@@ -123,6 +123,7 @@
             this.bttn_Duzenle.TabIndex = 34;
             this.bttn_Duzenle.Text = "Düzenle";
             this.bttn_Duzenle.UseVisualStyleBackColor = true;
+            this.bttn_Duzenle.Click += new System.EventHandler(this.bttn_Duzenle_Click);
             // 
             // btn_Sil
             // 

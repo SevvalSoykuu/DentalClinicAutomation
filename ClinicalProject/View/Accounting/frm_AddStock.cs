@@ -74,22 +74,23 @@ namespace ClinicalProject.View.Accounting
             if (!string.IsNullOrEmpty(txtStockId.Text))
             {
                 Update();
-                
+                MessageBox.Show("Stok başarıyla Güncellendi!", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
                 Save();
+                MessageBox.Show("Stok başarıyla eklendi!", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             Clean();
 
-            MessageBox.Show("Stok başarıyla eklendi!", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+           
         }
 
         private void Update()
         {
             if(Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand("Update Stock Set StockName=@StockName,StockTypeId=@StockTypeId,Count=@Count,Unit=@Unit,Description=@Description,ProductCode=@ProductCode,PurchasePrice=@PurchasePrice ,MinimumStockCount=@MinimumStockCount WHERE StockId= @StockId", Connection);
+            SqlCommand komut = new SqlCommand("Update Stock Set StockName=@StockName,StockTypeId=@StockTypeId,Count=@Count,Unit=@Unit,Description=@Description,ProductCode=@ProductCode,PurchasePrice=@PurchasePrice ,MinimumStockCount=@MinimumStockCount,UpdateDateTime=@UpdateDateTime WHERE StockId= @StockId", Connection);
             komut.Parameters.AddWithValue("@StockName", txt_StockName.Text);
             komut.Parameters.AddWithValue("@StockTypeId", cmb_StockType.SelectedValue);
             komut.Parameters.AddWithValue("@Count", nupd_Count.Value);
@@ -97,6 +98,7 @@ namespace ClinicalProject.View.Accounting
             komut.Parameters.AddWithValue("@Description", txt_Description.Text);
             komut.Parameters.AddWithValue("@ProductCode", txt_ProductCode.Text);
             komut.Parameters.AddWithValue("@PurchasePrice", nupd_PurchasePrise.Value);
+            komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
             komut.Parameters.AddWithValue("@StockId", StockId);
             komut.Parameters.AddWithValue("@MinimumStockCount", nupd_MinCount.Value);
             komut.ExecuteNonQuery();

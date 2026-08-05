@@ -35,6 +35,7 @@ namespace ClinicalProject.View
 ,ct.CityName  AS 'İl'
 ,dst.DistrictName 'İlçe'
 ,pt.InsertDateTime 'Kayıt Tarihi'
+,pt.UpdateDateTime 'Güncelleme Tarihi'
 From Patien As pt
 Left Join  City As ct On ct.CityId = pt.CityId
 Left join Districts As dst On dst.DistrictId =	pt.DistrictId
@@ -161,7 +162,7 @@ Order by PatienId desc ", Baglanti);
 
             Baglanti.Open();
 
-            string sorgu = "Update Patien Set Name=@Name, Surname=@Surname, BirthDay=@BirthDay, Phone=@Phone, Adress=@Adress, CityId=@CityId, DistrictId=@DistrictId where PatienId = @id";
+            string sorgu = "Update Patien Set Name=@Name, Surname=@Surname, BirthDay=@BirthDay, Phone=@Phone, Adress=@Adress, CityId=@CityId, DistrictId=@DistrictId,UpdateDateTime=@UpdateDateTime where PatienId = @id";
 
             SqlCommand komut = new SqlCommand(sorgu, Baglanti);
             komut.Parameters.AddWithValue("@Name", m_txtName.Text);
@@ -169,7 +170,7 @@ Order by PatienId desc ", Baglanti);
             komut.Parameters.AddWithValue("@BirthDay", m_dtBirthDay.Value);
             komut.Parameters.AddWithValue("@Phone", m_txtPhone.Text);
             komut.Parameters.AddWithValue("@Adress", m_txtAdres.Text);
-
+            komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
             komut.Parameters.AddWithValue("@CityId", m_comCity.SelectedValue);
             komut.Parameters.AddWithValue("@DistrictId", m_comDistrict.SelectedValue);
             komut.Parameters.AddWithValue("@id", Convert.ToInt32(m_txtPatienId.Text));

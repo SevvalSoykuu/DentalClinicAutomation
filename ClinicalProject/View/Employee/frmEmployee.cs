@@ -71,32 +71,7 @@ Order By EmployeeId asc", Connection);
             dataGridView1.AllowUserToAddRows = false;
 
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            if (dataGridView1.Columns["EmployeeId"] != null)
-                dataGridView1.Columns["EmployeeId"].FillWeight = 50;
-
-            if (dataGridView1.Columns["İsim"] != null)
-                dataGridView1.Columns["İsim"].FillWeight = 100;
-
-            if (dataGridView1.Columns["Soyisim"] != null)
-                dataGridView1.Columns["Soyisim"].FillWeight = 100;
-
-            if (dataGridView1.Columns["Telefon Numarası"] != null)
-                dataGridView1.Columns["Telefon Numarası"].FillWeight = 120;
-
-            if (dataGridView1.Columns["Doğum Tarihi"] != null)
-                dataGridView1.Columns["Doğum Tarihi"].FillWeight = 100;
-
-            if (dataGridView1.Columns["Adres"] != null)
-                dataGridView1.Columns["Adres"].FillWeight = 150;
-
-            if (dataGridView1.Columns["Şehir"] != null)
-                dataGridView1.Columns["Şehir"].FillWeight = 90;
-
-            if (dataGridView1.Columns["İlçe"] != null)
-                dataGridView1.Columns["İlçe"].FillWeight = 90;
-
-            if (dataGridView1.Columns["Personel Tipi"] != null)
-                dataGridView1.Columns["Personel Tipi"].FillWeight = 90;
+            dataGridView1.Columns["EmployeeId"].Visible = false;
         }
 
         void Save()
@@ -204,7 +179,7 @@ Order By EmployeeId asc", Connection);
             {
                 Connection.Open();
             }
-            SqlCommand komut = new SqlCommand("UPDATE Employees SET Name=@Name, Surname=@Surname, Phone=@Phone, BirthDay=@BirthDay,Adress=@Adress,CityId=@CityId,DistrictId=@DistrictId ,EmployeeTypeId=@EmployeeTypeId WHERE EmployeeId = @id ", Connection);
+            SqlCommand komut = new SqlCommand("UPDATE Employees SET Name=@Name, Surname=@Surname, Phone=@Phone, BirthDay=@BirthDay,Adress=@Adress,CityId=@CityId,DistrictId=@DistrictId ,EmployeeTypeId=@EmployeeTypeId,UpdateDateTime = @UpdateDateTime WHERE EmployeeId = @id ", Connection);
             komut.Parameters.AddWithValue("@Name", txtName.Text);
             komut.Parameters.AddWithValue("@Surname", txtSurname.Text);
             komut.Parameters.AddWithValue("@Phone", txtPhone.Text);
@@ -214,9 +189,11 @@ Order By EmployeeId asc", Connection);
             komut.Parameters.AddWithValue("@DistrictId", comDistrict.SelectedValue);
             komut.Parameters.AddWithValue("@EmployeeTypeId", cmb_EmployeeType.SelectedValue);
             komut.Parameters.AddWithValue("@id", Convert.ToInt32(txtCustomerId.Text));
+            komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
 
             komut.ExecuteNonQuery();
             Connection.Close();
+            VerileriGoster(txtSearchName.Text, txtSearchSurname.Text);
         }
         private void frmEmployee_Load(object sender, EventArgs e)
         {
@@ -226,49 +203,7 @@ Order By EmployeeId asc", Connection);
             GetPersonelType();
         }
 
-        private void duzenle_bttn_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.SelectedRows[0].Cells["İsim"].Value == DBNull.Value)
-            {
-                MessageBox.Show("Lütfen geçerli bir personel seçin.");
-                return;
-            }
-
-            if (dataGridView1.SelectedRows.Count > 0)
-            {
-                int secilenEmployeeId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["EmployeeId"].Value);
-
-                DataTable dtEmployee = new DataTable();
-                SqlDataAdapter da = new SqlDataAdapter("Select * from Employees where EmployeeId = @id", Connection);
-                da.SelectCommand.Parameters.AddWithValue("@id", secilenEmployeeId);
-
-                da.Fill(dtEmployee);
-
-                if (dtEmployee.Rows.Count > 0)
-                {
-                    DataRow satir = dtEmployee.Rows[0];
-
-                    txtCustomerId.Text = satir["EmployeeId"].ToString();
-                    txtName.Text = satir["Name"].ToString();
-                    txtSurname.Text = satir["Surname"].ToString();
-                    txtPhone.Text = satir["Phone"].ToString();
-                    txtAdres.Text = satir["Adress"].ToString();
-                    m_dtBirthDay.Value = Convert.ToDateTime(satir["BirthDay"]);
-
-                    if (satir["CityId"] != DBNull.Value)
-                    {
-                        comCity.SelectedValue = satir["CityId"];
-                    }
-                    // İlçe atamasını yapıyoruz
-                    if (satir["DistrictId"] != DBNull.Value)
-                    {
-                        comDistrict.SelectedValue = satir["DistrictId"];
-                    }
-                    MessageBox.Show("Hasta bilgileri başarıyla getirildi.");
-                }
-            }
-            Connection.Close();
-        }
+    
         private void Kaydet_bttn_Click_1(object sender, EventArgs e)
         {
             #region Validasyon Kontrolleri
@@ -493,18 +428,62 @@ Order By EmployeeId asc", Connection);
         private void pictureBox1_Click(object sender, EventArgs e)
         {
 
-         var config = new LookupConfig(
-      tableName: "EmployeeTypes",
-      idColumn: "EmployeeTypeId",
-      nameColumn: "TypeName",
-      statusColumn: "Status",
-      title: "Çalışan Kategorileri",
-      fieldLabel: "Çalışan Kategorisi");
+            var config = new LookupConfig(
+         tableName: "EmployeeTypes",
+         idColumn: "EmployeeTypeId",
+         nameColumn: "TypeName",
+         statusColumn: "Status",
+         title: "Çalışan Kategorileri",
+         fieldLabel: "Çalışan Kategorisi");
 
             using (var frm = new frmLookupEditor(config))
                 frm.ShowDialog();
 
             KategorileriYukle();
+        }
+
+        private void duzenle_bttn_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows[0].Cells["İsim"].Value == DBNull.Value)
+            {
+                MessageBox.Show("Lütfen geçerli bir personel seçin.");
+                return;
+            }
+
+            if (dataGridView1.SelectedRows.Count > 0)
+            {
+                int secilenEmployeeId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["EmployeeId"].Value);
+
+                DataTable dtEmployee = new DataTable();
+                SqlDataAdapter da = new SqlDataAdapter("Select * from Employees where EmployeeId = @id", Connection);
+                da.SelectCommand.Parameters.AddWithValue("@id", secilenEmployeeId);
+
+                da.Fill(dtEmployee);
+
+                if (dtEmployee.Rows.Count > 0)
+                {
+                    DataRow satir = dtEmployee.Rows[0];
+
+                    txtCustomerId.Text = satir["EmployeeId"].ToString();
+                    txtName.Text = satir["Name"].ToString();
+                    txtSurname.Text = satir["Surname"].ToString();
+                    txtPhone.Text = satir["Phone"].ToString();
+                    txtAdres.Text = satir["Adress"].ToString();
+                    m_dtBirthDay.Value = Convert.ToDateTime(satir["BirthDay"]);
+
+                    if (satir["CityId"] != DBNull.Value)
+                    {
+                        comCity.SelectedValue = satir["CityId"];
+                    }
+                    // İlçe atamasını yapıyoruz
+                    if (satir["DistrictId"] != DBNull.Value)
+                    {
+                        comDistrict.SelectedValue = satir["DistrictId"];
+                    }
+                    MessageBox.Show("Hasta bilgileri başarıyla getirildi.");
+                }
+            }
+            Connection.Close();
         }
     }
 }

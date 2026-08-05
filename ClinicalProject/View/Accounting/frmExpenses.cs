@@ -34,8 +34,8 @@ namespace ClinicalProject.View
        ex.Descriptionn As 'Açıklama',
        ex.GiderTarihi As 'Tarih'
        from Expenses As ex 
-       left Join ExpenseCategory as ct ON ct.ExpenseCategoryId = ex.ExpenseCategoryId
-       where Status =1
+       left Join ExpenseCategory as ct ON ex.ExpenseCategoryId = ct.ExpenseCategoryId
+       where ex.Status =1
        And(@DateFilterAktif =0 OR ex.InsertDateTime Between @BaslangicTarihi AND @BitisTarihi)
        and ex.GiderTarihi >= @BaslangicTarihi and ex.GiderTarihi <= @BitisTarihi
        Order By ex.ExpenseId desc
@@ -244,11 +244,12 @@ namespace ClinicalProject.View
                 Connection.Open();
             }
 
-            SqlCommand komut = new SqlCommand(@"Update Expenses Set ExpenseCategoryId=@ExpenseCategoryId, Descriptionn=@Description, Amount=@Amount where ExpenseId=@Id", Connection);
+            SqlCommand komut = new SqlCommand(@"Update Expenses Set ExpenseCategoryId=@ExpenseCategoryId, Descriptionn=@Description, Amount=@Amount,UpdateDateTime=@UpdateDateTime where ExpenseId=@Id", Connection);
             komut.Parameters.AddWithValue("@ExpenseCategoryId", Convert.ToInt32(cmb_Category.SelectedValue));
             komut.Parameters.AddWithValue("@Description", txt_Description.Text.Trim());
             komut.Parameters.AddWithValue("@Amount", nupd_Tutar.Value);
             komut.Parameters.AddWithValue("@Id", Convert.ToInt32(txt_ExpenseId.Text));
+            komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
 
             komut.ExecuteNonQuery();
             Connection.Close();
