@@ -34,7 +34,9 @@
             this.m_checkDeleted = new System.Windows.Forms.CheckBox();
             this.btn_Kaydet = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
             this.lbl_Baslik = new System.Windows.Forms.Label();
+            this.txt_Id = new System.Windows.Forms.TextBox();
             this.txt_Deger = new System.Windows.Forms.TextBox();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.col_Guncelle = new System.Windows.Forms.DataGridViewButtonColumn();
@@ -42,8 +44,6 @@
             this.col_Ad = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.col_Id = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.col_SilGeriYukle = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.txt_Id = new System.Windows.Forms.TextBox();
-            this.label1 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -110,6 +110,16 @@
             this.panel2.Size = new System.Drawing.Size(559, 99);
             this.panel2.TabIndex = 0;
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(6, 67);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(18, 16);
+            this.label1.TabIndex = 47;
+            this.label1.Text = "Id";
+            this.label1.Visible = false;
+            // 
             // lbl_Baslik
             // 
             this.lbl_Baslik.AutoSize = true;
@@ -119,6 +129,14 @@
             this.lbl_Baslik.Size = new System.Drawing.Size(53, 20);
             this.lbl_Baslik.TabIndex = 1;
             this.lbl_Baslik.Text = "label1";
+            // 
+            // txt_Id
+            // 
+            this.txt_Id.Location = new System.Drawing.Point(30, 65);
+            this.txt_Id.Name = "txt_Id";
+            this.txt_Id.Size = new System.Drawing.Size(51, 22);
+            this.txt_Id.TabIndex = 46;
+            this.txt_Id.Visible = false;
             // 
             // txt_Deger
             // 
@@ -185,22 +203,6 @@
             this.col_SilGeriYukle.Name = "col_SilGeriYukle";
             this.col_SilGeriYukle.ReadOnly = true;
             this.col_SilGeriYukle.Width = 125;
-            // 
-            // txt_Id
-            // 
-            this.txt_Id.Location = new System.Drawing.Point(30, 65);
-            this.txt_Id.Name = "txt_Id";
-            this.txt_Id.Size = new System.Drawing.Size(51, 22);
-            this.txt_Id.TabIndex = 46;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(6, 67);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(18, 16);
-            this.label1.TabIndex = 47;
-            this.label1.Text = "Id";
             // 
             // frmLookupEditor
             // 

@@ -55,25 +55,18 @@ Order by PatienId desc ", Baglanti);
             da.Fill(dt);
             dataGridView1.AutoGenerateColumns = true;
             dataGridView1.DataSource = dt;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.Columns["İsim"].FillWeight = 70;
-            dataGridView1.Columns["Soyisim"].FillWeight = 70;
-            dataGridView1.Columns["Telefon Numarası"].FillWeight = 80;
-            dataGridView1.Columns["Adres"].FillWeight = 100;
-            dataGridView1.Columns["İl"].FillWeight = 70;
-            dataGridView1.Columns["İlçe"].FillWeight = 70;
-            dataGridView1.Columns["Kayıt Tarihi"].FillWeight = 70;
             Baglanti.Close();
 
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             int toplamKayit = dt.Rows.Count;
             DataRow toplamSatir = dt.NewRow();
             toplamSatir["İsim"] = $"Kayıt Sayısı: {toplamKayit}";
             dt.Rows.Add(toplamSatir);
-
+            dataGridView1.Columns["PatienId"].Visible = false;
             dataGridView1.AutoGenerateColumns = true;
             dataGridView1.DataSource = dt;
             dataGridView1.AllowUserToAddRows = false;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
         }
         void Save()
         {

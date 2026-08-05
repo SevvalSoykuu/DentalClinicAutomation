@@ -125,6 +125,7 @@ namespace ClinicalProject.View
             txt_Description.Clear();
             cmb_strtHourFilter.SelectedIndex = -1;
             cmb_FinishHour.SelectedIndex = -1;
+            dataGridView1.DataSource = null;
         }
         private void btn_Temizle_Click(object sender, EventArgs e)
         {
@@ -293,6 +294,11 @@ namespace ClinicalProject.View
             bool aktif = m_checkHourFilter.Checked;
             cmb_strtHourFilter.Enabled = aktif;
             cmb_FnshHourFilter.Enabled = aktif;
+        }
+
+        private void frmTracking_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

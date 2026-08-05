@@ -45,15 +45,15 @@
             this.dtp_BeginTime = new System.Windows.Forms.DateTimePicker();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.m_checkHourFilter = new System.Windows.Forms.CheckBox();
+            this.label2 = new System.Windows.Forms.Label();
             this.m_checkDateFilter = new System.Windows.Forms.CheckBox();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
+            this.cmb_strtHourFilter = new System.Windows.Forms.ComboBox();
+            this.cmb_FnshHourFilter = new System.Windows.Forms.ComboBox();
             this.panel4 = new System.Windows.Forms.Panel();
             this.label11 = new System.Windows.Forms.Label();
             this.panel5 = new System.Windows.Forms.Panel();
-            this.label2 = new System.Windows.Forms.Label();
-            this.cmb_strtHourFilter = new System.Windows.Forms.ComboBox();
-            this.cmb_FnshHourFilter = new System.Windows.Forms.ComboBox();
-            this.m_checkHourFilter = new System.Windows.Forms.CheckBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel3.SuspendLayout();
@@ -286,6 +286,30 @@
             this.panel3.Size = new System.Drawing.Size(875, 129);
             this.panel3.TabIndex = 2;
             // 
+            // m_checkHourFilter
+            // 
+            this.m_checkHourFilter.AutoSize = true;
+            this.m_checkHourFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.m_checkHourFilter.ForeColor = System.Drawing.Color.Black;
+            this.m_checkHourFilter.Location = new System.Drawing.Point(556, 9);
+            this.m_checkHourFilter.Name = "m_checkHourFilter";
+            this.m_checkHourFilter.Size = new System.Drawing.Size(172, 24);
+            this.m_checkHourFilter.TabIndex = 45;
+            this.m_checkHourFilter.Text = "Saate Göre Filtrele";
+            this.m_checkHourFilter.UseVisualStyleBackColor = true;
+            this.m_checkHourFilter.CheckedChanged += new System.EventHandler(this.m_checkHourFilter_CheckedChanged);
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label2.ForeColor = System.Drawing.Color.Black;
+            this.label2.Location = new System.Drawing.Point(454, 44);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(95, 20);
+            this.label2.TabIndex = 18;
+            this.label2.Text = "Saat Aralığı";
+            // 
             // m_checkDateFilter
             // 
             this.m_checkDateFilter.AutoSize = true;
@@ -310,49 +334,6 @@
             this.btn_ExceldeAc.Text = "Excele Çevir";
             this.btn_ExceldeAc.UseVisualStyleBackColor = true;
             this.btn_ExceldeAc.Click += new System.EventHandler(this.btn_ExceldeAc_Click);
-            // 
-            // panel4
-            // 
-            this.panel4.BackColor = System.Drawing.Color.Silver;
-            this.panel4.Controls.Add(this.label11);
-            this.panel4.Controls.Add(this.bttn_Sil);
-            this.panel4.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel4.Location = new System.Drawing.Point(0, 600);
-            this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(875, 63);
-            this.panel4.TabIndex = 3;
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label11.ForeColor = System.Drawing.Color.Black;
-            this.label11.Location = new System.Drawing.Point(0, 35);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(167, 28);
-            this.label11.TabIndex = 19;
-            this.label11.Text = "Günlük Takip Jira";
-            // 
-            // panel5
-            // 
-            this.panel5.Controls.Add(this.dataGridView1);
-            this.panel5.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel5.Location = new System.Drawing.Point(0, 129);
-            this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(875, 471);
-            this.panel5.TabIndex = 4;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.Location = new System.Drawing.Point(454, 44);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(95, 20);
-            this.label2.TabIndex = 18;
-            this.label2.Text = "Saat Aralığı";
             // 
             // cmb_strtHourFilter
             // 
@@ -409,18 +390,37 @@
             this.cmb_FnshHourFilter.Size = new System.Drawing.Size(101, 28);
             this.cmb_FnshHourFilter.TabIndex = 16;
             // 
-            // m_checkHourFilter
+            // panel4
             // 
-            this.m_checkHourFilter.AutoSize = true;
-            this.m_checkHourFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_checkHourFilter.ForeColor = System.Drawing.Color.Black;
-            this.m_checkHourFilter.Location = new System.Drawing.Point(556, 9);
-            this.m_checkHourFilter.Name = "m_checkHourFilter";
-            this.m_checkHourFilter.Size = new System.Drawing.Size(172, 24);
-            this.m_checkHourFilter.TabIndex = 45;
-            this.m_checkHourFilter.Text = "Saate Göre Filtrele";
-            this.m_checkHourFilter.UseVisualStyleBackColor = true;
-            this.m_checkHourFilter.CheckedChanged += new System.EventHandler(this.m_checkHourFilter_CheckedChanged);
+            this.panel4.BackColor = System.Drawing.Color.Silver;
+            this.panel4.Controls.Add(this.label11);
+            this.panel4.Controls.Add(this.bttn_Sil);
+            this.panel4.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panel4.Location = new System.Drawing.Point(0, 600);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(875, 63);
+            this.panel4.TabIndex = 3;
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label11.ForeColor = System.Drawing.Color.Black;
+            this.label11.Location = new System.Drawing.Point(0, 35);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(167, 28);
+            this.label11.TabIndex = 19;
+            this.label11.Text = "Günlük Takip Jira";
+            // 
+            // panel5
+            // 
+            this.panel5.Controls.Add(this.dataGridView1);
+            this.panel5.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel5.Location = new System.Drawing.Point(0, 129);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(875, 471);
+            this.panel5.TabIndex = 4;
             // 
             // frmTracking
             // 
@@ -436,6 +436,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Günlük Takip Sayfası";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            this.Load += new System.EventHandler(this.frmTracking_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();

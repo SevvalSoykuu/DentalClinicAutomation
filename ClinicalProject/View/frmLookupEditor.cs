@@ -18,7 +18,7 @@ namespace ClinicalProject.View
     {
         public frmLookupEditor()
         {
-          //  InitializeComponent();
+            //  InitializeComponent();
         }
         private readonly LookupConfig _config;
         private readonly string _connStr = "Data Source=SEVVALL\\MSSQLSERVER2;Initial Catalog=Hastane;Integrated Security=True";
@@ -40,22 +40,12 @@ namespace ClinicalProject.View
                 DataPropertyName = "Id",
                 Visible = false
             });
-
             dataGridView1.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "Durum",
                 DataPropertyName = "Durum",
                 Visible = false
             });
-
-            dataGridView1.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                Name = "Ad",
-                DataPropertyName = "Ad",
-                HeaderText = "Kategoriler",
-                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
-            });
-
             dataGridView1.Columns.Add(new DataGridViewButtonColumn
             {
                 Name = "Guncelle",
@@ -63,12 +53,18 @@ namespace ClinicalProject.View
                 Text = "Güncelle",
                 UseColumnTextForButtonValue = true
             });
-
             dataGridView1.Columns.Add(new DataGridViewButtonColumn
             {
                 Name = "SilGeriYukle",
                 HeaderText = "",
                 UseColumnTextForButtonValue = false
+            });
+            dataGridView1.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Ad",
+                DataPropertyName = "Ad",
+                HeaderText = "Kategoriler",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
         }
 
@@ -77,7 +73,8 @@ namespace ClinicalProject.View
             DataTable dt = new DataTable();
             using (SqlConnection conn = new SqlConnection(_connStr))
             {
-                string statusFiltre = m_checkDeleted.Checked ? "" : $"WHERE {_config.StatusColumn} = 1";
+              
+                string statusFiltre = m_checkDeleted.Checked ? $"WHERE {_config.StatusColumn} = 0"  : $"WHERE {_config.StatusColumn} = 1";
 
                 string sorgu = $@"SELECT {_config.IdColumn} AS Id, 
                                      {_config.NameColumn} AS Ad, 
@@ -101,16 +98,21 @@ namespace ClinicalProject.View
             {
                 if (e.RowIndex < 0) return;
                 var row = dataGridView1.Rows[e.RowIndex];
-                if (e.ColumnIndex == col_Guncelle.Index)
+
+                if (row.Cells["Id"].Value != null)
                 {
-                    txt_Id.Text = row.Cells["iId"].Value.ToString();
-                    txt_Deger.Text= row.Cells["Ad"].Value.ToString();
+                    txt_Id.Text = row.Cells["Id"].Value.ToString();
+                    txt_Deger.Text = row.Cells["Ad"].Value.ToString();
                 }
-                else if (e.ColumnIndex == col_SilGeriYukle.Index)
+                if (dataGridView1.Columns[e.ColumnIndex].Name == "SilGeriYukle")
                 {
                     int id = Convert.ToInt32(row.Cells["Id"].Value);
                     bool aktifMi = Convert.ToBoolean(row.Cells["Durum"].Value);
                     SilVeyaGeriYukle(id, aktifMi);
+                }
+                else if (dataGridView1.Columns[e.ColumnIndex].Name == "Guncelle")
+                {
+ 
                 }
             }
             catch (Exception hata)
@@ -134,7 +136,7 @@ namespace ClinicalProject.View
 
         private void SilVeyaGeriYukle(int id, bool aktifMi)
         {
-            int yeniDurum = aktifMi ? 0 : 1; 
+            int yeniDurum = aktifMi ? 0 : 1;
 
             using (SqlConnection conn = new SqlConnection(_connStr))
             {
@@ -167,7 +169,8 @@ namespace ClinicalProject.View
 
         private void Guncelle()
         {
-            if(!int.TryParse(txt_Id.Text,out int id))             {
+            if (!int.TryParse(txt_Id.Text, out int id))
+            {
                 MessageBox.Show("Geçersiz ID.");
                 return;
             }
@@ -195,9 +198,10 @@ namespace ClinicalProject.View
         private void frmLookupEditor_Load(object sender, EventArgs e)
         {
             this.Text = _config.Title;
+            this.Text = _config.Title;
             lbl_Baslik.Text = _config.FieldLabel;
-            GridKolonlariOlustur();   
-            VerileriGoster();   
+            GridKolonlariOlustur();
+            VerileriGoster();
         }
 
         private void dataGridView1_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -231,5 +235,7 @@ namespace ClinicalProject.View
             else
                 Guncelle();
         }
+
+
     }
 }

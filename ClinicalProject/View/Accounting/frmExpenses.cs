@@ -60,21 +60,22 @@ namespace ClinicalProject.View
             dataGridView1.AllowUserToAddRows = false;
 
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView1.Columns["id"].Visible = false;
 
-            if (dataGridView1.Columns["id"] != null)
-                dataGridView1.Columns["id"].FillWeight = 40;
+            //if (dataGridView1.Columns["id"] != null)
+            //    dataGridView1.Columns["id"].FillWeight = 40;
 
-            if (dataGridView1.Columns["Kategori Adı"] != null)
-                dataGridView1.Columns["Kategori Adı"].FillWeight = 100;
+            //if (dataGridView1.Columns["Kategori Adı"] != null)
+            //    dataGridView1.Columns["Kategori Adı"].FillWeight = 100;
 
-            if (dataGridView1.Columns["Tutar"] != null)
-                dataGridView1.Columns["Tutar"].FillWeight = 80;
+            //if (dataGridView1.Columns["Tutar"] != null)
+            //    dataGridView1.Columns["Tutar"].FillWeight = 80;
 
-            if (dataGridView1.Columns["Açıklama"] != null)
-                dataGridView1.Columns["Açıklama"].FillWeight = 180;
+            //if (dataGridView1.Columns["Açıklama"] != null)
+            //    dataGridView1.Columns["Açıklama"].FillWeight = 180;
 
-            if (dataGridView1.Columns["Tarih"] != null)
-                dataGridView1.Columns["Tarih"].FillWeight = 100;
+            //if (dataGridView1.Columns["Tarih"] != null)
+            //    dataGridView1.Columns["Tarih"].FillWeight = 100;
         }
         private void btn_Listele_Click(object sender, EventArgs e)
         {
