@@ -295,7 +295,9 @@ namespace ClinicalProject.View.Employee
             KategorileriYukle();
         }
 
-       
+        private void Update()
+        {
+        }
 
         private void bttn_Duzenle_Click(object sender, EventArgs e)
         {
