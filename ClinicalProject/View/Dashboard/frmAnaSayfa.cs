@@ -104,5 +104,10 @@ namespace ClinicalProject.View
             form.ShowDialog();
 
         }
+
+        private void tedarikçilerToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormYukle(new frmSupplier());
+        }
     }
 }

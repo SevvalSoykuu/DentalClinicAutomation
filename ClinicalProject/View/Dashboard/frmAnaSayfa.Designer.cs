@@ -112,6 +112,7 @@
             this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.PanelContent = new System.Windows.Forms.Panel();
+            this.tedarikçilerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pnlContent2.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.pnlAnaSayfaIcerik1.SuspendLayout();
@@ -365,7 +366,8 @@
             this.finansToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.gelirToolStripMenuItem,
             this.giderToolStripMenuItem,
-            this.ödemeToolStripMenuItem});
+            this.ödemeToolStripMenuItem,
+            this.tedarikçilerToolStripMenuItem});
             this.finansToolStripMenuItem.Name = "finansToolStripMenuItem";
             this.finansToolStripMenuItem.Size = new System.Drawing.Size(81, 29);
             this.finansToolStripMenuItem.Text = "Finans ";
@@ -373,13 +375,13 @@
             // gelirToolStripMenuItem
             // 
             this.gelirToolStripMenuItem.Name = "gelirToolStripMenuItem";
-            this.gelirToolStripMenuItem.Size = new System.Drawing.Size(164, 30);
+            this.gelirToolStripMenuItem.Size = new System.Drawing.Size(224, 30);
             this.gelirToolStripMenuItem.Text = "Gelirler";
             // 
             // giderToolStripMenuItem
             // 
             this.giderToolStripMenuItem.Name = "giderToolStripMenuItem";
-            this.giderToolStripMenuItem.Size = new System.Drawing.Size(164, 30);
+            this.giderToolStripMenuItem.Size = new System.Drawing.Size(224, 30);
             this.giderToolStripMenuItem.Text = " Giderler";
             this.giderToolStripMenuItem.Click += new System.EventHandler(this.giderToolStripMenuItem_Click);
             // 
@@ -391,7 +393,7 @@
             this.tahsilatlarToolStripMenuItem,
             this.iadeİşlemleriToolStripMenuItem});
             this.ödemeToolStripMenuItem.Name = "ödemeToolStripMenuItem";
-            this.ödemeToolStripMenuItem.Size = new System.Drawing.Size(164, 30);
+            this.ödemeToolStripMenuItem.Size = new System.Drawing.Size(224, 30);
             this.ödemeToolStripMenuItem.Text = "Ödeme ";
             // 
             // hastaÖdemeleriToolStripMenuItem
@@ -876,6 +878,13 @@
             this.PanelContent.Size = new System.Drawing.Size(1267, 630);
             this.PanelContent.TabIndex = 2;
             // 
+            // tedarikçilerToolStripMenuItem
+            // 
+            this.tedarikçilerToolStripMenuItem.Name = "tedarikçilerToolStripMenuItem";
+            this.tedarikçilerToolStripMenuItem.Size = new System.Drawing.Size(224, 30);
+            this.tedarikçilerToolStripMenuItem.Text = "Tedarikçiler";
+            this.tedarikçilerToolStripMenuItem.Click += new System.EventHandler(this.tedarikçilerToolStripMenuItem_Click);
+            // 
             // frmAnaSayfa
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -999,5 +1008,6 @@
         private System.Windows.Forms.ToolStripMenuItem stokEkleToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem tedarikçilerToolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem stokDüzenleToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem tedarikçilerToolStripMenuItem;
     }
 }

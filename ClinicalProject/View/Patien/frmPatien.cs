@@ -49,11 +49,10 @@ Order by PatienId desc ", Baglanti);
             da.SelectCommand.Parameters.AddWithValue("@p_name", "%" + Name + "%");
             da.SelectCommand.Parameters.AddWithValue("@p_surname", "%" + surname + "%");
             da.SelectCommand.Parameters.AddWithValue("@DateFiltreAktif", m_checkDateFilter.Checked ? 1 : 0);
-
             da.SelectCommand.Parameters.AddWithValue("@BaslangicTarihi", BaslangicTarihi);
             da.SelectCommand.Parameters.AddWithValue("@BitisTarihi", BitisTarihi);
-
             da.Fill(dt);
+
             dataGridView1.AutoGenerateColumns = true;
             dataGridView1.DataSource = dt;
             Baglanti.Close();
@@ -156,7 +155,7 @@ Order by PatienId desc ", Baglanti);
         {
             if (dataGridView1.SelectedRows[0].Cells["İsim"].Value == DBNull.Value)
             {
-                MessageBox.Show("Lütfen geçerli bir personel seçin.");
+                MessageBox.Show("Lütfen geçerli bir Hasta seçin.");
                 return;
             }
 

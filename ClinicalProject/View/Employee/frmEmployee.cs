@@ -302,6 +302,7 @@ Order By EmployeeId asc", Connection);
             {
                 MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+            Connection.Close();
         }
         private void btn_Listele_Click(object sender, EventArgs e)
         {
