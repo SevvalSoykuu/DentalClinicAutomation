@@ -1,4 +1,5 @@
-﻿using DocumentFormat.OpenXml.Bibliography;
+﻿using ClosedXML.Excel;
+using DocumentFormat.OpenXml.Bibliography;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -30,15 +31,17 @@ namespace ClinicalProject.View.Accounting
  ,Sp.Name As 'Firma Adı' 
  ,ct.CityName AS 'Şehir'
  ,dt.DistrictName AS 'İlçe'
- ,Sp.DateOfPurchase AS 'Satın Alım Tarihi'
+,Sp.Phone AS 'Telefon'
  from Supplier As Sp
  LEFT JOIN City As ct ON  Sp.CityId = ct.CityId
  LEFT JOIN Districts As dt ON Sp.DistrictId = dt.DistrictId
- WHERE Sp.Status =1
-And (@CheckDeleted = 1 AND Sp.Status = 0)
+ WHERE (@CheckDeleted = 1 AND Sp.Status = 0)
 OR (@CheckActive = 1 AND Sp.Status = 1)
 OR (@CheckDeleted = 0 AND @CheckActive = 0 AND Sp.Status=1)
 order by SupplierId DESC", Connection);
+
+            da.SelectCommand.Parameters.AddWithValue("@CheckDeleted", checkDeleted.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@CheckActive", checkActive.Checked ? 1 : 0);
 
             DataTable dt = new DataTable();
             da.Fill(dt);
@@ -53,11 +56,11 @@ order by SupplierId DESC", Connection);
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
 
-            SqlCommand komut = new SqlCommand(@"Insert into Supplier(Name , CityId , DistrictId, DateOfPurchase) Values (@Name , @CityId , @DistrictId, @DateOfPurchase)", Connection);
+            SqlCommand komut = new SqlCommand(@"Insert into Supplier(Name , CityId , DistrictId,Phone) Values (@Name , @CityId , @DistrictId,@Phone)", Connection);
             komut.Parameters.AddWithValue("@Name", txtName.Text);
             komut.Parameters.AddWithValue("@CityId", comCity.SelectedValue);
             komut.Parameters.AddWithValue("@DistrictId", comDistrict.SelectedValue);
-            komut.Parameters.AddWithValue("@DateOfPurchase", dtpDate.Value);
+            komut.Parameters.AddWithValue("@Phone", txtPhone.Text);
             komut.ExecuteNonQuery();
             Connection.Close();
 
@@ -67,12 +70,12 @@ order by SupplierId DESC", Connection);
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand(@"Update Supplier Set Name=@Name , CityId=@CityId , DistrictId=@DistrictId, DateOfPurchase=@DateOfPurchase Where SupplierId=@SupplierId", Connection);
-
+            SqlCommand komut = new SqlCommand(@"Update Supplier Set Name=@Name , CityId=@CityId , DistrictId=@DistrictId, Phone=@Phone Where SupplierId=@SupplierId", Connection);
+            komut.Parameters.AddWithValue("@SupplierId", txtSupplierId.Text);
             komut.Parameters.AddWithValue("@Name", txtName.Text);
             komut.Parameters.AddWithValue("@CityId", comCity.SelectedValue);
             komut.Parameters.AddWithValue("@DistrictId", comDistrict.SelectedValue);
-            komut.Parameters.AddWithValue("@DateOfPurchase", dtpDate.Value);
+            komut.Parameters.AddWithValue("@Phone", txtPhone.Text);
             komut.ExecuteNonQuery();
             Connection.Close();
         }
@@ -139,17 +142,6 @@ order by SupplierId DESC", Connection);
 
         private void btn_Sil_Click(object sender, EventArgs e)
         {
-            //if (dataGridView1.SelectedRows[0].Cells["Name"].Value == DBNull.Value)
-            //{
-            //    MessageBox.Show("Lütfen geçerli bir Firma seçin.");
-            //    return;
-            //}
-            //if (dataGridView1.SelectedRows.Count == 0)
-            //{
-            //    MessageBox.Show("Lütfen önce listeden silmek istediğiniz kolonu seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //    return;
-            //}
-
             int id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierId"].Value);
             if (id == 0)
             {
@@ -199,7 +191,6 @@ order by SupplierId DESC", Connection);
                     txtSupplierId.Text = satir["SupplierId"].ToString();
                     txtName.Text = satir["Name"].ToString();
                     txtPhone.Text = satir["Phone"].ToString();
-                    dtpDate.Value = Convert.ToDateTime(satir["DateOfPurchase"]);
                     if (satir["CityId"] != DBNull.Value)
                     {
                         comCity.SelectedValue = Convert.ToInt32(satir["CityId"]);
@@ -211,8 +202,6 @@ order by SupplierId DESC", Connection);
                     MessageBox.Show("Firma bilgileri düzenleme için yüklendi. Lütfen gerekli değişiklikleri yapın ve kaydedin.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
-            Clean();
-            VerileriGoster();
         }
         private void Clean()
         {
@@ -293,13 +282,70 @@ order by SupplierId DESC", Connection);
             {
                 checkDeleted.Checked = false;
             }
-
+            VerileriGoster();
         }
         private void checkDeleted_CheckedChanged(object sender, EventArgs e)
         {
             if (checkDeleted.Checked)
             {
                 checkActive.Checked = false;
+            }
+            VerileriGoster();
+        }
+
+        private void btn_ExceldeAc_Click(object sender, EventArgs e)
+        {
+
+            if (dataGridView1.Rows.Count == 0)
+            {
+                MessageBox.Show("Excel'e aktarılacak veri bulunamadı.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            using (var WorkBook = new XLWorkbook())
+            {
+                var worksheet = WorkBook.Worksheets.Add("Supplier");
+                for (int colmn = 0; colmn < dataGridView1.Columns.Count; colmn++)
+                {
+                    worksheet.Cell(1, colmn + 1).Value = dataGridView1.Columns[colmn].HeaderText;
+                    worksheet.Cell(1, colmn + 1).Style.Font.Bold = true;
+                }
+
+                for (int row = 0; row < dataGridView1.Rows.Count; row++)
+                {
+                    if (dataGridView1.Rows[row].IsNewRow) continue;
+
+                    for (int colmn = 0; colmn < dataGridView1.Columns.Count; colmn++)
+                    {
+                        var cellValue = dataGridView1.Rows[row].Cells[colmn].Value;
+                        worksheet.Cell(row + 2, colmn + 1).Value = cellValue?.ToString() ?? "";
+                    }
+                }
+                worksheet.Columns().AdjustToContents();
+
+
+                SaveFileDialog saveDialog = new SaveFileDialog();
+                saveDialog.Filter = "Excel Dosyası|*.xlsx";
+                saveDialog.FileName = $"Supplier_{DateTime.Now:yyyyMMdd_HHmm}.xlsx";
+
+
+                if (saveDialog.ShowDialog() == DialogResult.OK)
+                {
+                    try
+                    {
+                        WorkBook.SaveAs(saveDialog.FileName);
+                        MessageBox.Show("Excel dosyası oluşturuldu.");
+
+                        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                        {
+                            FileName = saveDialog.FileName,
+                            UseShellExecute = true
+                        });
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Dosya kaydedilemedi: " + ex.Message);
+                    }
+                }
             }
         }
     }

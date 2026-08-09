@@ -3,6 +3,7 @@ using ClosedXML.Excel;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.Design;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -89,6 +90,7 @@ namespace ClinicalProject.View.Employee
             da.Fill(dt);
 
             Connection.Close();
+            dataGridView1.Columns["Id"].Visible = false;
 
             int toplamKayit = dt.Rows.Count;
             decimal toplamTutarDegeri = dt.Rows.Count > 0 ? Convert.ToDecimal(dt.Compute("SUM(Tutar)", string.Empty)) : 0;
@@ -144,7 +146,7 @@ namespace ClinicalProject.View.Employee
             nupd_Tutar.Value = 0;
             cmb_PaymentType.SelectedIndex = -1;
             dtp_PaymentDate.Text = DateTime.Now.ToString();
-
+            txtEmployeeAccountingId.Text = "";
         }
         private void btn_Kaydet_Click(object sender, EventArgs e)
         {
@@ -153,8 +155,16 @@ namespace ClinicalProject.View.Employee
                 MessageBox.Show("Lütfen bir ödeme tipi seçin!");
                 return;
             }
-
-            Save();
+            if (Convert.ToInt32(txtEmployeeAccountingId.Text) > 0)
+            {
+                Update();
+                MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                Save();
+                MessageBox.Show("Kayıt başarıyla eklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
             VerileriGoster();
             Clean();
         }
@@ -297,10 +307,43 @@ namespace ClinicalProject.View.Employee
 
         private void Update()
         {
+            if (Connection.State == ConnectionState.Closed)
+                Connection.Open();
+
+            SqlCommand komut = new SqlCommand(@"Update EmployeePayments Set EmployeeId=@EmployeeId, PaymentTypeId=@PaymentTypeId ,Description=@Description,Amount=@Amount, PaymentDate=@PaymentDate,UpdateDateTime=@UpdateDateTime Where EmployeePaymentId=@EmployeePaymentId ", Connection);
+
+            komut.Parameters.AddWithValue("@EmployeeId", EmployeeId);
+            komut.Parameters.AddWithValue("@PaymentTypeId", cmb_PaymentType.SelectedValue);
+            komut.Parameters.AddWithValue("@Amount", nupd_Tutar.Value);
+            komut.Parameters.AddWithValue("@Description", txt_Description.Text);
+            komut.Parameters.AddWithValue("@PaymentDate", dtp_PaymentDate.Value);
+            komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
+            komut.Parameters.AddWithValue("@EmployeePaymentId", Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["Id"].Value));
+            komut.ExecuteNonQuery();
+            Connection.Close();
         }
 
         private void bttn_Duzenle_Click(object sender, EventArgs e)
         {
+            if (dataGridView1.SelectedRows.Count > 0)
+            {
+                int secilenId =Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["Id"].Value);
+
+                SqlDataAdapter da = new SqlDataAdapter("Select * from EmployeePayments where EmployeePaymentId=@Id", Connection);
+                da.SelectCommand.Parameters.AddWithValue("@Id", secilenId);
+                DataTable dt= new DataTable();
+                da.Fill(dt);
+                if (dt.Rows.Count > 0)
+                {
+                    DataRow satir = dt.Rows[0];
+                    txt_Description.Text = satir["Description"].ToString();
+                    cmb_PaymentType.SelectedValue = Convert.ToInt32(satir["PaymentTypeId"]);
+                    nupd_Tutar.Value = Convert.ToDecimal(satir["Amount"]);
+                    dtp_PaymentDate.Value = Convert.ToDateTime(satir["PaymentDate"]);
+                }
+                txtEmployeeAccountingId.Text = secilenId.ToString();
+                MessageBox.Show("Düzenleme için gerekli bilgiler yüklendi. Lütfen değişiklikleri yapıp kaydedin.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
 
         }
     }

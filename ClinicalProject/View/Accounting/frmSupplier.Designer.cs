@@ -214,6 +214,7 @@
             this.btn_ExceldeAc.TabIndex = 47;
             this.btn_ExceldeAc.Text = "Excele Çevir";
             this.btn_ExceldeAc.UseVisualStyleBackColor = true;
+            this.btn_ExceldeAc.Click += new System.EventHandler(this.btn_ExceldeAc_Click);
             // 
             // txtPhone
             // 

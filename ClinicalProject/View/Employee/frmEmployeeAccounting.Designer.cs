@@ -56,6 +56,8 @@
             this.label3 = new System.Windows.Forms.Label();
             this.btn_Kaydet = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
+            this.txtEmployeeAccountingId = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.panel5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -248,6 +250,8 @@
             // panel2
             // 
             this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.panel2.Controls.Add(this.txtEmployeeAccountingId);
+            this.panel2.Controls.Add(this.label2);
             this.panel2.Controls.Add(this.pictureBox1);
             this.panel2.Controls.Add(this.label7);
             this.panel2.Controls.Add(this.dtp_PaymentDate);
@@ -385,6 +389,30 @@
             this.label4.TabIndex = 49;
             this.label4.Text = "Ödeme Türü";
             // 
+            // txtEmployeeAccountingId
+            // 
+            this.txtEmployeeAccountingId.Enabled = false;
+            this.txtEmployeeAccountingId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txtEmployeeAccountingId.Location = new System.Drawing.Point(33, 0);
+            this.txtEmployeeAccountingId.Margin = new System.Windows.Forms.Padding(5);
+            this.txtEmployeeAccountingId.Name = "txtEmployeeAccountingId";
+            this.txtEmployeeAccountingId.Size = new System.Drawing.Size(74, 28);
+            this.txtEmployeeAccountingId.TabIndex = 89;
+            this.txtEmployeeAccountingId.Text = "0";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Enabled = false;
+            this.label2.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label2.ForeColor = System.Drawing.Color.Black;
+            this.label2.Location = new System.Drawing.Point(0, 3);
+            this.label2.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(28, 21);
+            this.label2.TabIndex = 88;
+            this.label2.Text = "no";
+            // 
             // frmEmployeeAccounting
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -440,5 +468,7 @@
         private System.Windows.Forms.DateTimePicker dtp_PaymentDate;
         private System.Windows.Forms.CheckBox m_checkDateFilter;
         private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.TextBox txtEmployeeAccountingId;
+        private System.Windows.Forms.Label label2;
     }
 }
