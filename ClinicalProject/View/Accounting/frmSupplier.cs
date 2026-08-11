@@ -180,6 +180,11 @@ order by SupplierId DESC", Connection);
 
         private void btn_duzenle_Click(object sender, EventArgs e)
         {
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Lütfen listeden bir kayıt seçin.");
+                return;
+            }
             if (dataGridView1.SelectedRows.Count > 0)
             {
                 int SecilenSupplierId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierId"].Value);

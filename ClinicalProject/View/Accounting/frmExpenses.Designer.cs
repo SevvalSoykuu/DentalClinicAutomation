@@ -30,8 +30,6 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmExpenses));
             this.panel1 = new System.Windows.Forms.Panel();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.nupd_Tutar = new System.Windows.Forms.NumericUpDown();
             this.label5 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.txt_ExpenseId = new System.Windows.Forms.TextBox();
@@ -54,19 +52,18 @@
             this.m_checkDateFilter = new System.Windows.Forms.CheckBox();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
             this.panel5 = new System.Windows.Forms.Panel();
+            this.nupd_Tutar = new System.Windows.Forms.NumericUpDown();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nupd_Tutar)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nupd_Tutar)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.panel1.Controls.Add(this.pictureBox1);
             this.panel1.Controls.Add(this.nupd_Tutar);
             this.panel1.Controls.Add(this.label5);
             this.panel1.Controls.Add(this.label6);
@@ -81,30 +78,6 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(440, 663);
             this.panel1.TabIndex = 0;
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::ClinicalProject.Properties.Resources.DocumentEdit_40924;
-            this.pictureBox1.Location = new System.Drawing.Point(291, 420);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(29, 28);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 53;
-            this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
-            // 
-            // nupd_Tutar
-            // 
-            this.nupd_Tutar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.nupd_Tutar.Location = new System.Drawing.Point(131, 455);
-            this.nupd_Tutar.Maximum = new decimal(new int[] {
-            1410065407,
-            2,
-            0,
-            0});
-            this.nupd_Tutar.Name = "nupd_Tutar";
-            this.nupd_Tutar.Size = new System.Drawing.Size(158, 30);
-            this.nupd_Tutar.TabIndex = 3;
             // 
             // label5
             // 
@@ -362,6 +335,19 @@
             this.panel5.Size = new System.Drawing.Size(875, 471);
             this.panel5.TabIndex = 4;
             // 
+            // nupd_Tutar
+            // 
+            this.nupd_Tutar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.nupd_Tutar.Location = new System.Drawing.Point(131, 455);
+            this.nupd_Tutar.Maximum = new decimal(new int[] {
+            1410065407,
+            2,
+            0,
+            0});
+            this.nupd_Tutar.Name = "nupd_Tutar";
+            this.nupd_Tutar.Size = new System.Drawing.Size(158, 30);
+            this.nupd_Tutar.TabIndex = 3;
+            // 
             // frmExpenses
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -379,14 +365,13 @@
             this.Load += new System.EventHandler(this.frmExpenses_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nupd_Tutar)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
             this.panel5.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.nupd_Tutar)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -402,7 +387,6 @@
         private System.Windows.Forms.Button btn_Listele;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.NumericUpDown nupd_Tutar;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.ComboBox cmb_Category;
         private System.Windows.Forms.DateTimePicker dtp_BeginTime;
@@ -417,6 +401,6 @@
         private System.Windows.Forms.Button btn_ExceldeAc;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.CheckBox m_checkDateFilter;
-        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.NumericUpDown nupd_Tutar;
     }
 }

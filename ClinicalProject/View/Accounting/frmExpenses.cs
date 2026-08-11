@@ -353,35 +353,5 @@ namespace ClinicalProject.View
                 dtp_EndTime.Enabled = false;
             }
         }
-        private void KategorileriYukle()
-        {
-            DataTable dt = new DataTable();
-            using (SqlConnection conn = new SqlConnection(DbHelper.ConnStr))
-            {
-                SqlDataAdapter da = new SqlDataAdapter(
-                    " Select ExpenseCategoryId ,CategoryName from ExpenseCategory  Where Status=1 Order By ExpenseCategoryId Asc", conn);
-                da.Fill(dt);
-            }
-
-            cmb_Category.DataSource = null;
-            cmb_Category.DataSource = dt;
-            cmb_Category.DisplayMember = "CategoryName";
-            cmb_Category.ValueMember = "ExpenseCategoryId";
-        }
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-            var config = new LookupConfig(
-      tableName: "ExpenseCategory",
-      idColumn: "ExpenseCategoryId",
-      nameColumn: "CategoryName",
-      statusColumn: "Status",
-      title: "Gider Kategorileri",
-      fieldLabel: "Gider Kategorisi"  );
-
-            using (var frm = new frmLookupEditor(config))
-                frm.ShowDialog();
-
-            KategorileriYukle();  // combobox'ı yenilemek için zaten yazdığın metod
-        }
     }
 }

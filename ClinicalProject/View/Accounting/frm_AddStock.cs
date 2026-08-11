@@ -1,12 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace ClinicalProject.View.Accounting
@@ -24,13 +18,13 @@ namespace ClinicalProject.View.Accounting
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
             SqlCommand komut = new SqlCommand("Insert Into Stock (StockName,StockTypeId,Count,Unit,Description,ProductCode,PurchasePrice,MinimumStockCount) Values (@StockName,@StockTypeId,@Count,@Unit,@Description,@ProductCode,@PurchasePrice,@MinimumStockCount) ", Connection);
-            komut.Parameters.AddWithValue("@StockName",txt_StockName.Text);
+            komut.Parameters.AddWithValue("@StockName", txt_StockName.Text);
             komut.Parameters.AddWithValue("@StockTypeId", cmb_StockType.SelectedValue);
-            komut.Parameters.AddWithValue("@Count",nupd_Count.Value);
-            komut.Parameters.AddWithValue("@Unit",cmb_Unit.Text);
-            komut.Parameters.AddWithValue("@Description",txt_Description.Text);
+            komut.Parameters.AddWithValue("@Count", nupd_Count.Value);
+            komut.Parameters.AddWithValue("@Unit", cmb_Unit.Text);
+            komut.Parameters.AddWithValue("@Description", txt_Description.Text);
             komut.Parameters.AddWithValue("@ProductCode", txt_ProductCode.Text);
-            komut.Parameters.AddWithValue("@PurchasePrice",nupd_PurchasePrise.Value);
+            komut.Parameters.AddWithValue("@PurchasePrice", nupd_PurchasePrise.Value);
             komut.Parameters.AddWithValue("@MinimumStockCount", nupd_MinCount.Value);
             komut.ExecuteNonQuery();
             Connection.Close();
@@ -79,11 +73,11 @@ namespace ClinicalProject.View.Accounting
                 Save();
                 MessageBox.Show("Stok başarıyla eklendi!", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            Clean();  
+            Clean();
         }
         private void Update()
         {
-            if(Connection.State == ConnectionState.Closed)
+            if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
             SqlCommand komut = new SqlCommand("Update Stock Set StockName=@StockName,StockTypeId=@StockTypeId,Count=@Count,Unit=@Unit,Description=@Description,ProductCode=@ProductCode,PurchasePrice=@PurchasePrice ,MinimumStockCount=@MinimumStockCount,UpdateDateTime=@UpdateDateTime WHERE StockId= @StockId", Connection);
             komut.Parameters.AddWithValue("@StockName", txt_StockName.Text);
@@ -100,7 +94,7 @@ namespace ClinicalProject.View.Accounting
             Connection.Close();
             txtStockId.Text = "";
         }
-        
+
         private void AddStockInfo()
         {
             if (StockId <= 0)
@@ -109,10 +103,10 @@ namespace ClinicalProject.View.Accounting
 
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-           
+
 
             DataTable dt = new DataTable();
-            SqlDataAdapter Da = new SqlDataAdapter("Select * From Stock where StockId =@StockId",Connection);
+            SqlDataAdapter Da = new SqlDataAdapter("Select * From Stock where StockId =@StockId", Connection);
             Da.SelectCommand.Parameters.AddWithValue("@StockId", StockId);
             Da.Fill(dt);
 
@@ -121,7 +115,7 @@ namespace ClinicalProject.View.Accounting
                 DataRow Satir = dt.Rows[0];
                 txt_StockName.Text = Satir["StockName"].ToString();
                 txt_Description.Text = Satir["Description"].ToString();
-                txt_ProductCode.Text=Satir["ProductCode"].ToString();
+                txt_ProductCode.Text = Satir["ProductCode"].ToString();
                 cmb_StockType.SelectedValue = Satir["StockTypeId"];
                 cmb_Unit.Text = Satir["Unit"].ToString();
                 nupd_Count.Value = Convert.ToDecimal(Satir["Count"]);
@@ -130,7 +124,7 @@ namespace ClinicalProject.View.Accounting
             }
             Connection.Close();
             txtStockId.Text = StockId.ToString();
-          
+
         }
         private void frm_AddStock_Load(object sender, EventArgs e)
         {
@@ -138,36 +132,6 @@ namespace ClinicalProject.View.Accounting
             AddStockLoad();
             AddStockInfo();
 
-        }
-        private void KategorileriYukle()
-        {
-            DataTable dt = new DataTable();
-            using (SqlConnection conn = new SqlConnection(DbHelper.ConnStr))
-            {
-                SqlDataAdapter da = new SqlDataAdapter(
-                    " Select StockTypeId ,TypeName from StockType  Where Status=1 Order By StockTypeId Asc", conn);
-                da.Fill(dt);
-            }
-
-            cmb_StockType.DataSource = null;
-            cmb_StockType.DataSource = dt;
-            cmb_StockType.DisplayMember = "TypeName";
-            cmb_StockType.ValueMember = "StockTypeId";
-         
-        }
-
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-            var config = new LookupConfig(
-      tableName: "StockType",
-      idColumn: "StockTypeId",
-      nameColumn: "TypeName",
-      statusColumn: "Status",
-      title: "Stok Kategorileri",
-      fieldLabel: "Stok Kategorisi");
-            using (var frm = new frmLookupEditor(config))
-                frm.ShowDialog();
-            KategorileriYukle();
         }
     }
 }

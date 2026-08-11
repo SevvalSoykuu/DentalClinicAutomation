@@ -274,37 +274,6 @@ namespace ClinicalProject.View.Employee
                 dtp_EndTime.Enabled = false;
             }
         }
-        private void KategorileriYukle()
-        {
-            DataTable dt = new DataTable();
-            using (SqlConnection conn = new SqlConnection(DbHelper.ConnStr))
-            {
-                SqlDataAdapter da = new SqlDataAdapter(
-                    " Select PaymentTypeId ,PaymentName from EmployeePaymentTypes  Where Status=1 Order By PaymentTypeId Asc", conn);
-                da.Fill(dt);
-            }
-
-            cmb_PaymentType.DataSource = null;
-            cmb_PaymentType.DataSource = dt;
-            cmb_PaymentType.DisplayMember = "PaymentName";
-            cmb_PaymentType.ValueMember = "PaymentTypeId";
-        }
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-            var config = new LookupConfig(
-     tableName: "EmployeePaymentTypes",
-     idColumn: "PaymentTypeId",
-     nameColumn: "PaymentName",
-     statusColumn: "Status",
-     title: "Ödeme Kategorileri",
-     fieldLabel: "Ödeme Kategorisi");
-
-            using (var frm = new frmLookupEditor(config))
-                frm.ShowDialog();
-
-            KategorileriYukle();
-        }
-
         private void Update()
         {
             if (Connection.State == ConnectionState.Closed)

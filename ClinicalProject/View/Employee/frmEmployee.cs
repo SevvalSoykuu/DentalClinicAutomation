@@ -2,6 +2,7 @@
 using ClinicalProject.View.Employee;
 using ClosedXML.Excel;
 using DocumentFormat.OpenXml.Office2010.Excel;
+using DocumentFormat.OpenXml.Wordprocessing;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -58,10 +59,10 @@ Order By EmployeeId asc", Connection);
             da.SelectCommand.Parameters.AddWithValue("@name", "%" + Name + "%");
             da.SelectCommand.Parameters.AddWithValue("@surname", "%" + surname + "%");
             da.SelectCommand.Parameters.AddWithValue("@DateFiltreAktif", m_checkDateFilter.Checked ? 1 : 0);
-            da.SelectCommand.Parameters.AddWithValue("@EmployeeTypeFilterAktif",chck_EmployeeType.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@EmployeeTypeFilterAktif", chck_EmployeeType.Checked ? 1 : 0);
             da.SelectCommand.Parameters.AddWithValue("@BaslangicTarihi", dtp_BeginTime.Value.Date);
             da.SelectCommand.Parameters.AddWithValue("@BitisTarihi", dtp_EndTime.Value.Date.AddDays(1).AddTicks(-1));
-            da.SelectCommand.Parameters.AddWithValue("@EmployeeTypeId",cmb_EmpType.SelectedValue);
+            da.SelectCommand.Parameters.AddWithValue("@EmployeeTypeId", cmb_EmpType.SelectedValue);
             da.Fill(dt);
             Connection.Close();
 
@@ -208,7 +209,7 @@ Order By EmployeeId asc", Connection);
             GetPersonelType();
         }
 
-    
+
         private void Kaydet_bttn_Click_1(object sender, EventArgs e)
         {
             #region Validasyon Kontrolleri
@@ -263,6 +264,12 @@ Order By EmployeeId asc", Connection);
         }
         private void btn_Sil_Click(object sender, EventArgs e)
         {
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Lütfen listeden bir kayıt seçin.");
+                return;
+            }
+
             if (dataGridView1.SelectedRows[0].Cells["İsim"].Value == DBNull.Value)
             {
                 MessageBox.Show("Lütfen geçerli bir personel seçin.");
@@ -397,12 +404,12 @@ Order By EmployeeId asc", Connection);
             SqlDataAdapter da = new SqlDataAdapter("Select TypeName,EmployeeTypeId from EmployeeTypes order by EmployeeTypeId", Connection);
             da.Fill(dt);
             cmb_EmployeeType.DataSource = null;
-            cmb_EmployeeType.DataSource = dt.Copy();  
+            cmb_EmployeeType.DataSource = dt.Copy();
             cmb_EmployeeType.DisplayMember = "TypeName";
             cmb_EmployeeType.ValueMember = "EmployeeTypeId";
 
             cmb_EmpType.DataSource = null;
-            cmb_EmpType.DataSource = dt.Copy();     
+            cmb_EmpType.DataSource = dt.Copy();
             cmb_EmpType.DisplayMember = "TypeName";
             cmb_EmpType.ValueMember = "EmployeeTypeId";
             Connection.Close();
@@ -421,40 +428,14 @@ Order By EmployeeId asc", Connection);
                 dtp_EndTime.Enabled = false;
             }
         }
-        private void KategorileriYukle()
-        {
-            DataTable dt = new DataTable();
-            using (SqlConnection conn = new SqlConnection(DbHelper.ConnStr))
-            {
-                SqlDataAdapter da = new SqlDataAdapter(
-                    " Select EmployeeTypeId ,TypeName from EmployeeTypes  Where Status=1 Order By EmployeeTypeId Asc", conn);
-                da.Fill(dt);
-            }
-
-            cmb_EmployeeType.DataSource = null;
-            cmb_EmployeeType.DataSource = dt;
-            cmb_EmployeeType.DisplayMember = "TypeName";
-            cmb_EmployeeType.ValueMember = "EmployeeTypeId";
-        }
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-
-            var config = new LookupConfig(
-         tableName: "EmployeeTypes",
-         idColumn: "EmployeeTypeId",
-         nameColumn: "TypeName",
-         statusColumn: "Status",
-         title: "Çalışan Kategorileri",
-         fieldLabel: "Çalışan Kategorisi");
-
-            using (var frm = new frmLookupEditor(config))
-                frm.ShowDialog();
-
-            KategorileriYukle();
-        }
 
         private void duzenle_bttn_Click(object sender, EventArgs e)
         {
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Lütfen listeden bir kayıt seçin.");
+                return;
+            }
             if (dataGridView1.SelectedRows[0].Cells["İsim"].Value == DBNull.Value)
             {
                 MessageBox.Show("Lütfen geçerli bir personel seçin.");
@@ -500,7 +481,10 @@ Order By EmployeeId asc", Connection);
         private void chck_EmployeeType_CheckedChanged(object sender, EventArgs e)
         {
             if (chck_EmployeeType.Checked)
-            { cmb_EmpType.Visible = true; }
+            {
+                cmb_EmpType.Visible = true;
+                cmb_EmployeeType.SelectedIndex = 0;
+            }
             else
             {
                 cmb_EmpType.Visible = false;

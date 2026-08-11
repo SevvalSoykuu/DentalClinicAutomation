@@ -47,7 +47,6 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.txtEmployeeAccountingId = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label7 = new System.Windows.Forms.Label();
             this.dtp_PaymentDate = new System.Windows.Forms.DateTimePicker();
             this.lblEmployeeName = new System.Windows.Forms.Label();
@@ -64,7 +63,6 @@
             this.panel4.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_Tutar)).BeginInit();
             this.SuspendLayout();
             // 
@@ -252,7 +250,6 @@
             this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
             this.panel2.Controls.Add(this.txtEmployeeAccountingId);
             this.panel2.Controls.Add(this.label2);
-            this.panel2.Controls.Add(this.pictureBox1);
             this.panel2.Controls.Add(this.label7);
             this.panel2.Controls.Add(this.dtp_PaymentDate);
             this.panel2.Controls.Add(this.lblEmployeeName);
@@ -292,17 +289,6 @@
             this.label2.Size = new System.Drawing.Size(28, 21);
             this.label2.TabIndex = 88;
             this.label2.Text = "no";
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::ClinicalProject.Properties.Resources.DocumentEdit_40924;
-            this.pictureBox1.Location = new System.Drawing.Point(281, 415);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(29, 28);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 61;
-            this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
             // label7
             // 
@@ -433,7 +419,6 @@
             this.panel3.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_Tutar)).EndInit();
             this.ResumeLayout(false);
 
@@ -467,7 +452,6 @@
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.DateTimePicker dtp_PaymentDate;
         private System.Windows.Forms.CheckBox m_checkDateFilter;
-        private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.TextBox txtEmployeeAccountingId;
         private System.Windows.Forms.Label label2;
     }

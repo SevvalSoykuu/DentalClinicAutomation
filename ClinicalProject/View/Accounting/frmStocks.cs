@@ -155,6 +155,7 @@ namespace ClinicalProject.View.Accounting
                 MessageBox.Show("Lütfen önce listeden bir Stok seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
+
             int SelectedStockId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["StockId"].Value);
             frm_AddStock frm_AddStock = new frm_AddStock();
             frm_AddStock.StockId = SelectedStockId;
@@ -264,6 +265,11 @@ Order By STC.StockId DESC", Connection);
                     row.DefaultCellStyle.ForeColor = Color.Black;
                 }
             }
+        }
+
+        private void bttn_Listele_Click(object sender, EventArgs e)
+        {
+            verileriGoster();
         }
     }
 }

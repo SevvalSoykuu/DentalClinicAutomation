@@ -40,7 +40,6 @@
             this.Kaydet_bttn = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label12 = new System.Windows.Forms.Label();
             this.cmb_EmployeeType = new System.Windows.Forms.ComboBox();
             this.txtPhone = new System.Windows.Forms.TextBox();
@@ -60,7 +59,10 @@
             this.txtName = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.chck_EmployeeType = new System.Windows.Forms.CheckBox();
+            this.label14 = new System.Windows.Forms.Label();
             this.m_checkDateFilter = new System.Windows.Forms.CheckBox();
+            this.cmb_EmpType = new System.Windows.Forms.ComboBox();
             this.dtp_BeginTime = new System.Windows.Forms.DateTimePicker();
             this.dtp_EndTime = new System.Windows.Forms.DateTimePicker();
             this.label13 = new System.Windows.Forms.Label();
@@ -69,12 +71,8 @@
             this.btnfrmEmployeeAccounting = new System.Windows.Forms.Button();
             this.label11 = new System.Windows.Forms.Label();
             this.panel5 = new System.Windows.Forms.Panel();
-            this.label14 = new System.Windows.Forms.Label();
-            this.cmb_EmpType = new System.Windows.Forms.ComboBox();
-            this.chck_EmployeeType = new System.Windows.Forms.CheckBox();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel5.SuspendLayout();
@@ -201,7 +199,6 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.panel1.Controls.Add(this.pictureBox1);
             this.panel1.Controls.Add(this.label12);
             this.panel1.Controls.Add(this.cmb_EmployeeType);
             this.panel1.Controls.Add(this.txtPhone);
@@ -226,17 +223,6 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(440, 663);
             this.panel1.TabIndex = 54;
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::ClinicalProject.Properties.Resources.DocumentEdit_40924;
-            this.pictureBox1.Location = new System.Drawing.Point(397, 419);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(29, 28);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 72;
-            this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
             // label12
             // 
@@ -463,6 +449,28 @@
             this.panel3.Size = new System.Drawing.Size(875, 129);
             this.panel3.TabIndex = 56;
             // 
+            // chck_EmployeeType
+            // 
+            this.chck_EmployeeType.AutoSize = true;
+            this.chck_EmployeeType.Location = new System.Drawing.Point(645, 19);
+            this.chck_EmployeeType.Name = "chck_EmployeeType";
+            this.chck_EmployeeType.Size = new System.Drawing.Size(18, 17);
+            this.chck_EmployeeType.TabIndex = 75;
+            this.chck_EmployeeType.UseVisualStyleBackColor = true;
+            this.chck_EmployeeType.CheckedChanged += new System.EventHandler(this.chck_EmployeeType_CheckedChanged);
+            // 
+            // label14
+            // 
+            this.label14.AutoSize = true;
+            this.label14.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label14.ForeColor = System.Drawing.Color.Black;
+            this.label14.Location = new System.Drawing.Point(667, 16);
+            this.label14.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(105, 21);
+            this.label14.TabIndex = 74;
+            this.label14.Text = "Personel Tipi";
+            // 
             // m_checkDateFilter
             // 
             this.m_checkDateFilter.AutoSize = true;
@@ -474,6 +482,16 @@
             this.m_checkDateFilter.Text = "Tarihe Göre Filtrele";
             this.m_checkDateFilter.UseVisualStyleBackColor = true;
             this.m_checkDateFilter.CheckedChanged += new System.EventHandler(this.m_checkDateFilter_CheckedChanged);
+            // 
+            // cmb_EmpType
+            // 
+            this.cmb_EmpType.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_EmpType.FormattingEnabled = true;
+            this.cmb_EmpType.Location = new System.Drawing.Point(642, 39);
+            this.cmb_EmpType.Name = "cmb_EmpType";
+            this.cmb_EmpType.Size = new System.Drawing.Size(136, 28);
+            this.cmb_EmpType.TabIndex = 73;
+            this.cmb_EmpType.Visible = false;
             // 
             // dtp_BeginTime
             // 
@@ -566,38 +584,6 @@
             this.panel5.Size = new System.Drawing.Size(875, 471);
             this.panel5.TabIndex = 58;
             // 
-            // label14
-            // 
-            this.label14.AutoSize = true;
-            this.label14.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label14.ForeColor = System.Drawing.Color.Black;
-            this.label14.Location = new System.Drawing.Point(667, 16);
-            this.label14.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(105, 21);
-            this.label14.TabIndex = 74;
-            this.label14.Text = "Personel Tipi";
-            // 
-            // cmb_EmpType
-            // 
-            this.cmb_EmpType.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.cmb_EmpType.FormattingEnabled = true;
-            this.cmb_EmpType.Location = new System.Drawing.Point(642, 39);
-            this.cmb_EmpType.Name = "cmb_EmpType";
-            this.cmb_EmpType.Size = new System.Drawing.Size(136, 28);
-            this.cmb_EmpType.TabIndex = 73;
-            this.cmb_EmpType.Visible = false;
-            // 
-            // chck_EmployeeType
-            // 
-            this.chck_EmployeeType.AutoSize = true;
-            this.chck_EmployeeType.Location = new System.Drawing.Point(645, 19);
-            this.chck_EmployeeType.Name = "chck_EmployeeType";
-            this.chck_EmployeeType.Size = new System.Drawing.Size(18, 17);
-            this.chck_EmployeeType.TabIndex = 75;
-            this.chck_EmployeeType.UseVisualStyleBackColor = true;
-            this.chck_EmployeeType.CheckedChanged += new System.EventHandler(this.chck_EmployeeType_CheckedChanged);
-            // 
             // frmEmployee
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -616,7 +602,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
             this.panel4.ResumeLayout(false);
@@ -670,7 +655,6 @@
         private System.Windows.Forms.DateTimePicker dtp_BeginTime;
         private System.Windows.Forms.DateTimePicker dtp_EndTime;
         private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.CheckBox chck_EmployeeType;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.ComboBox cmb_EmpType;

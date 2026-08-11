@@ -192,7 +192,7 @@ namespace ClinicalProject.View
         {
             if (dataGridView1.SelectedRows[0].Cells["Açıklama"].Value == DBNull.Value)
             {
-                MessageBox.Show("Lütfen geçerli bir personel seçin.");
+                MessageBox.Show("Lütfen geçerli bir kayıt seçin.");
                 return;
             }
 

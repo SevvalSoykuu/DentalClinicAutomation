@@ -109,6 +109,12 @@
     <Compile Include="View\Accounting\frmSupplierAccounting.Designer.cs">
       <DependentUpon>frmSupplierAccounting.cs</DependentUpon>
     </Compile>
+    <Compile Include="View\Dashboard\frmDefinitions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\Dashboard\frmDefinitions.Designer.cs">
+      <DependentUpon>frmDefinitions.cs</DependentUpon>
+    </Compile>
     <Compile Include="View\DbHelper.cs" />
     <Compile Include="View\Accounting\frmStocks.cs">
       <SubType>Form</SubType>
@@ -192,6 +198,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="View\Accounting\frmExpenses.resx">
       <DependentUpon>frmExpenses.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\Dashboard\frmDefinitions.resx">
+      <DependentUpon>frmDefinitions.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="View\Employee\frmEmployee.resx">
       <DependentUpon>frmEmployee.cs</DependentUpon>

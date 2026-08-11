@@ -185,6 +185,11 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
 
         private void bttn_Duzenle_Click(object sender, EventArgs e)
         {
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Lütfen listeden bir kayıt seçin.");
+                return;
+            }
             if (dataGridView1.SelectedRows.Count > 0)
             {
                 int SecilenId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierAccountingId"].Value);
@@ -300,36 +305,6 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
                 }
             }
         }
-        private void KategorileriYukle()
-        {
-            DataTable dt = new DataTable();
-            using (SqlConnection conn = new SqlConnection(DbHelper.ConnStr))
-            {
-                SqlDataAdapter da = new SqlDataAdapter(
-                    " Select ExpenseCategoryId ,CategoryName from ExpenseCategory  Where Status=1 Order By ExpenseCategoryId Asc", conn);
-                da.Fill(dt);
-            }
-
-            cmb_ProductType.DataSource = null;
-            cmb_ProductType.DataSource = dt;
-            cmb_ProductType.DisplayMember = "CategoryName";
-            cmb_ProductType.ValueMember = "ExpenseCategoryId";
-        }
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-            var config = new LookupConfig(
-    tableName: "ExpenseCategory",
-    idColumn: "ExpenseCategoryId",
-    nameColumn: "CategoryName",
-    statusColumn: "Status",
-    title: "Ürün Kategorileri",
-    fieldLabel: "Ürün Kategorisi");
-
-            using (var frm = new frmLookupEditor(config))
-                frm.ShowDialog();
-
-            KategorileriYukle();
-        }
         private void Delete(int id)
         {
             if (Connection.State == ConnectionState.Closed)
@@ -343,6 +318,11 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
         private void btn_Sil_Click(object sender, EventArgs e)
         {
             int id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierAccountingId"].Value);
+            if (id == 0)
+            {
+                MessageBox.Show("Lütfen listeden bir kayıt seçin.");
+                return;
+            }
             if (dataGridView1.SelectedRows.Count < 0)
             {
                 MessageBox.Show("Lütfen silmek istediğiniz kaydı seçiniz.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);

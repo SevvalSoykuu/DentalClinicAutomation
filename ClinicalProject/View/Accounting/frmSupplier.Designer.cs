@@ -32,6 +32,8 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel4 = new System.Windows.Forms.Panel();
+            this.btn_ExceldeAc = new System.Windows.Forms.Button();
+            this.btn_Temizle = new System.Windows.Forms.Button();
             this.checkDeleted = new System.Windows.Forms.CheckBox();
             this.checkActive = new System.Windows.Forms.CheckBox();
             this.panel3 = new System.Windows.Forms.Panel();
@@ -40,7 +42,6 @@
             this.btn_Sil = new System.Windows.Forms.Button();
             this.label11 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.btn_ExceldeAc = new System.Windows.Forms.Button();
             this.txtPhone = new System.Windows.Forms.TextBox();
             this.label10 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
@@ -54,7 +55,6 @@
             this.label3 = new System.Windows.Forms.Label();
             this.txtName = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
-            this.btn_Temizle = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel4.SuspendLayout();
@@ -97,6 +97,30 @@
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(912, 103);
             this.panel4.TabIndex = 2;
+            // 
+            // btn_ExceldeAc
+            // 
+            this.btn_ExceldeAc.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_ExceldeAc.ForeColor = System.Drawing.Color.Black;
+            this.btn_ExceldeAc.Location = new System.Drawing.Point(310, 39);
+            this.btn_ExceldeAc.Name = "btn_ExceldeAc";
+            this.btn_ExceldeAc.Size = new System.Drawing.Size(130, 40);
+            this.btn_ExceldeAc.TabIndex = 47;
+            this.btn_ExceldeAc.Text = "Excele Çevir";
+            this.btn_ExceldeAc.UseVisualStyleBackColor = true;
+            this.btn_ExceldeAc.Click += new System.EventHandler(this.btn_ExceldeAc_Click);
+            // 
+            // btn_Temizle
+            // 
+            this.btn_Temizle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Temizle.Location = new System.Drawing.Point(159, 39);
+            this.btn_Temizle.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_Temizle.Name = "btn_Temizle";
+            this.btn_Temizle.Size = new System.Drawing.Size(130, 40);
+            this.btn_Temizle.TabIndex = 51;
+            this.btn_Temizle.Text = "Temizle";
+            this.btn_Temizle.UseVisualStyleBackColor = true;
+            this.btn_Temizle.Click += new System.EventHandler(this.btn_Temizle_Click);
             // 
             // checkDeleted
             // 
@@ -205,18 +229,6 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(417, 644);
             this.panel2.TabIndex = 0;
-            // 
-            // btn_ExceldeAc
-            // 
-            this.btn_ExceldeAc.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_ExceldeAc.ForeColor = System.Drawing.Color.Black;
-            this.btn_ExceldeAc.Location = new System.Drawing.Point(513, 40);
-            this.btn_ExceldeAc.Name = "btn_ExceldeAc";
-            this.btn_ExceldeAc.Size = new System.Drawing.Size(130, 40);
-            this.btn_ExceldeAc.TabIndex = 47;
-            this.btn_ExceldeAc.Text = "Excele Çevir";
-            this.btn_ExceldeAc.UseVisualStyleBackColor = true;
-            this.btn_ExceldeAc.Click += new System.EventHandler(this.btn_ExceldeAc_Click);
             // 
             // txtPhone
             // 
@@ -366,18 +378,6 @@
             this.label2.Size = new System.Drawing.Size(81, 21);
             this.label2.TabIndex = 81;
             this.label2.Text = "Firma Adı";
-            // 
-            // btn_Temizle
-            // 
-            this.btn_Temizle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Temizle.Location = new System.Drawing.Point(362, 40);
-            this.btn_Temizle.Margin = new System.Windows.Forms.Padding(4);
-            this.btn_Temizle.Name = "btn_Temizle";
-            this.btn_Temizle.Size = new System.Drawing.Size(130, 40);
-            this.btn_Temizle.TabIndex = 51;
-            this.btn_Temizle.Text = "Temizle";
-            this.btn_Temizle.UseVisualStyleBackColor = true;
-            this.btn_Temizle.Click += new System.EventHandler(this.btn_Temizle_Click);
             // 
             // frmSupplier
             // 

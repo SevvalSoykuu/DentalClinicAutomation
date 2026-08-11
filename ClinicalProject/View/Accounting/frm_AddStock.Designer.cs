@@ -48,11 +48,9 @@
             this.txtStockId = new System.Windows.Forms.TextBox();
             this.nupd_MinCount = new System.Windows.Forms.NumericUpDown();
             this.label9 = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_Count)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_PurchasePrise)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_MinCount)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // txt_StockName
@@ -264,23 +262,11 @@
             this.label9.TabIndex = 50;
             this.label9.Text = "Min Stok Miktarı";
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::ClinicalProject.Properties.Resources.DocumentEdit_40924;
-            this.pictureBox1.Location = new System.Drawing.Point(359, 113);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(29, 28);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 52;
-            this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
-            // 
             // frm_AddStock
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(784, 431);
-            this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.nupd_MinCount);
             this.Controls.Add(this.label9);
             this.Controls.Add(this.txtStockId);
@@ -308,7 +294,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.nupd_Count)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_PurchasePrise)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_MinCount)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -335,6 +320,5 @@
         private System.Windows.Forms.TextBox txtStockId;
         private System.Windows.Forms.NumericUpDown nupd_MinCount;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }
