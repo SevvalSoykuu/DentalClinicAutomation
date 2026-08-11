@@ -69,6 +69,9 @@
             this.btnfrmEmployeeAccounting = new System.Windows.Forms.Button();
             this.label11 = new System.Windows.Forms.Label();
             this.panel5 = new System.Windows.Forms.Panel();
+            this.label14 = new System.Windows.Forms.Label();
+            this.cmb_EmpType = new System.Windows.Forms.ComboBox();
+            this.chck_EmployeeType = new System.Windows.Forms.CheckBox();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -440,7 +443,10 @@
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.Silver;
+            this.panel3.Controls.Add(this.chck_EmployeeType);
+            this.panel3.Controls.Add(this.label14);
             this.panel3.Controls.Add(this.m_checkDateFilter);
+            this.panel3.Controls.Add(this.cmb_EmpType);
             this.panel3.Controls.Add(this.dtp_BeginTime);
             this.panel3.Controls.Add(this.dtp_EndTime);
             this.panel3.Controls.Add(this.label13);
@@ -560,6 +566,38 @@
             this.panel5.Size = new System.Drawing.Size(875, 471);
             this.panel5.TabIndex = 58;
             // 
+            // label14
+            // 
+            this.label14.AutoSize = true;
+            this.label14.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label14.ForeColor = System.Drawing.Color.Black;
+            this.label14.Location = new System.Drawing.Point(667, 16);
+            this.label14.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(105, 21);
+            this.label14.TabIndex = 74;
+            this.label14.Text = "Personel Tipi";
+            // 
+            // cmb_EmpType
+            // 
+            this.cmb_EmpType.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_EmpType.FormattingEnabled = true;
+            this.cmb_EmpType.Location = new System.Drawing.Point(642, 39);
+            this.cmb_EmpType.Name = "cmb_EmpType";
+            this.cmb_EmpType.Size = new System.Drawing.Size(136, 28);
+            this.cmb_EmpType.TabIndex = 73;
+            this.cmb_EmpType.Visible = false;
+            // 
+            // chck_EmployeeType
+            // 
+            this.chck_EmployeeType.AutoSize = true;
+            this.chck_EmployeeType.Location = new System.Drawing.Point(645, 19);
+            this.chck_EmployeeType.Name = "chck_EmployeeType";
+            this.chck_EmployeeType.Size = new System.Drawing.Size(18, 17);
+            this.chck_EmployeeType.TabIndex = 75;
+            this.chck_EmployeeType.UseVisualStyleBackColor = true;
+            this.chck_EmployeeType.CheckedChanged += new System.EventHandler(this.chck_EmployeeType_CheckedChanged);
+            // 
             // frmEmployee
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -633,5 +671,8 @@
         private System.Windows.Forms.DateTimePicker dtp_EndTime;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.CheckBox chck_EmployeeType;
+        private System.Windows.Forms.Label label14;
+        private System.Windows.Forms.ComboBox cmb_EmpType;
     }
 }

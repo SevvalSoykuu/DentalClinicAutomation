@@ -50,6 +50,7 @@ where Emp.Status =1
 AND (@name = '' OR Emp.Name LIKE @name)
 AND (@surname = '' OR Emp.Surname LIKE @surname)
 AND(@DateFiltreAktif = 0 OR emp.InsertDateTime BETWEEN @BaslangicTarihi AND @BitisTarihi)
+AND(@EmployeeTypeFilterAktif=0 OR ET.EmployeeTypeId = @EmployeeTypeId)
 Order By EmployeeId asc", Connection);
 
             DataTable dt = new DataTable();
@@ -57,8 +58,10 @@ Order By EmployeeId asc", Connection);
             da.SelectCommand.Parameters.AddWithValue("@name", "%" + Name + "%");
             da.SelectCommand.Parameters.AddWithValue("@surname", "%" + surname + "%");
             da.SelectCommand.Parameters.AddWithValue("@DateFiltreAktif", m_checkDateFilter.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@EmployeeTypeFilterAktif",chck_EmployeeType.Checked ? 1 : 0);
             da.SelectCommand.Parameters.AddWithValue("@BaslangicTarihi", dtp_BeginTime.Value.Date);
             da.SelectCommand.Parameters.AddWithValue("@BitisTarihi", dtp_EndTime.Value.Date.AddDays(1).AddTicks(-1));
+            da.SelectCommand.Parameters.AddWithValue("@EmployeeTypeId",cmb_EmpType.SelectedValue);
             da.Fill(dt);
             Connection.Close();
 
@@ -394,9 +397,14 @@ Order By EmployeeId asc", Connection);
             SqlDataAdapter da = new SqlDataAdapter("Select TypeName,EmployeeTypeId from EmployeeTypes order by EmployeeTypeId", Connection);
             da.Fill(dt);
             cmb_EmployeeType.DataSource = null;
-            cmb_EmployeeType.DataSource = dt;
+            cmb_EmployeeType.DataSource = dt.Copy();  
             cmb_EmployeeType.DisplayMember = "TypeName";
             cmb_EmployeeType.ValueMember = "EmployeeTypeId";
+
+            cmb_EmpType.DataSource = null;
+            cmb_EmpType.DataSource = dt.Copy();     
+            cmb_EmpType.DisplayMember = "TypeName";
+            cmb_EmpType.ValueMember = "EmployeeTypeId";
             Connection.Close();
         }
 
@@ -487,6 +495,16 @@ Order By EmployeeId asc", Connection);
                 }
             }
             Connection.Close();
+        }
+
+        private void chck_EmployeeType_CheckedChanged(object sender, EventArgs e)
+        {
+            if (chck_EmployeeType.Checked)
+            { cmb_EmpType.Visible = true; }
+            else
+            {
+                cmb_EmpType.Visible = false;
+            }
         }
     }
 }

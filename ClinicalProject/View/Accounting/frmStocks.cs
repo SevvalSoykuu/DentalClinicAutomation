@@ -238,5 +238,32 @@ Order By STC.StockId DESC", Connection);
             Delete(id);
             verileriGoster();
         }
+
+        private void dataGridView1_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            DataGridViewRow row = dataGridView1.Rows[e.RowIndex];
+
+            if (row.Cells["Miktar"].Value == null || row.Cells["Minimum Stok Miktarı"].Value == null)
+                return;
+
+            if (row.Cells["Miktar"].Value != DBNull.Value && row.Cells["Minimum Stok Miktarı"].Value != DBNull.Value)
+            {
+                decimal stokMiktari = Convert.ToDecimal(row.Cells["Miktar"].Value);
+                decimal minimumStok = Convert.ToDecimal(row.Cells["Minimum Stok Miktarı"].Value);
+
+                if (stokMiktari < minimumStok)
+                {
+                    row.DefaultCellStyle.BackColor = Color.LightCoral;
+                    row.DefaultCellStyle.ForeColor = Color.Black;
+                }
+                else
+                {
+                    row.DefaultCellStyle.BackColor = Color.White;
+                    row.DefaultCellStyle.ForeColor = Color.Black;
+                }
+            }
+        }
     }
 }

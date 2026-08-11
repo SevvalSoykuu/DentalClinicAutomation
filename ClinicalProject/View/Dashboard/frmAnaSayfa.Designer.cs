@@ -41,6 +41,7 @@
             this.hastaKayıtToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.hastaGeçmişiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.hastaDosyalarıToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.hizmetlerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.randevuİşlemleriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.randevuListesiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.randevuTakvimiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -112,7 +113,6 @@
             this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.PanelContent = new System.Windows.Forms.Panel();
-            this.hizmetlerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pnlContent2.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.pnlAnaSayfaIcerik1.SuspendLayout();
@@ -234,6 +234,12 @@
             this.hastaDosyalarıToolStripMenuItem.Size = new System.Drawing.Size(226, 30);
             this.hastaDosyalarıToolStripMenuItem.Text = "Hasta Dosyaları ";
             // 
+            // hizmetlerToolStripMenuItem
+            // 
+            this.hizmetlerToolStripMenuItem.Name = "hizmetlerToolStripMenuItem";
+            this.hizmetlerToolStripMenuItem.Size = new System.Drawing.Size(101, 29);
+            this.hizmetlerToolStripMenuItem.Text = "Hizmetler";
+            // 
             // randevuİşlemleriToolStripMenuItem
             // 
             this.randevuİşlemleriToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -272,7 +278,7 @@
             this.devamEdenTedavilerToolStripMenuItem,
             this.tamamlananTedavilerToolStripMenuItem});
             this.tedaviListesiToolStripMenuItem.Name = "tedaviListesiToolStripMenuItem";
-            this.tedaviListesiToolStripMenuItem.Size = new System.Drawing.Size(224, 30);
+            this.tedaviListesiToolStripMenuItem.Size = new System.Drawing.Size(205, 30);
             this.tedaviListesiToolStripMenuItem.Text = "Tedavi Listesi";
             // 
             // yeniTedaviToolStripMenuItem
@@ -302,7 +308,7 @@
             // tedaviNotlarıToolStripMenuItem
             // 
             this.tedaviNotlarıToolStripMenuItem.Name = "tedaviNotlarıToolStripMenuItem";
-            this.tedaviNotlarıToolStripMenuItem.Size = new System.Drawing.Size(224, 30);
+            this.tedaviNotlarıToolStripMenuItem.Size = new System.Drawing.Size(205, 30);
             this.tedaviNotlarıToolStripMenuItem.Text = "Tedavi Notları";
             // 
             // personelİşlemleriToolStripMenuItem
@@ -451,14 +457,14 @@
             // stokEkleToolStripMenuItem
             // 
             this.stokEkleToolStripMenuItem.Name = "stokEkleToolStripMenuItem";
-            this.stokEkleToolStripMenuItem.Size = new System.Drawing.Size(224, 30);
+            this.stokEkleToolStripMenuItem.Size = new System.Drawing.Size(201, 30);
             this.stokEkleToolStripMenuItem.Text = "Stok Ekle ";
             this.stokEkleToolStripMenuItem.Click += new System.EventHandler(this.stokEkleToolStripMenuItem_Click);
             // 
             // stokDüzenleToolStripMenuItem
             // 
             this.stokDüzenleToolStripMenuItem.Name = "stokDüzenleToolStripMenuItem";
-            this.stokDüzenleToolStripMenuItem.Size = new System.Drawing.Size(224, 30);
+            this.stokDüzenleToolStripMenuItem.Size = new System.Drawing.Size(201, 30);
             this.stokDüzenleToolStripMenuItem.Text = "Stok Düzenle";
             // 
             // kritikStoklarToolStripMenuItem
@@ -878,12 +884,6 @@
             this.PanelContent.Name = "PanelContent";
             this.PanelContent.Size = new System.Drawing.Size(1267, 630);
             this.PanelContent.TabIndex = 2;
-            // 
-            // hizmetlerToolStripMenuItem
-            // 
-            this.hizmetlerToolStripMenuItem.Name = "hizmetlerToolStripMenuItem";
-            this.hizmetlerToolStripMenuItem.Size = new System.Drawing.Size(101, 29);
-            this.hizmetlerToolStripMenuItem.Text = "Hizmetler";
             // 
             // frmAnaSayfa
             // 
