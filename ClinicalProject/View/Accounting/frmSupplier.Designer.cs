@@ -54,6 +54,7 @@
             this.label3 = new System.Windows.Forms.Label();
             this.txtName = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
+            this.btn_Temizle = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel4.SuspendLayout();
@@ -87,6 +88,8 @@
             // 
             // panel4
             // 
+            this.panel4.Controls.Add(this.btn_ExceldeAc);
+            this.panel4.Controls.Add(this.btn_Temizle);
             this.panel4.Controls.Add(this.checkDeleted);
             this.panel4.Controls.Add(this.checkActive);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
@@ -184,7 +187,6 @@
             // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.btn_ExceldeAc);
             this.panel2.Controls.Add(this.txtPhone);
             this.panel2.Controls.Add(this.label10);
             this.panel2.Controls.Add(this.label5);
@@ -208,7 +210,7 @@
             // 
             this.btn_ExceldeAc.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_ExceldeAc.ForeColor = System.Drawing.Color.Black;
-            this.btn_ExceldeAc.Location = new System.Drawing.Point(240, 304);
+            this.btn_ExceldeAc.Location = new System.Drawing.Point(513, 40);
             this.btn_ExceldeAc.Name = "btn_ExceldeAc";
             this.btn_ExceldeAc.Size = new System.Drawing.Size(130, 40);
             this.btn_ExceldeAc.TabIndex = 47;
@@ -365,6 +367,18 @@
             this.label2.TabIndex = 81;
             this.label2.Text = "Firma Adı";
             // 
+            // btn_Temizle
+            // 
+            this.btn_Temizle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Temizle.Location = new System.Drawing.Point(362, 40);
+            this.btn_Temizle.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_Temizle.Name = "btn_Temizle";
+            this.btn_Temizle.Size = new System.Drawing.Size(130, 40);
+            this.btn_Temizle.TabIndex = 51;
+            this.btn_Temizle.Text = "Temizle";
+            this.btn_Temizle.UseVisualStyleBackColor = true;
+            this.btn_Temizle.Click += new System.EventHandler(this.btn_Temizle_Click);
+            // 
             // frmSupplier
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -413,5 +427,6 @@
         private System.Windows.Forms.Button btnSupplierAccounting;
         private System.Windows.Forms.Button btn_duzenle;
         private System.Windows.Forms.Button btn_Sil;
+        private System.Windows.Forms.Button btn_Temizle;
     }
 }

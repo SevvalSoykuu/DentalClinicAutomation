@@ -40,6 +40,8 @@ namespace ClinicalProject.View
 ,ct.CityName As 'Şehir'
 ,dt.DistrictName As 'İlçe'
 ,ET.TypeName As 'Personel Tipi'
+,Emp.InsertDateTime As 'Kayıt Tarihi'   
+,Emp.UpdateDateTime As 'Güncelleme Tarihi'
 From Employees As Emp
 Left Join City As ct On Emp.CityId= ct.CityId
 Left join Districts As dt On Emp.DistrictId =dt.DistrictId

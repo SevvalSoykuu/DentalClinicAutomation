@@ -147,10 +147,10 @@
     <Compile Include="View\Employee\frmEmployeeAccounting.Designer.cs">
       <DependentUpon>frmEmployeeAccounting.cs</DependentUpon>
     </Compile>
-    <Compile Include="View\frmLookupEditor.cs">
+    <Compile Include="View\Definition\frmLookupEditor.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="View\frmLookupEditor.Designer.cs">
+    <Compile Include="View\Definition\frmLookupEditor.Designer.cs">
       <DependentUpon>frmLookupEditor.cs</DependentUpon>
     </Compile>
     <Compile Include="View\Patien\frmPatien.cs">
@@ -199,7 +199,7 @@
     <EmbeddedResource Include="View\Employee\frmEmployeeAccounting.resx">
       <DependentUpon>frmEmployeeAccounting.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="View\frmLookupEditor.resx">
+    <EmbeddedResource Include="View\Definition\frmLookupEditor.resx">
       <DependentUpon>frmLookupEditor.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="View\Patien\frmPatien.resx">

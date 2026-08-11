@@ -67,13 +67,13 @@
             this.bekleyenÖdemelerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tahsilatlarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.iadeİşlemleriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.tedarikçilerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.stokYönetimiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.stokGirişToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.stokEkleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.stokDüzenleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.kritikStoklarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.tedarikçilerToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.klinikYönetimiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.klinikBilgileriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.odalarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -112,7 +112,7 @@
             this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.PanelContent = new System.Windows.Forms.Panel();
-            this.tedarikçilerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.hizmetlerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pnlContent2.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.pnlAnaSayfaIcerik1.SuspendLayout();
@@ -146,6 +146,7 @@
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripMenuItem1,
             this.hastaİşlemleriToolStripMenuItem,
+            this.hizmetlerToolStripMenuItem,
             this.randevuİşlemleriToolStripMenuItem,
             this.tedaviİşlemleriToolStripMenuItem,
             this.personelİşlemleriToolStripMenuItem,
@@ -271,7 +272,7 @@
             this.devamEdenTedavilerToolStripMenuItem,
             this.tamamlananTedavilerToolStripMenuItem});
             this.tedaviListesiToolStripMenuItem.Name = "tedaviListesiToolStripMenuItem";
-            this.tedaviListesiToolStripMenuItem.Size = new System.Drawing.Size(205, 30);
+            this.tedaviListesiToolStripMenuItem.Size = new System.Drawing.Size(224, 30);
             this.tedaviListesiToolStripMenuItem.Text = "Tedavi Listesi";
             // 
             // yeniTedaviToolStripMenuItem
@@ -301,7 +302,7 @@
             // tedaviNotlarıToolStripMenuItem
             // 
             this.tedaviNotlarıToolStripMenuItem.Name = "tedaviNotlarıToolStripMenuItem";
-            this.tedaviNotlarıToolStripMenuItem.Size = new System.Drawing.Size(205, 30);
+            this.tedaviNotlarıToolStripMenuItem.Size = new System.Drawing.Size(224, 30);
             this.tedaviNotlarıToolStripMenuItem.Text = "Tedavi Notları";
             // 
             // personelİşlemleriToolStripMenuItem
@@ -375,13 +376,13 @@
             // gelirToolStripMenuItem
             // 
             this.gelirToolStripMenuItem.Name = "gelirToolStripMenuItem";
-            this.gelirToolStripMenuItem.Size = new System.Drawing.Size(224, 30);
+            this.gelirToolStripMenuItem.Size = new System.Drawing.Size(184, 30);
             this.gelirToolStripMenuItem.Text = "Gelirler";
             // 
             // giderToolStripMenuItem
             // 
             this.giderToolStripMenuItem.Name = "giderToolStripMenuItem";
-            this.giderToolStripMenuItem.Size = new System.Drawing.Size(224, 30);
+            this.giderToolStripMenuItem.Size = new System.Drawing.Size(184, 30);
             this.giderToolStripMenuItem.Text = " Giderler";
             this.giderToolStripMenuItem.Click += new System.EventHandler(this.giderToolStripMenuItem_Click);
             // 
@@ -393,7 +394,7 @@
             this.tahsilatlarToolStripMenuItem,
             this.iadeİşlemleriToolStripMenuItem});
             this.ödemeToolStripMenuItem.Name = "ödemeToolStripMenuItem";
-            this.ödemeToolStripMenuItem.Size = new System.Drawing.Size(224, 30);
+            this.ödemeToolStripMenuItem.Size = new System.Drawing.Size(184, 30);
             this.ödemeToolStripMenuItem.Text = "Ödeme ";
             // 
             // hastaÖdemeleriToolStripMenuItem
@@ -420,13 +421,19 @@
             this.iadeİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(250, 30);
             this.iadeİşlemleriToolStripMenuItem.Text = "İade işlemleri";
             // 
+            // tedarikçilerToolStripMenuItem
+            // 
+            this.tedarikçilerToolStripMenuItem.Name = "tedarikçilerToolStripMenuItem";
+            this.tedarikçilerToolStripMenuItem.Size = new System.Drawing.Size(184, 30);
+            this.tedarikçilerToolStripMenuItem.Text = "Tedarikçiler";
+            this.tedarikçilerToolStripMenuItem.Click += new System.EventHandler(this.tedarikçilerToolStripMenuItem_Click);
+            // 
             // stokYönetimiToolStripMenuItem
             // 
             this.stokYönetimiToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.stokGirişToolStripMenuItem,
             this.kritikStoklarToolStripMenuItem,
-            this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem,
-            this.tedarikçilerToolStripMenuItem1});
+            this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem});
             this.stokYönetimiToolStripMenuItem.Name = "stokYönetimiToolStripMenuItem";
             this.stokYönetimiToolStripMenuItem.Size = new System.Drawing.Size(139, 29);
             this.stokYönetimiToolStripMenuItem.Text = "Stok Yönetimi ";
@@ -444,14 +451,14 @@
             // stokEkleToolStripMenuItem
             // 
             this.stokEkleToolStripMenuItem.Name = "stokEkleToolStripMenuItem";
-            this.stokEkleToolStripMenuItem.Size = new System.Drawing.Size(201, 30);
+            this.stokEkleToolStripMenuItem.Size = new System.Drawing.Size(224, 30);
             this.stokEkleToolStripMenuItem.Text = "Stok Ekle ";
             this.stokEkleToolStripMenuItem.Click += new System.EventHandler(this.stokEkleToolStripMenuItem_Click);
             // 
             // stokDüzenleToolStripMenuItem
             // 
             this.stokDüzenleToolStripMenuItem.Name = "stokDüzenleToolStripMenuItem";
-            this.stokDüzenleToolStripMenuItem.Size = new System.Drawing.Size(201, 30);
+            this.stokDüzenleToolStripMenuItem.Size = new System.Drawing.Size(224, 30);
             this.stokDüzenleToolStripMenuItem.Text = "Stok Düzenle";
             // 
             // kritikStoklarToolStripMenuItem
@@ -465,12 +472,6 @@
             this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem.Name = "sonKullanmaTarihiYaklaşanlarToolStripMenuItem";
             this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem.Size = new System.Drawing.Size(341, 30);
             this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem.Text = "Son Kullanma Tarihi Yaklaşanlar";
-            // 
-            // tedarikçilerToolStripMenuItem1
-            // 
-            this.tedarikçilerToolStripMenuItem1.Name = "tedarikçilerToolStripMenuItem1";
-            this.tedarikçilerToolStripMenuItem1.Size = new System.Drawing.Size(341, 30);
-            this.tedarikçilerToolStripMenuItem1.Text = "Tedarikçiler";
             // 
             // klinikYönetimiToolStripMenuItem
             // 
@@ -878,12 +879,11 @@
             this.PanelContent.Size = new System.Drawing.Size(1267, 630);
             this.PanelContent.TabIndex = 2;
             // 
-            // tedarikçilerToolStripMenuItem
+            // hizmetlerToolStripMenuItem
             // 
-            this.tedarikçilerToolStripMenuItem.Name = "tedarikçilerToolStripMenuItem";
-            this.tedarikçilerToolStripMenuItem.Size = new System.Drawing.Size(224, 30);
-            this.tedarikçilerToolStripMenuItem.Text = "Tedarikçiler";
-            this.tedarikçilerToolStripMenuItem.Click += new System.EventHandler(this.tedarikçilerToolStripMenuItem_Click);
+            this.hizmetlerToolStripMenuItem.Name = "hizmetlerToolStripMenuItem";
+            this.hizmetlerToolStripMenuItem.Size = new System.Drawing.Size(101, 29);
+            this.hizmetlerToolStripMenuItem.Text = "Hizmetler";
             // 
             // frmAnaSayfa
             // 
@@ -1006,8 +1006,8 @@
         private System.Windows.Forms.PictureBox pictureBox3;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.ToolStripMenuItem stokEkleToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem tedarikçilerToolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem stokDüzenleToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem tedarikçilerToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem hizmetlerToolStripMenuItem;
     }
 }

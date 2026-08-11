@@ -45,6 +45,8 @@
             this.btn_Listele = new System.Windows.Forms.Button();
             this.dtp_BeginTime = new System.Windows.Forms.DateTimePicker();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.txtEmployeeAccountingId = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label7 = new System.Windows.Forms.Label();
             this.dtp_PaymentDate = new System.Windows.Forms.DateTimePicker();
@@ -56,8 +58,6 @@
             this.label3 = new System.Windows.Forms.Label();
             this.btn_Kaydet = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
-            this.txtEmployeeAccountingId = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.panel5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -269,6 +269,30 @@
             this.panel2.Size = new System.Drawing.Size(440, 663);
             this.panel2.TabIndex = 2;
             // 
+            // txtEmployeeAccountingId
+            // 
+            this.txtEmployeeAccountingId.Enabled = false;
+            this.txtEmployeeAccountingId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txtEmployeeAccountingId.Location = new System.Drawing.Point(33, 0);
+            this.txtEmployeeAccountingId.Margin = new System.Windows.Forms.Padding(5);
+            this.txtEmployeeAccountingId.Name = "txtEmployeeAccountingId";
+            this.txtEmployeeAccountingId.Size = new System.Drawing.Size(74, 28);
+            this.txtEmployeeAccountingId.TabIndex = 89;
+            this.txtEmployeeAccountingId.Text = "0";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Enabled = false;
+            this.label2.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label2.ForeColor = System.Drawing.Color.Black;
+            this.label2.Location = new System.Drawing.Point(0, 3);
+            this.label2.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(28, 21);
+            this.label2.TabIndex = 88;
+            this.label2.Text = "no";
+            // 
             // pictureBox1
             // 
             this.pictureBox1.Image = global::ClinicalProject.Properties.Resources.DocumentEdit_40924;
@@ -388,30 +412,6 @@
             this.label4.Size = new System.Drawing.Size(102, 20);
             this.label4.TabIndex = 49;
             this.label4.Text = "Ödeme Türü";
-            // 
-            // txtEmployeeAccountingId
-            // 
-            this.txtEmployeeAccountingId.Enabled = false;
-            this.txtEmployeeAccountingId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txtEmployeeAccountingId.Location = new System.Drawing.Point(33, 0);
-            this.txtEmployeeAccountingId.Margin = new System.Windows.Forms.Padding(5);
-            this.txtEmployeeAccountingId.Name = "txtEmployeeAccountingId";
-            this.txtEmployeeAccountingId.Size = new System.Drawing.Size(74, 28);
-            this.txtEmployeeAccountingId.TabIndex = 89;
-            this.txtEmployeeAccountingId.Text = "0";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Enabled = false;
-            this.label2.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.Location = new System.Drawing.Point(0, 3);
-            this.label2.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(28, 21);
-            this.label2.TabIndex = 88;
-            this.label2.Text = "no";
             // 
             // frmEmployeeAccounting
             // 

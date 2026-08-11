@@ -1,4 +1,5 @@
 ﻿using ClosedXML.Excel;
+using DocumentFormat.OpenXml.Office2010.Excel;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -53,14 +54,15 @@ namespace ClinicalProject.View.Accounting
 ,Ec.CategoryName As 'Kategori'
 ,SA.Amount As 'Tutar'   
 ,SA.Description As 'Açıklama'
-,SA.DateOfPurchase As 'Alış Tarihi'
+,SA.PaymentDate As 'Alış Tarihi'
 ,SA.IsPaid As 'Ödendi Mi?'
-,SA.InsertDateTime
-,SA.UpdateDateTime
+,SA.InsertDateTime As 'Kayıt Tarihi'
+,SA.UpdateDateTime As 'Güncelleme Tarihi'
 FROM SupplierAccounting As SA
 Left join Supplier As sp On SA.SupplierId=sp.SupplierId
 left join ExpenseCategory As Ec On SA.ExpenseCategoryId=Ec.ExpenseCategoryId 
 WHERE SA.SupplierId=@SupplierId
+AND SA.Status=1
 AND (
     (@chck_Paid = 1 AND SA.IsPaid = 1)
     OR (@chck_Unpaid = 1 AND SA.IsPaid = 0)
@@ -80,8 +82,6 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
             Connection.Close();
 
             dataGridView1.Columns["SupplierAccountingId"].Visible = false;
-            dataGridView1.Columns["InsertDateTime"].Visible = false;
-            dataGridView1.Columns["UpdateDateTime"].Visible = false;
             dataGridView1.Columns["Ödendi Mi?"].Visible = false;
 
             dataGridView1.AutoGenerateColumns = true;
@@ -107,11 +107,11 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand(@" Insert into SupplierAccounting(ExpenseCategoryId,SupplierId,Amount,Description,DateOfPurchase,IsPaid ) Values(@ExpenseCategoryId,@SupplierId,@Amount,@Description,@DateOfPurchase,@IsPaid )", Connection);
+            SqlCommand komut = new SqlCommand(@" Insert into SupplierAccounting(ExpenseCategoryId,SupplierId,Amount,Description,PaymentDate,IsPaid ) Values(@ExpenseCategoryId,@SupplierId,@Amount,@Description,@PaymentDate,@IsPaid )", Connection);
             komut.Parameters.AddWithValue("@ExpenseCategoryId", cmb_ProductType.SelectedValue);
             komut.Parameters.AddWithValue("@Amount", nupd_Tutar.Value);
             komut.Parameters.AddWithValue("@Description", txt_Description.Text);
-            komut.Parameters.AddWithValue("@DateOfPurchase", dtp_PaymentDate.Value);
+            komut.Parameters.AddWithValue("@PaymentDate", dtp_PaymentDate.Value);
             komut.Parameters.AddWithValue("@IsPaid", chk_IsPaid.Checked);
             komut.Parameters.AddWithValue("@SupplierId", SupplierId);
             komut.ExecuteNonQuery();
@@ -121,12 +121,12 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand(@" Update SupplierAccounting Set ExpenseCategoryId=@ExpenseCategoryId ,Amount=@Amount, Description = @Description, DateOfPurchase=@DateOfPurchase,IsPaid=@IsPaid,UpdateDateTime=@UpdateDateTime WHERE SupplierAccountingId =@SupplierAccountingId", Connection);
+            SqlCommand komut = new SqlCommand(@" Update SupplierAccounting Set ExpenseCategoryId=@ExpenseCategoryId ,Amount=@Amount, Description = @Description, PaymentDate=@PaymentDate,IsPaid=@IsPaid,UpdateDateTime=@UpdateDateTime WHERE SupplierAccountingId =@SupplierAccountingId", Connection);
             komut.Parameters.AddWithValue("@ExpenseCategoryId", cmb_ProductType.SelectedValue);
             komut.Parameters.AddWithValue("@SupplierAccountingId", Convert.ToInt32(txtSupplierAccountingId.Text));
             komut.Parameters.AddWithValue("@Amount", nupd_Tutar.Value);
             komut.Parameters.AddWithValue("@Description", txt_Description.Text);
-            komut.Parameters.AddWithValue("@DateOfPurchase", dtp_PaymentDate.Value);
+            komut.Parameters.AddWithValue("@PaymentDate", dtp_PaymentDate.Value);
             komut.Parameters.AddWithValue("@IsPaid", chk_IsPaid.Checked);
             komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
             komut.ExecuteNonQuery();
@@ -202,7 +202,7 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
                     chk_IsPaid.Checked = Convert.ToBoolean(satir["IsPaid"]);
                     if (chk_IsPaid.Checked)
                     {
-                        dtp_PaymentDate.Value = Convert.ToDateTime(satir["DateOfPurchase"]);
+                        dtp_PaymentDate.Value = Convert.ToDateTime(satir["PaymentDate"]);
                         dtp_PaymentDate.Enabled = true;
                     }
                     else
@@ -329,6 +329,48 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
                 frm.ShowDialog();
 
             KategorileriYukle();
+        }
+        private void Delete(int id)
+        {
+            if (Connection.State == ConnectionState.Closed)
+                Connection.Open();
+
+            SqlCommand komut = new SqlCommand(@"UPDATE SupplierAccounting SET Status = 0 Where SupplierAccountingId=@SupplierAccountingId ", Connection);
+            komut.Parameters.AddWithValue("@SupplierAccountingId",id);
+            komut.ExecuteNonQuery();
+            Connection.Close();
+        }
+        private void btn_Sil_Click(object sender, EventArgs e)
+        {
+            int id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierAccountingId"].Value);
+            if (dataGridView1.SelectedRows.Count < 0)
+            {
+                MessageBox.Show("Lütfen silmek istediğiniz kaydı seçiniz.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            DialogResult secim = MessageBox.Show(
+               "Bu hesabı silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
+               "Silme Onayı",
+               MessageBoxButtons.YesNo,
+               MessageBoxIcon.Warning
+           );
+            if (secim == DialogResult.Yes)
+            {
+                try
+                {
+                    Delete(id);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Silme işlemi sırasında hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    if (Connection.State == ConnectionState.Open) Connection.Close();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            VerileriGoster();
         }
     }
 }

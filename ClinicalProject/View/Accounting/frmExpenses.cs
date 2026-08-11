@@ -33,6 +33,8 @@ namespace ClinicalProject.View
        ex.Amount As 'Tutar',
        ex.Descriptionn As 'Açıklama',
        ex.GiderTarihi As 'Tarih'
+,ex.InsertDateTime As 'Kayıt Tarihi'
+,ex.UpdateDateTime As 'Güncelleme Tarihi'
        from Expenses As ex 
        left Join ExpenseCategory as ct ON ex.ExpenseCategoryId = ct.ExpenseCategoryId
        where ex.Status =1

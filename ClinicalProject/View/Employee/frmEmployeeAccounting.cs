@@ -90,7 +90,7 @@ namespace ClinicalProject.View.Employee
             da.Fill(dt);
 
             Connection.Close();
-            dataGridView1.Columns["Id"].Visible = false;
+            //dataGridView1.Columns["Id"].Visible = false;
 
             int toplamKayit = dt.Rows.Count;
             decimal toplamTutarDegeri = dt.Rows.Count > 0 ? Convert.ToDecimal(dt.Compute("SUM(Tutar)", string.Empty)) : 0;

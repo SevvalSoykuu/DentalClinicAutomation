@@ -32,6 +32,8 @@ namespace ClinicalProject.View.Accounting
  ,ct.CityName AS 'Şehir'
  ,dt.DistrictName AS 'İlçe'
 ,Sp.Phone AS 'Telefon'
+,Sp.InsertDateTime AS 'Kayıt Tarihi'    
+,Sp.UpdateDateTime AS 'Güncelleme Tarihi'
  from Supplier As Sp
  LEFT JOIN City As ct ON  Sp.CityId = ct.CityId
  LEFT JOIN Districts As dt ON Sp.DistrictId = dt.DistrictId
@@ -70,12 +72,13 @@ order by SupplierId DESC", Connection);
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand(@"Update Supplier Set Name=@Name , CityId=@CityId , DistrictId=@DistrictId, Phone=@Phone Where SupplierId=@SupplierId", Connection);
+            SqlCommand komut = new SqlCommand(@"Update Supplier Set Name=@Name , CityId=@CityId , DistrictId=@DistrictId, Phone=@Phone,UpdateDateTime=@UpdateDateTime Where SupplierId=@SupplierId", Connection);
             komut.Parameters.AddWithValue("@SupplierId", txtSupplierId.Text);
             komut.Parameters.AddWithValue("@Name", txtName.Text);
             komut.Parameters.AddWithValue("@CityId", comCity.SelectedValue);
             komut.Parameters.AddWithValue("@DistrictId", comDistrict.SelectedValue);
             komut.Parameters.AddWithValue("@Phone", txtPhone.Text);
+            komut.Parameters.AddWithValue("@UpdateDateTime",DateTime.Now);
             komut.ExecuteNonQuery();
             Connection.Close();
         }
@@ -347,6 +350,13 @@ order by SupplierId DESC", Connection);
                     }
                 }
             }
+        }
+
+        private void btn_Temizle_Click(object sender, EventArgs e)
+        {
+            Clean();
+            dataGridView1.ClearSelection(); // Clear selection yazmamızın sebebi : 
+            dataGridView1.DataSource = null;
         }
     }
 }

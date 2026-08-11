@@ -21,8 +21,8 @@ namespace ClinicalProject.View
         }
 
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
-     
-        private void VerileriGoster(DateTime StartTime,DateTime EndTime, TimeSpan StartHour, TimeSpan EndHour)
+
+        private void VerileriGoster(DateTime StartTime, DateTime EndTime)
         {
             if (Connection.State == ConnectionState.Closed)
             {
@@ -33,20 +33,19 @@ namespace ClinicalProject.View
        DT.InsertDateTime AS 'Kayıt Tarihi',
        DT.StartDateTime AS 'Başlama Saati',
        DT.EndDateTime AS 'Bitiş Saati',
+       DT.InsertDateTime AS 'Kayıt Tarihi',
        DATEDIFF(MINUTE, DT.StartDateTime, DT.EndDateTime) AS 'ToplamDakika',
-       CAST(DATEDIFF(MINUTE, DT.StartDateTime, DT.EndDateTime) / 60.0 * 35 AS DECIMAL(10,2)) AS 'Tutar'
+       CAST(DATEDIFF(MINUTE, DT.StartDateTime, DT.EndDateTime) / 60.0 * 35 AS DECIMAL(10,2)) AS 'Tutar',
+       DT.UpdateDateTime AS 'Güncelleme Tarihi'
        FROM DailyTracking AS DT
        WHERE DT.Status = 1
-       AND (@checkDateFilter = 0 OR (DT.StartDateTime <= @EndTime AND DT.EndDateTime >= @StartTime))
-       AND (@checkHourFilter = 0 OR (CAST(DT.StartDateTime AS TIME) <= @EndHour AND CAST(DT.EndDateTime AS TIME) >= @StartHour))
-       ORDER BY DT.DailyTrackingId DESC
+        AND (@checkDateFilter = 0 OR (DT.EndDateTime <= @EndTime AND DT.StartDateTime >= @StartTime))
+    
+       ORDER BY DT.InsertDateTime DESC
        ", Connection);
             Da.SelectCommand.Parameters.AddWithValue("@checkDateFilter", m_checkDateFilter.Checked ? 1 : 0);
-            Da.SelectCommand.Parameters.AddWithValue("@checkHourFilter", m_checkHourFilter.Checked ? 1 : 0);
-            Da.SelectCommand.Parameters.AddWithValue("@StartTime",StartTime);
-            Da.SelectCommand.Parameters.AddWithValue("@EndTime",EndTime);
-            Da.SelectCommand.Parameters.AddWithValue("@StartHour", StartHour);
-            Da.SelectCommand.Parameters.AddWithValue("@EndHour", EndHour);
+            Da.SelectCommand.Parameters.AddWithValue("@StartTime", new DateTime(StartTime.Year, StartTime.Month, StartTime.Day, 00, 00, 00));
+            Da.SelectCommand.Parameters.AddWithValue("@EndTime", new DateTime(EndTime.Year, EndTime.Month, EndTime.Day, 23, 59, 59));
 
             DataTable dt = new DataTable();
             Da.Fill(dt);
@@ -63,9 +62,9 @@ namespace ClinicalProject.View
                 }
                 int dakika = Convert.ToInt32(row["ToplamDakika"]);
                 TimeSpan sure = TimeSpan.FromMinutes(dakika);
-                row["Çalışma Süresi"] = $"{(int)sure.TotalHours} saat{sure.Minutes} dk";  
+                row["Çalışma Süresi"] = $"{(int)sure.TotalHours} saat{sure.Minutes} dk";
             }
-            
+
             int toplamDakika = 0;
             decimal toplamTutar = 0;
             foreach (DataRow row in dt.Rows)
@@ -82,7 +81,7 @@ namespace ClinicalProject.View
             int toplamKayit = dt.Rows.Count;
             DataRow toplamSatir = dt.NewRow();
             toplamSatir["Açıklama"] = $"Kayıt Sayısı: {toplamKayit}";
-            toplamSatir["Çalışma Süresi"]= toplamSureText;
+            toplamSatir["Çalışma Süresi"] = toplamSureText;
             toplamSatir["Tutar"] = toplamTutar;
             dt.Rows.Add(toplamSatir);
 
@@ -104,17 +103,17 @@ namespace ClinicalProject.View
         {
             DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
             DateTime BitisTarihi = dtp_EndTime.Value.Date;
-            TimeSpan BaslangicSaati = cmb_strtHourFilter.SelectedItem != null ? TimeSpan.Parse(cmb_startHour.SelectedItem.ToString()) : TimeSpan.Zero;
-            TimeSpan BitisSaati = cmb_FnshHourFilter.SelectedItem != null ? TimeSpan.Parse(cmb_FinishHour.SelectedItem.ToString()) : TimeSpan.Zero;
-            DateTime Baslangic = BaslangicTarihi.Add(BaslangicSaati);
-            DateTime Bitis = BitisTarihi.Add(BitisSaati);
+            ////TimeSpan BaslangicSaati = cmb_strtHourFilter.SelectedItem != null ? TimeSpan.Parse(cmb_startHour.SelectedItem.ToString()) : TimeSpan.Zero;
+            ////TimeSpan BitisSaati = cmb_FnshHourFilter.SelectedItem != null ? TimeSpan.Parse(cmb_FinishHour.SelectedItem.ToString()) : TimeSpan.Zero;
+            //DateTime Baslangic = BaslangicTarihi.Add(BaslangicSaati);
+            //DateTime Bitis = BitisTarihi.Add(BitisSaati);
 
-            if (Baslangic > Bitis)
-            {
-                MessageBox.Show("Başlangıç tarihi/saati, bitiş tarihinden büyük olamaz.");
-                return;
-            }
-            VerileriGoster(Baslangic,Bitis,BaslangicSaati,BitisSaati);
+            //if (Baslangic > Bitis)
+            //{
+            //    MessageBox.Show("Başlangıç tarihi/saati, bitiş tarihinden büyük olamaz.");
+            //    return;
+            //}
+            VerileriGoster(BaslangicTarihi, BitisTarihi);
         }
         private void Clean()
         {
@@ -123,7 +122,7 @@ namespace ClinicalProject.View
             cmb_FinishHour.SelectedIndex = -1;
             cmb_startHour.SelectedIndex = -1;
             txt_Description.Clear();
-            cmb_strtHourFilter.SelectedIndex = -1;
+
             cmb_FinishHour.SelectedIndex = -1;
             dataGridView1.DataSource = null;
         }
@@ -180,12 +179,12 @@ namespace ClinicalProject.View
         }
         private void Sil(int DailyTrackingId)
         {
-            if(Connection.State == ConnectionState.Closed)
+            if (Connection.State == ConnectionState.Closed)
             {
                 Connection.Open();
             }
             SqlCommand komut = new SqlCommand(@"Update DailyTracking set Status =0 Where DailyTrackingId = @DailyTrackingId", Connection);
-            komut.Parameters.AddWithValue("@DailyTrackingId",DailyTrackingId);
+            komut.Parameters.AddWithValue("@DailyTrackingId", DailyTrackingId);
             komut.ExecuteNonQuery();
             Connection.Close();
         }
@@ -217,8 +216,8 @@ namespace ClinicalProject.View
             );
             if (secim == DialogResult.Yes)
             {
-                    Sil(id);
-                VerileriGoster(dtp_BeginTime.Value.Date, dtp_EndTime.Value.Date, cmb_strtHourFilter.SelectedItem != null ? TimeSpan.Parse(cmb_strtHourFilter.SelectedItem.ToString()) : TimeSpan.Zero, cmb_FnshHourFilter.SelectedItem != null ? TimeSpan.Parse(cmb_FnshHourFilter.SelectedItem.ToString()) : TimeSpan.Zero);
+                Sil(id);
+                VerileriGoster(dtp_BeginTime.Value.Date, dtp_EndTime.Value.Date);
             }
             else
             {
@@ -251,7 +250,7 @@ namespace ClinicalProject.View
                         worksheet.Cell(row + 2, colmn + 1).Value = cellValue?.ToString() ?? "";
                     }
                 }
-                worksheet.Columns().AdjustToContents(); 
+                worksheet.Columns().AdjustToContents();
                 SaveFileDialog saveDialog = new SaveFileDialog();
                 saveDialog.Filter = "Excel Dosyası|*.xlsx";  // Sadece Excel dosyası olarak kaydetme seçeneği
                 saveDialog.FileName = $"Tracking_{DateTime.Now:yyyyMMdd_HHmm}.xlsx";
@@ -291,9 +290,9 @@ namespace ClinicalProject.View
 
         private void m_checkHourFilter_CheckedChanged(object sender, EventArgs e)
         {
-            bool aktif = m_checkHourFilter.Checked;
-            cmb_strtHourFilter.Enabled = aktif;
-            cmb_FnshHourFilter.Enabled = aktif;
+            //bool aktif = m_checkHourFilter.Checked;
+            //cmb_strtHourFilter.Enabled = aktif;
+            //cmb_FnshHourFilter.Enabled = aktif;
         }
 
         private void frmTracking_Load(object sender, EventArgs e)

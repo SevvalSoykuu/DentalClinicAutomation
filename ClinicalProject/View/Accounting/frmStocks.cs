@@ -35,6 +35,8 @@ namespace ClinicalProject.View.Accounting
            ,(STC.Count * STC.PurchasePrice)  As 'Toplam Alış Fiyatı'
            ,STC.Description AS 'Açıklama'
            ,STC.MinimumStockCount AS 'Minimum Stok Miktarı'
+           ,STC.InsertDateTime AS 'Kayıt Tarihi'
+           ,STC.UpdateDateTime AS 'Güncelleme Tarihi'
            from Stock AS STC
            LEFT JOIN StockType AS ST ON  STC.StockTypeId = ST.StockTypeId
            where (@CheckDeleted = 1 AND STC.Status = 0)
