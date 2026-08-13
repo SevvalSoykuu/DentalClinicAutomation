@@ -113,6 +113,7 @@
             this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.PanelContent = new System.Windows.Forms.Panel();
+            this.tanımlamalarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pnlContent2.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.pnlAnaSayfaIcerik1.SuspendLayout();
@@ -167,7 +168,8 @@
             this.yaklaşanRandevularToolStripMenuItem,
             this.bugünküGelirToolStripMenuItem,
             this.bugünküGiderToolStripMenuItem,
-            this.sonİşlemlerToolStripMenuItem});
+            this.sonİşlemlerToolStripMenuItem,
+            this.tanımlamalarToolStripMenuItem});
             this.toolStripMenuItem1.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.toolStripMenuItem1.Name = "toolStripMenuItem1";
             this.toolStripMenuItem1.Size = new System.Drawing.Size(104, 29);
@@ -885,6 +887,13 @@
             this.PanelContent.Size = new System.Drawing.Size(1267, 630);
             this.PanelContent.TabIndex = 2;
             // 
+            // tanımlamalarToolStripMenuItem
+            // 
+            this.tanımlamalarToolStripMenuItem.Name = "tanımlamalarToolStripMenuItem";
+            this.tanımlamalarToolStripMenuItem.Size = new System.Drawing.Size(253, 28);
+            this.tanımlamalarToolStripMenuItem.Text = "Tanımlamalar";
+            this.tanımlamalarToolStripMenuItem.Click += new System.EventHandler(this.tanımlamalarToolStripMenuItem_Click);
+            // 
             // frmAnaSayfa
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -1009,5 +1018,6 @@
         private System.Windows.Forms.ToolStripMenuItem stokDüzenleToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem tedarikçilerToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem hizmetlerToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem tanımlamalarToolStripMenuItem;
     }
 }

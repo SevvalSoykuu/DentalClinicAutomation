@@ -29,28 +29,30 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
-            this.button1 = new System.Windows.Forms.Button();
+            this.bttn_EmployeeTypes = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
             // 
-            this.panel1.Controls.Add(this.button1);
+            this.panel1.Controls.Add(this.bttn_EmployeeTypes);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1096, 607);
             this.panel1.TabIndex = 0;
             // 
-            // button1
+            // bttn_EmployeeTypes
             // 
-            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.button1.Location = new System.Drawing.Point(46, 44);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(139, 50);
-            this.button1.TabIndex = 0;
-            this.button1.Text = "button1";
-            this.button1.UseVisualStyleBackColor = true;
+            this.bttn_EmployeeTypes.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.bttn_EmployeeTypes.Location = new System.Drawing.Point(46, 44);
+            this.bttn_EmployeeTypes.Name = "bttn_EmployeeTypes";
+            this.bttn_EmployeeTypes.Size = new System.Drawing.Size(139, 50);
+            this.bttn_EmployeeTypes.TabIndex = 0;
+            this.bttn_EmployeeTypes.Text = "Çalışan Tiplerini Düzenle";
+            this.bttn_EmployeeTypes.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.bttn_EmployeeTypes.UseVisualStyleBackColor = true;
+            this.bttn_EmployeeTypes.Click += new System.EventHandler(this.bttn_EmployeeTypes_Click);
             // 
             // frmDefinitions
             // 
@@ -68,6 +70,6 @@
         #endregion
 
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button bttn_EmployeeTypes;
     }
 }

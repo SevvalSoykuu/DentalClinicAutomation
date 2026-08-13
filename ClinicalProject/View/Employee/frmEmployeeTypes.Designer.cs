@@ -67,7 +67,8 @@
             this.dataGridView1.RowTemplate.Height = 24;
             this.dataGridView1.Size = new System.Drawing.Size(551, 339);
             this.dataGridView1.TabIndex = 2;
-            this.dataGridView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
+            this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
+
             // 
             // panel3
             // 
@@ -120,6 +121,7 @@
             this.btn_Kaydet.TabIndex = 42;
             this.btn_Kaydet.Text = "Kaydet";
             this.btn_Kaydet.UseVisualStyleBackColor = true;
+            this.btn_Kaydet.Click += new System.EventHandler(this.btn_Kaydet_Click);
             // 
             // txt_Deger
             // 
@@ -169,6 +171,7 @@
             this.ClientSize = new System.Drawing.Size(703, 439);
             this.Controls.Add(this.panel1);
             this.Name = "frmEmployeeTypes";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Load += new System.EventHandler(this.frmEmployeeTypes_Load);
             this.panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();

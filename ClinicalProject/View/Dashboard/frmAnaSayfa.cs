@@ -1,16 +1,17 @@
 ﻿
+using ClinicalProject.View.Accounting;
+using ClinicalProject.View.Dashboard;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Drawing;
-using ClinicalProject.View.Accounting;
 namespace ClinicalProject.View
 {
     public partial class frmAnaSayfa : Form
@@ -108,6 +109,11 @@ namespace ClinicalProject.View
         private void tedarikçilerToolStripMenuItem_Click(object sender, EventArgs e)
         {
             FormYukle(new frmSupplier());
+        }
+
+        private void tanımlamalarToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormYukle(new frmDefinitions());
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ClinicalProject.View.Employee;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,6 +16,12 @@ namespace ClinicalProject.View.Dashboard
         public frmDefinitions()
         {
             InitializeComponent();
+        }
+
+        private void bttn_EmployeeTypes_Click(object sender, EventArgs e)
+        {
+            frmEmployeeTypes frm = new frmEmployeeTypes();
+            frm.ShowDialog();
         }
     }
 }
