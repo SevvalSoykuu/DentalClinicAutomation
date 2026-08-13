@@ -29,20 +29,20 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel3 = new System.Windows.Forms.Panel();
-            this.btn_Kaydet = new System.Windows.Forms.Button();
-            this.txt_Deger = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.lbl_Baslik = new System.Windows.Forms.Label();
             this.txt_Id = new System.Windows.Forms.TextBox();
-            this.m_checkDeleted = new System.Windows.Forms.CheckBox();
+            this.btn_Kaydet = new System.Windows.Forms.Button();
+            this.txt_Deger = new System.Windows.Forms.TextBox();
+            this.panel2 = new System.Windows.Forms.Panel();
             this.btn_Temizle = new System.Windows.Forms.Button();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.m_checkDeleted = new System.Windows.Forms.CheckBox();
             this.panel1.SuspendLayout();
-            this.panel2.SuspendLayout();
-            this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.panel3.SuspendLayout();
+            this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -56,15 +56,18 @@
             this.panel1.Size = new System.Drawing.Size(703, 439);
             this.panel1.TabIndex = 0;
             // 
-            // panel2
+            // dataGridView1
             // 
-            this.panel2.Controls.Add(this.btn_Temizle);
-            this.panel2.Controls.Add(this.m_checkDeleted);
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel2.Location = new System.Drawing.Point(551, 0);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(152, 439);
-            this.panel2.TabIndex = 0;
+            this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
+            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dataGridView1.Location = new System.Drawing.Point(0, 0);
+            this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.RowHeadersWidth = 51;
+            this.dataGridView1.RowTemplate.Height = 24;
+            this.dataGridView1.Size = new System.Drawing.Size(551, 339);
+            this.dataGridView1.TabIndex = 2;
+            this.dataGridView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
             // 
             // panel3
             // 
@@ -78,25 +81,6 @@
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(551, 100);
             this.panel3.TabIndex = 1;
-            // 
-            // btn_Kaydet
-            // 
-            this.btn_Kaydet.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Kaydet.ForeColor = System.Drawing.Color.Black;
-            this.btn_Kaydet.Location = new System.Drawing.Point(310, 47);
-            this.btn_Kaydet.Name = "btn_Kaydet";
-            this.btn_Kaydet.Size = new System.Drawing.Size(130, 40);
-            this.btn_Kaydet.TabIndex = 42;
-            this.btn_Kaydet.Text = "Kaydet";
-            this.btn_Kaydet.UseVisualStyleBackColor = true;
-            // 
-            // txt_Deger
-            // 
-            this.txt_Deger.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_Deger.Location = new System.Drawing.Point(208, 14);
-            this.txt_Deger.Name = "txt_Deger";
-            this.txt_Deger.Size = new System.Drawing.Size(232, 27);
-            this.txt_Deger.TabIndex = 41;
             // 
             // label1
             // 
@@ -126,16 +110,34 @@
             this.txt_Id.TabIndex = 49;
             this.txt_Id.Visible = false;
             // 
-            // m_checkDeleted
+            // btn_Kaydet
             // 
-            this.m_checkDeleted.AutoSize = true;
-            this.m_checkDeleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_checkDeleted.Location = new System.Drawing.Point(23, 12);
-            this.m_checkDeleted.Name = "m_checkDeleted";
-            this.m_checkDeleted.Size = new System.Drawing.Size(100, 24);
-            this.m_checkDeleted.TabIndex = 46;
-            this.m_checkDeleted.Text = "Silinenler";
-            this.m_checkDeleted.UseVisualStyleBackColor = true;
+            this.btn_Kaydet.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Kaydet.ForeColor = System.Drawing.Color.Black;
+            this.btn_Kaydet.Location = new System.Drawing.Point(310, 47);
+            this.btn_Kaydet.Name = "btn_Kaydet";
+            this.btn_Kaydet.Size = new System.Drawing.Size(130, 40);
+            this.btn_Kaydet.TabIndex = 42;
+            this.btn_Kaydet.Text = "Kaydet";
+            this.btn_Kaydet.UseVisualStyleBackColor = true;
+            // 
+            // txt_Deger
+            // 
+            this.txt_Deger.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_Deger.Location = new System.Drawing.Point(208, 14);
+            this.txt_Deger.Name = "txt_Deger";
+            this.txt_Deger.Size = new System.Drawing.Size(232, 27);
+            this.txt_Deger.TabIndex = 41;
+            // 
+            // panel2
+            // 
+            this.panel2.Controls.Add(this.btn_Temizle);
+            this.panel2.Controls.Add(this.m_checkDeleted);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panel2.Location = new System.Drawing.Point(551, 0);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(152, 439);
+            this.panel2.TabIndex = 0;
             // 
             // btn_Temizle
             // 
@@ -148,17 +150,17 @@
             this.btn_Temizle.Text = "Temizle";
             this.btn_Temizle.UseVisualStyleBackColor = true;
             // 
-            // dataGridView1
+            // m_checkDeleted
             // 
-            this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dataGridView1.Location = new System.Drawing.Point(0, 0);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(551, 339);
-            this.dataGridView1.TabIndex = 2;
+            this.m_checkDeleted.AutoSize = true;
+            this.m_checkDeleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.m_checkDeleted.Location = new System.Drawing.Point(23, 12);
+            this.m_checkDeleted.Name = "m_checkDeleted";
+            this.m_checkDeleted.Size = new System.Drawing.Size(100, 24);
+            this.m_checkDeleted.TabIndex = 46;
+            this.m_checkDeleted.Text = "Silinenler";
+            this.m_checkDeleted.UseVisualStyleBackColor = true;
+            this.m_checkDeleted.CheckedChanged += new System.EventHandler(this.m_checkDeleted_CheckedChanged);
             // 
             // frmEmployeeTypes
             // 
@@ -169,11 +171,11 @@
             this.Name = "frmEmployeeTypes";
             this.Load += new System.EventHandler(this.frmEmployeeTypes_Load);
             this.panel1.ResumeLayout(false);
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
             this.ResumeLayout(false);
 
         }
