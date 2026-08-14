@@ -76,20 +76,14 @@ Order By InsertDateTime DESC
         {
             VerileriGoster();
         }
-
-        
-
         private void SilVeyaGeriYukle(int id)
         {
-            // if (dataGridView1.SelectedRows.Count == 0) return;
-            //int SecilenId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["id"].Value);
             bool silinenlerGosteriliyor=m_checkDeleted.Checked;
             int yeniStatus = silinenlerGosteriliyor ? 1 : 0;
             
             string mesaj = silinenlerGosteriliyor ? "Geri yüklemek istediğinize emin misiniz?" : "Silmek istediğinize emin misiniz?";
             if (MessageBox.Show(mesaj, "Onay", MessageBoxButtons.YesNo) != DialogResult.Yes)
                 return;
-
             if(Connection.State == ConnectionState.Closed)
                 Connection.Open();
             SqlCommand komut = new SqlCommand("UPDATE EmployeeTypes SET Status=@Status WHERE EmployeeTypeId=@Id", Connection);
@@ -99,11 +93,8 @@ Order By InsertDateTime DESC
             Connection.Close();
             VerileriGoster();
         }
-
         private void GuncelleyeHazirla(int rowindex ,int id)
         {
-           // if (dataGridView1.SelectedRows.Count == 0) return;
-            //txt_Id.Text= dataGridView1.SelectedRows[0].Cells["id"].Value.ToString();
             txt_Id.Text = Convert.ToString(id);
             txt_Deger.Text= dataGridView1.Rows[rowindex].Cells["Çalışan Tipi"].Value.ToString();
         }
@@ -126,13 +117,11 @@ Order By InsertDateTime DESC
             VerileriGoster();
             Temizle();
         }
-
         private void Temizle()
         {
             txt_Id.Text = "";
             txt_Deger.Text = "";
         }
-
         private void Update()
         {
             if(Connection.State == ConnectionState.Closed)
@@ -143,8 +132,7 @@ Order By InsertDateTime DESC
             komut.Parameters.AddWithValue("@UpdateDateTime",DateTime.Now);
 
             komut.ExecuteNonQuery();
-            Connection.Close();
-            
+            Connection.Close();   
         }
         private void Kaydet()
         {
@@ -156,8 +144,6 @@ Order By InsertDateTime DESC
 
             Connection.Close();
         }
-
-
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.ColumnIndex < 0) return;

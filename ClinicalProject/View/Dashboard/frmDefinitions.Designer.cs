@@ -30,11 +30,13 @@
         {
             this.panel1 = new System.Windows.Forms.Panel();
             this.bttn_EmployeeTypes = new System.Windows.Forms.Button();
+            this.btnEmployePaymentType = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.btnEmployePaymentType);
             this.panel1.Controls.Add(this.bttn_EmployeeTypes);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(0, 0);
@@ -47,12 +49,24 @@
             this.bttn_EmployeeTypes.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.bttn_EmployeeTypes.Location = new System.Drawing.Point(46, 44);
             this.bttn_EmployeeTypes.Name = "bttn_EmployeeTypes";
-            this.bttn_EmployeeTypes.Size = new System.Drawing.Size(139, 50);
+            this.bttn_EmployeeTypes.Size = new System.Drawing.Size(261, 39);
             this.bttn_EmployeeTypes.TabIndex = 0;
             this.bttn_EmployeeTypes.Text = "Çalışan Tiplerini Düzenle";
             this.bttn_EmployeeTypes.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             this.bttn_EmployeeTypes.UseVisualStyleBackColor = true;
             this.bttn_EmployeeTypes.Click += new System.EventHandler(this.bttn_EmployeeTypes_Click);
+            // 
+            // btnEmployePaymentType
+            // 
+            this.btnEmployePaymentType.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnEmployePaymentType.Location = new System.Drawing.Point(46, 99);
+            this.btnEmployePaymentType.Name = "btnEmployePaymentType";
+            this.btnEmployePaymentType.Size = new System.Drawing.Size(261, 39);
+            this.btnEmployePaymentType.TabIndex = 1;
+            this.btnEmployePaymentType.Text = "Çalışan Ödeme Tiplerini Düzenle";
+            this.btnEmployePaymentType.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btnEmployePaymentType.UseVisualStyleBackColor = true;
+            this.btnEmployePaymentType.Click += new System.EventHandler(this.btnEmployePaymentType_Click);
             // 
             // frmDefinitions
             // 
@@ -71,5 +85,6 @@
 
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Button bttn_EmployeeTypes;
+        private System.Windows.Forms.Button btnEmployePaymentType;
     }
 }

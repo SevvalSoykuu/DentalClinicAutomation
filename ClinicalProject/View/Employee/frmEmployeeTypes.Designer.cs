@@ -68,7 +68,6 @@
             this.dataGridView1.Size = new System.Drawing.Size(551, 339);
             this.dataGridView1.TabIndex = 2;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
-
             // 
             // panel3
             // 
@@ -86,7 +85,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(4, 71);
+            this.label1.Location = new System.Drawing.Point(3, 47);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(18, 16);
             this.label1.TabIndex = 50;
@@ -97,7 +96,7 @@
             // 
             this.lbl_Baslik.AutoSize = true;
             this.lbl_Baslik.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.lbl_Baslik.Location = new System.Drawing.Point(70, 17);
+            this.lbl_Baslik.Location = new System.Drawing.Point(70, 14);
             this.lbl_Baslik.Name = "lbl_Baslik";
             this.lbl_Baslik.Size = new System.Drawing.Size(126, 20);
             this.lbl_Baslik.TabIndex = 48;
@@ -105,7 +104,7 @@
             // 
             // txt_Id
             // 
-            this.txt_Id.Location = new System.Drawing.Point(28, 68);
+            this.txt_Id.Location = new System.Drawing.Point(27, 44);
             this.txt_Id.Name = "txt_Id";
             this.txt_Id.Size = new System.Drawing.Size(51, 22);
             this.txt_Id.TabIndex = 49;
@@ -115,7 +114,7 @@
             // 
             this.btn_Kaydet.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_Kaydet.ForeColor = System.Drawing.Color.Black;
-            this.btn_Kaydet.Location = new System.Drawing.Point(310, 47);
+            this.btn_Kaydet.Location = new System.Drawing.Point(310, 44);
             this.btn_Kaydet.Name = "btn_Kaydet";
             this.btn_Kaydet.Size = new System.Drawing.Size(130, 40);
             this.btn_Kaydet.TabIndex = 42;
@@ -126,7 +125,7 @@
             // txt_Deger
             // 
             this.txt_Deger.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_Deger.Location = new System.Drawing.Point(208, 14);
+            this.txt_Deger.Location = new System.Drawing.Point(208, 11);
             this.txt_Deger.Name = "txt_Deger";
             this.txt_Deger.Size = new System.Drawing.Size(232, 27);
             this.txt_Deger.TabIndex = 41;

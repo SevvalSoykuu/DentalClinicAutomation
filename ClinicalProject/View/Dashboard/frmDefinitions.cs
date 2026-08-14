@@ -23,5 +23,11 @@ namespace ClinicalProject.View.Dashboard
             frmEmployeeTypes frm = new frmEmployeeTypes();
             frm.ShowDialog();
         }
+
+        private void btnEmployePaymentType_Click(object sender, EventArgs e)
+        {
+            frmEmployeePaymentTypes frm = new frmEmployeePaymentTypes();
+            frm.ShowDialog();
+        }
     }
 }

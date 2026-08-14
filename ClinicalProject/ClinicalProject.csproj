@@ -128,6 +128,12 @@
     <Compile Include="View\Accounting\frm_AddStock.Designer.cs">
       <DependentUpon>frm_AddStock.cs</DependentUpon>
     </Compile>
+    <Compile Include="View\Employee\frmEmployeePaymentTypes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\Employee\frmEmployeePaymentTypes.Designer.cs">
+      <DependentUpon>frmEmployeePaymentTypes.cs</DependentUpon>
+    </Compile>
     <Compile Include="View\Employee\frmEmployeeTypes.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -216,6 +222,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="View\Definition\frmLookupEditor.resx">
       <DependentUpon>frmLookupEditor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\Employee\frmEmployeePaymentTypes.resx">
+      <DependentUpon>frmEmployeePaymentTypes.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="View\Employee\frmEmployeeTypes.resx">
       <DependentUpon>frmEmployeeTypes.cs</DependentUpon>
