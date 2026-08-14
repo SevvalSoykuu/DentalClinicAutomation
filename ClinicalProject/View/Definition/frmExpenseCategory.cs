@@ -110,7 +110,7 @@ namespace ClinicalProject.View.Accounting
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand(@"Insert into ExpenseCategory(CategoryName) Value (@CategoryName) ",Connection);
+            SqlCommand komut = new SqlCommand(@"Insert into ExpenseCategory(CategoryName) Values (@CategoryName) ",Connection);
             komut.Parameters.AddWithValue("@CategoryName", txt_Deger.Text);
             komut.ExecuteNonQuery();
 

@@ -1,4 +1,5 @@
-﻿using ClinicalProject.View.Employee;
+﻿using ClinicalProject.View.Accounting;
+using ClinicalProject.View.Employee;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -27,6 +28,18 @@ namespace ClinicalProject.View.Dashboard
         private void btnEmployePaymentType_Click(object sender, EventArgs e)
         {
             frmEmployeePaymentTypes frm = new frmEmployeePaymentTypes();
+            frm.ShowDialog();
+        }
+
+        private void frmStockType_Click(object sender, EventArgs e)
+        {
+            frmStockType frm = new frmStockType();
+            frm.ShowDialog();
+        }
+
+        private void frmExpenseType_Click(object sender, EventArgs e)
+        {
+            frmExpenseCategory frm = new frmExpenseCategory();
             frm.ShowDialog();
         }
     }

@@ -28,15 +28,16 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmExpenseCategory));
             this.panel1 = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.lbl_Baslik = new System.Windows.Forms.Label();
-            this.txt_Id = new System.Windows.Forms.TextBox();
-            this.btn_Kaydet = new System.Windows.Forms.Button();
-            this.txt_Deger = new System.Windows.Forms.TextBox();
             this.btn_Temizle = new System.Windows.Forms.Button();
             this.m_checkDeleted = new System.Windows.Forms.CheckBox();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.txt_Deger = new System.Windows.Forms.TextBox();
+            this.lbl_Baslik = new System.Windows.Forms.Label();
+            this.btn_Kaydet = new System.Windows.Forms.Button();
+            this.txt_Id = new System.Windows.Forms.TextBox();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
@@ -52,67 +53,6 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(152, 439);
             this.panel1.TabIndex = 0;
-            // 
-            // panel2
-            // 
-            this.panel2.Controls.Add(this.label1);
-            this.panel2.Controls.Add(this.txt_Deger);
-            this.panel2.Controls.Add(this.lbl_Baslik);
-            this.panel2.Controls.Add(this.btn_Kaydet);
-            this.panel2.Controls.Add(this.txt_Id);
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel2.Location = new System.Drawing.Point(0, 339);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(551, 100);
-            this.panel2.TabIndex = 1;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(1, 48);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(18, 16);
-            this.label1.TabIndex = 55;
-            this.label1.Text = "Id";
-            this.label1.Visible = false;
-            // 
-            // lbl_Baslik
-            // 
-            this.lbl_Baslik.AutoSize = true;
-            this.lbl_Baslik.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.lbl_Baslik.Location = new System.Drawing.Point(118, 15);
-            this.lbl_Baslik.Name = "lbl_Baslik";
-            this.lbl_Baslik.Size = new System.Drawing.Size(82, 20);
-            this.lbl_Baslik.TabIndex = 53;
-            this.lbl_Baslik.Text = "Gider Tipi";
-            // 
-            // txt_Id
-            // 
-            this.txt_Id.Location = new System.Drawing.Point(25, 45);
-            this.txt_Id.Name = "txt_Id";
-            this.txt_Id.Size = new System.Drawing.Size(51, 22);
-            this.txt_Id.TabIndex = 54;
-            this.txt_Id.Visible = false;
-            // 
-            // btn_Kaydet
-            // 
-            this.btn_Kaydet.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Kaydet.ForeColor = System.Drawing.Color.Black;
-            this.btn_Kaydet.Location = new System.Drawing.Point(308, 45);
-            this.btn_Kaydet.Name = "btn_Kaydet";
-            this.btn_Kaydet.Size = new System.Drawing.Size(130, 40);
-            this.btn_Kaydet.TabIndex = 52;
-            this.btn_Kaydet.Text = "Kaydet";
-            this.btn_Kaydet.UseVisualStyleBackColor = true;
-            this.btn_Kaydet.Click += new System.EventHandler(this.btn_Kaydet_Click);
-            // 
-            // txt_Deger
-            // 
-            this.txt_Deger.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_Deger.Location = new System.Drawing.Point(206, 12);
-            this.txt_Deger.Name = "txt_Deger";
-            this.txt_Deger.Size = new System.Drawing.Size(232, 27);
-            this.txt_Deger.TabIndex = 51;
             // 
             // btn_Temizle
             // 
@@ -138,6 +78,67 @@
             this.m_checkDeleted.UseVisualStyleBackColor = true;
             this.m_checkDeleted.CheckedChanged += new System.EventHandler(this.m_checkDeleted_CheckedChanged);
             // 
+            // panel2
+            // 
+            this.panel2.Controls.Add(this.label1);
+            this.panel2.Controls.Add(this.txt_Deger);
+            this.panel2.Controls.Add(this.lbl_Baslik);
+            this.panel2.Controls.Add(this.btn_Kaydet);
+            this.panel2.Controls.Add(this.txt_Id);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panel2.Location = new System.Drawing.Point(0, 339);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(551, 100);
+            this.panel2.TabIndex = 1;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(1, 48);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(18, 16);
+            this.label1.TabIndex = 55;
+            this.label1.Text = "Id";
+            this.label1.Visible = false;
+            // 
+            // txt_Deger
+            // 
+            this.txt_Deger.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_Deger.Location = new System.Drawing.Point(206, 12);
+            this.txt_Deger.Name = "txt_Deger";
+            this.txt_Deger.Size = new System.Drawing.Size(232, 27);
+            this.txt_Deger.TabIndex = 51;
+            // 
+            // lbl_Baslik
+            // 
+            this.lbl_Baslik.AutoSize = true;
+            this.lbl_Baslik.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lbl_Baslik.Location = new System.Drawing.Point(118, 15);
+            this.lbl_Baslik.Name = "lbl_Baslik";
+            this.lbl_Baslik.Size = new System.Drawing.Size(82, 20);
+            this.lbl_Baslik.TabIndex = 53;
+            this.lbl_Baslik.Text = "Gider Tipi";
+            // 
+            // btn_Kaydet
+            // 
+            this.btn_Kaydet.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Kaydet.ForeColor = System.Drawing.Color.Black;
+            this.btn_Kaydet.Location = new System.Drawing.Point(308, 45);
+            this.btn_Kaydet.Name = "btn_Kaydet";
+            this.btn_Kaydet.Size = new System.Drawing.Size(130, 40);
+            this.btn_Kaydet.TabIndex = 52;
+            this.btn_Kaydet.Text = "Kaydet";
+            this.btn_Kaydet.UseVisualStyleBackColor = true;
+            this.btn_Kaydet.Click += new System.EventHandler(this.btn_Kaydet_Click);
+            // 
+            // txt_Id
+            // 
+            this.txt_Id.Location = new System.Drawing.Point(25, 45);
+            this.txt_Id.Name = "txt_Id";
+            this.txt_Id.Size = new System.Drawing.Size(51, 22);
+            this.txt_Id.TabIndex = 54;
+            this.txt_Id.Visible = false;
+            // 
             // dataGridView1
             // 
             this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
@@ -159,7 +160,9 @@
             this.Controls.Add(this.dataGridView1);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "frmExpenseCategory";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Gider Kategorileri";
             this.Load += new System.EventHandler(this.frmExpenseCategory_Load);
             this.panel1.ResumeLayout(false);
