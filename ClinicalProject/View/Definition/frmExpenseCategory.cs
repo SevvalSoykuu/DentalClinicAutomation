@@ -58,6 +58,12 @@ namespace ClinicalProject.View.Accounting
             colSil.HeaderText = "Sil";
             colSil.Text = "Sil";
             colSil.UseColumnTextForButtonValue = true;
+
+
+            dataGridView1.Columns.Add(colGuncelle);
+            dataGridView1.Columns.Add(colSil);
+            colGuncelle.DisplayIndex = 0;
+            colSil.DisplayIndex = 1;
         }
 
         private void frmExpenseCategory_Load(object sender, EventArgs e)

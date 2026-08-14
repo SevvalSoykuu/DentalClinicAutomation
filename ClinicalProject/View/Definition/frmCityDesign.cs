@@ -55,6 +55,11 @@ namespace ClinicalProject.View.Definition
             colSil.HeaderText = "Sil";
             colSil.Text = "Sil";
             colSil.UseColumnTextForButtonValue = true;
+
+            dataGridView1.Columns.Add(colGuncelle);
+            dataGridView1.Columns.Add(colSil);
+            colGuncelle.DisplayIndex = 0;
+            colSil.DisplayIndex = 1;
         }
         private void m_checkDeleted_CheckedChanged(object sender, EventArgs e)
         {
@@ -84,7 +89,7 @@ namespace ClinicalProject.View.Definition
                 return;
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand("UPDATE City SET Status=@Status WHERE PaymentTypeId=@Id", Connection);
+            SqlCommand komut = new SqlCommand("UPDATE City SET Status=@Status WHERE CityId=@Id", Connection);
             komut.Parameters.AddWithValue("@Status", yenistatus);
             komut.Parameters.AddWithValue("@Id", id);
             komut.ExecuteNonQuery();
@@ -127,6 +132,20 @@ namespace ClinicalProject.View.Definition
                 SilveyaGeriYukle(id);
             else if (ColumnName == "colGuncelle")
                 GuncelleyeHazırla(e.RowIndex, id);
+        }
+
+        private void bttn_IlceleriDuzenle_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count <= 0)
+            {
+                MessageBox.Show("Lütfen bir şehir seçiniz!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);return;
+            }
+            int selectedCityId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["id"].Value);
+            string selectedCityName = dataGridView1.SelectedRows[0].Cells["Şehir Adı"].Value.ToString();
+            frmDistrictDesign frmDistrictDesign = new frmDistrictDesign();
+            frmDistrictDesign.CityId = selectedCityId;
+            frmDistrictDesign.CityName = selectedCityName;
+            frmDistrictDesign.ShowDialog();
         }
     }
 }

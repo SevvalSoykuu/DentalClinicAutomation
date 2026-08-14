@@ -102,6 +102,7 @@
             this.bttn_IlceleriDuzenle.TabIndex = 61;
             this.bttn_IlceleriDuzenle.Text = "İlçeleri Düzenle";
             this.bttn_IlceleriDuzenle.UseVisualStyleBackColor = true;
+            this.bttn_IlceleriDuzenle.Click += new System.EventHandler(this.bttn_IlceleriDuzenle_Click);
             // 
             // btn_Duzenle
             // 

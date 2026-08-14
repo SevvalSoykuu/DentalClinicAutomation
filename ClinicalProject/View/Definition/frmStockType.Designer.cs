@@ -30,15 +30,15 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmStockType));
             this.panel1 = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.m_checkDeleted = new System.Windows.Forms.CheckBox();
             this.btn_Temizle = new System.Windows.Forms.Button();
+            this.m_checkDeleted = new System.Windows.Forms.CheckBox();
+            this.panel2 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
-            this.lbl_Baslik = new System.Windows.Forms.Label();
-            this.txt_Id = new System.Windows.Forms.TextBox();
-            this.btn_Kaydet = new System.Windows.Forms.Button();
             this.txt_Deger = new System.Windows.Forms.TextBox();
+            this.lbl_Baslik = new System.Windows.Forms.Label();
+            this.btn_Kaydet = new System.Windows.Forms.Button();
+            this.txt_Id = new System.Windows.Forms.TextBox();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -54,6 +54,29 @@
             this.panel1.Size = new System.Drawing.Size(152, 439);
             this.panel1.TabIndex = 0;
             // 
+            // btn_Temizle
+            // 
+            this.btn_Temizle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Temizle.ForeColor = System.Drawing.Color.Black;
+            this.btn_Temizle.Location = new System.Drawing.Point(10, 387);
+            this.btn_Temizle.Name = "btn_Temizle";
+            this.btn_Temizle.Size = new System.Drawing.Size(130, 40);
+            this.btn_Temizle.TabIndex = 48;
+            this.btn_Temizle.Text = "Temizle";
+            this.btn_Temizle.UseVisualStyleBackColor = true;
+            this.btn_Temizle.Click += new System.EventHandler(this.btn_Temizle_Click);
+            // 
+            // m_checkDeleted
+            // 
+            this.m_checkDeleted.AutoSize = true;
+            this.m_checkDeleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.m_checkDeleted.Location = new System.Drawing.Point(27, 12);
+            this.m_checkDeleted.Name = "m_checkDeleted";
+            this.m_checkDeleted.Size = new System.Drawing.Size(100, 24);
+            this.m_checkDeleted.TabIndex = 47;
+            this.m_checkDeleted.Text = "Silinenler";
+            this.m_checkDeleted.UseVisualStyleBackColor = true;
+            // 
             // panel2
             // 
             this.panel2.Controls.Add(this.label1);
@@ -66,6 +89,54 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(551, 100);
             this.panel2.TabIndex = 1;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(-1, 46);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(18, 16);
+            this.label1.TabIndex = 55;
+            this.label1.Text = "Id";
+            this.label1.Visible = false;
+            // 
+            // txt_Deger
+            // 
+            this.txt_Deger.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_Deger.Location = new System.Drawing.Point(204, 10);
+            this.txt_Deger.Name = "txt_Deger";
+            this.txt_Deger.Size = new System.Drawing.Size(232, 27);
+            this.txt_Deger.TabIndex = 51;
+            // 
+            // lbl_Baslik
+            // 
+            this.lbl_Baslik.AutoSize = true;
+            this.lbl_Baslik.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lbl_Baslik.Location = new System.Drawing.Point(74, 14);
+            this.lbl_Baslik.Name = "lbl_Baslik";
+            this.lbl_Baslik.Size = new System.Drawing.Size(123, 20);
+            this.lbl_Baslik.TabIndex = 53;
+            this.lbl_Baslik.Text = "Stok Çeşidi Adı";
+            // 
+            // btn_Kaydet
+            // 
+            this.btn_Kaydet.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Kaydet.ForeColor = System.Drawing.Color.Black;
+            this.btn_Kaydet.Location = new System.Drawing.Point(306, 43);
+            this.btn_Kaydet.Name = "btn_Kaydet";
+            this.btn_Kaydet.Size = new System.Drawing.Size(130, 40);
+            this.btn_Kaydet.TabIndex = 52;
+            this.btn_Kaydet.Text = "Kaydet";
+            this.btn_Kaydet.UseVisualStyleBackColor = true;
+            this.btn_Kaydet.Click += new System.EventHandler(this.btn_Kaydet_Click);
+            // 
+            // txt_Id
+            // 
+            this.txt_Id.Location = new System.Drawing.Point(23, 43);
+            this.txt_Id.Name = "txt_Id";
+            this.txt_Id.Size = new System.Drawing.Size(51, 22);
+            this.txt_Id.TabIndex = 54;
+            this.txt_Id.Visible = false;
             // 
             // dataGridView1
             // 
@@ -80,77 +151,6 @@
             this.dataGridView1.TabIndex = 2;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
-            // m_checkDeleted
-            // 
-            this.m_checkDeleted.AutoSize = true;
-            this.m_checkDeleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_checkDeleted.Location = new System.Drawing.Point(27, 12);
-            this.m_checkDeleted.Name = "m_checkDeleted";
-            this.m_checkDeleted.Size = new System.Drawing.Size(100, 24);
-            this.m_checkDeleted.TabIndex = 47;
-            this.m_checkDeleted.Text = "Silinenler";
-            this.m_checkDeleted.UseVisualStyleBackColor = true;
-            // 
-            // btn_Temizle
-            // 
-            this.btn_Temizle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Temizle.ForeColor = System.Drawing.Color.Black;
-            this.btn_Temizle.Location = new System.Drawing.Point(10, 387);
-            this.btn_Temizle.Name = "btn_Temizle";
-            this.btn_Temizle.Size = new System.Drawing.Size(130, 40);
-            this.btn_Temizle.TabIndex = 48;
-            this.btn_Temizle.Text = "Temizle";
-            this.btn_Temizle.UseVisualStyleBackColor = true;
-            this.btn_Temizle.Click += new System.EventHandler(this.btn_Temizle_Click);
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(-1, 46);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(18, 16);
-            this.label1.TabIndex = 55;
-            this.label1.Text = "Id";
-            this.label1.Visible = false;
-            // 
-            // lbl_Baslik
-            // 
-            this.lbl_Baslik.AutoSize = true;
-            this.lbl_Baslik.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.lbl_Baslik.Location = new System.Drawing.Point(74, 14);
-            this.lbl_Baslik.Name = "lbl_Baslik";
-            this.lbl_Baslik.Size = new System.Drawing.Size(123, 20);
-            this.lbl_Baslik.TabIndex = 53;
-            this.lbl_Baslik.Text = "Stok Çeşidi Adı";
-            // 
-            // txt_Id
-            // 
-            this.txt_Id.Location = new System.Drawing.Point(23, 43);
-            this.txt_Id.Name = "txt_Id";
-            this.txt_Id.Size = new System.Drawing.Size(51, 22);
-            this.txt_Id.TabIndex = 54;
-            this.txt_Id.Visible = false;
-            // 
-            // btn_Kaydet
-            // 
-            this.btn_Kaydet.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Kaydet.ForeColor = System.Drawing.Color.Black;
-            this.btn_Kaydet.Location = new System.Drawing.Point(306, 43);
-            this.btn_Kaydet.Name = "btn_Kaydet";
-            this.btn_Kaydet.Size = new System.Drawing.Size(130, 40);
-            this.btn_Kaydet.TabIndex = 52;
-            this.btn_Kaydet.Text = "Kaydet";
-            this.btn_Kaydet.UseVisualStyleBackColor = true;
-            this.btn_Kaydet.Click += new System.EventHandler(this.btn_Kaydet_Click);
-            // 
-            // txt_Deger
-            // 
-            this.txt_Deger.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_Deger.Location = new System.Drawing.Point(204, 10);
-            this.txt_Deger.Name = "txt_Deger";
-            this.txt_Deger.Size = new System.Drawing.Size(232, 27);
-            this.txt_Deger.TabIndex = 51;
-            // 
             // frmStockType
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -163,6 +163,7 @@
             this.Name = "frmStockType";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Stok Çeşitleri";
+            this.Load += new System.EventHandler(this.frmStockType_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.panel2.ResumeLayout(false);

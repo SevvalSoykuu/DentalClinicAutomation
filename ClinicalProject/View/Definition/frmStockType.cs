@@ -59,6 +59,12 @@ namespace ClinicalProject.View.Accounting
             colSil.Text = "Sil";
             colSil.UseColumnTextForButtonValue = true;
 
+
+            dataGridView1.Columns.Add(colGuncelle);
+            dataGridView1.Columns.Add(colSil);
+            colGuncelle.DisplayIndex = 0;
+            colSil.DisplayIndex = 1;
+
         }
 
         private void btn_Kaydet_Click(object sender, EventArgs e)
@@ -147,5 +153,9 @@ namespace ClinicalProject.View.Accounting
             Connection.Close();
         }
 
+        private void frmStockType_Load(object sender, EventArgs e)
+        {
+            VerileriGoster();
+        }
     }
 }
