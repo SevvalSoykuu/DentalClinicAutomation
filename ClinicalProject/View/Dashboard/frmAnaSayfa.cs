@@ -1,6 +1,7 @@
 ﻿
 using ClinicalProject.View.Accounting;
 using ClinicalProject.View.Dashboard;
+using ClinicalProject.View.Patien;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -114,6 +115,11 @@ namespace ClinicalProject.View
         private void tanımlamalarToolStripMenuItem_Click(object sender, EventArgs e)
         {
             FormYukle(new frmDefinitions());
+        }
+
+        private void hizmetlerToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormYukle(new frmServices());
         }
     }
 }

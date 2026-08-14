@@ -37,6 +37,7 @@
             this.bugünküGelirToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.bugünküGiderToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.sonİşlemlerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.tanımlamalarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.hastaİşlemleriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.hastaKayıtToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.hastaGeçmişiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -113,7 +114,6 @@
             this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.PanelContent = new System.Windows.Forms.Panel();
-            this.tanımlamalarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pnlContent2.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.pnlAnaSayfaIcerik1.SuspendLayout();
@@ -206,6 +206,13 @@
             this.sonİşlemlerToolStripMenuItem.Size = new System.Drawing.Size(253, 28);
             this.sonİşlemlerToolStripMenuItem.Text = "Son İşlemler";
             // 
+            // tanımlamalarToolStripMenuItem
+            // 
+            this.tanımlamalarToolStripMenuItem.Name = "tanımlamalarToolStripMenuItem";
+            this.tanımlamalarToolStripMenuItem.Size = new System.Drawing.Size(253, 28);
+            this.tanımlamalarToolStripMenuItem.Text = "Tanımlamalar";
+            this.tanımlamalarToolStripMenuItem.Click += new System.EventHandler(this.tanımlamalarToolStripMenuItem_Click);
+            // 
             // hastaİşlemleriToolStripMenuItem
             // 
             this.hastaİşlemleriToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -241,6 +248,7 @@
             this.hizmetlerToolStripMenuItem.Name = "hizmetlerToolStripMenuItem";
             this.hizmetlerToolStripMenuItem.Size = new System.Drawing.Size(101, 29);
             this.hizmetlerToolStripMenuItem.Text = "Hizmetler";
+            this.hizmetlerToolStripMenuItem.Click += new System.EventHandler(this.hizmetlerToolStripMenuItem_Click);
             // 
             // randevuİşlemleriToolStripMenuItem
             // 
@@ -886,13 +894,6 @@
             this.PanelContent.Name = "PanelContent";
             this.PanelContent.Size = new System.Drawing.Size(1267, 630);
             this.PanelContent.TabIndex = 2;
-            // 
-            // tanımlamalarToolStripMenuItem
-            // 
-            this.tanımlamalarToolStripMenuItem.Name = "tanımlamalarToolStripMenuItem";
-            this.tanımlamalarToolStripMenuItem.Size = new System.Drawing.Size(253, 28);
-            this.tanımlamalarToolStripMenuItem.Text = "Tanımlamalar";
-            this.tanımlamalarToolStripMenuItem.Click += new System.EventHandler(this.tanımlamalarToolStripMenuItem_Click);
             // 
             // frmAnaSayfa
             // 

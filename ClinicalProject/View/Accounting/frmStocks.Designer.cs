@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmStocks));
             this.panel1 = new System.Windows.Forms.Panel();
+            this.bttn_Listele = new System.Windows.Forms.Button();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
             this.txt_StockNameSearch = new System.Windows.Forms.TextBox();
@@ -43,7 +44,6 @@
             this.panel3 = new System.Windows.Forms.Panel();
             this.label11 = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.bttn_Listele = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pb_Delete)).BeginInit();
@@ -68,6 +68,18 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1220, 89);
             this.panel1.TabIndex = 0;
+            // 
+            // bttn_Listele
+            // 
+            this.bttn_Listele.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.bttn_Listele.ForeColor = System.Drawing.Color.Black;
+            this.bttn_Listele.Location = new System.Drawing.Point(285, 26);
+            this.bttn_Listele.Name = "bttn_Listele";
+            this.bttn_Listele.Size = new System.Drawing.Size(130, 40);
+            this.bttn_Listele.TabIndex = 47;
+            this.bttn_Listele.Text = "Listele";
+            this.bttn_Listele.UseVisualStyleBackColor = true;
+            this.bttn_Listele.Click += new System.EventHandler(this.bttn_Listele_Click);
             // 
             // pictureBox2
             // 
@@ -214,18 +226,6 @@
             this.dataGridView1.Size = new System.Drawing.Size(1220, 586);
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView1_CellFormatting);
-            // 
-            // bttn_Listele
-            // 
-            this.bttn_Listele.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.bttn_Listele.ForeColor = System.Drawing.Color.Black;
-            this.bttn_Listele.Location = new System.Drawing.Point(285, 26);
-            this.bttn_Listele.Name = "bttn_Listele";
-            this.bttn_Listele.Size = new System.Drawing.Size(130, 40);
-            this.bttn_Listele.TabIndex = 47;
-            this.bttn_Listele.Text = "Listele";
-            this.bttn_Listele.UseVisualStyleBackColor = true;
-            this.bttn_Listele.Click += new System.EventHandler(this.bttn_Listele_Click);
             // 
             // frmStocks
             // 
