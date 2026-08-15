@@ -25,8 +25,8 @@ namespace ClinicalProject.View.Patien
                 Connection.Open();
             SqlDataAdapter da = new SqlDataAdapter(@" Select Sr.ServiceId As 'id'
  ,Pt.Name As 'Hasta adı'
- , St.TypeName As 'Servis Tipi'
  ,Pt.Surname As 'Soyadı'
+ ,St.TypeName As 'Hizmet Tipi'
  ,Sr.Description As 'Açıklama'
  ,Sr.Fee As 'Ücret'
  ,Sr.ServiceDate As 'Hizmet Tarihi'
@@ -37,7 +37,7 @@ namespace ClinicalProject.View.Patien
  LEFT JOIN Patien As Pt ON Sr.PatienId = Pt.PatienId
  Where Sr.Status =@Status
  Order By InsertDateTime", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@Status",m_checkDeleted.Checked ? 1:0);
+            da.SelectCommand.Parameters.AddWithValue("@Status",m_checkDeleted.Checked ? 0:1);
             DataTable dt=new DataTable();
             da.Fill(dt);
 
@@ -55,7 +55,24 @@ namespace ClinicalProject.View.Patien
 
         private void m_checkDeleted_CheckedChanged(object sender, EventArgs e)
         {
+            verileriGoster();
+        }
 
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void btn_Duzenle_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count <= 0)
+            {
+                MessageBox.Show("Lütfen önce listeden bir Hizmet seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information) ; return ;    
+            }
+            int SecilenId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["id"].Value);
+            frmServiceEdit frmServiceEdit = new frmServiceEdit();
+            frmServiceEdit.SecilenId=SecilenId; 
+            frmServiceEdit.ShowDialog();
         }
     }
 }

@@ -39,15 +39,11 @@ namespace ClinicalProject.View.Accounting
            ,STC.UpdateDateTime AS 'Güncelleme Tarihi'
            from Stock AS STC
            LEFT JOIN StockType AS ST ON  STC.StockTypeId = ST.StockTypeId
-           where (@CheckDeleted = 1 AND STC.Status = 0)
-           OR (@CheckActive = 1 AND STC.Status = 1)
-           OR (@CheckDeleted = 0 AND @CheckActive = 0 AND STC.Status=1)
+           where STC.Status =@Status
            Order By STC.StockId DESC
            ", Connection);
 
-            da.SelectCommand.Parameters.AddWithValue("@CheckDeleted", m_checkDeleted.Checked ? 1 : 0);
-            da.SelectCommand.Parameters.AddWithValue("@CheckActive", m_checkActive.Checked ? 1 : 0);
-
+            da.SelectCommand.Parameters.AddWithValue("@Status", m_checkDeleted.Checked ? 0 : 1);
             DataTable dt = new DataTable();
             da.Fill(dt);
             Connection.Close();
@@ -74,24 +70,10 @@ namespace ClinicalProject.View.Accounting
         {
             verileriGoster();
         }
-        private void m_checkAktive_CheckedChanged(object sender, EventArgs e)
-        {
-            if (m_checkActive.Checked)
-            {
-                m_checkDeleted.Checked = false;
-            }
-            verileriGoster();
-            pb_Delete.Visible = true;
-        }
 
         private void m_checkDeleted_CheckedChanged(object sender, EventArgs e)
         {
-            if (m_checkDeleted.Checked)
-            {
-                m_checkActive.Checked = false;
-            }
             verileriGoster();
-            pb_Delete.Visible = false;
         }
 
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
@@ -157,10 +139,10 @@ namespace ClinicalProject.View.Accounting
             }
 
             int SelectedStockId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["StockId"].Value);
-            frm_AddStock frm_AddStock = new frm_AddStock();
-            frm_AddStock.StockId = SelectedStockId;
+            frmStockEdit frmStockEdit = new frmStockEdit();
+            frmStockEdit.StockId = SelectedStockId;
 
-            frm_AddStock.ShowDialog();
+            frmStockEdit.ShowDialog();
         }
         private void pictureBox1_Click(object sender, EventArgs e)
         {
@@ -183,16 +165,14 @@ namespace ClinicalProject.View.Accounting
  ,STC.MinimumStockCount AS 'Minimum Stok Miktarı'
  from Stock AS STC
  LEFT JOIN StockType AS ST ON  STC.StockTypeId = ST.StockTypeId
- where (@CheckDeleted = 1 AND STC.Status = 0)
-           OR (@CheckActive = 1 AND STC.Status = 1)
-           OR (@CheckDeleted = 0 AND @CheckActive = 0 AND STC.Status=1)
+ where STC.Status=@Status
 AND (@StockName = '' OR STC.StockName LIKE @StockName)
 Order By STC.StockId DESC", Connection);
 
             da.SelectCommand.Parameters.AddWithValue("@StockName", "%" + StockName + "%");
 
-            da.SelectCommand.Parameters.AddWithValue("@CheckDeleted", m_checkDeleted.Checked ? 1 : 0);
-            da.SelectCommand.Parameters.AddWithValue("@CheckActive", m_checkActive.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@Status", m_checkDeleted.Checked ? 1 : 0);
+           
 
             DataTable dt = new DataTable();
             da.Fill(dt);

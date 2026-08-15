@@ -145,11 +145,11 @@
     <Compile Include="View\Accounting\frmStocks.Designer.cs">
       <DependentUpon>frmStocks.cs</DependentUpon>
     </Compile>
-    <Compile Include="View\Accounting\frm_AddStock.cs">
+    <Compile Include="View\Accounting\frmStockEdit.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="View\Accounting\frm_AddStock.Designer.cs">
-      <DependentUpon>frm_AddStock.cs</DependentUpon>
+    <Compile Include="View\Accounting\frmStockEdit.Designer.cs">
+      <DependentUpon>frmStockEdit.cs</DependentUpon>
     </Compile>
     <Compile Include="View\Definition\frmEmployeePaymentTypes.cs">
       <SubType>Form</SubType>
@@ -199,6 +199,12 @@
     <Compile Include="View\Accounting\frmTracking.Designer.cs">
       <DependentUpon>frmTracking.cs</DependentUpon>
     </Compile>
+    <Compile Include="View\Patien\frmServiceEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\Patien\frmServiceEdit.Designer.cs">
+      <DependentUpon>frmServiceEdit.cs</DependentUpon>
+    </Compile>
     <Compile Include="View\Patien\frmServices.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -236,8 +242,8 @@
     <EmbeddedResource Include="View\Accounting\frmSupplierAccounting.resx">
       <DependentUpon>frmSupplierAccounting.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="View\Accounting\frm_AddStock.resx">
-      <DependentUpon>frm_AddStock.cs</DependentUpon>
+    <EmbeddedResource Include="View\Accounting\frmStockEdit.resx">
+      <DependentUpon>frmStockEdit.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="View\Dashboard\frmAnaSayfa.resx">
       <DependentUpon>frmAnaSayfa.cs</DependentUpon>
@@ -265,6 +271,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="View\Accounting\frmTracking.resx">
       <DependentUpon>frmTracking.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\Patien\frmServiceEdit.resx">
+      <DependentUpon>frmServiceEdit.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="View\Patien\frmServices.resx">
       <DependentUpon>frmServices.cs</DependentUpon>

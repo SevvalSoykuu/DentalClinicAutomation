@@ -1,6 +1,6 @@
 ﻿namespace ClinicalProject.View.Accounting
 {
-    partial class frm_AddStock
+    partial class frmStockEdit
     {
         /// <summary>
         /// Required designer variable.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frm_AddStock));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmStockEdit));
             this.txt_StockName = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.cmb_StockType = new System.Windows.Forms.ComboBox();
@@ -262,7 +262,7 @@
             this.label9.TabIndex = 50;
             this.label9.Text = "Min Stok Miktarı";
             // 
-            // frm_AddStock
+            // frmStockEdit
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -287,10 +287,10 @@
             this.Controls.Add(this.label1);
             this.Controls.Add(this.txt_StockName);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.Name = "frm_AddStock";
+            this.Name = "frmStockEdit";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Stok Kayıt";
-            this.Load += new System.EventHandler(this.frm_AddStock_Load);
+            this.Load += new System.EventHandler(this.frmStockEdit_Load);
             ((System.ComponentModel.ISupportInitialize)(this.nupd_Count)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_PurchasePrise)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_MinCount)).EndInit();

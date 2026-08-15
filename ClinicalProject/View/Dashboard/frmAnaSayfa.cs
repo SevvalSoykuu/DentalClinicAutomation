@@ -102,7 +102,7 @@ namespace ClinicalProject.View
 
         private void stokEkleToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Form form = new frm_AddStock();
+            Form form = new frmStockEdit();
             form.ShowDialog();
 
         }

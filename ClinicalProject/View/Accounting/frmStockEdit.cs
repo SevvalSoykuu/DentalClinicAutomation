@@ -5,9 +5,9 @@ using System.Windows.Forms;
 
 namespace ClinicalProject.View.Accounting
 {
-    public partial class frm_AddStock : Form
+    public partial class frmStockEdit : Form
     {
-        public frm_AddStock()
+        public frmStockEdit()
         {
             InitializeComponent();
         }
@@ -126,12 +126,12 @@ namespace ClinicalProject.View.Accounting
             txtStockId.Text = StockId.ToString();
 
         }
-        private void frm_AddStock_Load(object sender, EventArgs e)
+
+        private void frmStockEdit_Load(object sender, EventArgs e)
         {
             txtStockId.Text = "";
             AddStockLoad();
             AddStockInfo();
-
         }
     }
 }

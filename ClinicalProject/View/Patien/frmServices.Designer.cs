@@ -30,23 +30,22 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmServices));
             this.panel2 = new System.Windows.Forms.Panel();
+            this.label11 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
             this.bttn_Listele = new System.Windows.Forms.Button();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
             this.txt_StockNameSearch = new System.Windows.Forms.TextBox();
             this.m_checkDeleted = new System.Windows.Forms.CheckBox();
-            this.m_checkActive = new System.Windows.Forms.CheckBox();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
             this.btn_Duzenle = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.label11 = new System.Windows.Forms.Label();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.pb_Delete = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pb_Delete)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
@@ -62,6 +61,18 @@
             this.panel2.Size = new System.Drawing.Size(1215, 100);
             this.panel2.TabIndex = 1;
             // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label11.ForeColor = System.Drawing.Color.Black;
+            this.label11.Location = new System.Drawing.Point(0, 72);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(194, 28);
+            this.label11.TabIndex = 51;
+            this.label11.Text = "Hizmet Kayıt Ekranı ";
+            // 
             // panel3
             // 
             this.panel3.Controls.Add(this.bttn_Listele);
@@ -69,7 +80,6 @@
             this.panel3.Controls.Add(this.label1);
             this.panel3.Controls.Add(this.txt_StockNameSearch);
             this.panel3.Controls.Add(this.m_checkDeleted);
-            this.panel3.Controls.Add(this.m_checkActive);
             this.panel3.Controls.Add(this.btn_ExceldeAc);
             this.panel3.Controls.Add(this.btn_Duzenle);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Top;
@@ -89,21 +99,11 @@
             this.bttn_Listele.Text = "Listele";
             this.bttn_Listele.UseVisualStyleBackColor = true;
             // 
-            // pictureBox2
-            // 
-            this.pictureBox2.Image = global::ClinicalProject.Properties.Resources.searchmagnifierinterfacesymbol_79894__1_1;
-            this.pictureBox2.Location = new System.Drawing.Point(882, 37);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(30, 27);
-            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox2.TabIndex = 54;
-            this.pictureBox2.TabStop = false;
-            // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label1.Location = new System.Drawing.Point(576, 41);
+            this.label1.Location = new System.Drawing.Point(576, 37);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(92, 20);
             this.label1.TabIndex = 53;
@@ -112,7 +112,7 @@
             // txt_StockNameSearch
             // 
             this.txt_StockNameSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_StockNameSearch.Location = new System.Drawing.Point(672, 37);
+            this.txt_StockNameSearch.Location = new System.Drawing.Point(672, 33);
             this.txt_StockNameSearch.Name = "txt_StockNameSearch";
             this.txt_StockNameSearch.Size = new System.Drawing.Size(204, 27);
             this.txt_StockNameSearch.TabIndex = 52;
@@ -121,24 +121,13 @@
             // 
             this.m_checkDeleted.AutoSize = true;
             this.m_checkDeleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_checkDeleted.Location = new System.Drawing.Point(22, 42);
+            this.m_checkDeleted.Location = new System.Drawing.Point(12, 36);
             this.m_checkDeleted.Name = "m_checkDeleted";
             this.m_checkDeleted.Size = new System.Drawing.Size(100, 24);
             this.m_checkDeleted.TabIndex = 51;
             this.m_checkDeleted.Text = "Silinenler";
             this.m_checkDeleted.UseVisualStyleBackColor = true;
             this.m_checkDeleted.CheckedChanged += new System.EventHandler(this.m_checkDeleted_CheckedChanged);
-            // 
-            // m_checkActive
-            // 
-            this.m_checkActive.AutoSize = true;
-            this.m_checkActive.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_checkActive.Location = new System.Drawing.Point(22, 12);
-            this.m_checkActive.Name = "m_checkActive";
-            this.m_checkActive.Size = new System.Drawing.Size(64, 24);
-            this.m_checkActive.TabIndex = 48;
-            this.m_checkActive.Text = "Aktif";
-            this.m_checkActive.UseVisualStyleBackColor = true;
             // 
             // btn_ExceldeAc
             // 
@@ -161,6 +150,7 @@
             this.btn_Duzenle.TabIndex = 49;
             this.btn_Duzenle.Text = "Düzenle";
             this.btn_Duzenle.UseVisualStyleBackColor = true;
+            this.btn_Duzenle.Click += new System.EventHandler(this.btn_Duzenle_Click);
             // 
             // dataGridView1
             // 
@@ -173,18 +163,17 @@
             this.dataGridView1.RowTemplate.Height = 24;
             this.dataGridView1.Size = new System.Drawing.Size(1215, 490);
             this.dataGridView1.TabIndex = 3;
+            this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
-            // label11
+            // pictureBox2
             // 
-            this.label11.AutoSize = true;
-            this.label11.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label11.ForeColor = System.Drawing.Color.Black;
-            this.label11.Location = new System.Drawing.Point(0, 72);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(194, 28);
-            this.label11.TabIndex = 51;
-            this.label11.Text = "Hizmet Kayıt Ekranı ";
+            this.pictureBox2.Image = global::ClinicalProject.Properties.Resources.searchmagnifierinterfacesymbol_79894__1_1;
+            this.pictureBox2.Location = new System.Drawing.Point(882, 33);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(30, 27);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox2.TabIndex = 54;
+            this.pictureBox2.TabStop = false;
             // 
             // pb_Delete
             // 
@@ -222,8 +211,8 @@
             this.panel2.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pb_Delete)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
@@ -238,7 +227,6 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txt_StockNameSearch;
         private System.Windows.Forms.CheckBox m_checkDeleted;
-        private System.Windows.Forms.CheckBox m_checkActive;
         private System.Windows.Forms.Button btn_ExceldeAc;
         private System.Windows.Forms.Button btn_Duzenle;
         private System.Windows.Forms.DataGridView dataGridView1;

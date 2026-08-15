@@ -35,7 +35,6 @@
             this.label1 = new System.Windows.Forms.Label();
             this.txt_StockNameSearch = new System.Windows.Forms.TextBox();
             this.m_checkDeleted = new System.Windows.Forms.CheckBox();
-            this.m_checkActive = new System.Windows.Forms.CheckBox();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
             this.btn_Duzenle = new System.Windows.Forms.Button();
             this.pb_Delete = new System.Windows.Forms.PictureBox();
@@ -60,7 +59,6 @@
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.txt_StockNameSearch);
             this.panel1.Controls.Add(this.m_checkDeleted);
-            this.panel1.Controls.Add(this.m_checkActive);
             this.panel1.Controls.Add(this.btn_ExceldeAc);
             this.panel1.Controls.Add(this.btn_Duzenle);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
@@ -114,25 +112,13 @@
             // 
             this.m_checkDeleted.AutoSize = true;
             this.m_checkDeleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_checkDeleted.Location = new System.Drawing.Point(22, 42);
+            this.m_checkDeleted.Location = new System.Drawing.Point(13, 37);
             this.m_checkDeleted.Name = "m_checkDeleted";
             this.m_checkDeleted.Size = new System.Drawing.Size(100, 24);
             this.m_checkDeleted.TabIndex = 43;
             this.m_checkDeleted.Text = "Silinenler";
             this.m_checkDeleted.UseVisualStyleBackColor = true;
             this.m_checkDeleted.CheckedChanged += new System.EventHandler(this.m_checkDeleted_CheckedChanged);
-            // 
-            // m_checkActive
-            // 
-            this.m_checkActive.AutoSize = true;
-            this.m_checkActive.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_checkActive.Location = new System.Drawing.Point(22, 12);
-            this.m_checkActive.Name = "m_checkActive";
-            this.m_checkActive.Size = new System.Drawing.Size(64, 24);
-            this.m_checkActive.TabIndex = 1;
-            this.m_checkActive.Text = "Aktif";
-            this.m_checkActive.UseVisualStyleBackColor = true;
-            this.m_checkActive.CheckedChanged += new System.EventHandler(this.m_checkAktive_CheckedChanged);
             // 
             // btn_ExceldeAc
             // 
@@ -263,7 +249,6 @@
         private System.Windows.Forms.TextBox txt_StockNameSearch;
         private System.Windows.Forms.PictureBox pb_Delete;
         private System.Windows.Forms.CheckBox m_checkDeleted;
-        private System.Windows.Forms.CheckBox m_checkActive;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Button bttn_Listele;
