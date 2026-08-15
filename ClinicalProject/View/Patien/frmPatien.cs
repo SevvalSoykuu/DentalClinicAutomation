@@ -12,6 +12,7 @@ using DocumentFormat.OpenXml.Spreadsheet;
 using System.Windows.Forms.VisualStyles;
 using ClosedXML.Excel;
 using System.IO;
+using ClinicalProject.View.Patien;
 
 namespace ClinicalProject.View
 {
@@ -435,6 +436,18 @@ Order by PatienId desc ", Baglanti);
                 dtp_BeginTime.Enabled = false;
                 dtp_EndTime.Enabled = false;
             }
+        }
+
+        private void bttnAddService_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count <= 0)
+            {
+                MessageBox.Show("Lütfen önce listeden bir Hasta seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information); return;
+            }
+            int SecilenHastaId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["PatienId"].Value);
+            frmServiceEdit frmServiceEdit = new frmServiceEdit();
+            frmServiceEdit.SecilenPatienId = SecilenHastaId;
+            frmServiceEdit.ShowDialog();
         }
     }
 }

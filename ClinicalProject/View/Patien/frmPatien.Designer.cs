@@ -65,6 +65,7 @@
             this.label11 = new System.Windows.Forms.Label();
             this.bttn_Duzenle = new System.Windows.Forms.Button();
             this.panel5 = new System.Windows.Forms.Panel();
+            this.bttnAddService = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel1.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -476,6 +477,7 @@
             // panel4
             // 
             this.panel4.BackColor = System.Drawing.Color.Silver;
+            this.panel4.Controls.Add(this.bttnAddService);
             this.panel4.Controls.Add(this.label11);
             this.panel4.Controls.Add(this.bttn_Duzenle);
             this.panel4.Controls.Add(this.bttn_Sil);
@@ -520,6 +522,21 @@
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(1008, 471);
             this.panel5.TabIndex = 20;
+            // 
+            // bttnAddService
+            // 
+            this.bttnAddService.Dock = System.Windows.Forms.DockStyle.Right;
+            this.bttnAddService.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.bttnAddService.ForeColor = System.Drawing.Color.Black;
+            this.bttnAddService.Location = new System.Drawing.Point(609, 0);
+            this.bttnAddService.Margin = new System.Windows.Forms.Padding(4);
+            this.bttnAddService.Name = "bttnAddService";
+            this.bttnAddService.Size = new System.Drawing.Size(133, 63);
+            this.bttnAddService.TabIndex = 19;
+            this.bttnAddService.TabStop = false;
+            this.bttnAddService.Text = "Hizmet Ekle";
+            this.bttnAddService.UseVisualStyleBackColor = true;
+            this.bttnAddService.Click += new System.EventHandler(this.bttnAddService_Click);
             // 
             // frmPatien
             // 
@@ -586,5 +603,6 @@
         private System.Windows.Forms.DateTimePicker dtp_EndTime;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.CheckBox m_checkDateFilter;
+        private System.Windows.Forms.Button bttnAddService;
     }
 }

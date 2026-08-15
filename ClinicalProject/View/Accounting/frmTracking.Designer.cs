@@ -175,7 +175,9 @@
             "15:30",
             "16:00",
             "16:30",
-            "17:00"});
+            "17:00",
+            "17.30",
+            "18.00"});
             this.cmb_FinishHour.Location = new System.Drawing.Point(153, 436);
             this.cmb_FinishHour.Name = "cmb_FinishHour";
             this.cmb_FinishHour.Size = new System.Drawing.Size(101, 28);
