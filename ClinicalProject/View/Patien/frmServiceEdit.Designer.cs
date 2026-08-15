@@ -47,6 +47,10 @@
             this.label4 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.dtp_ServiceDate = new System.Windows.Forms.DateTimePicker();
+            this.cmbDentist = new System.Windows.Forms.ComboBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
+            this.cmbAsistant = new System.Windows.Forms.ComboBox();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_FeePrice)).BeginInit();
             this.SuspendLayout();
             // 
@@ -111,7 +115,7 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label5.Location = new System.Drawing.Point(58, 148);
+            this.label5.Location = new System.Drawing.Point(53, 148);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(77, 20);
             this.label5.TabIndex = 60;
@@ -130,7 +134,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label2.Location = new System.Drawing.Point(41, 97);
+            this.label2.Location = new System.Drawing.Point(36, 97);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(102, 20);
             this.label2.TabIndex = 55;
@@ -190,7 +194,6 @@
             // 
             // dtp_PaymentDate
             // 
-            this.dtp_PaymentDate.Enabled = false;
             this.dtp_PaymentDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.dtp_PaymentDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtp_PaymentDate.Location = new System.Drawing.Point(586, 145);
@@ -233,7 +236,6 @@
             // 
             // dtp_ServiceDate
             // 
-            this.dtp_ServiceDate.Enabled = false;
             this.dtp_ServiceDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.dtp_ServiceDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtp_ServiceDate.Location = new System.Drawing.Point(586, 189);
@@ -241,11 +243,55 @@
             this.dtp_ServiceDate.Size = new System.Drawing.Size(136, 27);
             this.dtp_ServiceDate.TabIndex = 79;
             // 
+            // cmbDentist
+            // 
+            this.cmbDentist.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmbDentist.FormattingEnabled = true;
+            this.cmbDentist.Location = new System.Drawing.Point(206, 362);
+            this.cmbDentist.Name = "cmbDentist";
+            this.cmbDentist.Size = new System.Drawing.Size(244, 28);
+            this.cmbDentist.TabIndex = 81;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label1.ForeColor = System.Drawing.Color.Black;
+            this.label1.Location = new System.Drawing.Point(8, 365);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(188, 20);
+            this.label1.TabIndex = 82;
+            this.label1.Text = "İşlem Yapan Diş Hekimi";
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label9.ForeColor = System.Drawing.Color.Black;
+            this.label9.Location = new System.Drawing.Point(39, 399);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(157, 20);
+            this.label9.TabIndex = 84;
+            this.label9.Text = "Diş Hekimi Asistanı";
+            // 
+            // cmbAsistant
+            // 
+            this.cmbAsistant.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmbAsistant.FormattingEnabled = true;
+            this.cmbAsistant.Location = new System.Drawing.Point(206, 396);
+            this.cmbAsistant.Name = "cmbAsistant";
+            this.cmbAsistant.Size = new System.Drawing.Size(244, 28);
+            this.cmbAsistant.TabIndex = 83;
+            // 
             // frmServiceEdit
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(784, 431);
+            this.Controls.Add(this.label9);
+            this.Controls.Add(this.cmbAsistant);
+            this.Controls.Add(this.label1);
+            this.Controls.Add(this.cmbDentist);
             this.Controls.Add(this.label7);
             this.Controls.Add(this.dtp_ServiceDate);
             this.Controls.Add(this.txtPatienId);
@@ -266,6 +312,7 @@
             this.Controls.Add(this.cmb_ServiceType);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "frmServiceEdit";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Load += new System.EventHandler(this.frmServiceEdit_Load);
             ((System.ComponentModel.ISupportInitialize)(this.nupd_FeePrice)).EndInit();
             this.ResumeLayout(false);
@@ -292,5 +339,9 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.DateTimePicker dtp_ServiceDate;
+        private System.Windows.Forms.ComboBox cmbDentist;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.ComboBox cmbAsistant;
     }
 }

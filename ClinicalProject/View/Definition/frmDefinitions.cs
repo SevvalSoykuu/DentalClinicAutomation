@@ -1,4 +1,5 @@
 ﻿using ClinicalProject.View.Accounting;
+using ClinicalProject.View.Definition;
 using ClinicalProject.View.Employee;
 using System;
 using System.Collections.Generic;
@@ -40,6 +41,12 @@ namespace ClinicalProject.View.Dashboard
         private void frmExpenseType_Click(object sender, EventArgs e)
         {
             frmExpenseCategory frm = new frmExpenseCategory();
+            frm.ShowDialog();
+        }
+
+        private void bttnServiceTypes_Click(object sender, EventArgs e)
+        {
+            frmServiceTypes frm = new frmServiceTypes();
             frm.ShowDialog();
         }
     }

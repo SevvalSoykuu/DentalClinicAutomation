@@ -35,7 +35,7 @@ namespace ClinicalProject.View.Patien
  ,Sr.InsertDateTime As 'Kayıt Tarihi'
  ,Sr.UpdateDateTime As 'Güncelleme Tarihi'
   from Services AS Sr 
- LEFT JOIN ServiceTypes As St ON Sr.SeviceTypeId = St.ServiceTypeId
+ LEFT JOIN ServiceTypes As St ON Sr.ServiceTypeId = St.ServiceTypeId
  LEFT JOIN Patien As Pt ON Sr.PatienId = Pt.PatienId
  Where Sr.Status =@Status
  Order By Sr.InsertDateTime", Connection);
@@ -73,11 +73,12 @@ namespace ClinicalProject.View.Patien
                 MessageBox.Show("Lütfen önce listeden bir Hizmet seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information) ; return ;    
             }
             int SecilenId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["id"].Value);
-            int SecilenPatienId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["PatienId"].Value);
+            int SecilenHastaId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["PatienId"].Value);
             frmServiceEdit frmServiceEdit = new frmServiceEdit();
             frmServiceEdit.SecilenId=SecilenId;
-            frmServiceEdit.SecilenHastaId = SecilenPatienId;
+            frmServiceEdit.SecilenHastaId = SecilenHastaId;
             frmServiceEdit.ShowDialog();
+            
         }
 
         private void Delete(int id)
@@ -131,7 +132,7 @@ namespace ClinicalProject.View.Patien
  ,Sr.InsertDateTime As 'Kayıt Tarihi'
  ,Sr.UpdateDateTime As 'Güncelleme Tarihi'
   from Services AS Sr 
- LEFT JOIN ServiceTypes As St ON Sr.SeviceTypeId = St.ServiceTypeId
+ LEFT JOIN ServiceTypes As St ON Sr.ServiceTypeId = St.ServiceTypeId
  LEFT JOIN Patien As Pt ON Sr.PatienId = Pt.PatienId
  Where Sr.Status =@Status
 AND (@p_name = '' OR Pt.Name LIKE @p_name)
@@ -172,5 +173,6 @@ AND (@p_surname = '' OR Pt.Surname LIKE @p_surname)
         {
 
         }
+
     }
 }

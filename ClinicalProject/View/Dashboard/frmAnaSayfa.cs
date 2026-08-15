@@ -117,7 +117,8 @@ namespace ClinicalProject.View
             FormYukle(new frmDefinitions());
         }
 
-        private void hizmetlerToolStripMenuItem_Click(object sender, EventArgs e)
+     
+        private void hizmetlerToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
             FormYukle(new frmServices());
         }

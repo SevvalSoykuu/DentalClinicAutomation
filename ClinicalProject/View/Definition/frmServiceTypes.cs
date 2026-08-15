@@ -135,8 +135,8 @@ where status = @Status
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand("INSERT INTO EmployeePaymentTypes (PaymentName) VALUES (@PaymentName)", Connection);
-            komut.Parameters.AddWithValue("@PaymentName", txt_Deger.Text);
+            SqlCommand komut = new SqlCommand("INSERT INTO ServiceTypes (TypeName) VALUES (@TypeName)", Connection);
+            komut.Parameters.AddWithValue("@TypeName", txt_Deger.Text);
             komut.ExecuteNonQuery();
             Connection.Close();
         }
@@ -144,8 +144,8 @@ where status = @Status
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand("UPDATE EmployeePaymentTypes SET PaymentName=@PaymentName, UpdateDateTime=@UpdateDateTime WHERE PaymentTypeId=@Id", Connection);
-            komut.Parameters.AddWithValue("@PaymentName", txt_Deger.Text);
+            SqlCommand komut = new SqlCommand("UPDATE ServiceTypes SET TypeName=@TypeName, UpdateDateTime=@UpdateDateTime WHERE ServiceTypeId=@Id", Connection);
+            komut.Parameters.AddWithValue("@TypeName", txt_Deger.Text);
             komut.Parameters.AddWithValue("@Id", Convert.ToInt32(txt_Id.Text));
             komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
             komut.ExecuteNonQuery();

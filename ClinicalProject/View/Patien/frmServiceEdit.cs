@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DocumentFormat.OpenXml.Wordprocessing;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.Design;
@@ -38,19 +39,21 @@ namespace ClinicalProject.View.Patien
  ,Sr.Fee 
  ,Sr.ServiceDate 
  ,Sr.PaymentDate 
+,Sr.IsPaid
  ,Sr.UpdateDateTime As 'Güncelleme Tarihi'
   from Services AS Sr 
- LEFT JOIN ServiceTypes As St ON Sr.SeviceTypeId = St.ServiceTypeId
+ LEFT JOIN ServiceTypes As St ON Sr.ServiceTypeId = St.ServiceTypeId
  LEFT JOIN Patien As Pt ON Sr.PatienId = Pt.PatienId
  WHERE ServiceId =@ServiceId", Connection);
             DataTable dt = new DataTable();
-            da.SelectCommand.Parameters.AddWithValue("@ServiceId", SecilenHastaId);
+            da.SelectCommand.Parameters.AddWithValue("@ServiceId", SecilenId);
             da.Fill(dt);
             if (dt.Rows.Count > 0)
             {
                 DataRow satir = dt.Rows[0];
                 txt_Description.Text = satir["Açıklama"].ToString();
                 cmb_ServiceType.SelectedValue = satir["ServiceTypeId"];
+                chk_IsPaid.Checked = Convert.ToBoolean(satir["IsPaid"]);
                 if (satir["PaymentDate"] != DBNull.Value)
                 {
                     dtp_PaymentDate.Value = Convert.ToDateTime(satir["PaymentDate"]);
@@ -68,6 +71,29 @@ namespace ClinicalProject.View.Patien
             Connection.Close();
             txtServiceId.Text = SecilenId.ToString();
             txtPatienId.Text = SecilenHastaId.ToString();
+          
+        }
+        private void GetPatienName()
+        {
+            if (Connection.State == ConnectionState.Closed)
+                Connection.Open();
+            SqlDataAdapter da = new SqlDataAdapter(@"Select 
+Pt.PatienId as 'PatienId'
+ ,Pt.Name 
+ ,Pt.Surname 
+ from Patien AS Pt
+WHERE PatienId=@PatienId", Connection);
+            DataTable dt = new DataTable();
+            da.SelectCommand.Parameters.AddWithValue("@PatienId", SecilenPatienId);
+            da.Fill(dt);
+            if (dt.Rows.Count > 0)
+            {
+                DataRow satir = dt.Rows[0];
+                string name = satir["Name"].ToString();
+                string surname = satir["Surname"].ToString();
+                lblPatienName.Text = name + " " + surname;
+            }
+            Connection.Close();
         }
         private void GetServiceTypes()
         {
@@ -79,7 +105,7 @@ namespace ClinicalProject.View.Patien
             cmb_ServiceType.DataSource = null;
             cmb_ServiceType.DataSource = dt;
             cmb_ServiceType.DisplayMember = "TypeName";
-            cmb_ServiceType.ValueMember = "StockTypeId";
+            cmb_ServiceType.ValueMember = "ServiceTypeId";
             cmb_ServiceType.SelectedIndex = -1;
             Connection.Close();
         }
@@ -88,10 +114,12 @@ namespace ClinicalProject.View.Patien
             GetServiceTypes();
             if (SecilenHastaId == 0)
             {
+                GetPatienName();
                 txtPatienId.Text = SecilenPatienId.ToString();
             }
             else if (SecilenPatienId == 0)
             {
+                GetDataForEdit();
                 txtPatienId.Text = SecilenHastaId.ToString();
             }
         }
@@ -99,13 +127,15 @@ namespace ClinicalProject.View.Patien
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand("UPDATE Services SET Description=@Description,ServiceTypeId=@ServiceTypeId,Fee=@Fee,IsPaid=@IsPaid,ServiceDate=@ServiceDate ,PaymentDate=@PaymentDate  ", Connection);
+            SqlCommand komut = new SqlCommand("UPDATE Services SET Description=@Description,ServiceTypeId=@ServiceTypeId,Fee=@Fee,IsPaid=@IsPaid,ServiceDate=@ServiceDate ,PaymentDate=@PaymentDate,UpdateDateTime =@UpdateDateTime WHERE ServiceId=@ServiceId  ", Connection);
+            komut.Parameters.AddWithValue("@ServiceId",SecilenId);
             komut.Parameters.AddWithValue("@Description", txt_Description.Text);
-            komut.Parameters.AddWithValue("@ServiceTypeId", cmb_ServiceType.SelectedItem);
+            komut.Parameters.AddWithValue("@ServiceTypeId", ((DataRowView)cmb_ServiceType.SelectedItem)["ServiceTypeId"]);
             komut.Parameters.AddWithValue("@Fee", nupd_FeePrice.Value);
             komut.Parameters.AddWithValue("@IsPaid", chk_IsPaid.Checked ? 1 : 0);
             komut.Parameters.AddWithValue("@ServiceDate", dtp_ServiceDate.Value);
             komut.Parameters.AddWithValue("@PaymentDate", dtp_PaymentDate.Value);
+            komut.Parameters.AddWithValue("@UpdateDateTime",DateTime.Now);
             komut.ExecuteNonQuery();
 
             Connection.Close();
@@ -116,7 +146,7 @@ namespace ClinicalProject.View.Patien
                 Connection.Open();
             SqlCommand komut = new SqlCommand("INSERT INTO Services(Description,ServiceTypeId,PatienId,Fee,IsPaid,ServiceDate,PaymentDate) VALUES (@Description,@ServiceTypeId,@PatienId,@Fee,@IsPaid,@ServiceDate,@PaymentDate)", Connection);
             komut.Parameters.AddWithValue("@Description", txt_Description.Text);
-            komut.Parameters.AddWithValue("@ServiceTypeId", cmb_ServiceType.SelectedItem);
+            komut.Parameters.AddWithValue("@ServiceTypeId", ((DataRowView)cmb_ServiceType.SelectedItem)["ServiceTypeId"]);
             komut.Parameters.AddWithValue("@PatienId", Convert.ToInt32(txtPatienId.Text));
             komut.Parameters.AddWithValue("@Fee", nupd_FeePrice.Value);
             komut.Parameters.AddWithValue("@IsPaid", chk_IsPaid.Checked ? 1 : 0);
@@ -128,7 +158,11 @@ namespace ClinicalProject.View.Patien
 
         private void chk_IsPaid_CheckedChanged(object sender, EventArgs e)
         {
-
+            if (chk_IsPaid.Checked)
+            {
+                dtp_PaymentDate.Visible = true;
+            }
+            else dtp_PaymentDate.Visible=false;
         }
 
         private void btn_Kaydet_Click(object sender, EventArgs e)
@@ -137,24 +171,13 @@ namespace ClinicalProject.View.Patien
             {
                 Save();
             }
-            else
+            else if(!string.IsNullOrWhiteSpace(txtServiceId.Text))
             {
                 Update();
             }
-            Temizle();
             this.Close();
         }
 
-        private void Temizle()
-        {
-            txtPatienId.Text = "";
-            txtServiceId.Text = "";
-            txt_Description.Text = "";
-            dtp_PaymentDate.Value = DateTime.Now;
-            dtp_ServiceDate.Value = DateTime.Now;
-            lblPatienName.Text = "";
-            nupd_FeePrice.Value = 0;
-            chk_IsPaid.Checked = false;
-        }
+    
     }
 }

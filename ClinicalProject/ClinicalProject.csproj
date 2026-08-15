@@ -115,6 +115,12 @@
     <Compile Include="View\Definition\frmExpenseCategory.Designer.cs">
       <DependentUpon>frmExpenseCategory.cs</DependentUpon>
     </Compile>
+    <Compile Include="View\Definition\frmServiceTypes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\Definition\frmServiceTypes.Designer.cs">
+      <DependentUpon>frmServiceTypes.cs</DependentUpon>
+    </Compile>
     <Compile Include="View\Definition\frmStockType.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -232,6 +238,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="View\Accounting\frmStocks.resx">
       <DependentUpon>frmStocks.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\Definition\frmServiceTypes.resx">
+      <DependentUpon>frmServiceTypes.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="View\Definition\frmStockType.resx">
       <DependentUpon>frmStockType.cs</DependentUpon>
