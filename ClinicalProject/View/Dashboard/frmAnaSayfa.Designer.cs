@@ -43,9 +43,6 @@
             this.hastaGeçmişiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.hastaDosyalarıToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.hastaDosyaKayıtToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.randevuİşlemleriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.randevuListesiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.randevuTakvimiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tedaviİşlemleriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tedaviListesiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.yeniTedaviToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -53,6 +50,9 @@
             this.devamEdenTedavilerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tamamlananTedavilerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tedaviNotlarıToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.randevuİşlemleriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.randevuListesiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.randevuTakvimiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.personelİşlemleriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.personelKayıtToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.personelListesiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -72,10 +72,10 @@
             this.tedarikçilerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.stokYönetimiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.stokGirişToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.stokEkleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.stokDüzenleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.kritikStoklarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.stokEkleToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.stokDüzenleToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.klinikYönetimiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.klinikBilgileriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.odalarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -83,6 +83,7 @@
             this.cihazlarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.bakımTakibiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pnlAnaSayfaIcerik1 = new System.Windows.Forms.Panel();
+            this.button1 = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
             this.panel7 = new System.Windows.Forms.Panel();
             this.label21 = new System.Windows.Forms.Label();
@@ -96,7 +97,6 @@
             this.label29 = new System.Windows.Forms.Label();
             this.label30 = new System.Windows.Forms.Label();
             this.label31 = new System.Windows.Forms.Label();
-            this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.panel8 = new System.Windows.Forms.Panel();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.label32 = new System.Windows.Forms.Label();
@@ -110,15 +110,14 @@
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.label37 = new System.Windows.Forms.Label();
             this.label38 = new System.Windows.Forms.Label();
-            this.bttn_Tracking = new System.Windows.Forms.Button();
-            this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.bttn_Tracking = new System.Windows.Forms.Button();
             this.PanelContent = new System.Windows.Forms.Panel();
             this.pnlContent2.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.pnlAnaSayfaIcerik1.SuspendLayout();
             this.panel7.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             this.panel8.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.panel9.SuspendLayout();
@@ -147,8 +146,8 @@
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripMenuItem1,
             this.hastaİşlemleriToolStripMenuItem,
-            this.randevuİşlemleriToolStripMenuItem,
             this.tedaviİşlemleriToolStripMenuItem,
+            this.randevuİşlemleriToolStripMenuItem,
             this.personelİşlemleriToolStripMenuItem,
             this.finansToolStripMenuItem,
             this.stokYönetimiToolStripMenuItem,
@@ -170,8 +169,9 @@
             this.sonİşlemlerToolStripMenuItem,
             this.tanımlamalarToolStripMenuItem});
             this.toolStripMenuItem1.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.toolStripMenuItem1.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem1.Image")));
             this.toolStripMenuItem1.Name = "toolStripMenuItem1";
-            this.toolStripMenuItem1.Size = new System.Drawing.Size(104, 29);
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(124, 29);
             this.toolStripMenuItem1.Text = "Ana Sayfa ";
             this.toolStripMenuItem1.Click += new System.EventHandler(this.toolStripMenuItem1_Click);
             // 
@@ -219,8 +219,9 @@
             this.hastaGeçmişiToolStripMenuItem,
             this.hastaDosyalarıToolStripMenuItem,
             this.hastaDosyaKayıtToolStripMenuItem});
+            this.hastaİşlemleriToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("hastaİşlemleriToolStripMenuItem.Image")));
             this.hastaİşlemleriToolStripMenuItem.Name = "hastaİşlemleriToolStripMenuItem";
-            this.hastaİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(141, 29);
+            this.hastaİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(161, 29);
             this.hastaİşlemleriToolStripMenuItem.Text = "Hasta İşlemleri";
             // 
             // hastaKayıtToolStripMenuItem
@@ -251,34 +252,14 @@
             this.hastaDosyaKayıtToolStripMenuItem.Text = "Hasta Dosya Kayıt";
             this.hastaDosyaKayıtToolStripMenuItem.Click += new System.EventHandler(this.hastaDosyaKayıtToolStripMenuItem_Click);
             // 
-            // randevuİşlemleriToolStripMenuItem
-            // 
-            this.randevuİşlemleriToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.randevuListesiToolStripMenuItem,
-            this.randevuTakvimiToolStripMenuItem});
-            this.randevuİşlemleriToolStripMenuItem.Name = "randevuİşlemleriToolStripMenuItem";
-            this.randevuİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(170, 29);
-            this.randevuİşlemleriToolStripMenuItem.Text = "Randevu İşlemleri ";
-            // 
-            // randevuListesiToolStripMenuItem
-            // 
-            this.randevuListesiToolStripMenuItem.Name = "randevuListesiToolStripMenuItem";
-            this.randevuListesiToolStripMenuItem.Size = new System.Drawing.Size(230, 30);
-            this.randevuListesiToolStripMenuItem.Text = "Randevu Listesi";
-            // 
-            // randevuTakvimiToolStripMenuItem
-            // 
-            this.randevuTakvimiToolStripMenuItem.Name = "randevuTakvimiToolStripMenuItem";
-            this.randevuTakvimiToolStripMenuItem.Size = new System.Drawing.Size(230, 30);
-            this.randevuTakvimiToolStripMenuItem.Text = "Randevu Takvimi";
-            // 
             // tedaviİşlemleriToolStripMenuItem
             // 
             this.tedaviİşlemleriToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.tedaviListesiToolStripMenuItem,
             this.tedaviNotlarıToolStripMenuItem});
+            this.tedaviİşlemleriToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("tedaviİşlemleriToolStripMenuItem.Image")));
             this.tedaviİşlemleriToolStripMenuItem.Name = "tedaviİşlemleriToolStripMenuItem";
-            this.tedaviİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(150, 29);
+            this.tedaviİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(170, 29);
             this.tedaviİşlemleriToolStripMenuItem.Text = "Tedavi İşlemleri ";
             // 
             // tedaviListesiToolStripMenuItem
@@ -322,6 +303,28 @@
             this.tedaviNotlarıToolStripMenuItem.Size = new System.Drawing.Size(205, 30);
             this.tedaviNotlarıToolStripMenuItem.Text = "Tedavi Notları";
             // 
+            // randevuİşlemleriToolStripMenuItem
+            // 
+            this.randevuİşlemleriToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.randevuListesiToolStripMenuItem,
+            this.randevuTakvimiToolStripMenuItem});
+            this.randevuİşlemleriToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("randevuİşlemleriToolStripMenuItem.Image")));
+            this.randevuİşlemleriToolStripMenuItem.Name = "randevuİşlemleriToolStripMenuItem";
+            this.randevuİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(190, 29);
+            this.randevuİşlemleriToolStripMenuItem.Text = "Randevu İşlemleri ";
+            // 
+            // randevuListesiToolStripMenuItem
+            // 
+            this.randevuListesiToolStripMenuItem.Name = "randevuListesiToolStripMenuItem";
+            this.randevuListesiToolStripMenuItem.Size = new System.Drawing.Size(230, 30);
+            this.randevuListesiToolStripMenuItem.Text = "Randevu Listesi";
+            // 
+            // randevuTakvimiToolStripMenuItem
+            // 
+            this.randevuTakvimiToolStripMenuItem.Name = "randevuTakvimiToolStripMenuItem";
+            this.randevuTakvimiToolStripMenuItem.Size = new System.Drawing.Size(230, 30);
+            this.randevuTakvimiToolStripMenuItem.Text = "Randevu Takvimi";
+            // 
             // personelİşlemleriToolStripMenuItem
             // 
             this.personelİşlemleriToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -332,8 +335,9 @@
             this.çalışmaSaatleriToolStripMenuItem,
             this.izinTakibiToolStripMenuItem,
             this.maaşBilgileriToolStripMenuItem});
+            this.personelİşlemleriToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("personelİşlemleriToolStripMenuItem.Image")));
             this.personelİşlemleriToolStripMenuItem.Name = "personelİşlemleriToolStripMenuItem";
-            this.personelİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(162, 29);
+            this.personelİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(182, 29);
             this.personelİşlemleriToolStripMenuItem.Text = "Personel İşlemleri";
             // 
             // personelKayıtToolStripMenuItem
@@ -386,8 +390,9 @@
             this.giderToolStripMenuItem,
             this.ödemeToolStripMenuItem,
             this.tedarikçilerToolStripMenuItem});
+            this.finansToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("finansToolStripMenuItem.Image")));
             this.finansToolStripMenuItem.Name = "finansToolStripMenuItem";
-            this.finansToolStripMenuItem.Size = new System.Drawing.Size(81, 29);
+            this.finansToolStripMenuItem.Size = new System.Drawing.Size(101, 29);
             this.finansToolStripMenuItem.Text = "Finans ";
             // 
             // gelirToolStripMenuItem
@@ -449,34 +454,21 @@
             // 
             this.stokYönetimiToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.stokGirişToolStripMenuItem,
+            this.stokEkleToolStripMenuItem1,
+            this.stokDüzenleToolStripMenuItem1,
             this.kritikStoklarToolStripMenuItem,
             this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem});
+            this.stokYönetimiToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("stokYönetimiToolStripMenuItem.Image")));
             this.stokYönetimiToolStripMenuItem.Name = "stokYönetimiToolStripMenuItem";
-            this.stokYönetimiToolStripMenuItem.Size = new System.Drawing.Size(139, 29);
+            this.stokYönetimiToolStripMenuItem.Size = new System.Drawing.Size(159, 29);
             this.stokYönetimiToolStripMenuItem.Text = "Stok Yönetimi ";
             // 
             // stokGirişToolStripMenuItem
             // 
-            this.stokGirişToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.stokEkleToolStripMenuItem,
-            this.stokDüzenleToolStripMenuItem});
             this.stokGirişToolStripMenuItem.Name = "stokGirişToolStripMenuItem";
             this.stokGirişToolStripMenuItem.Size = new System.Drawing.Size(341, 30);
             this.stokGirişToolStripMenuItem.Text = "Stok Listesi";
             this.stokGirişToolStripMenuItem.Click += new System.EventHandler(this.stokGirişToolStripMenuItem_Click);
-            // 
-            // stokEkleToolStripMenuItem
-            // 
-            this.stokEkleToolStripMenuItem.Name = "stokEkleToolStripMenuItem";
-            this.stokEkleToolStripMenuItem.Size = new System.Drawing.Size(201, 30);
-            this.stokEkleToolStripMenuItem.Text = "Stok Ekle ";
-            this.stokEkleToolStripMenuItem.Click += new System.EventHandler(this.stokEkleToolStripMenuItem_Click);
-            // 
-            // stokDüzenleToolStripMenuItem
-            // 
-            this.stokDüzenleToolStripMenuItem.Name = "stokDüzenleToolStripMenuItem";
-            this.stokDüzenleToolStripMenuItem.Size = new System.Drawing.Size(201, 30);
-            this.stokDüzenleToolStripMenuItem.Text = "Stok Düzenle";
             // 
             // kritikStoklarToolStripMenuItem
             // 
@@ -490,6 +482,19 @@
             this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem.Size = new System.Drawing.Size(341, 30);
             this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem.Text = "Son Kullanma Tarihi Yaklaşanlar";
             // 
+            // stokEkleToolStripMenuItem1
+            // 
+            this.stokEkleToolStripMenuItem1.Name = "stokEkleToolStripMenuItem1";
+            this.stokEkleToolStripMenuItem1.Size = new System.Drawing.Size(341, 30);
+            this.stokEkleToolStripMenuItem1.Text = "Stok Ekle";
+            this.stokEkleToolStripMenuItem1.Click += new System.EventHandler(this.stokEkleToolStripMenuItem1_Click);
+            // 
+            // stokDüzenleToolStripMenuItem1
+            // 
+            this.stokDüzenleToolStripMenuItem1.Name = "stokDüzenleToolStripMenuItem1";
+            this.stokDüzenleToolStripMenuItem1.Size = new System.Drawing.Size(341, 30);
+            this.stokDüzenleToolStripMenuItem1.Text = "Stok Düzenle";
+            // 
             // klinikYönetimiToolStripMenuItem
             // 
             this.klinikYönetimiToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -498,8 +503,9 @@
             this.dişÜniteleriToolStripMenuItem,
             this.cihazlarToolStripMenuItem,
             this.bakımTakibiToolStripMenuItem});
+            this.klinikYönetimiToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("klinikYönetimiToolStripMenuItem.Image")));
             this.klinikYönetimiToolStripMenuItem.Name = "klinikYönetimiToolStripMenuItem";
-            this.klinikYönetimiToolStripMenuItem.Size = new System.Drawing.Size(140, 29);
+            this.klinikYönetimiToolStripMenuItem.Size = new System.Drawing.Size(160, 29);
             this.klinikYönetimiToolStripMenuItem.Text = "Klinik Yönetimi";
             // 
             // klinikBilgileriToolStripMenuItem
@@ -537,16 +543,23 @@
             this.pnlAnaSayfaIcerik1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(244)))));
             this.pnlAnaSayfaIcerik1.Controls.Add(this.label2);
             this.pnlAnaSayfaIcerik1.Controls.Add(this.panel7);
-            this.pnlAnaSayfaIcerik1.Controls.Add(this.pictureBox4);
             this.pnlAnaSayfaIcerik1.Controls.Add(this.panel8);
             this.pnlAnaSayfaIcerik1.Controls.Add(this.panel9);
             this.pnlAnaSayfaIcerik1.Controls.Add(this.panel10);
-            this.pnlAnaSayfaIcerik1.Controls.Add(this.bttn_Tracking);
             this.pnlAnaSayfaIcerik1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlAnaSayfaIcerik1.Location = new System.Drawing.Point(0, 0);
             this.pnlAnaSayfaIcerik1.Name = "pnlAnaSayfaIcerik1";
             this.pnlAnaSayfaIcerik1.Size = new System.Drawing.Size(1267, 630);
             this.pnlAnaSayfaIcerik1.TabIndex = 4;
+            // 
+            // button1
+            // 
+            this.button1.Image = ((System.Drawing.Image)(resources.GetObject("button1.Image")));
+            this.button1.Location = new System.Drawing.Point(141, 165);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(36, 32);
+            this.button1.TabIndex = 13;
+            this.button1.UseVisualStyleBackColor = true;
             // 
             // label2
             // 
@@ -700,16 +713,6 @@
             this.label31.TabIndex = 2;
             this.label31.Text = "Yaklaşan Randevular ";
             // 
-            // pictureBox4
-            // 
-            this.pictureBox4.Image = global::ClinicalProject.Properties.Resources.day25ondailycalendarpage_80777;
-            this.pictureBox4.Location = new System.Drawing.Point(68, 219);
-            this.pictureBox4.Name = "pictureBox4";
-            this.pictureBox4.Size = new System.Drawing.Size(37, 39);
-            this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox4.TabIndex = 12;
-            this.pictureBox4.TabStop = false;
-            // 
             // panel8
             // 
             this.panel8.BackColor = System.Drawing.Color.White;
@@ -725,7 +728,7 @@
             // 
             // pictureBox3
             // 
-            this.pictureBox3.Image = global::ClinicalProject.Properties.Resources.user_84308;
+            this.pictureBox3.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox3.Image")));
             this.pictureBox3.Location = new System.Drawing.Point(33, 25);
             this.pictureBox3.Name = "pictureBox3";
             this.pictureBox3.Size = new System.Drawing.Size(25, 26);
@@ -780,7 +783,7 @@
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Image = global::ClinicalProject.Properties.Resources.user_84308;
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
             this.pictureBox1.Location = new System.Drawing.Point(34, 25);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(25, 26);
@@ -824,7 +827,7 @@
             // 
             // pictureBox2
             // 
-            this.pictureBox2.Image = global::ClinicalProject.Properties.Resources.user_84308;
+            this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
             this.pictureBox2.Location = new System.Drawing.Point(6, 27);
             this.pictureBox2.Name = "pictureBox2";
             this.pictureBox2.Size = new System.Drawing.Size(25, 26);
@@ -854,38 +857,44 @@
             this.label38.TabIndex = 0;
             this.label38.Text = "Bugün İçin Hasta Sayısı ";
             // 
-            // bttn_Tracking
+            // panel1
             // 
-            this.bttn_Tracking.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.bttn_Tracking.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.bttn_Tracking.Location = new System.Drawing.Point(104, 216);
-            this.bttn_Tracking.Name = "bttn_Tracking";
-            this.bttn_Tracking.Size = new System.Drawing.Size(168, 45);
-            this.bttn_Tracking.TabIndex = 3;
-            this.bttn_Tracking.Text = "Günlük Takip ";
-            this.bttn_Tracking.UseVisualStyleBackColor = false;
-            this.bttn_Tracking.Click += new System.EventHandler(this.bttn_Tracking_Click);
+            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(73)))), ((int)(((byte)(84)))));
+            this.panel1.Controls.Add(this.button1);
+            this.panel1.Controls.Add(this.label1);
+            this.panel1.Controls.Add(this.bttn_Tracking);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(228, 663);
+            this.panel1.TabIndex = 0;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label1.ForeColor = System.Drawing.Color.Transparent;
-            this.label1.Location = new System.Drawing.Point(48, 2);
+            this.label1.Image = ((System.Drawing.Image)(resources.GetObject("label1.Image")));
+            this.label1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.label1.Location = new System.Drawing.Point(3, 2);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(125, 31);
+            this.label1.Size = new System.Drawing.Size(191, 31);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Diş Kliniği";
+            this.label1.Text = "           Diş Kliniği";
             // 
-            // panel1
+            // bttn_Tracking
             // 
-            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(73)))), ((int)(((byte)(84)))));
-            this.panel1.Controls.Add(this.label1);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(228, 663);
-            this.panel1.TabIndex = 0;
+            this.bttn_Tracking.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.bttn_Tracking.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.bttn_Tracking.Image = ((System.Drawing.Image)(resources.GetObject("bttn_Tracking.Image")));
+            this.bttn_Tracking.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.bttn_Tracking.Location = new System.Drawing.Point(12, 93);
+            this.bttn_Tracking.Name = "bttn_Tracking";
+            this.bttn_Tracking.Size = new System.Drawing.Size(165, 38);
+            this.bttn_Tracking.TabIndex = 3;
+            this.bttn_Tracking.Text = "      Günlük Takip ";
+            this.bttn_Tracking.UseVisualStyleBackColor = false;
+            this.bttn_Tracking.Click += new System.EventHandler(this.bttn_Tracking_Click);
             // 
             // PanelContent
             // 
@@ -918,7 +927,6 @@
             this.pnlAnaSayfaIcerik1.PerformLayout();
             this.panel7.ResumeLayout(false);
             this.panel7.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
             this.panel8.ResumeLayout(false);
             this.panel8.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
@@ -940,7 +948,6 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Button bttn_Tracking;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.PictureBox pictureBox4;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem1;
@@ -1016,10 +1023,11 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.PictureBox pictureBox3;
         private System.Windows.Forms.PictureBox pictureBox2;
-        private System.Windows.Forms.ToolStripMenuItem stokEkleToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem stokDüzenleToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem tedarikçilerToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem tanımlamalarToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem hastaDosyaKayıtToolStripMenuItem;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.ToolStripMenuItem stokEkleToolStripMenuItem1;
+        private System.Windows.Forms.ToolStripMenuItem stokDüzenleToolStripMenuItem1;
     }
 }

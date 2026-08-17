@@ -59,12 +59,15 @@
             this.label3 = new System.Windows.Forms.Label();
             this.btn_Kaydet = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
+            this.panel5 = new System.Windows.Forms.Panel();
+            this.bttnExit = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel4.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_Tutar)).BeginInit();
+            this.panel5.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -263,8 +266,7 @@
             // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.txtSupplierAccountingId);
-            this.panel2.Controls.Add(this.label2);
+            this.panel2.Controls.Add(this.panel5);
             this.panel2.Controls.Add(this.chk_IsPaid);
             this.panel2.Controls.Add(this.label7);
             this.panel2.Controls.Add(this.dtp_PaymentDate);
@@ -286,10 +288,10 @@
             // 
             this.txtSupplierAccountingId.Enabled = false;
             this.txtSupplierAccountingId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txtSupplierAccountingId.Location = new System.Drawing.Point(34, 7);
+            this.txtSupplierAccountingId.Location = new System.Drawing.Point(34, 3);
             this.txtSupplierAccountingId.Margin = new System.Windows.Forms.Padding(5);
             this.txtSupplierAccountingId.Name = "txtSupplierAccountingId";
-            this.txtSupplierAccountingId.Size = new System.Drawing.Size(74, 28);
+            this.txtSupplierAccountingId.Size = new System.Drawing.Size(60, 28);
             this.txtSupplierAccountingId.TabIndex = 87;
             this.txtSupplierAccountingId.Text = "0";
             // 
@@ -299,7 +301,7 @@
             this.label2.Enabled = false;
             this.label2.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.Location = new System.Drawing.Point(1, 10);
+            this.label2.Location = new System.Drawing.Point(1, 6);
             this.label2.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(28, 21);
@@ -428,6 +430,27 @@
             this.label4.TabIndex = 67;
             this.label4.Text = "Ürün Türü";
             // 
+            // panel5
+            // 
+            this.panel5.Controls.Add(this.bttnExit);
+            this.panel5.Controls.Add(this.txtSupplierAccountingId);
+            this.panel5.Controls.Add(this.label2);
+            this.panel5.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel5.Location = new System.Drawing.Point(0, 0);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(440, 31);
+            this.panel5.TabIndex = 88;
+            // 
+            // bttnExit
+            // 
+            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
+            this.bttnExit.Location = new System.Drawing.Point(404, 0);
+            this.bttnExit.Name = "bttnExit";
+            this.bttnExit.Size = new System.Drawing.Size(36, 31);
+            this.bttnExit.TabIndex = 16;
+            this.bttnExit.UseVisualStyleBackColor = true;
+            // 
             // frmSupplierAccounting
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -447,6 +470,8 @@
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_Tutar)).EndInit();
+            this.panel5.ResumeLayout(false);
+            this.panel5.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -483,5 +508,7 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.CheckBox chck_Unpaid;
         private System.Windows.Forms.CheckBox chck_Paid;
+        private System.Windows.Forms.Panel panel5;
+        private System.Windows.Forms.Button bttnExit;
     }
 }

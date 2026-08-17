@@ -71,11 +71,14 @@
             this.btnfrmEmployeeAccounting = new System.Windows.Forms.Button();
             this.label11 = new System.Windows.Forms.Label();
             this.panel5 = new System.Windows.Forms.Panel();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.bttnExit = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel1.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel5.SuspendLayout();
+            this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
             // btn_Sil
@@ -174,7 +177,7 @@
             // 
             this.Kaydet_bttn.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.Kaydet_bttn.ForeColor = System.Drawing.Color.Black;
-            this.Kaydet_bttn.Location = new System.Drawing.Point(115, 455);
+            this.Kaydet_bttn.Location = new System.Drawing.Point(115, 445);
             this.Kaydet_bttn.Margin = new System.Windows.Forms.Padding(5);
             this.Kaydet_bttn.Name = "Kaydet_bttn";
             this.Kaydet_bttn.Size = new System.Drawing.Size(130, 40);
@@ -199,6 +202,7 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.panel1.Controls.Add(this.panel2);
             this.panel1.Controls.Add(this.label12);
             this.panel1.Controls.Add(this.cmb_EmployeeType);
             this.panel1.Controls.Add(this.txtPhone);
@@ -210,8 +214,6 @@
             this.panel1.Controls.Add(this.comDistrict);
             this.panel1.Controls.Add(this.Kaydet_bttn);
             this.panel1.Controls.Add(this.comCity);
-            this.panel1.Controls.Add(this.txtCustomerId);
-            this.panel1.Controls.Add(this.label4);
             this.panel1.Controls.Add(this.m_dtBirthDay);
             this.panel1.Controls.Add(this.label3);
             this.panel1.Controls.Add(this.txtSurname);
@@ -229,7 +231,7 @@
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label12.ForeColor = System.Drawing.Color.Black;
-            this.label12.Location = new System.Drawing.Point(4, 422);
+            this.label12.Location = new System.Drawing.Point(4, 412);
             this.label12.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(105, 21);
@@ -240,7 +242,7 @@
             // 
             this.cmb_EmployeeType.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.cmb_EmployeeType.FormattingEnabled = true;
-            this.cmb_EmployeeType.Location = new System.Drawing.Point(115, 419);
+            this.cmb_EmployeeType.Location = new System.Drawing.Point(115, 409);
             this.cmb_EmployeeType.Name = "cmb_EmployeeType";
             this.cmb_EmployeeType.Size = new System.Drawing.Size(281, 28);
             this.cmb_EmployeeType.TabIndex = 70;
@@ -249,7 +251,7 @@
             // 
             this.txtPhone.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txtPhone.ForeColor = System.Drawing.Color.Black;
-            this.txtPhone.Location = new System.Drawing.Point(115, 123);
+            this.txtPhone.Location = new System.Drawing.Point(115, 113);
             this.txtPhone.Margin = new System.Windows.Forms.Padding(5);
             this.txtPhone.Name = "txtPhone";
             this.txtPhone.Size = new System.Drawing.Size(305, 28);
@@ -260,7 +262,7 @@
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label10.ForeColor = System.Drawing.Color.Black;
-            this.label10.Location = new System.Drawing.Point(47, 127);
+            this.label10.Location = new System.Drawing.Point(47, 117);
             this.label10.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(65, 21);
@@ -272,7 +274,7 @@
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label7.ForeColor = System.Drawing.Color.Black;
-            this.label7.Location = new System.Drawing.Point(59, 199);
+            this.label7.Location = new System.Drawing.Point(59, 189);
             this.label7.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(53, 21);
@@ -283,7 +285,7 @@
             // 
             this.txtAdres.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txtAdres.ForeColor = System.Drawing.Color.Black;
-            this.txtAdres.Location = new System.Drawing.Point(115, 195);
+            this.txtAdres.Location = new System.Drawing.Point(115, 185);
             this.txtAdres.Margin = new System.Windows.Forms.Padding(5);
             this.txtAdres.Multiline = true;
             this.txtAdres.Name = "txtAdres";
@@ -295,7 +297,7 @@
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label5.ForeColor = System.Drawing.Color.Black;
-            this.label5.Location = new System.Drawing.Point(76, 381);
+            this.label5.Location = new System.Drawing.Point(76, 371);
             this.label5.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(37, 21);
@@ -307,7 +309,7 @@
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label6.ForeColor = System.Drawing.Color.Black;
-            this.label6.Location = new System.Drawing.Point(66, 345);
+            this.label6.Location = new System.Drawing.Point(66, 335);
             this.label6.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(47, 21);
@@ -319,7 +321,7 @@
             this.comDistrict.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.comDistrict.ForeColor = System.Drawing.Color.Black;
             this.comDistrict.FormattingEnabled = true;
-            this.comDistrict.Location = new System.Drawing.Point(115, 378);
+            this.comDistrict.Location = new System.Drawing.Point(115, 368);
             this.comDistrict.Margin = new System.Windows.Forms.Padding(5);
             this.comDistrict.Name = "comDistrict";
             this.comDistrict.Size = new System.Drawing.Size(281, 29);
@@ -330,7 +332,7 @@
             this.comCity.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.comCity.ForeColor = System.Drawing.Color.Black;
             this.comCity.FormattingEnabled = true;
-            this.comCity.Location = new System.Drawing.Point(115, 341);
+            this.comCity.Location = new System.Drawing.Point(115, 331);
             this.comCity.Margin = new System.Windows.Forms.Padding(5);
             this.comCity.Name = "comCity";
             this.comCity.Size = new System.Drawing.Size(281, 29);
@@ -341,7 +343,7 @@
             // 
             this.txtCustomerId.Enabled = false;
             this.txtCustomerId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txtCustomerId.Location = new System.Drawing.Point(115, 14);
+            this.txtCustomerId.Location = new System.Drawing.Point(115, 3);
             this.txtCustomerId.Margin = new System.Windows.Forms.Padding(5);
             this.txtCustomerId.Name = "txtCustomerId";
             this.txtCustomerId.Size = new System.Drawing.Size(74, 28);
@@ -354,7 +356,7 @@
             this.label4.Enabled = false;
             this.label4.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label4.ForeColor = System.Drawing.Color.Black;
-            this.label4.Location = new System.Drawing.Point(25, 19);
+            this.label4.Location = new System.Drawing.Point(25, 8);
             this.label4.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(88, 21);
@@ -364,7 +366,7 @@
             // m_dtBirthDay
             // 
             this.m_dtBirthDay.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_dtBirthDay.Location = new System.Drawing.Point(115, 159);
+            this.m_dtBirthDay.Location = new System.Drawing.Point(115, 149);
             this.m_dtBirthDay.Margin = new System.Windows.Forms.Padding(5);
             this.m_dtBirthDay.Name = "m_dtBirthDay";
             this.m_dtBirthDay.Size = new System.Drawing.Size(305, 28);
@@ -375,7 +377,7 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label3.ForeColor = System.Drawing.Color.Black;
-            this.label3.Location = new System.Drawing.Point(-1, 164);
+            this.label3.Location = new System.Drawing.Point(-1, 154);
             this.label3.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(110, 21);
@@ -386,7 +388,7 @@
             // 
             this.txtSurname.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txtSurname.ForeColor = System.Drawing.Color.Black;
-            this.txtSurname.Location = new System.Drawing.Point(115, 87);
+            this.txtSurname.Location = new System.Drawing.Point(115, 77);
             this.txtSurname.Margin = new System.Windows.Forms.Padding(5);
             this.txtSurname.Name = "txtSurname";
             this.txtSurname.Size = new System.Drawing.Size(305, 28);
@@ -397,7 +399,7 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.Location = new System.Drawing.Point(46, 91);
+            this.label1.Location = new System.Drawing.Point(46, 81);
             this.label1.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(66, 21);
@@ -408,7 +410,7 @@
             // 
             this.txtName.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txtName.ForeColor = System.Drawing.Color.Black;
-            this.txtName.Location = new System.Drawing.Point(115, 50);
+            this.txtName.Location = new System.Drawing.Point(115, 40);
             this.txtName.Margin = new System.Windows.Forms.Padding(5);
             this.txtName.Name = "txtName";
             this.txtName.Size = new System.Drawing.Size(305, 28);
@@ -419,7 +421,7 @@
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.Location = new System.Drawing.Point(71, 54);
+            this.label2.Location = new System.Drawing.Point(71, 44);
             this.label2.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(42, 21);
@@ -584,6 +586,27 @@
             this.panel5.Size = new System.Drawing.Size(875, 471);
             this.panel5.TabIndex = 58;
             // 
+            // panel2
+            // 
+            this.panel2.Controls.Add(this.bttnExit);
+            this.panel2.Controls.Add(this.txtCustomerId);
+            this.panel2.Controls.Add(this.label4);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel2.Location = new System.Drawing.Point(0, 0);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(440, 31);
+            this.panel2.TabIndex = 72;
+            // 
+            // bttnExit
+            // 
+            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
+            this.bttnExit.Location = new System.Drawing.Point(404, 0);
+            this.bttnExit.Name = "bttnExit";
+            this.bttnExit.Size = new System.Drawing.Size(36, 31);
+            this.bttnExit.TabIndex = 16;
+            this.bttnExit.UseVisualStyleBackColor = true;
+            // 
             // frmEmployee
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -607,6 +630,8 @@
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
             this.panel5.ResumeLayout(false);
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -658,5 +683,7 @@
         private System.Windows.Forms.CheckBox chck_EmployeeType;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.ComboBox cmb_EmpType;
+        private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Button bttnExit;
     }
 }

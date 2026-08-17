@@ -54,6 +54,8 @@
             this.btn_Listele = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.bttnExit = new System.Windows.Forms.Button();
             this.bttn_Sil = new System.Windows.Forms.Button();
             this.panel3 = new System.Windows.Forms.Panel();
             this.m_checkDateFilter = new System.Windows.Forms.CheckBox();
@@ -67,6 +69,7 @@
             this.panel5 = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel1.SuspendLayout();
+            this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel5.SuspendLayout();
@@ -185,7 +188,7 @@
             // 
             this.m_txtPatienId.Enabled = false;
             this.m_txtPatienId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_txtPatienId.Location = new System.Drawing.Point(112, 7);
+            this.m_txtPatienId.Location = new System.Drawing.Point(112, 0);
             this.m_txtPatienId.Margin = new System.Windows.Forms.Padding(4);
             this.m_txtPatienId.Name = "m_txtPatienId";
             this.m_txtPatienId.Size = new System.Drawing.Size(74, 28);
@@ -199,7 +202,7 @@
             this.label4.Enabled = false;
             this.label4.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label4.ForeColor = System.Drawing.Color.Black;
-            this.label4.Location = new System.Drawing.Point(31, 12);
+            this.label4.Location = new System.Drawing.Point(31, 3);
             this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(78, 21);
@@ -358,6 +361,7 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.panel1.Controls.Add(this.panel2);
             this.panel1.Controls.Add(this.m_txtAdres);
             this.panel1.Controls.Add(this.Kaydet_bttn);
             this.panel1.Controls.Add(this.m_txtSurname);
@@ -367,10 +371,8 @@
             this.panel1.Controls.Add(this.m_dtBirthDay);
             this.panel1.Controls.Add(this.label10);
             this.panel1.Controls.Add(this.m_txtName);
-            this.panel1.Controls.Add(this.label4);
             this.panel1.Controls.Add(this.label7);
             this.panel1.Controls.Add(this.label2);
-            this.panel1.Controls.Add(this.m_txtPatienId);
             this.panel1.Controls.Add(this.m_comCity);
             this.panel1.Controls.Add(this.label5);
             this.panel1.Controls.Add(this.m_comDistrict);
@@ -381,6 +383,27 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(440, 663);
             this.panel1.TabIndex = 17;
+            // 
+            // panel2
+            // 
+            this.panel2.Controls.Add(this.bttnExit);
+            this.panel2.Controls.Add(this.label4);
+            this.panel2.Controls.Add(this.m_txtPatienId);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel2.Location = new System.Drawing.Point(0, 0);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(440, 31);
+            this.panel2.TabIndex = 17;
+            // 
+            // bttnExit
+            // 
+            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
+            this.bttnExit.Location = new System.Drawing.Point(404, 0);
+            this.bttnExit.Name = "bttnExit";
+            this.bttnExit.Size = new System.Drawing.Size(36, 31);
+            this.bttnExit.TabIndex = 16;
+            this.bttnExit.UseVisualStyleBackColor = true;
             // 
             // bttn_Sil
             // 
@@ -540,6 +563,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
             this.panel4.ResumeLayout(false);
@@ -586,5 +611,7 @@
         private System.Windows.Forms.DateTimePicker dtp_EndTime;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.CheckBox m_checkDateFilter;
+        private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Button bttnExit;
     }
 }

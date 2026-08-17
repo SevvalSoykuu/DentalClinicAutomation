@@ -30,6 +30,8 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmEmployeePaymentTypes));
             this.panel2 = new System.Windows.Forms.Panel();
+            this.btn_Temizle = new System.Windows.Forms.Button();
+            this.m_checkDeleted = new System.Windows.Forms.CheckBox();
             this.label1 = new System.Windows.Forms.Label();
             this.lbl_Baslik = new System.Windows.Forms.Label();
             this.txt_Id = new System.Windows.Forms.TextBox();
@@ -37,15 +39,17 @@
             this.txt_Deger = new System.Windows.Forms.TextBox();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.m_checkDeleted = new System.Windows.Forms.CheckBox();
-            this.btn_Temizle = new System.Windows.Forms.Button();
+            this.panel3 = new System.Windows.Forms.Panel();
+            this.bttnExit = new System.Windows.Forms.Button();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel1.SuspendLayout();
+            this.panel3.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel2
             // 
+            this.panel2.Controls.Add(this.panel3);
             this.panel2.Controls.Add(this.btn_Temizle);
             this.panel2.Controls.Add(this.m_checkDeleted);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Right;
@@ -53,6 +57,30 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(152, 439);
             this.panel2.TabIndex = 0;
+            // 
+            // btn_Temizle
+            // 
+            this.btn_Temizle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Temizle.ForeColor = System.Drawing.Color.Black;
+            this.btn_Temizle.Location = new System.Drawing.Point(10, 382);
+            this.btn_Temizle.Name = "btn_Temizle";
+            this.btn_Temizle.Size = new System.Drawing.Size(130, 40);
+            this.btn_Temizle.TabIndex = 48;
+            this.btn_Temizle.Text = "Temizle";
+            this.btn_Temizle.UseVisualStyleBackColor = true;
+            this.btn_Temizle.Click += new System.EventHandler(this.btn_Temizle_Click);
+            // 
+            // m_checkDeleted
+            // 
+            this.m_checkDeleted.AutoSize = true;
+            this.m_checkDeleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.m_checkDeleted.Location = new System.Drawing.Point(6, 37);
+            this.m_checkDeleted.Name = "m_checkDeleted";
+            this.m_checkDeleted.Size = new System.Drawing.Size(100, 24);
+            this.m_checkDeleted.TabIndex = 47;
+            this.m_checkDeleted.Text = "Silinenler";
+            this.m_checkDeleted.UseVisualStyleBackColor = true;
+            this.m_checkDeleted.CheckedChanged += new System.EventHandler(this.m_checkDeleted_CheckedChanged);
             // 
             // label1
             // 
@@ -128,29 +156,24 @@
             this.panel1.Size = new System.Drawing.Size(551, 100);
             this.panel1.TabIndex = 56;
             // 
-            // m_checkDeleted
+            // panel3
             // 
-            this.m_checkDeleted.AutoSize = true;
-            this.m_checkDeleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_checkDeleted.Location = new System.Drawing.Point(27, 12);
-            this.m_checkDeleted.Name = "m_checkDeleted";
-            this.m_checkDeleted.Size = new System.Drawing.Size(100, 24);
-            this.m_checkDeleted.TabIndex = 47;
-            this.m_checkDeleted.Text = "Silinenler";
-            this.m_checkDeleted.UseVisualStyleBackColor = true;
-            this.m_checkDeleted.CheckedChanged += new System.EventHandler(this.m_checkDeleted_CheckedChanged);
+            this.panel3.Controls.Add(this.bttnExit);
+            this.panel3.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel3.Location = new System.Drawing.Point(0, 0);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(152, 31);
+            this.panel3.TabIndex = 49;
             // 
-            // btn_Temizle
+            // bttnExit
             // 
-            this.btn_Temizle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Temizle.ForeColor = System.Drawing.Color.Black;
-            this.btn_Temizle.Location = new System.Drawing.Point(10, 382);
-            this.btn_Temizle.Name = "btn_Temizle";
-            this.btn_Temizle.Size = new System.Drawing.Size(130, 40);
-            this.btn_Temizle.TabIndex = 48;
-            this.btn_Temizle.Text = "Temizle";
-            this.btn_Temizle.UseVisualStyleBackColor = true;
-            this.btn_Temizle.Click += new System.EventHandler(this.btn_Temizle_Click);
+            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
+            this.bttnExit.Location = new System.Drawing.Point(116, 0);
+            this.bttnExit.Name = "bttnExit";
+            this.bttnExit.Size = new System.Drawing.Size(36, 31);
+            this.bttnExit.TabIndex = 16;
+            this.bttnExit.UseVisualStyleBackColor = true;
             // 
             // frmEmployeePaymentTypes
             // 
@@ -170,6 +193,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            this.panel3.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -185,5 +209,7 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.CheckBox m_checkDeleted;
         private System.Windows.Forms.Button btn_Temizle;
+        private System.Windows.Forms.Panel panel3;
+        private System.Windows.Forms.Button bttnExit;
     }
 }

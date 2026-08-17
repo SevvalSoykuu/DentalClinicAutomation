@@ -57,6 +57,8 @@
             this.label3 = new System.Windows.Forms.Label();
             this.btn_Kaydet = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
+            this.panel6 = new System.Windows.Forms.Panel();
+            this.bttnExit = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.panel5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -64,6 +66,7 @@
             this.panel3.SuspendLayout();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_Tutar)).BeginInit();
+            this.panel6.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -248,8 +251,7 @@
             // panel2
             // 
             this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.panel2.Controls.Add(this.txtEmployeeAccountingId);
-            this.panel2.Controls.Add(this.label2);
+            this.panel2.Controls.Add(this.panel6);
             this.panel2.Controls.Add(this.label7);
             this.panel2.Controls.Add(this.dtp_PaymentDate);
             this.panel2.Controls.Add(this.lblEmployeeName);
@@ -270,10 +272,10 @@
             // 
             this.txtEmployeeAccountingId.Enabled = false;
             this.txtEmployeeAccountingId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txtEmployeeAccountingId.Location = new System.Drawing.Point(33, 0);
+            this.txtEmployeeAccountingId.Location = new System.Drawing.Point(35, 3);
             this.txtEmployeeAccountingId.Margin = new System.Windows.Forms.Padding(5);
             this.txtEmployeeAccountingId.Name = "txtEmployeeAccountingId";
-            this.txtEmployeeAccountingId.Size = new System.Drawing.Size(74, 28);
+            this.txtEmployeeAccountingId.Size = new System.Drawing.Size(61, 28);
             this.txtEmployeeAccountingId.TabIndex = 89;
             this.txtEmployeeAccountingId.Text = "0";
             // 
@@ -283,7 +285,7 @@
             this.label2.Enabled = false;
             this.label2.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.Location = new System.Drawing.Point(0, 3);
+            this.label2.Location = new System.Drawing.Point(2, 6);
             this.label2.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(28, 21);
@@ -399,6 +401,27 @@
             this.label4.TabIndex = 49;
             this.label4.Text = "Ödeme Türü";
             // 
+            // panel6
+            // 
+            this.panel6.Controls.Add(this.bttnExit);
+            this.panel6.Controls.Add(this.txtEmployeeAccountingId);
+            this.panel6.Controls.Add(this.label2);
+            this.panel6.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel6.Location = new System.Drawing.Point(0, 0);
+            this.panel6.Name = "panel6";
+            this.panel6.Size = new System.Drawing.Size(440, 31);
+            this.panel6.TabIndex = 90;
+            // 
+            // bttnExit
+            // 
+            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
+            this.bttnExit.Location = new System.Drawing.Point(404, 0);
+            this.bttnExit.Name = "bttnExit";
+            this.bttnExit.Size = new System.Drawing.Size(36, 31);
+            this.bttnExit.TabIndex = 16;
+            this.bttnExit.UseVisualStyleBackColor = true;
+            // 
             // frmEmployeeAccounting
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -420,6 +443,8 @@
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_Tutar)).EndInit();
+            this.panel6.ResumeLayout(false);
+            this.panel6.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -454,5 +479,7 @@
         private System.Windows.Forms.CheckBox m_checkDateFilter;
         private System.Windows.Forms.TextBox txtEmployeeAccountingId;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Panel panel6;
+        private System.Windows.Forms.Button bttnExit;
     }
 }

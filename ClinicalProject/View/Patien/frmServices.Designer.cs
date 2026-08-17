@@ -40,11 +40,14 @@
             this.m_checkDeleted = new System.Windows.Forms.CheckBox();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.bttnExit = new System.Windows.Forms.Button();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pb_Delete)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel2
@@ -108,6 +111,7 @@
             // 
             // panel3
             // 
+            this.panel3.Controls.Add(this.panel1);
             this.panel3.Controls.Add(this.bttnAddService);
             this.panel3.Controls.Add(this.bttn_Listele);
             this.panel3.Controls.Add(this.m_checkDeleted);
@@ -122,7 +126,7 @@
             // 
             this.bttnAddService.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.bttnAddService.ForeColor = System.Drawing.Color.Black;
-            this.bttnAddService.Location = new System.Drawing.Point(431, 26);
+            this.bttnAddService.Location = new System.Drawing.Point(431, 35);
             this.bttnAddService.Name = "bttnAddService";
             this.bttnAddService.Size = new System.Drawing.Size(130, 40);
             this.bttnAddService.TabIndex = 56;
@@ -134,7 +138,7 @@
             // 
             this.bttn_Listele.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.bttn_Listele.ForeColor = System.Drawing.Color.Black;
-            this.bttn_Listele.Location = new System.Drawing.Point(160, 26);
+            this.bttn_Listele.Location = new System.Drawing.Point(160, 35);
             this.bttn_Listele.Name = "bttn_Listele";
             this.bttn_Listele.Size = new System.Drawing.Size(130, 40);
             this.bttn_Listele.TabIndex = 55;
@@ -146,7 +150,7 @@
             // 
             this.m_checkDeleted.AutoSize = true;
             this.m_checkDeleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_checkDeleted.Location = new System.Drawing.Point(12, 36);
+            this.m_checkDeleted.Location = new System.Drawing.Point(40, 45);
             this.m_checkDeleted.Name = "m_checkDeleted";
             this.m_checkDeleted.Size = new System.Drawing.Size(100, 24);
             this.m_checkDeleted.TabIndex = 51;
@@ -158,7 +162,7 @@
             // 
             this.btn_ExceldeAc.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_ExceldeAc.ForeColor = System.Drawing.Color.Black;
-            this.btn_ExceldeAc.Location = new System.Drawing.Point(295, 26);
+            this.btn_ExceldeAc.Location = new System.Drawing.Point(295, 35);
             this.btn_ExceldeAc.Name = "btn_ExceldeAc";
             this.btn_ExceldeAc.Size = new System.Drawing.Size(130, 40);
             this.btn_ExceldeAc.TabIndex = 50;
@@ -177,6 +181,25 @@
             this.dataGridView1.RowTemplate.Height = 24;
             this.dataGridView1.Size = new System.Drawing.Size(1215, 506);
             this.dataGridView1.TabIndex = 3;
+            // 
+            // panel1
+            // 
+            this.panel1.Controls.Add(this.bttnExit);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(1215, 31);
+            this.panel1.TabIndex = 57;
+            // 
+            // bttnExit
+            // 
+            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
+            this.bttnExit.Location = new System.Drawing.Point(1179, 0);
+            this.bttnExit.Name = "bttnExit";
+            this.bttnExit.Size = new System.Drawing.Size(36, 31);
+            this.bttnExit.TabIndex = 16;
+            this.bttnExit.UseVisualStyleBackColor = true;
             // 
             // frmServices
             // 
@@ -198,6 +221,7 @@
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.panel1.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -214,5 +238,7 @@
         private System.Windows.Forms.PictureBox pb_Delete;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Button bttnAddService;
+        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Button bttnExit;
     }
 }

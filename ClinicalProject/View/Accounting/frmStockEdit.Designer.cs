@@ -48,9 +48,12 @@
             this.txtStockId = new System.Windows.Forms.TextBox();
             this.nupd_MinCount = new System.Windows.Forms.NumericUpDown();
             this.label9 = new System.Windows.Forms.Label();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.bttnExit = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_Count)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_PurchasePrise)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_MinCount)).BeginInit();
+            this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
             // txt_StockName
@@ -222,7 +225,7 @@
             this.label8.AutoSize = true;
             this.label8.Enabled = false;
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label8.Location = new System.Drawing.Point(12, 9);
+            this.label8.Location = new System.Drawing.Point(12, 5);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(74, 20);
             this.label8.TabIndex = 47;
@@ -233,7 +236,7 @@
             // 
             this.txtStockId.Enabled = false;
             this.txtStockId.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txtStockId.Location = new System.Drawing.Point(92, 6);
+            this.txtStockId.Location = new System.Drawing.Point(92, 2);
             this.txtStockId.Name = "txtStockId";
             this.txtStockId.Size = new System.Drawing.Size(50, 27);
             this.txtStockId.TabIndex = 49;
@@ -262,15 +265,35 @@
             this.label9.TabIndex = 50;
             this.label9.Text = "Min Stok Miktarı";
             // 
+            // panel2
+            // 
+            this.panel2.Controls.Add(this.bttnExit);
+            this.panel2.Controls.Add(this.txtStockId);
+            this.panel2.Controls.Add(this.label8);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel2.Location = new System.Drawing.Point(0, 0);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(784, 31);
+            this.panel2.TabIndex = 52;
+            // 
+            // bttnExit
+            // 
+            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
+            this.bttnExit.Location = new System.Drawing.Point(748, 0);
+            this.bttnExit.Name = "bttnExit";
+            this.bttnExit.Size = new System.Drawing.Size(36, 31);
+            this.bttnExit.TabIndex = 16;
+            this.bttnExit.UseVisualStyleBackColor = true;
+            // 
             // frmStockEdit
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(784, 431);
+            this.Controls.Add(this.panel2);
             this.Controls.Add(this.nupd_MinCount);
             this.Controls.Add(this.label9);
-            this.Controls.Add(this.txtStockId);
-            this.Controls.Add(this.label8);
             this.Controls.Add(this.btn_Kaydet);
             this.Controls.Add(this.label7);
             this.Controls.Add(this.txt_ProductCode);
@@ -294,6 +317,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.nupd_Count)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_PurchasePrise)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_MinCount)).EndInit();
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -320,5 +345,7 @@
         private System.Windows.Forms.TextBox txtStockId;
         private System.Windows.Forms.NumericUpDown nupd_MinCount;
         private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Button bttnExit;
     }
 }

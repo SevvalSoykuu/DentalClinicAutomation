@@ -38,14 +38,17 @@
             this.txt_Description = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.cmb_ServiceType = new System.Windows.Forms.ComboBox();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.bttnExit = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_FeePrice)).BeginInit();
+            this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
             // txtServiceId
             // 
             this.txtServiceId.Enabled = false;
             this.txtServiceId.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txtServiceId.Location = new System.Drawing.Point(93, 12);
+            this.txtServiceId.Location = new System.Drawing.Point(92, 4);
             this.txtServiceId.Name = "txtServiceId";
             this.txtServiceId.Size = new System.Drawing.Size(50, 27);
             this.txtServiceId.TabIndex = 68;
@@ -56,7 +59,7 @@
             this.label8.AutoSize = true;
             this.label8.Enabled = false;
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label8.Location = new System.Drawing.Point(8, 15);
+            this.label8.Location = new System.Drawing.Point(7, 7);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(86, 20);
             this.label8.TabIndex = 67;
@@ -136,13 +139,33 @@
             this.cmb_ServiceType.Size = new System.Drawing.Size(280, 28);
             this.cmb_ServiceType.TabIndex = 54;
             // 
+            // panel2
+            // 
+            this.panel2.Controls.Add(this.bttnExit);
+            this.panel2.Controls.Add(this.txtServiceId);
+            this.panel2.Controls.Add(this.label8);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel2.Location = new System.Drawing.Point(0, 0);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(701, 31);
+            this.panel2.TabIndex = 69;
+            // 
+            // bttnExit
+            // 
+            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
+            this.bttnExit.Location = new System.Drawing.Point(665, 0);
+            this.bttnExit.Name = "bttnExit";
+            this.bttnExit.Size = new System.Drawing.Size(36, 31);
+            this.bttnExit.TabIndex = 16;
+            this.bttnExit.UseVisualStyleBackColor = true;
+            // 
             // frmServiceEdit
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(701, 356);
-            this.Controls.Add(this.txtServiceId);
-            this.Controls.Add(this.label8);
+            this.Controls.Add(this.panel2);
             this.Controls.Add(this.btn_Kaydet);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.nupd_FeePrice);
@@ -155,6 +178,8 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Load += new System.EventHandler(this.frmServiceEdit_Load);
             ((System.ComponentModel.ISupportInitialize)(this.nupd_FeePrice)).EndInit();
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -170,5 +195,7 @@
         private System.Windows.Forms.TextBox txt_Description;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.ComboBox cmb_ServiceType;
+        private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Button bttnExit;
     }
 }

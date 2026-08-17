@@ -35,6 +35,7 @@
             this.bttn_Duzenle = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.checkDeleted = new System.Windows.Forms.CheckBox();
             this.checkDateFilter = new System.Windows.Forms.CheckBox();
             this.dtp_BeginTime = new System.Windows.Forms.DateTimePicker();
             this.dtp_EndTime = new System.Windows.Forms.DateTimePicker();
@@ -46,12 +47,14 @@
             this.label8 = new System.Windows.Forms.Label();
             this.txtSearchSurname = new System.Windows.Forms.TextBox();
             this.label9 = new System.Windows.Forms.Label();
-            this.checkDeleted = new System.Windows.Forms.CheckBox();
+            this.panel4 = new System.Windows.Forms.Panel();
+            this.bttnExit = new System.Windows.Forms.Button();
             this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel2.SuspendLayout();
             this.panel1.SuspendLayout();
             this.groupBox1.SuspendLayout();
+            this.panel4.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel3
@@ -102,6 +105,7 @@
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.panel4);
             this.panel1.Controls.Add(this.groupBox1);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
@@ -130,6 +134,18 @@
             this.groupBox1.TabIndex = 6;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Hasta Bilgileri";
+            // 
+            // checkDeleted
+            // 
+            this.checkDeleted.AutoSize = true;
+            this.checkDeleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.checkDeleted.Location = new System.Drawing.Point(584, 57);
+            this.checkDeleted.Name = "checkDeleted";
+            this.checkDeleted.Size = new System.Drawing.Size(100, 24);
+            this.checkDeleted.TabIndex = 57;
+            this.checkDeleted.Text = "Silinenler";
+            this.checkDeleted.UseVisualStyleBackColor = true;
+            this.checkDeleted.CheckedChanged += new System.EventHandler(this.checkDeleted_CheckedChanged);
             // 
             // checkDateFilter
             // 
@@ -255,17 +271,24 @@
             this.label9.TabIndex = 47;
             this.label9.Text = "Soyad";
             // 
-            // checkDeleted
+            // panel4
             // 
-            this.checkDeleted.AutoSize = true;
-            this.checkDeleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.checkDeleted.Location = new System.Drawing.Point(584, 57);
-            this.checkDeleted.Name = "checkDeleted";
-            this.checkDeleted.Size = new System.Drawing.Size(100, 24);
-            this.checkDeleted.TabIndex = 57;
-            this.checkDeleted.Text = "Silinenler";
-            this.checkDeleted.UseVisualStyleBackColor = true;
-            this.checkDeleted.CheckedChanged += new System.EventHandler(this.checkDeleted_CheckedChanged);
+            this.panel4.Controls.Add(this.bttnExit);
+            this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel4.Location = new System.Drawing.Point(760, 0);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(118, 31);
+            this.panel4.TabIndex = 18;
+            // 
+            // bttnExit
+            // 
+            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
+            this.bttnExit.Location = new System.Drawing.Point(82, 0);
+            this.bttnExit.Name = "bttnExit";
+            this.bttnExit.Size = new System.Drawing.Size(36, 31);
+            this.bttnExit.TabIndex = 16;
+            this.bttnExit.UseVisualStyleBackColor = true;
             // 
             // frmPatienFileList
             // 
@@ -285,6 +308,7 @@
             this.panel1.ResumeLayout(false);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
+            this.panel4.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -309,5 +333,7 @@
         private System.Windows.Forms.Button bttn_Duzenle;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.CheckBox checkDeleted;
+        private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Button bttnExit;
     }
 }

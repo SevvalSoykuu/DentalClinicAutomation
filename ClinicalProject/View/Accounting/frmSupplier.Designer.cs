@@ -55,11 +55,14 @@
             this.label3 = new System.Windows.Forms.Label();
             this.txtName = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
+            this.panel5 = new System.Windows.Forms.Panel();
+            this.bttnExit = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel4.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel2.SuspendLayout();
+            this.panel5.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -211,6 +214,7 @@
             // 
             // panel2
             // 
+            this.panel2.Controls.Add(this.panel5);
             this.panel2.Controls.Add(this.txtPhone);
             this.panel2.Controls.Add(this.label10);
             this.panel2.Controls.Add(this.label5);
@@ -218,8 +222,6 @@
             this.panel2.Controls.Add(this.comDistrict);
             this.panel2.Controls.Add(this.Kaydet_bttn);
             this.panel2.Controls.Add(this.comCity);
-            this.panel2.Controls.Add(this.txtSupplierId);
-            this.panel2.Controls.Add(this.label4);
             this.panel2.Controls.Add(this.dtpDate);
             this.panel2.Controls.Add(this.label3);
             this.panel2.Controls.Add(this.txtName);
@@ -316,7 +318,7 @@
             // 
             this.txtSupplierId.Enabled = false;
             this.txtSupplierId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txtSupplierId.Location = new System.Drawing.Point(98, 10);
+            this.txtSupplierId.Location = new System.Drawing.Point(89, 3);
             this.txtSupplierId.Margin = new System.Windows.Forms.Padding(5);
             this.txtSupplierId.Name = "txtSupplierId";
             this.txtSupplierId.Size = new System.Drawing.Size(74, 28);
@@ -329,7 +331,7 @@
             this.label4.Enabled = false;
             this.label4.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label4.ForeColor = System.Drawing.Color.Black;
-            this.label4.Location = new System.Drawing.Point(8, 15);
+            this.label4.Location = new System.Drawing.Point(8, 6);
             this.label4.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(77, 21);
@@ -379,6 +381,27 @@
             this.label2.TabIndex = 81;
             this.label2.Text = "Firma Adı";
             // 
+            // panel5
+            // 
+            this.panel5.Controls.Add(this.bttnExit);
+            this.panel5.Controls.Add(this.txtSupplierId);
+            this.panel5.Controls.Add(this.label4);
+            this.panel5.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel5.Location = new System.Drawing.Point(0, 0);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(417, 31);
+            this.panel5.TabIndex = 90;
+            // 
+            // bttnExit
+            // 
+            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
+            this.bttnExit.Location = new System.Drawing.Point(381, 0);
+            this.bttnExit.Name = "bttnExit";
+            this.bttnExit.Size = new System.Drawing.Size(36, 31);
+            this.bttnExit.TabIndex = 16;
+            this.bttnExit.UseVisualStyleBackColor = true;
+            // 
             // frmSupplier
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -396,6 +419,8 @@
             this.panel3.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            this.panel5.ResumeLayout(false);
+            this.panel5.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -428,5 +453,7 @@
         private System.Windows.Forms.Button btn_duzenle;
         private System.Windows.Forms.Button btn_Sil;
         private System.Windows.Forms.Button btn_Temizle;
+        private System.Windows.Forms.Panel panel5;
+        private System.Windows.Forms.Button bttnExit;
     }
 }

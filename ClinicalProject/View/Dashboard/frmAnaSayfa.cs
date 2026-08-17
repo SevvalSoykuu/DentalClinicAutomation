@@ -100,13 +100,6 @@ namespace ClinicalProject.View
             FormYukle(new frmStocks());
         }
 
-        private void stokEkleToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            Form form = new frmStockEdit();
-            form.ShowDialog();
-
-        }
-
         private void tedarikçilerToolStripMenuItem_Click(object sender, EventArgs e)
         {
             FormYukle(new frmSupplier());
@@ -132,5 +125,12 @@ namespace ClinicalProject.View
         {
             FormYukle(new frmPatienFile());
         }
+
+        private void stokEkleToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            Form form = new frmStockEdit();
+            form.ShowDialog();
+        }
+
     }
 }

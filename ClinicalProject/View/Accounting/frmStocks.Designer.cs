@@ -43,6 +43,8 @@
             this.panel3 = new System.Windows.Forms.Panel();
             this.label11 = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.panel4 = new System.Windows.Forms.Panel();
+            this.bttnExit = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pb_Delete)).BeginInit();
@@ -50,10 +52,12 @@
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.panel4.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.panel4);
             this.panel1.Controls.Add(this.bttn_Listele);
             this.panel1.Controls.Add(this.pictureBox2);
             this.panel1.Controls.Add(this.label1);
@@ -71,7 +75,7 @@
             // 
             this.bttn_Listele.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.bttn_Listele.ForeColor = System.Drawing.Color.Black;
-            this.bttn_Listele.Location = new System.Drawing.Point(285, 26);
+            this.bttn_Listele.Location = new System.Drawing.Point(285, 32);
             this.bttn_Listele.Name = "bttn_Listele";
             this.bttn_Listele.Size = new System.Drawing.Size(130, 40);
             this.bttn_Listele.TabIndex = 47;
@@ -82,7 +86,7 @@
             // pictureBox2
             // 
             this.pictureBox2.Image = global::ClinicalProject.Properties.Resources.searchmagnifierinterfacesymbol_79894__1_1;
-            this.pictureBox2.Location = new System.Drawing.Point(882, 37);
+            this.pictureBox2.Location = new System.Drawing.Point(882, 43);
             this.pictureBox2.Name = "pictureBox2";
             this.pictureBox2.Size = new System.Drawing.Size(30, 27);
             this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -94,7 +98,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label1.Location = new System.Drawing.Point(591, 40);
+            this.label1.Location = new System.Drawing.Point(591, 46);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(71, 20);
             this.label1.TabIndex = 45;
@@ -103,7 +107,7 @@
             // txt_StockNameSearch
             // 
             this.txt_StockNameSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_StockNameSearch.Location = new System.Drawing.Point(672, 37);
+            this.txt_StockNameSearch.Location = new System.Drawing.Point(672, 43);
             this.txt_StockNameSearch.Name = "txt_StockNameSearch";
             this.txt_StockNameSearch.Size = new System.Drawing.Size(204, 27);
             this.txt_StockNameSearch.TabIndex = 44;
@@ -112,7 +116,7 @@
             // 
             this.m_checkDeleted.AutoSize = true;
             this.m_checkDeleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_checkDeleted.Location = new System.Drawing.Point(13, 37);
+            this.m_checkDeleted.Location = new System.Drawing.Point(13, 43);
             this.m_checkDeleted.Name = "m_checkDeleted";
             this.m_checkDeleted.Size = new System.Drawing.Size(100, 24);
             this.m_checkDeleted.TabIndex = 43;
@@ -124,7 +128,7 @@
             // 
             this.btn_ExceldeAc.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_ExceldeAc.ForeColor = System.Drawing.Color.Black;
-            this.btn_ExceldeAc.Location = new System.Drawing.Point(420, 26);
+            this.btn_ExceldeAc.Location = new System.Drawing.Point(420, 32);
             this.btn_ExceldeAc.Name = "btn_ExceldeAc";
             this.btn_ExceldeAc.Size = new System.Drawing.Size(130, 40);
             this.btn_ExceldeAc.TabIndex = 42;
@@ -136,7 +140,7 @@
             // 
             this.btn_Duzenle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_Duzenle.ForeColor = System.Drawing.Color.Black;
-            this.btn_Duzenle.Location = new System.Drawing.Point(149, 26);
+            this.btn_Duzenle.Location = new System.Drawing.Point(149, 32);
             this.btn_Duzenle.Name = "btn_Duzenle";
             this.btn_Duzenle.Size = new System.Drawing.Size(130, 40);
             this.btn_Duzenle.TabIndex = 40;
@@ -213,6 +217,25 @@
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView1_CellFormatting);
             // 
+            // panel4
+            // 
+            this.panel4.Controls.Add(this.bttnExit);
+            this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel4.Location = new System.Drawing.Point(0, 0);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(1220, 31);
+            this.panel4.TabIndex = 48;
+            // 
+            // bttnExit
+            // 
+            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
+            this.bttnExit.Location = new System.Drawing.Point(1184, 0);
+            this.bttnExit.Name = "bttnExit";
+            this.bttnExit.Size = new System.Drawing.Size(36, 31);
+            this.bttnExit.TabIndex = 16;
+            this.bttnExit.UseVisualStyleBackColor = true;
+            // 
             // frmStocks
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -232,6 +255,7 @@
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.panel4.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -252,5 +276,7 @@
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Button bttn_Listele;
+        private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Button bttnExit;
     }
 }
