@@ -29,25 +29,28 @@
         private void InitializeComponent()
         {
             this.panel3 = new System.Windows.Forms.Panel();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.label4 = new System.Windows.Forms.Label();
-            this.txtPationFileId = new System.Windows.Forms.TextBox();
+            this.txtPatienFileId = new System.Windows.Forms.TextBox();
             this.btn_PatienFileCancel = new System.Windows.Forms.Button();
             this.btn_PatienFileInsert = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.btn_PatienSearch = new System.Windows.Forms.Button();
-            this.m_txtPhoneNumber = new System.Windows.Forms.TextBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.m_txtPatienName = new System.Windows.Forms.TextBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.m_txtPatienSurname = new System.Windows.Forms.TextBox();
+            this.txtAdres = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
             this.txtPatienId = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
-            this.m_txtAdres = new System.Windows.Forms.TextBox();
-            this.label7 = new System.Windows.Forms.Label();
+            this.btn_PatienSearch = new System.Windows.Forms.Button();
+            this.txtPhoneNumber = new System.Windows.Forms.TextBox();
+            this.label3 = new System.Windows.Forms.Label();
+            this.txtPatienName = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.txtPatienSurname = new System.Windows.Forms.TextBox();
+            this.panel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox1.SuspendLayout();
@@ -55,18 +58,31 @@
             // 
             // panel3
             // 
+            this.panel3.Controls.Add(this.dataGridView1);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel3.Location = new System.Drawing.Point(0, 143);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(800, 207);
+            this.panel3.Size = new System.Drawing.Size(800, 295);
             this.panel3.TabIndex = 5;
+            // 
+            // dataGridView1
+            // 
+            this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
+            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dataGridView1.Location = new System.Drawing.Point(0, 0);
+            this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.RowHeadersWidth = 51;
+            this.dataGridView1.RowTemplate.Height = 24;
+            this.dataGridView1.Size = new System.Drawing.Size(800, 295);
+            this.dataGridView1.TabIndex = 0;
             // 
             // panel2
             // 
             this.panel2.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel2.Location = new System.Drawing.Point(0, 350);
+            this.panel2.Location = new System.Drawing.Point(0, 438);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(800, 100);
+            this.panel2.Size = new System.Drawing.Size(800, 62);
             this.panel2.TabIndex = 4;
             // 
             // panel1
@@ -82,7 +98,7 @@
             // groupBox2
             // 
             this.groupBox2.Controls.Add(this.label4);
-            this.groupBox2.Controls.Add(this.txtPationFileId);
+            this.groupBox2.Controls.Add(this.txtPatienFileId);
             this.groupBox2.Controls.Add(this.btn_PatienFileCancel);
             this.groupBox2.Controls.Add(this.btn_PatienFileInsert);
             this.groupBox2.Dock = System.Windows.Forms.DockStyle.Left;
@@ -104,14 +120,14 @@
             this.label4.Text = "Dosya Numarası";
             this.label4.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
-            // txtPationFileId
+            // txtPatienFileId
             // 
-            this.txtPationFileId.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txtPationFileId.Location = new System.Drawing.Point(6, 54);
-            this.txtPationFileId.Name = "txtPationFileId";
-            this.txtPationFileId.Size = new System.Drawing.Size(123, 27);
-            this.txtPationFileId.TabIndex = 9;
-            this.txtPationFileId.Text = "0";
+            this.txtPatienFileId.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txtPatienFileId.Location = new System.Drawing.Point(6, 54);
+            this.txtPatienFileId.Name = "txtPatienFileId";
+            this.txtPatienFileId.Size = new System.Drawing.Size(123, 27);
+            this.txtPatienFileId.TabIndex = 9;
+            this.txtPatienFileId.Text = "0";
             // 
             // btn_PatienFileCancel
             // 
@@ -130,20 +146,21 @@
             this.btn_PatienFileInsert.TabIndex = 7;
             this.btn_PatienFileInsert.Text = "Dosya Kayıt";
             this.btn_PatienFileInsert.UseVisualStyleBackColor = true;
+            this.btn_PatienFileInsert.Click += new System.EventHandler(this.btn_PatienFileInsert_Click);
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.m_txtAdres);
+            this.groupBox1.Controls.Add(this.txtAdres);
             this.groupBox1.Controls.Add(this.label7);
             this.groupBox1.Controls.Add(this.txtPatienId);
             this.groupBox1.Controls.Add(this.label5);
             this.groupBox1.Controls.Add(this.btn_PatienSearch);
-            this.groupBox1.Controls.Add(this.m_txtPhoneNumber);
+            this.groupBox1.Controls.Add(this.txtPhoneNumber);
             this.groupBox1.Controls.Add(this.label3);
-            this.groupBox1.Controls.Add(this.m_txtPatienName);
+            this.groupBox1.Controls.Add(this.txtPatienName);
             this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Controls.Add(this.label2);
-            this.groupBox1.Controls.Add(this.m_txtPatienSurname);
+            this.groupBox1.Controls.Add(this.txtPatienSurname);
             this.groupBox1.Dock = System.Windows.Forms.DockStyle.Left;
             this.groupBox1.Location = new System.Drawing.Point(0, 0);
             this.groupBox1.Name = "groupBox1";
@@ -151,6 +168,52 @@
             this.groupBox1.TabIndex = 6;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Hasta Bilgileri";
+            // 
+            // txtAdres
+            // 
+            this.txtAdres.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txtAdres.ForeColor = System.Drawing.Color.Black;
+            this.txtAdres.Location = new System.Drawing.Point(327, 49);
+            this.txtAdres.Margin = new System.Windows.Forms.Padding(4);
+            this.txtAdres.Multiline = true;
+            this.txtAdres.Name = "txtAdres";
+            this.txtAdres.ReadOnly = true;
+            this.txtAdres.Size = new System.Drawing.Size(159, 87);
+            this.txtAdres.TabIndex = 15;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.BackColor = System.Drawing.Color.Transparent;
+            this.label7.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label7.ForeColor = System.Drawing.Color.Black;
+            this.label7.Location = new System.Drawing.Point(271, 53);
+            this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(53, 21);
+            this.label7.TabIndex = 16;
+            this.label7.Text = "Adres";
+            // 
+            // txtPatienId
+            // 
+            this.txtPatienId.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txtPatienId.Location = new System.Drawing.Point(85, 15);
+            this.txtPatienId.Name = "txtPatienId";
+            this.txtPatienId.ReadOnly = true;
+            this.txtPatienId.Size = new System.Drawing.Size(162, 27);
+            this.txtPatienId.TabIndex = 7;
+            this.txtPatienId.Text = "0";
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label5.Location = new System.Drawing.Point(9, 21);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(71, 18);
+            this.label5.TabIndex = 8;
+            this.label5.Text = "Hasta No";
+            this.label5.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // btn_PatienSearch
             // 
@@ -160,14 +223,16 @@
             this.btn_PatienSearch.TabIndex = 6;
             this.btn_PatienSearch.Text = "Hasta Bul";
             this.btn_PatienSearch.UseVisualStyleBackColor = true;
+            this.btn_PatienSearch.Click += new System.EventHandler(this.btn_PatienSearch_Click);
             // 
-            // m_txtPhoneNumber
+            // txtPhoneNumber
             // 
-            this.m_txtPhoneNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_txtPhoneNumber.Location = new System.Drawing.Point(324, 15);
-            this.m_txtPhoneNumber.Name = "m_txtPhoneNumber";
-            this.m_txtPhoneNumber.Size = new System.Drawing.Size(162, 27);
-            this.m_txtPhoneNumber.TabIndex = 4;
+            this.txtPhoneNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txtPhoneNumber.Location = new System.Drawing.Point(324, 15);
+            this.txtPhoneNumber.Name = "txtPhoneNumber";
+            this.txtPhoneNumber.ReadOnly = true;
+            this.txtPhoneNumber.Size = new System.Drawing.Size(162, 27);
+            this.txtPhoneNumber.TabIndex = 4;
             // 
             // label3
             // 
@@ -180,13 +245,14 @@
             this.label3.Text = "Telefon";
             this.label3.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
-            // m_txtPatienName
+            // txtPatienName
             // 
-            this.m_txtPatienName.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_txtPatienName.Location = new System.Drawing.Point(85, 48);
-            this.m_txtPatienName.Name = "m_txtPatienName";
-            this.m_txtPatienName.Size = new System.Drawing.Size(162, 27);
-            this.m_txtPatienName.TabIndex = 0;
+            this.txtPatienName.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txtPatienName.Location = new System.Drawing.Point(85, 48);
+            this.txtPatienName.Name = "txtPatienName";
+            this.txtPatienName.ReadOnly = true;
+            this.txtPatienName.Size = new System.Drawing.Size(162, 27);
+            this.txtPatienName.TabIndex = 0;
             // 
             // label1
             // 
@@ -210,68 +276,28 @@
             this.label2.Text = "Soyadı";
             this.label2.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
-            // m_txtPatienSurname
+            // txtPatienSurname
             // 
-            this.m_txtPatienSurname.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_txtPatienSurname.Location = new System.Drawing.Point(85, 81);
-            this.m_txtPatienSurname.Name = "m_txtPatienSurname";
-            this.m_txtPatienSurname.Size = new System.Drawing.Size(162, 27);
-            this.m_txtPatienSurname.TabIndex = 2;
-            // 
-            // txtPatienId
-            // 
-            this.txtPatienId.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txtPatienId.Location = new System.Drawing.Point(85, 15);
-            this.txtPatienId.Name = "txtPatienId";
-            this.txtPatienId.Size = new System.Drawing.Size(162, 27);
-            this.txtPatienId.TabIndex = 7;
-            this.txtPatienId.Text = "0";
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label5.Location = new System.Drawing.Point(9, 21);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(71, 18);
-            this.label5.TabIndex = 8;
-            this.label5.Text = "Hasta No";
-            this.label5.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // m_txtAdres
-            // 
-            this.m_txtAdres.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_txtAdres.ForeColor = System.Drawing.Color.Black;
-            this.m_txtAdres.Location = new System.Drawing.Point(327, 49);
-            this.m_txtAdres.Margin = new System.Windows.Forms.Padding(4);
-            this.m_txtAdres.Multiline = true;
-            this.m_txtAdres.Name = "m_txtAdres";
-            this.m_txtAdres.Size = new System.Drawing.Size(159, 54);
-            this.m_txtAdres.TabIndex = 15;
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.BackColor = System.Drawing.Color.Transparent;
-            this.label7.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label7.ForeColor = System.Drawing.Color.Black;
-            this.label7.Location = new System.Drawing.Point(271, 53);
-            this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(53, 21);
-            this.label7.TabIndex = 16;
-            this.label7.Text = "Adres";
+            this.txtPatienSurname.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txtPatienSurname.Location = new System.Drawing.Point(85, 81);
+            this.txtPatienSurname.Name = "txtPatienSurname";
+            this.txtPatienSurname.ReadOnly = true;
+            this.txtPatienSurname.Size = new System.Drawing.Size(162, 27);
+            this.txtPatienSurname.TabIndex = 2;
             // 
             // frmPatienFile
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(800, 500);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.Name = "frmPatienFile";
             this.Text = "PatienFile2";
+            this.Load += new System.EventHandler(this.frmPatienFile_Load);
+            this.panel3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel1.ResumeLayout(false);
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
@@ -288,20 +314,21 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.TextBox txtPationFileId;
+        private System.Windows.Forms.TextBox txtPatienFileId;
         private System.Windows.Forms.Button btn_PatienFileCancel;
         private System.Windows.Forms.Button btn_PatienFileInsert;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Button btn_PatienSearch;
-        private System.Windows.Forms.TextBox m_txtPhoneNumber;
+        private System.Windows.Forms.TextBox txtPhoneNumber;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox m_txtPatienName;
+        private System.Windows.Forms.TextBox txtPatienName;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.TextBox m_txtPatienSurname;
+        private System.Windows.Forms.TextBox txtPatienSurname;
         private System.Windows.Forms.TextBox txtPatienId;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.TextBox m_txtAdres;
+        private System.Windows.Forms.TextBox txtAdres;
         private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.DataGridView dataGridView1;
     }
 }

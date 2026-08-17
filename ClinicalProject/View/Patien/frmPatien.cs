@@ -43,13 +43,13 @@ Left join Districts As dst On dst.DistrictId =	pt.DistrictId
 where pt.Status =1
 AND (@p_name = '' OR pt.Name LIKE @p_name)
 AND (@p_surname = '' OR pt.Surname LIKE @p_surname)
-AND (@DateFiltreAktif = 0 OR pt.InsertDateTime BETWEEN @BaslangicTarihi AND @BitisTarihi)
+AND (@DateFiltreActive = 0 OR pt.InsertDateTime BETWEEN @BaslangicTarihi AND @BitisTarihi)
 Order by PatienId desc ", Baglanti);
             DataTable dt = new DataTable();
 
             da.SelectCommand.Parameters.AddWithValue("@p_name", "%" + Name + "%");
             da.SelectCommand.Parameters.AddWithValue("@p_surname", "%" + surname + "%");
-            da.SelectCommand.Parameters.AddWithValue("@DateFiltreAktif", m_checkDateFilter.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@DateFiltreActive", m_checkDateFilter.Checked ? 1 : 0);
             da.SelectCommand.Parameters.AddWithValue("@BaslangicTarihi", BaslangicTarihi);
             da.SelectCommand.Parameters.AddWithValue("@BitisTarihi", BitisTarihi);
             da.Fill(dt);

@@ -33,13 +33,13 @@
             this.label11 = new System.Windows.Forms.Label();
             this.pb_Delete = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.btn_Duzenle = new System.Windows.Forms.Button();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.bttnAddService = new System.Windows.Forms.Button();
             this.bttn_Listele = new System.Windows.Forms.Button();
             this.m_checkDeleted = new System.Windows.Forms.CheckBox();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
-            this.btn_Duzenle = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.bttnAddService = new System.Windows.Forms.Button();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pb_Delete)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -93,6 +93,19 @@
             this.pictureBox1.TabStop = false;
             this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
+            // btn_Duzenle
+            // 
+            this.btn_Duzenle.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btn_Duzenle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Duzenle.ForeColor = System.Drawing.Color.Black;
+            this.btn_Duzenle.Location = new System.Drawing.Point(1085, 0);
+            this.btn_Duzenle.Name = "btn_Duzenle";
+            this.btn_Duzenle.Size = new System.Drawing.Size(130, 84);
+            this.btn_Duzenle.TabIndex = 49;
+            this.btn_Duzenle.Text = "Düzenle";
+            this.btn_Duzenle.UseVisualStyleBackColor = true;
+            this.btn_Duzenle.Click += new System.EventHandler(this.btn_Duzenle_Click);
+            // 
             // panel3
             // 
             this.panel3.Controls.Add(this.bttnAddService);
@@ -104,6 +117,18 @@
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(1215, 89);
             this.panel3.TabIndex = 2;
+            // 
+            // bttnAddService
+            // 
+            this.bttnAddService.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.bttnAddService.ForeColor = System.Drawing.Color.Black;
+            this.bttnAddService.Location = new System.Drawing.Point(431, 26);
+            this.bttnAddService.Name = "bttnAddService";
+            this.bttnAddService.Size = new System.Drawing.Size(130, 40);
+            this.bttnAddService.TabIndex = 56;
+            this.bttnAddService.Text = "Hizmet Ekle";
+            this.bttnAddService.UseVisualStyleBackColor = true;
+            this.bttnAddService.Click += new System.EventHandler(this.bttnAddService_Click);
             // 
             // bttn_Listele
             // 
@@ -141,19 +166,6 @@
             this.btn_ExceldeAc.UseVisualStyleBackColor = true;
             this.btn_ExceldeAc.Click += new System.EventHandler(this.btn_ExceldeAc_Click);
             // 
-            // btn_Duzenle
-            // 
-            this.btn_Duzenle.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btn_Duzenle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Duzenle.ForeColor = System.Drawing.Color.Black;
-            this.btn_Duzenle.Location = new System.Drawing.Point(1085, 0);
-            this.btn_Duzenle.Name = "btn_Duzenle";
-            this.btn_Duzenle.Size = new System.Drawing.Size(130, 84);
-            this.btn_Duzenle.TabIndex = 49;
-            this.btn_Duzenle.Text = "Düzenle";
-            this.btn_Duzenle.UseVisualStyleBackColor = true;
-            this.btn_Duzenle.Click += new System.EventHandler(this.btn_Duzenle_Click);
-            // 
             // dataGridView1
             // 
             this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
@@ -165,18 +177,6 @@
             this.dataGridView1.RowTemplate.Height = 24;
             this.dataGridView1.Size = new System.Drawing.Size(1215, 506);
             this.dataGridView1.TabIndex = 3;
-            // 
-            // bttnAddService
-            // 
-            this.bttnAddService.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.bttnAddService.ForeColor = System.Drawing.Color.Black;
-            this.bttnAddService.Location = new System.Drawing.Point(431, 26);
-            this.bttnAddService.Name = "bttnAddService";
-            this.bttnAddService.Size = new System.Drawing.Size(130, 40);
-            this.bttnAddService.TabIndex = 56;
-            this.bttnAddService.Text = "Hizmet Ekle";
-            this.bttnAddService.UseVisualStyleBackColor = true;
-            this.bttnAddService.Click += new System.EventHandler(this.bttnAddService_Click);
             // 
             // frmServices
             // 

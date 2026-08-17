@@ -1,7 +1,9 @@
-﻿using System;
+﻿using DocumentFormat.OpenXml.Wordprocessing;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -15,6 +17,94 @@ namespace ClinicalProject.View.Patien
         public frmPatienFile()
         {
             InitializeComponent();
+        }
+        private int secilenHastaId;
+        SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
+
+        private void btn_PatienSearch_Click(object sender, EventArgs e)
+        {
+            frmPatienFileList frmPatienFileList = new frmPatienFileList();
+            frmPatienFileList.SecimModu = true;
+            if (frmPatienFileList.ShowDialog() == DialogResult.OK)
+            {
+                secilenHastaId = frmPatienFileList.SecilenId;
+                txtPatienId.Text = secilenHastaId.ToString();
+                GetPatienInfo(secilenHastaId);
+            }
+        }
+
+        private void GetPatienInfo(int secilenHastaId)
+        {
+            if (Connection.State == ConnectionState.Closed)
+                Connection.Open();
+            SqlDataAdapter da = new SqlDataAdapter(@"Select Name,Surname,Phone,Adress from Patien where PatienId=@PatienId ", Connection);
+            da.SelectCommand.Parameters.AddWithValue("@PatienId", secilenHastaId);
+            DataTable dt = new DataTable();
+            da.Fill(dt);
+            if (dt.Rows.Count > 0)
+            {
+                DataRow satir = dt.Rows[0];
+                txtAdres.Text = satir["Adress"].ToString();
+                txtPatienName.Text = satir["Name"].ToString();
+                txtPatienSurname.Text = satir["Surname"].ToString();
+                txtPhoneNumber.Text = satir["Phone"].ToString();
+            }
+            Connection.Close();
+        }
+
+        public void VerileriGoster(int secilenHastaId)
+        {
+            if (Connection.State == ConnectionState.Closed)
+                Connection.Open();
+            SqlDataAdapter da = new SqlDataAdapter(@"Select PF.PatienFileId As 'Dosya Numarası'
+  ,Pt.Name + Pt.Surname As 'Hasta Adı'
+  ,PF.InsertDateTime As 'Kayıt Tarihi'
+  ,PF.UpdateDateTime As 'Güncelleme Tarihi' 
+  From PatienFile As PF 
+  LEFT JOIN Patien AS Pt ON PF.PatienId = Pt.PatienId 
+  Where  Pt.PatienId= @PatienId
+  AND PF.Status=1
+  Order By PF.InsertDateTime", Connection);
+            da.SelectCommand.Parameters.AddWithValue("@PatienId", Convert.ToInt32(txtPatienId.Text));
+            //da.SelectCommand.Parameters.AddWithValue("@Status");
+            DataTable dt = new DataTable();
+            da.Fill(dt);
+            
+
+            dataGridView1.DataSource = dt;
+            Connection.Close();
+        }
+        private void frmPatienFile_Load(object sender, EventArgs e)
+        {
+
+        }
+        public void SaveFile()
+        {
+            if (Connection.State == ConnectionState.Closed)
+                Connection.Open();
+            SqlCommand komut = new SqlCommand(@"Insert Into PatienFile (PatienFileId,PatienId) Values (@PatienFileId,@PatienId)", Connection);
+            komut.Parameters.AddWithValue("@PatienFileId", Convert.ToInt32(txtPatienFileId.Text));
+            komut.Parameters.AddWithValue("@PatienId", Convert.ToInt32(txtPatienId.Text));
+            komut.ExecuteNonQuery();
+            Connection.Close();
+        }
+        private void btn_PatienFileInsert_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtPatienFileId.Text))
+            {
+                MessageBox.Show("Lütfen dosya Numarası giriniz!"); return;
+            }
+            if (!string.IsNullOrWhiteSpace(txtPatienName.Text))
+            {
+                MessageBox.Show("Lütfen önce kayıtlı bir hasta seçiniz!"); return;
+            }
+            SaveFile();
+            Clean();
+        }
+
+        private void Clean()
+        {
+          
         }
     }
 }
