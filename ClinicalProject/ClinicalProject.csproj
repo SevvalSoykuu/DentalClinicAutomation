@@ -205,6 +205,12 @@
     <Compile Include="View\Accounting\frmTracking.Designer.cs">
       <DependentUpon>frmTracking.cs</DependentUpon>
     </Compile>
+    <Compile Include="View\Patien\frmPatienFileList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\Patien\frmPatienFileList.Designer.cs">
+      <DependentUpon>frmPatienFileList.cs</DependentUpon>
+    </Compile>
     <Compile Include="View\Patien\frmServiceEdit.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -216,6 +222,12 @@
     </Compile>
     <Compile Include="View\Patien\frmServices.Designer.cs">
       <DependentUpon>frmServices.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\Patien\frmPatienFile.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\Patien\frmPatienFile.Designer.cs">
+      <DependentUpon>frmPatienFile.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -281,11 +293,17 @@
     <EmbeddedResource Include="View\Accounting\frmTracking.resx">
       <DependentUpon>frmTracking.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="View\Patien\frmPatienFileList.resx">
+      <DependentUpon>frmPatienFileList.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="View\Patien\frmServiceEdit.resx">
       <DependentUpon>frmServiceEdit.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="View\Patien\frmServices.resx">
       <DependentUpon>frmServices.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\Patien\frmPatienFile.resx">
+      <DependentUpon>frmPatienFile.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">

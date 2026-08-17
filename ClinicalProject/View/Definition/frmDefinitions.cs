@@ -1,6 +1,7 @@
 ﻿using ClinicalProject.View.Accounting;
 using ClinicalProject.View.Definition;
 using ClinicalProject.View.Employee;
+using ClinicalProject.View.Patien;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -47,6 +48,12 @@ namespace ClinicalProject.View.Dashboard
         private void bttnServiceTypes_Click(object sender, EventArgs e)
         {
             frmServiceTypes frm = new frmServiceTypes();
+            frm.ShowDialog();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            frmServices frm = new frmServices();
             frm.ShowDialog();
         }
     }

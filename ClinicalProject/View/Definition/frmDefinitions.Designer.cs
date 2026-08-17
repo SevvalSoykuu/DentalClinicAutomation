@@ -29,16 +29,18 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
+            this.bttnServiceTypes = new System.Windows.Forms.Button();
             this.frmExpenseType = new System.Windows.Forms.Button();
             this.frmStockType = new System.Windows.Forms.Button();
             this.btnEmployePaymentType = new System.Windows.Forms.Button();
             this.bttn_EmployeeTypes = new System.Windows.Forms.Button();
-            this.bttnServiceTypes = new System.Windows.Forms.Button();
+            this.button1 = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.button1);
             this.panel1.Controls.Add(this.bttnServiceTypes);
             this.panel1.Controls.Add(this.frmExpenseType);
             this.panel1.Controls.Add(this.frmStockType);
@@ -49,6 +51,17 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1096, 607);
             this.panel1.TabIndex = 0;
+            // 
+            // bttnServiceTypes
+            // 
+            this.bttnServiceTypes.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.bttnServiceTypes.Location = new System.Drawing.Point(479, 124);
+            this.bttnServiceTypes.Name = "bttnServiceTypes";
+            this.bttnServiceTypes.Size = new System.Drawing.Size(348, 58);
+            this.bttnServiceTypes.TabIndex = 4;
+            this.bttnServiceTypes.Text = "Hizmet Çeşitlerini Düzenle";
+            this.bttnServiceTypes.UseVisualStyleBackColor = true;
+            this.bttnServiceTypes.Click += new System.EventHandler(this.bttnServiceTypes_Click);
             // 
             // frmExpenseType
             // 
@@ -94,16 +107,16 @@
             this.bttn_EmployeeTypes.UseVisualStyleBackColor = true;
             this.bttn_EmployeeTypes.Click += new System.EventHandler(this.bttn_EmployeeTypes_Click);
             // 
-            // bttnServiceTypes
+            // button1
             // 
-            this.bttnServiceTypes.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.bttnServiceTypes.Location = new System.Drawing.Point(67, 356);
-            this.bttnServiceTypes.Name = "bttnServiceTypes";
-            this.bttnServiceTypes.Size = new System.Drawing.Size(348, 58);
-            this.bttnServiceTypes.TabIndex = 4;
-            this.bttnServiceTypes.Text = "Hizmet Çeşitlerini Düzenle";
-            this.bttnServiceTypes.UseVisualStyleBackColor = true;
-            this.bttnServiceTypes.Click += new System.EventHandler(this.bttnServiceTypes_Click);
+            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.button1.Location = new System.Drawing.Point(479, 46);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(348, 58);
+            this.button1.TabIndex = 5;
+            this.button1.Text = "Hizmet Listesini Düzenle";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // frmDefinitions
             // 
@@ -126,5 +139,6 @@
         private System.Windows.Forms.Button frmExpenseType;
         private System.Windows.Forms.Button frmStockType;
         private System.Windows.Forms.Button bttnServiceTypes;
+        private System.Windows.Forms.Button button1;
     }
 }

@@ -42,6 +42,7 @@
             this.hastaKayıtToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.hastaGeçmişiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.hastaDosyalarıToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.hastaDosyaKayıtToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.randevuİşlemleriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.randevuListesiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.randevuTakvimiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -113,7 +114,6 @@
             this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.PanelContent = new System.Windows.Forms.Panel();
-            this.hizmetlerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pnlContent2.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.pnlAnaSayfaIcerik1.SuspendLayout();
@@ -216,9 +216,9 @@
             // 
             this.hastaİşlemleriToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.hastaKayıtToolStripMenuItem,
-            this.hizmetlerToolStripMenuItem,
             this.hastaGeçmişiToolStripMenuItem,
-            this.hastaDosyalarıToolStripMenuItem});
+            this.hastaDosyalarıToolStripMenuItem,
+            this.hastaDosyaKayıtToolStripMenuItem});
             this.hastaİşlemleriToolStripMenuItem.Name = "hastaİşlemleriToolStripMenuItem";
             this.hastaİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(141, 29);
             this.hastaİşlemleriToolStripMenuItem.Text = "Hasta İşlemleri";
@@ -226,7 +226,7 @@
             // hastaKayıtToolStripMenuItem
             // 
             this.hastaKayıtToolStripMenuItem.Name = "hastaKayıtToolStripMenuItem";
-            this.hastaKayıtToolStripMenuItem.Size = new System.Drawing.Size(226, 30);
+            this.hastaKayıtToolStripMenuItem.Size = new System.Drawing.Size(255, 30);
             this.hastaKayıtToolStripMenuItem.Text = "Hasta Kayıt ";
             this.hastaKayıtToolStripMenuItem.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.hastaKayıtToolStripMenuItem.Click += new System.EventHandler(this.hastaKayıtToolStripMenuItem_Click);
@@ -234,14 +234,22 @@
             // hastaGeçmişiToolStripMenuItem
             // 
             this.hastaGeçmişiToolStripMenuItem.Name = "hastaGeçmişiToolStripMenuItem";
-            this.hastaGeçmişiToolStripMenuItem.Size = new System.Drawing.Size(226, 30);
+            this.hastaGeçmişiToolStripMenuItem.Size = new System.Drawing.Size(255, 30);
             this.hastaGeçmişiToolStripMenuItem.Text = "Hasta Geçmişi ";
             // 
             // hastaDosyalarıToolStripMenuItem
             // 
             this.hastaDosyalarıToolStripMenuItem.Name = "hastaDosyalarıToolStripMenuItem";
-            this.hastaDosyalarıToolStripMenuItem.Size = new System.Drawing.Size(226, 30);
-            this.hastaDosyalarıToolStripMenuItem.Text = "Hasta Dosyaları ";
+            this.hastaDosyalarıToolStripMenuItem.Size = new System.Drawing.Size(255, 30);
+            this.hastaDosyalarıToolStripMenuItem.Text = "Hasta Dosya Listesi ";
+            this.hastaDosyalarıToolStripMenuItem.Click += new System.EventHandler(this.hastaDosyalarıToolStripMenuItem_Click);
+            // 
+            // hastaDosyaKayıtToolStripMenuItem
+            // 
+            this.hastaDosyaKayıtToolStripMenuItem.Name = "hastaDosyaKayıtToolStripMenuItem";
+            this.hastaDosyaKayıtToolStripMenuItem.Size = new System.Drawing.Size(255, 30);
+            this.hastaDosyaKayıtToolStripMenuItem.Text = "Hasta Dosya Kayıt";
+            this.hastaDosyaKayıtToolStripMenuItem.Click += new System.EventHandler(this.hastaDosyaKayıtToolStripMenuItem_Click);
             // 
             // randevuİşlemleriToolStripMenuItem
             // 
@@ -888,13 +896,6 @@
             this.PanelContent.Size = new System.Drawing.Size(1267, 630);
             this.PanelContent.TabIndex = 2;
             // 
-            // hizmetlerToolStripMenuItem
-            // 
-            this.hizmetlerToolStripMenuItem.Name = "hizmetlerToolStripMenuItem";
-            this.hizmetlerToolStripMenuItem.Size = new System.Drawing.Size(226, 30);
-            this.hizmetlerToolStripMenuItem.Text = "Hizmetler";
-            this.hizmetlerToolStripMenuItem.Click += new System.EventHandler(this.hizmetlerToolStripMenuItem_Click_1);
-            // 
             // frmAnaSayfa
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -1019,6 +1020,6 @@
         private System.Windows.Forms.ToolStripMenuItem stokDüzenleToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem tedarikçilerToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem tanımlamalarToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem hizmetlerToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem hastaDosyaKayıtToolStripMenuItem;
     }
 }

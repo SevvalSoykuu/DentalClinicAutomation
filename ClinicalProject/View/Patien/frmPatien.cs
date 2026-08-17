@@ -67,7 +67,6 @@ Order by PatienId desc ", Baglanti);
             dataGridView1.AutoGenerateColumns = true;
             dataGridView1.DataSource = dt;
             dataGridView1.AllowUserToAddRows = false;
-
         }
         void Save()
         {
@@ -110,8 +109,6 @@ Order by PatienId desc ", Baglanti);
             komut.ExecuteNonQuery();
             Baglanti.Close();
         }
-
-
         void IlceleriGetir(int cityId)
         {
             if (Baglanti.State == ConnectionState.Closed)
@@ -135,7 +132,6 @@ Order by PatienId desc ", Baglanti);
 
             Baglanti.Close();
         }
-
         private void CitySelect()
         {
             Baglanti.Open();
@@ -151,7 +147,6 @@ Order by PatienId desc ", Baglanti);
             m_comCity.SelectedIndex = -1;
             Baglanti.Close();
         }
-
         public void Update()
         {
             if (dataGridView1.SelectedRows[0].Cells["İsim"].Value == DBNull.Value)
@@ -180,7 +175,6 @@ Order by PatienId desc ", Baglanti);
 
             MessageBox.Show("Bilgiler başarıyla güncellendi.");
         }
-
         private void Kaydet_bttn_Click(object sender, EventArgs e)
         {
             #region Validasyon Kontrolleri
@@ -233,7 +227,6 @@ Order by PatienId desc ", Baglanti);
             Clean();
 
         }
-
         private void m_comCity_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (m_comCity.SelectedValue == null || m_comCity.SelectedValue is DataRowView)
@@ -244,14 +237,12 @@ Order by PatienId desc ", Baglanti);
 
             IlceleriGetir(cityId);
         }
-
         private void frmPatien_Load(object sender, EventArgs e)
         {
             m_txtName.Focus();
             m_txtName.Select();
             CitySelect();
         }
-
         private void btn_Listele_Click(object sender, EventArgs e)
         {
             DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
@@ -264,7 +255,6 @@ Order by PatienId desc ", Baglanti);
 
             VerileriGoster(m_txtSearchName.Text, m_txtSearchSurname.Text, BaslangicTarihi, BitisTarihi);
         }
-
         private void btn_Temizle_Click(object sender, EventArgs e)
         {
             Clean();
@@ -282,8 +272,6 @@ Order by PatienId desc ", Baglanti);
 
             IlceleriGetir(cityId);
         }
-
-
         private void bttn_Sil_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows[0].Cells["İsim"].Value == DBNull.Value)
@@ -330,7 +318,6 @@ Order by PatienId desc ", Baglanti);
                 MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
-
         private void bttn_Duzenle_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count > 0)
@@ -367,7 +354,6 @@ Order by PatienId desc ", Baglanti);
             }
 
         }
-
         private void bttn_Excel_Click(object sender, EventArgs e)
         {
             if (dataGridView1.Rows.Count == 0)
@@ -436,18 +422,6 @@ Order by PatienId desc ", Baglanti);
                 dtp_BeginTime.Enabled = false;
                 dtp_EndTime.Enabled = false;
             }
-        }
-
-        private void bttnAddService_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.SelectedRows.Count <= 0)
-            {
-                MessageBox.Show("Lütfen önce listeden bir Hasta seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information); return;
-            }
-            int SecilenHastaId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["PatienId"].Value);
-            frmServiceEdit frmServiceEdit = new frmServiceEdit();
-            frmServiceEdit.SecilenPatienId = SecilenHastaId;
-            frmServiceEdit.ShowDialog();
         }
     }
 }

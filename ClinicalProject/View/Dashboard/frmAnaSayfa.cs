@@ -122,5 +122,15 @@ namespace ClinicalProject.View
         {
             FormYukle(new frmServices());
         }
+
+        private void hastaDosyalarıToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormYukle(new frmPatienFileList());
+        }
+
+        private void hastaDosyaKayıtToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormYukle(new frmPatienFile());
+        }
     }
 }
