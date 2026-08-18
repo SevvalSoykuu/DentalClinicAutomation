@@ -131,6 +131,16 @@ namespace ClinicalProject.View
             Form form = new frmStockEdit();
             form.ShowDialog();
         }
+        //public void AnaSayfaGoster()
+        //{
+        //    PanelContent.Controls.Clear();
+        //    pnlAnaSayfaIcerik1.Dock = DockStyle.Fill;
+        //    PanelContent.Controls.Add(pnlAnaSayfaIcerik1);
+        //    pnlAnaSayfaIcerik1.Visible = true;
+        //}
+        private void frmAnaSayfa_Load(object sender, EventArgs e)
+        {
 
+        }
     }
 }

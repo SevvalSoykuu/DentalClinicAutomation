@@ -908,6 +908,7 @@
             this.Name = "frmAnaSayfa";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            this.Load += new System.EventHandler(this.frmAnaSayfa_Load);
             this.pnlContent2.ResumeLayout(false);
             this.pnlContent2.PerformLayout();
             this.menuStrip1.ResumeLayout(false);
@@ -1008,7 +1009,7 @@
         private System.Windows.Forms.Label label32;
         private System.Windows.Forms.Label label33;
         private System.Windows.Forms.Label label34;
-        private System.Windows.Forms.Panel PanelContent;
+        public System.Windows.Forms.Panel PanelContent;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.PictureBox pictureBox3;
         private System.Windows.Forms.PictureBox pictureBox2;

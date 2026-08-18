@@ -22,11 +22,40 @@ namespace ClinicalProject.View.Patien
 
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
 
+        private void HastalariGoster()
+        {
+            if (Connection.State == ConnectionState.Closed)
+                Connection.Open();
+            SqlDataAdapter da = new SqlDataAdapter(@" Select
+  Pt.PatienId As 'id'
+,Pt.Name + ' ' + Pt.Surname As'Hasta Adı'
+,Pt.Phone As 'Telefon'
+,Pt.Adress As 'Adres'
+  From Patien As Pt 
+  Where Pt.Status =@Status
+AND (@name = '' OR Pt.Name Like @name)
+AND (@Surname='' OR Pt.Surname Like @Surname)
+AND (@DateFilterActive =0 OR Pt.InsertDateTime BETWEEN @StartTime AND @EndTime)
+  Order By Pt.InsertDateTime", Connection);
+            da.SelectCommand.Parameters.AddWithValue("@Status", checkDeleted.Checked ? 0 : 1);
+            da.SelectCommand.Parameters.AddWithValue("@name", "%" + txtSearchName.Text + "%");
+            da.SelectCommand.Parameters.AddWithValue("@Surname", "%" + txtSearchSurname.Text + "%");
+            da.SelectCommand.Parameters.AddWithValue("@DateFilterActive", checkDateFilter.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@StartTime", dtp_BeginTime.Value.Date);
+            da.SelectCommand.Parameters.AddWithValue("@EndTime", dtp_EndTime.Value.Date);
+            DataTable dt = new DataTable();
+            da.Fill(dt);
+            dataGridView1.AutoGenerateColumns = true;
+
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView1.DataSource = dt;
+            Connection.Close();
+        }
         private void VerileriGoster()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlDataAdapter da=new SqlDataAdapter(@" Select
+            SqlDataAdapter da = new SqlDataAdapter(@" Select
   Pt.PatienId As 'id'
   ,PF.PatienFileId As 'Dosya Numarası'
   ,Pt.Name + Pt.Surname As 'Hasta Adı'
@@ -39,17 +68,18 @@ AND (@name = '' OR Pt.Name Like @name)
 AND (@Surname='' OR Pt.Surname Like @Surname)
 AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
   Order By PF.InsertDateTime", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@Status",checkDeleted.Checked ? 0: 1);
-            da.SelectCommand.Parameters.AddWithValue("@name","%" + txtSearchName.Text + "%");
-            da.SelectCommand.Parameters.AddWithValue("@Surname","%" + txtSearchSurname.Text + "%");
-            da.SelectCommand.Parameters.AddWithValue("@DateFilterActive",checkDateFilter.Checked ?  1:0);
-            da.SelectCommand.Parameters.AddWithValue("@StartTime",dtp_BeginTime.Value.Date);
-            da.SelectCommand.Parameters.AddWithValue("@EndTime",dtp_EndTime.Value.Date);
+            da.SelectCommand.Parameters.AddWithValue("@Status", checkDeleted.Checked ? 0 : 1);
+            da.SelectCommand.Parameters.AddWithValue("@name", "%" + txtSearchName.Text + "%");
+            da.SelectCommand.Parameters.AddWithValue("@Surname", "%" + txtSearchSurname.Text + "%");
+            da.SelectCommand.Parameters.AddWithValue("@DateFilterActive", checkDateFilter.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@StartTime", dtp_BeginTime.Value.Date);
+            da.SelectCommand.Parameters.AddWithValue("@EndTime", dtp_EndTime.Value.Date);
             DataTable dt = new DataTable();
             da.Fill(dt);
             dataGridView1.AutoGenerateColumns = true;
 
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
             dataGridView1.DataSource = dt;
             Connection.Close();
         }
@@ -62,28 +92,31 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
             }
             if (SecimModu)
             {
+                HastalariGoster();
                 int id = Convert.ToInt32(dataGridView1.CurrentRow.Cells["id"].Value);
                 SecilenId = id;
-                this.DialogResult = DialogResult.OK;  // ShowDialog()'un bunu OK ile kapatması için
+                this.DialogResult = DialogResult.OK;
                 this.Close();
             }
+
         }
         private void frmPatienFileList_Load(object sender, EventArgs e)
         {
             if (SecimModu)
             {
+                HastalariGoster();
                 this.Text = "Hasta Seç";
                 checkDeleted.Visible = false;
                 bttn_Duzenle.Visible = true;
                 bttnExit.Visible = true;
             }
-            else
+            else if (!SecimModu)
             {
+                VerileriGoster();
+
                 bttn_Duzenle.Visible = false;
                 bttnExit.Visible = false;
             }
-
-            VerileriGoster();
         }
         private void m_checkDateFilter_CheckedChanged(object sender, EventArgs e)
         {
@@ -112,7 +145,8 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
 
         private void btn_Listele_Click(object sender, EventArgs e)
         {
-            VerileriGoster();
+            
+
         }
 
         private void dataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
@@ -123,7 +157,14 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
 
         private void checkDeleted_CheckedChanged(object sender, EventArgs e)
         {
-            VerileriGoster();
+            if (SecimModu)
+            {
+                HastalariGoster();
+            }
+            else
+            {
+                VerileriGoster();
+            }
         }
     }
 }

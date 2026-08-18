@@ -33,7 +33,6 @@ namespace ClinicalProject.View
        DT.InsertDateTime AS 'Kayıt Tarihi',
        DT.StartDateTime AS 'Başlama Saati',
        DT.EndDateTime AS 'Bitiş Saati',
-       DT.InsertDateTime AS 'Kayıt Tarihi',
        DATEDIFF(MINUTE, DT.StartDateTime, DT.EndDateTime) AS 'ToplamDakika',
        CAST(DATEDIFF(MINUTE, DT.StartDateTime, DT.EndDateTime) / 60.0 * 35 AS DECIMAL(10,2)) AS 'Tutar',
        DT.UpdateDateTime AS 'Güncelleme Tarihi'
@@ -53,6 +52,7 @@ namespace ClinicalProject.View
             Connection.Close();
 
             dt.Columns.Add("Çalışma Süresi", typeof(string));
+            //dt.Columns.Add("Saat Sayısı", typeof(decimal));
             foreach (DataRow row in dt.Rows)
             {
                 if (row["ToplamDakika"] == DBNull.Value)
@@ -94,25 +94,18 @@ namespace ClinicalProject.View
             dataGridView1.Columns["Açıklama"].FillWeight = 150;
             dataGridView1.Columns["Kayıt Tarihi"].FillWeight = 90;
             dataGridView1.Columns["Çalışma Süresi"].FillWeight = 90;
+            //dataGridView1.Columns["Saat Sayısı"].FillWeight = 60;
             dataGridView1.Columns["Tutar"].FillWeight = 70;
+
             dataGridView1.Columns["Başlama Saati"].Visible = false;
             dataGridView1.Columns["Bitiş Saati"].Visible = false;
             dataGridView1.Columns["ToplamDakika"].Visible = false;
+            dataGridView1.Columns["Güncelleme Tarihi"].DisplayIndex = dataGridView1.Columns.Count - 1;
         }
         private void btn_Listele_Click(object sender, EventArgs e)
         {
             DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
             DateTime BitisTarihi = dtp_EndTime.Value.Date;
-            ////TimeSpan BaslangicSaati = cmb_strtHourFilter.SelectedItem != null ? TimeSpan.Parse(cmb_startHour.SelectedItem.ToString()) : TimeSpan.Zero;
-            ////TimeSpan BitisSaati = cmb_FnshHourFilter.SelectedItem != null ? TimeSpan.Parse(cmb_FinishHour.SelectedItem.ToString()) : TimeSpan.Zero;
-            //DateTime Baslangic = BaslangicTarihi.Add(BaslangicSaati);
-            //DateTime Bitis = BitisTarihi.Add(BitisSaati);
-
-            //if (Baslangic > Bitis)
-            //{
-            //    MessageBox.Show("Başlangıç tarihi/saati, bitiş tarihinden büyük olamaz.");
-            //    return;
-            //}
             VerileriGoster(BaslangicTarihi, BitisTarihi);
         }
         private void Clean()
@@ -224,7 +217,6 @@ namespace ClinicalProject.View
                 MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
-
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {
             if (dataGridView1.Rows.Count == 0)
@@ -273,7 +265,6 @@ namespace ClinicalProject.View
                 }
             }
         }
-
         private void m_checkDateFilter_CheckedChanged(object sender, EventArgs e)
         {
             if (m_checkDateFilter.Checked == true)
@@ -288,16 +279,27 @@ namespace ClinicalProject.View
             }
         }
 
-        private void m_checkHourFilter_CheckedChanged(object sender, EventArgs e)
-        {
-            //bool aktif = m_checkHourFilter.Checked;
-            //cmb_strtHourFilter.Enabled = aktif;
-            //cmb_FnshHourFilter.Enabled = aktif;
-        }
-
         private void frmTracking_Load(object sender, EventArgs e)
         {
 
+        }
+        //private void OpenForm(Form f)
+        //{
+        //    PanelContent.Controls.Clear();
+        //    f.TopLevel = false;
+        //    f.FormBorderStyle = FormBorderStyle.None;
+        //    f.Dock = DockStyle.Fill;
+        //    PanelContent.Controls.Add(f);
+        //    f.Show();
+        //}
+
+        private void bttnExit_Click(object sender, EventArgs e)
+        {
+            //if (this.ParentForm is frmAnaSayfa ana)
+            //{
+            //    ana.AnaSayfaGoster();
+            //}
+            //this.Close();
         }
     }
 }

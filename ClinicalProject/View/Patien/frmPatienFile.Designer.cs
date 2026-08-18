@@ -133,7 +133,6 @@
             this.button1.Size = new System.Drawing.Size(36, 31);
             this.button1.TabIndex = 16;
             this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // groupBox2
             // 
@@ -165,9 +164,9 @@
             this.txtPatienFileId.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txtPatienFileId.Location = new System.Drawing.Point(6, 54);
             this.txtPatienFileId.Name = "txtPatienFileId";
+            this.txtPatienFileId.ReadOnly = true;
             this.txtPatienFileId.Size = new System.Drawing.Size(123, 27);
             this.txtPatienFileId.TabIndex = 9;
-            this.txtPatienFileId.Text = "0";
             // 
             // btn_PatienFileCancel
             // 
@@ -177,6 +176,7 @@
             this.btn_PatienFileCancel.TabIndex = 8;
             this.btn_PatienFileCancel.Text = "Dosya İptal";
             this.btn_PatienFileCancel.UseVisualStyleBackColor = true;
+            this.btn_PatienFileCancel.Click += new System.EventHandler(this.btn_PatienFileCancel_Click);
             // 
             // btn_PatienFileInsert
             // 
@@ -334,7 +334,7 @@
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.Name = "frmPatienFile";
-            this.Text = "Hasta Dosya Sayfası";
+            this.Text = " ";
             this.Load += new System.EventHandler(this.frmPatienFile_Load);
             this.panel3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();

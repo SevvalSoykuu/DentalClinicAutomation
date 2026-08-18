@@ -32,12 +32,16 @@ namespace ClinicalProject.View.Patien
                 GetPatienInfo(secilenHastaId);
             }
         }
-
         private void GetPatienInfo(int secilenHastaId)
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@"Select Name,Surname,Phone,Adress from Patien where PatienId=@PatienId ", Connection);
+            SqlDataAdapter da = new SqlDataAdapter(@" Select Pt.Name 
+  ,Pt.Surname
+  ,Pt.Adress
+  ,Pt.Phone
+  from Patien As Pt
+  Where Pt.PatienId = @PatienId", Connection);
             da.SelectCommand.Parameters.AddWithValue("@PatienId", secilenHastaId);
             DataTable dt = new DataTable();
             da.Fill(dt);
@@ -48,10 +52,10 @@ namespace ClinicalProject.View.Patien
                 txtPatienName.Text = satir["Name"].ToString();
                 txtPatienSurname.Text = satir["Surname"].ToString();
                 txtPhoneNumber.Text = satir["Phone"].ToString();
+             
             }
             Connection.Close();
         }
-
         public void VerileriGoster()
         {
             if (Connection.State == ConnectionState.Closed)
@@ -66,15 +70,11 @@ namespace ClinicalProject.View.Patien
   AND PF.Status=1
   Order By PF.InsertDateTime", Connection);
             da.SelectCommand.Parameters.AddWithValue("@PatienId", Convert.ToInt32(txtPatienId.Text));
-            //da.SelectCommand.Parameters.AddWithValue("@Status");
             DataTable dt = new DataTable();
             da.Fill(dt);
-
-
             dataGridView1.DataSource = dt;
             Connection.Close();
         }
-
         private void frmPatienFile_Load(object sender, EventArgs e)
         {
             if (!string.IsNullOrWhiteSpace(txtPatienId.Text))
@@ -102,17 +102,21 @@ namespace ClinicalProject.View.Patien
                 MessageBox.Show("Lütfen önce kayıtlı bir hasta seçiniz!"); return;
             }
             SaveFile();
-            Clean();
+            VerileriGoster();
         }
-
         private void Clean()
         {
-
+            txtAdres.Text = "";
+            txtPatienFileId.Text = "";
+            txtPatienName.Text = "";
+            txtPatienSurname.Text = "";
+            txtPhoneNumber.Text = "";
+                
         }
-
-        private void button1_Click(object sender, EventArgs e)
+        private void btn_PatienFileCancel_Click(object sender, EventArgs e)
         {
-
+            Clean();
+            txtPatienId.Text = "";
         }
     }
 }
