@@ -44,8 +44,6 @@ namespace ClinicalProject.View.Patien
                 txt_Description.Text = satir["Açıklama"].ToString();
                 cmb_ServiceType.SelectedValue = satir["ServiceTypeId"];
                 nupd_FeePrice.Value = Convert.ToDecimal(satir["Fee"]);
-                string name = satir["Name"].ToString();
-                string surname = satir["Surname"].ToString();
             }
             Connection.Close();
             txtServiceId.Text = SecilenId.ToString();
@@ -67,6 +65,7 @@ namespace ClinicalProject.View.Patien
         private void frmServiceEdit_Load(object sender, EventArgs e)
         {
             GetServiceTypes();
+            GetDataForEdit();
         }
         private void Update()
         {
@@ -86,7 +85,7 @@ namespace ClinicalProject.View.Patien
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand("INSERT INTO Services(Description,ServiceTypeId,PatienId,Fee) VALUES (@Description,@ServiceTypeId,@PatienId,@Fee)", Connection);
+            SqlCommand komut = new SqlCommand("INSERT INTO Services(Description,ServiceTypeId,Fee) VALUES (@Description,@ServiceTypeId,@Fee)", Connection);
             komut.Parameters.AddWithValue("@Description", txt_Description.Text);
             komut.Parameters.AddWithValue("@ServiceTypeId", ((DataRowView)cmb_ServiceType.SelectedItem)["ServiceTypeId"]);
             komut.Parameters.AddWithValue("@Fee", nupd_FeePrice.Value);

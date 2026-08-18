@@ -1,4 +1,5 @@
-﻿using DocumentFormat.OpenXml.Drawing.Diagrams;
+﻿using ClosedXML.Excel;
+using DocumentFormat.OpenXml.Drawing.Diagrams;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -34,15 +35,15 @@ namespace ClinicalProject.View.Patien
  LEFT JOIN ServiceTypes As St ON Sr.ServiceTypeId = St.ServiceTypeId
  Where Sr.Status =@Status
  Order By Sr.InsertDateTime", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@Status",m_checkDeleted.Checked ? 0:1);
-            DataTable dt=new DataTable();
+            da.SelectCommand.Parameters.AddWithValue("@Status", checkDeleted.Checked ? 0 : 1);
+            DataTable dt = new DataTable();
             da.Fill(dt);
-            dataGridView1.DataSource= dt;
+            dataGridView1.DataSource = dt;
             Connection.Close();
 
             dataGridView1.Columns["id"].Width = 2;
             dataGridView1.Columns["id"].MinimumWidth = 2;
-            dataGridView1.Columns["id"].AutoSizeMode=DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridView1.Columns["id"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
         }
         private void frmServices_Load(object sender, EventArgs e)
         {
@@ -50,32 +51,36 @@ namespace ClinicalProject.View.Patien
         }
         private void m_checkDeleted_CheckedChanged(object sender, EventArgs e)
         {
-            if (m_checkDeleted.Checked)
+            if (checkDeleted.Checked)
             {
                 pb_Delete.Visible = false;
+                btn_Duzenle.Visible = false;
             }
             else
+            {
                 pb_Delete.Visible = true;
-                verileriGoster();
+                btn_Duzenle.Visible = true;
+            }
+            verileriGoster();
         }
         private void btn_Duzenle_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count <= 0)
             {
-                MessageBox.Show("Lütfen önce listeden bir Hizmet seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information) ; return ;    
+                MessageBox.Show("Lütfen önce listeden bir Hizmet seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information); return;
             }
             int SecilenId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["id"].Value);
             frmServiceEdit frmServiceEdit = new frmServiceEdit();
-            frmServiceEdit.SecilenId=SecilenId;
+            frmServiceEdit.SecilenId = SecilenId;
             frmServiceEdit.ShowDialog();
-            
+
         }
 
         private void Delete(int id)
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand("UPDATE Services Status=0 WHERE ServiceId=@ServiceId",Connection);
+            SqlCommand komut = new SqlCommand("UPDATE Services Set Status=0 WHERE ServiceId=@ServiceId", Connection);
             komut.Parameters.AddWithValue("@ServiceId", id);
             komut.ExecuteNonQuery();
             Connection.Close();
@@ -110,7 +115,56 @@ namespace ClinicalProject.View.Patien
 
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {
+            if (dataGridView1.Rows.Count == 0)
+            {
+                MessageBox.Show("Excel'e aktarılacak veri bulunamadı.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            using (var WorkBook = new XLWorkbook())
+            {
+                var worksheet = WorkBook.Worksheets.Add("Services");
+                for (int colmn = 0; colmn < dataGridView1.Columns.Count; colmn++)
+                {
+                    worksheet.Cell(1, colmn + 1).Value = dataGridView1.Columns[colmn].HeaderText;
+                    worksheet.Cell(1, colmn + 1).Style.Font.Bold = true;
+                }
 
+                for (int row = 0; row < dataGridView1.Rows.Count; row++)
+                {
+                    if (dataGridView1.Rows[row].IsNewRow) continue;
+
+                    for (int colmn = 0; colmn < dataGridView1.Columns.Count; colmn++)
+                    {
+                        var cellValue = dataGridView1.Rows[row].Cells[colmn].Value;
+                        worksheet.Cell(row + 2, colmn + 1).Value = cellValue?.ToString() ?? "";
+                    }
+                }
+                worksheet.Columns().AdjustToContents();
+
+
+                SaveFileDialog saveDialog = new SaveFileDialog();
+                saveDialog.Filter = "Excel Dosyası|*.xlsx";
+                saveDialog.FileName = $"Sercives_{DateTime.Now:yyyyMMdd_HHmm}.xlsx";
+
+                if (saveDialog.ShowDialog() == DialogResult.OK)
+                {
+                    try
+                    {
+                        WorkBook.SaveAs(saveDialog.FileName);
+                        MessageBox.Show("Excel dosyası oluşturuldu.");
+
+                        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                        {
+                            FileName = saveDialog.FileName,
+                            UseShellExecute = true
+                        });
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Dosya kaydedilemedi: " + ex.Message);
+                    }
+                }
+            }
         }
 
         private void bttnAddService_Click(object sender, EventArgs e)

@@ -19,6 +19,7 @@ namespace ClinicalProject.View.Patien
         {
             InitializeComponent();
         }
+
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
 
         private void VerileriGoster()
@@ -49,14 +50,9 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
             dataGridView1.AutoGenerateColumns = true;
 
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            //int toplamKayit = dt.Rows.Count;
-            //DataRow toplamSatir = dt.NewRow();
-            //toplamSatir["Hasta Adı"] = $"Kayıt Sayısı: {toplamKayit}";
-            //dt.Rows.Add(toplamSatir);
             dataGridView1.DataSource = dt;
             Connection.Close();
         }
-
         private void bttn_Duzenle_Click(object sender, EventArgs e)
         {
             if (dataGridView1.CurrentRow == null)
@@ -64,37 +60,31 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
                 MessageBox.Show("Lütfen bir kayıt seçin.");
                 return;
             }
-            //var secilenSatir = dataGridView1.CurrentRow;
-            //if (secilenSatir.Cells["Hasta Adı"].Value == DBNull.Value)
-            //{
-            //    return; 
-            //}
             if (SecimModu)
             {
                 int id = Convert.ToInt32(dataGridView1.CurrentRow.Cells["id"].Value);
+                SecilenId = id;
                 this.DialogResult = DialogResult.OK;  // ShowDialog()'un bunu OK ile kapatması için
                 this.Close();
             }
-  
-
         }
-
         private void frmPatienFileList_Load(object sender, EventArgs e)
         {
             if (SecimModu)
             {
                 this.Text = "Hasta Seç";
                 checkDeleted.Visible = false;
-                bttn_Duzenle.Visible = true;   
+                bttn_Duzenle.Visible = true;
+                bttnExit.Visible = true;
             }
             else
             {
-                bttn_Duzenle.Visible = false; 
+                bttn_Duzenle.Visible = false;
+                bttnExit.Visible = false;
             }
 
             VerileriGoster();
         }
-
         private void m_checkDateFilter_CheckedChanged(object sender, EventArgs e)
         {
             if (checkDateFilter.Checked)

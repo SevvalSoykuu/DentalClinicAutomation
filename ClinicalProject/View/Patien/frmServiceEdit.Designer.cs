@@ -39,7 +39,6 @@
             this.label2 = new System.Windows.Forms.Label();
             this.cmb_ServiceType = new System.Windows.Forms.ComboBox();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.bttnExit = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_FeePrice)).BeginInit();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
@@ -141,7 +140,6 @@
             // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.bttnExit);
             this.panel2.Controls.Add(this.txtServiceId);
             this.panel2.Controls.Add(this.label8);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
@@ -149,16 +147,6 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(701, 31);
             this.panel2.TabIndex = 69;
-            // 
-            // bttnExit
-            // 
-            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
-            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
-            this.bttnExit.Location = new System.Drawing.Point(665, 0);
-            this.bttnExit.Name = "bttnExit";
-            this.bttnExit.Size = new System.Drawing.Size(36, 31);
-            this.bttnExit.TabIndex = 16;
-            this.bttnExit.UseVisualStyleBackColor = true;
             // 
             // frmServiceEdit
             // 
@@ -196,6 +184,5 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.ComboBox cmb_ServiceType;
         private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Button bttnExit;
     }
 }

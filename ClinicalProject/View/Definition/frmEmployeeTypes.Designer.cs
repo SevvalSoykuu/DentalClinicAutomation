@@ -38,10 +38,9 @@
             this.btn_Kaydet = new System.Windows.Forms.Button();
             this.txt_Deger = new System.Windows.Forms.TextBox();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.panel4 = new System.Windows.Forms.Panel();
             this.btn_Temizle = new System.Windows.Forms.Button();
             this.m_checkDeleted = new System.Windows.Forms.CheckBox();
-            this.panel4 = new System.Windows.Forms.Panel();
-            this.bttnExit = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel3.SuspendLayout();
@@ -138,12 +137,20 @@
             // 
             this.panel2.Controls.Add(this.panel4);
             this.panel2.Controls.Add(this.btn_Temizle);
-            this.panel2.Controls.Add(this.m_checkDeleted);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Right;
             this.panel2.Location = new System.Drawing.Point(551, 0);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(152, 439);
             this.panel2.TabIndex = 0;
+            // 
+            // panel4
+            // 
+            this.panel4.Controls.Add(this.m_checkDeleted);
+            this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel4.Location = new System.Drawing.Point(0, 0);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(152, 31);
+            this.panel4.TabIndex = 48;
             // 
             // btn_Temizle
             // 
@@ -159,33 +166,15 @@
             // m_checkDeleted
             // 
             this.m_checkDeleted.AutoSize = true;
+            this.m_checkDeleted.Dock = System.Windows.Forms.DockStyle.Left;
             this.m_checkDeleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_checkDeleted.Location = new System.Drawing.Point(6, 30);
+            this.m_checkDeleted.Location = new System.Drawing.Point(0, 0);
             this.m_checkDeleted.Name = "m_checkDeleted";
-            this.m_checkDeleted.Size = new System.Drawing.Size(100, 24);
+            this.m_checkDeleted.Size = new System.Drawing.Size(100, 31);
             this.m_checkDeleted.TabIndex = 46;
             this.m_checkDeleted.Text = "Silinenler";
             this.m_checkDeleted.UseVisualStyleBackColor = true;
             this.m_checkDeleted.CheckedChanged += new System.EventHandler(this.m_checkDeleted_CheckedChanged);
-            // 
-            // panel4
-            // 
-            this.panel4.Controls.Add(this.bttnExit);
-            this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel4.Location = new System.Drawing.Point(0, 0);
-            this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(152, 31);
-            this.panel4.TabIndex = 48;
-            // 
-            // bttnExit
-            // 
-            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
-            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
-            this.bttnExit.Location = new System.Drawing.Point(116, 0);
-            this.bttnExit.Name = "bttnExit";
-            this.bttnExit.Size = new System.Drawing.Size(36, 31);
-            this.bttnExit.TabIndex = 16;
-            this.bttnExit.UseVisualStyleBackColor = true;
             // 
             // frmEmployeeTypes
             // 
@@ -202,8 +191,8 @@
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
             this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
             this.panel4.ResumeLayout(false);
+            this.panel4.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -222,6 +211,5 @@
         private System.Windows.Forms.Button btn_Temizle;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.Panel panel4;
-        private System.Windows.Forms.Button bttnExit;
     }
 }

@@ -49,7 +49,6 @@
             this.nupd_MinCount = new System.Windows.Forms.NumericUpDown();
             this.label9 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.bttnExit = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_Count)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_PurchasePrise)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_MinCount)).BeginInit();
@@ -223,9 +222,10 @@
             // label8
             // 
             this.label8.AutoSize = true;
+            this.label8.Dock = System.Windows.Forms.DockStyle.Left;
             this.label8.Enabled = false;
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label8.Location = new System.Drawing.Point(12, 5);
+            this.label8.Location = new System.Drawing.Point(0, 0);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(74, 20);
             this.label8.TabIndex = 47;
@@ -234,9 +234,10 @@
             // 
             // txtStockId
             // 
+            this.txtStockId.Dock = System.Windows.Forms.DockStyle.Left;
             this.txtStockId.Enabled = false;
             this.txtStockId.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txtStockId.Location = new System.Drawing.Point(92, 2);
+            this.txtStockId.Location = new System.Drawing.Point(74, 0);
             this.txtStockId.Name = "txtStockId";
             this.txtStockId.Size = new System.Drawing.Size(50, 27);
             this.txtStockId.TabIndex = 49;
@@ -267,7 +268,6 @@
             // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.bttnExit);
             this.panel2.Controls.Add(this.txtStockId);
             this.panel2.Controls.Add(this.label8);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
@@ -275,16 +275,6 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(784, 31);
             this.panel2.TabIndex = 52;
-            // 
-            // bttnExit
-            // 
-            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
-            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
-            this.bttnExit.Location = new System.Drawing.Point(748, 0);
-            this.bttnExit.Name = "bttnExit";
-            this.bttnExit.Size = new System.Drawing.Size(36, 31);
-            this.bttnExit.TabIndex = 16;
-            this.bttnExit.UseVisualStyleBackColor = true;
             // 
             // frmStockEdit
             // 
@@ -346,6 +336,5 @@
         private System.Windows.Forms.NumericUpDown nupd_MinCount;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Button bttnExit;
     }
 }

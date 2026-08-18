@@ -72,10 +72,10 @@
             this.tedarikçilerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.stokYönetimiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.stokGirişToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.kritikStoklarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.stokEkleToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.stokDüzenleToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.kritikStoklarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.klinikYönetimiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.klinikBilgileriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.odalarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -83,7 +83,6 @@
             this.cihazlarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.bakımTakibiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pnlAnaSayfaIcerik1 = new System.Windows.Forms.Panel();
-            this.button1 = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
             this.panel7 = new System.Windows.Forms.Panel();
             this.label21 = new System.Windows.Forms.Label();
@@ -470,18 +469,6 @@
             this.stokGirişToolStripMenuItem.Text = "Stok Listesi";
             this.stokGirişToolStripMenuItem.Click += new System.EventHandler(this.stokGirişToolStripMenuItem_Click);
             // 
-            // kritikStoklarToolStripMenuItem
-            // 
-            this.kritikStoklarToolStripMenuItem.Name = "kritikStoklarToolStripMenuItem";
-            this.kritikStoklarToolStripMenuItem.Size = new System.Drawing.Size(341, 30);
-            this.kritikStoklarToolStripMenuItem.Text = "Kritik Stoklar ";
-            // 
-            // sonKullanmaTarihiYaklaşanlarToolStripMenuItem
-            // 
-            this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem.Name = "sonKullanmaTarihiYaklaşanlarToolStripMenuItem";
-            this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem.Size = new System.Drawing.Size(341, 30);
-            this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem.Text = "Son Kullanma Tarihi Yaklaşanlar";
-            // 
             // stokEkleToolStripMenuItem1
             // 
             this.stokEkleToolStripMenuItem1.Name = "stokEkleToolStripMenuItem1";
@@ -494,6 +481,18 @@
             this.stokDüzenleToolStripMenuItem1.Name = "stokDüzenleToolStripMenuItem1";
             this.stokDüzenleToolStripMenuItem1.Size = new System.Drawing.Size(341, 30);
             this.stokDüzenleToolStripMenuItem1.Text = "Stok Düzenle";
+            // 
+            // kritikStoklarToolStripMenuItem
+            // 
+            this.kritikStoklarToolStripMenuItem.Name = "kritikStoklarToolStripMenuItem";
+            this.kritikStoklarToolStripMenuItem.Size = new System.Drawing.Size(341, 30);
+            this.kritikStoklarToolStripMenuItem.Text = "Kritik Stoklar ";
+            // 
+            // sonKullanmaTarihiYaklaşanlarToolStripMenuItem
+            // 
+            this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem.Name = "sonKullanmaTarihiYaklaşanlarToolStripMenuItem";
+            this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem.Size = new System.Drawing.Size(341, 30);
+            this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem.Text = "Son Kullanma Tarihi Yaklaşanlar";
             // 
             // klinikYönetimiToolStripMenuItem
             // 
@@ -551,15 +550,6 @@
             this.pnlAnaSayfaIcerik1.Name = "pnlAnaSayfaIcerik1";
             this.pnlAnaSayfaIcerik1.Size = new System.Drawing.Size(1267, 630);
             this.pnlAnaSayfaIcerik1.TabIndex = 4;
-            // 
-            // button1
-            // 
-            this.button1.Image = ((System.Drawing.Image)(resources.GetObject("button1.Image")));
-            this.button1.Location = new System.Drawing.Point(141, 165);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(36, 32);
-            this.button1.TabIndex = 13;
-            this.button1.UseVisualStyleBackColor = true;
             // 
             // label2
             // 
@@ -860,7 +850,6 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(73)))), ((int)(((byte)(84)))));
-            this.panel1.Controls.Add(this.button1);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.bttn_Tracking);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Left;
@@ -888,7 +877,7 @@
             this.bttn_Tracking.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.bttn_Tracking.Image = ((System.Drawing.Image)(resources.GetObject("bttn_Tracking.Image")));
             this.bttn_Tracking.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.bttn_Tracking.Location = new System.Drawing.Point(12, 93);
+            this.bttn_Tracking.Location = new System.Drawing.Point(9, 72);
             this.bttn_Tracking.Name = "bttn_Tracking";
             this.bttn_Tracking.Size = new System.Drawing.Size(165, 38);
             this.bttn_Tracking.TabIndex = 3;
@@ -1026,7 +1015,6 @@
         private System.Windows.Forms.ToolStripMenuItem tedarikçilerToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem tanımlamalarToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem hastaDosyaKayıtToolStripMenuItem;
-        private System.Windows.Forms.Button button1;
         private System.Windows.Forms.ToolStripMenuItem stokEkleToolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem stokDüzenleToolStripMenuItem1;
     }

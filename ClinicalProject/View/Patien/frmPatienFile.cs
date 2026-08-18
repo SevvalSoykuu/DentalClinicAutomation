@@ -52,7 +52,7 @@ namespace ClinicalProject.View.Patien
             Connection.Close();
         }
 
-        public void VerileriGoster(int secilenHastaId)
+        public void VerileriGoster()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -69,21 +69,24 @@ namespace ClinicalProject.View.Patien
             //da.SelectCommand.Parameters.AddWithValue("@Status");
             DataTable dt = new DataTable();
             da.Fill(dt);
-            
+
 
             dataGridView1.DataSource = dt;
             Connection.Close();
         }
+
         private void frmPatienFile_Load(object sender, EventArgs e)
         {
-
+            if (!string.IsNullOrWhiteSpace(txtPatienId.Text))
+            {
+                VerileriGoster();
+            }
         }
         public void SaveFile()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand(@"Insert Into PatienFile (PatienFileId,PatienId) Values (@PatienFileId,@PatienId)", Connection);
-            komut.Parameters.AddWithValue("@PatienFileId", Convert.ToInt32(txtPatienFileId.Text));
+            SqlCommand komut = new SqlCommand(@"Insert Into PatienFile (PatienId) Values (@PatienId)", Connection);
             komut.Parameters.AddWithValue("@PatienId", Convert.ToInt32(txtPatienId.Text));
             komut.ExecuteNonQuery();
             Connection.Close();
@@ -94,7 +97,7 @@ namespace ClinicalProject.View.Patien
             {
                 MessageBox.Show("Lütfen dosya Numarası giriniz!"); return;
             }
-            if (!string.IsNullOrWhiteSpace(txtPatienName.Text))
+            if (string.IsNullOrWhiteSpace(txtPatienName.Text))
             {
                 MessageBox.Show("Lütfen önce kayıtlı bir hasta seçiniz!"); return;
             }
@@ -104,7 +107,12 @@ namespace ClinicalProject.View.Patien
 
         private void Clean()
         {
-          
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
