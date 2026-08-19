@@ -53,13 +53,13 @@ AND (@DateFilterActive =0 OR InsertDateTime BETWEEN @StartTime AND @EndTime)
             dataGridView1.DataSource = dt;
             Connection.Close();
         }
-        private void VerileriGoster()
+        private void VerileriGoster(string Name, string surname, DateTime BaslangicTarihi, DateTime BitisTarihi)
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
             SqlDataAdapter da = new SqlDataAdapter(@" Select
-  Pt.PatienId As 'id'
-  ,PF.PatienFileId As 'Dosya Numarası'
+ PF.PatienFileId
+  ,Pt.PatienId
   ,Pt.Name + Pt.Surname As 'Hasta Adı'
   ,PF.InsertDateTime As 'Kayıt Tarihi'
   ,PF.UpdateDateTime As 'Güncelleme Tarihi' 
@@ -71,11 +71,13 @@ AND (@Surname='' OR Pt.Surname Like @Surname)
 AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
   Order By PF.InsertDateTime", Connection);
             da.SelectCommand.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 0 : 1);
-            da.SelectCommand.Parameters.AddWithValue("@name", "%" + txt_SearchName.Text + "%");
-            da.SelectCommand.Parameters.AddWithValue("@Surname", "%" + txt_SearchSurname.Text + "%");
+            da.SelectCommand.Parameters.AddWithValue("@name", "%" + Name + "%");
+            da.SelectCommand.Parameters.AddWithValue("@Surname", "%" + surname + "%");
             da.SelectCommand.Parameters.AddWithValue("@DateFilterActive", check_DateFilter.Checked ? 1 : 0);
-            da.SelectCommand.Parameters.AddWithValue("@StartTime", dtp_BeginTime.Value.Date);
-            da.SelectCommand.Parameters.AddWithValue("@EndTime", dtp_EndTime.Value.Date);
+            da.SelectCommand.Parameters.AddWithValue("@StartTime", BaslangicTarihi);
+            da.SelectCommand.Parameters.AddWithValue("@EndTime", BitisTarihi);
+
+        
             DataTable dt = new DataTable();
             da.Fill(dt);
             dataGridView1.AutoGenerateColumns = true;
@@ -97,7 +99,17 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
             }
             else if (!SecimModu)
             {
-                VerileriGoster();
+
+                DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
+                DateTime BitisTarihi = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
+                if (BaslangicTarihi > BitisTarihi)
+                {
+                    MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
+                    return;
+                }
+
+                VerileriGoster(txt_SearchName.Text, txt_SearchSurname.Text, BaslangicTarihi, BitisTarihi);
+               
                 btn_Exit.Visible = false;
             }
         }
@@ -129,14 +141,32 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
             }
             else
             {
-                VerileriGoster();
+                DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
+                DateTime BitisTarihi = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
+                if (BaslangicTarihi > BitisTarihi)
+                {
+                    MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
+                    return;
+                }
+                VerileriGoster(txt_SearchName.Text, txt_SearchSurname.Text, BaslangicTarihi, BitisTarihi);
             }
         }
         private void btn_Listele_Click(object sender, EventArgs e)
         {
             if (SecimModu) { HastalariGoster(); }
 
-            else VerileriGoster();
+            else
+            {
+                DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
+                DateTime BitisTarihi = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
+                if (BaslangicTarihi > BitisTarihi)
+                {
+                    MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
+                    return;
+                }
+                VerileriGoster(txt_SearchName.Text, txt_SearchSurname.Text, BaslangicTarihi, BitisTarihi);
+            }
+          
         }
         private void btn_Temizle_Click(object sender, EventArgs e)
         {
@@ -147,7 +177,17 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
 
             if (SecimModu) { HastalariGoster(); }
 
-            else VerileriGoster();
+            else
+            {
+                DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
+                DateTime BitisTarihi = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
+                if (BaslangicTarihi > BitisTarihi)
+                {
+                    MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
+                    return;
+                }
+                VerileriGoster(txt_SearchName.Text, txt_SearchSurname.Text, BaslangicTarihi, BitisTarihi);
+            }
         }
 
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
@@ -208,21 +248,23 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
                 MessageBox.Show("Lütfen bir kayıt seçin.");
                 return;
             }
-            int id = Convert.ToInt32(dataGridView1.CurrentRow.Cells["id"].Value);
+            int patienFileId = Convert.ToInt32(dataGridView1.CurrentRow.Cells["PatienFileId"].Value);
+            int patienId = Convert.ToInt32(dataGridView1.CurrentRow.Cells["PatienId"].Value);
 
-            if (SecimModu)
-            {
-                SecilenId = id;
-                HastalariGoster();
-                this.DialogResult = DialogResult.OK;
-                this.Close();
-            }
-            else
-            {
-                frmPatienFile frm = new frmPatienFile();
-                frm.PatienId = id;
-                frm.ShowDialog();
-            }
+            //if (SecimModu)
+            //{
+            //    SecilenId = id;
+            //    HastalariGoster();
+            //    this.DialogResult = DialogResult.OK;
+            //    this.Close();
+            //}
+            //else
+            //{
+            frmPatienFile frm = new frmPatienFile();
+            frm.PatienId = patienId;
+            frm.PatienFileId = patienFileId;
+            frm.ShowDialog();
+            //}
         }
 
         private void btn_HastaEkle_Click(object sender, EventArgs e)

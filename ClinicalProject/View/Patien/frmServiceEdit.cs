@@ -34,7 +34,8 @@ namespace ClinicalProject.View.Patien
  ,Sr.UpdateDateTime As 'Güncelleme Tarihi'
   from Services AS Sr 
  LEFT JOIN ServiceTypes As St ON Sr.ServiceTypeId = St.ServiceTypeId
- WHERE ServiceId =@ServiceId", Connection);
+ WHERE ServiceId =@ServiceId
+Order By St.TypeName asc", Connection); 
             DataTable dt = new DataTable();
             da.SelectCommand.Parameters.AddWithValue("@ServiceId", SecilenId);
             da.Fill(dt);
@@ -46,7 +47,7 @@ namespace ClinicalProject.View.Patien
                 nupd_FeePrice.Value = Convert.ToDecimal(satir["Fee"]);
             }
             Connection.Close();
-            txt_ServiceId.Text = SecilenId.ToString();
+          
         }
         private void GetServiceTypes()
         {
@@ -81,11 +82,11 @@ namespace ClinicalProject.View.Patien
 
             Connection.Close();
         }
-        private void Save()
+        private void Insert()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand("INSERT INTO Services(Description,ServiceTypeId,Fee) VALUES (@Description,@ServiceTypeId,@Fee)", Connection);
+            SqlCommand komut = new SqlCommand("INSERT INTO Services(Description,ServiceTypeId,Fee) VALUES (@Description,@ServiceTypeId,@Fee )", Connection);
             komut.Parameters.AddWithValue("@Description", txt_Description.Text);
             komut.Parameters.AddWithValue("@ServiceTypeId", ((DataRowView)cmb_ServiceType.SelectedItem)["ServiceTypeId"]);
             komut.Parameters.AddWithValue("@Fee", nupd_FeePrice.Value);
@@ -95,15 +96,20 @@ namespace ClinicalProject.View.Patien
 
         private void btn_Kaydet_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txt_ServiceId.Text))
-            {
-                Save();
-            }
-            else if (!string.IsNullOrWhiteSpace(txt_ServiceId.Text))
+            Save();
+            this.Close();
+        }
+
+        private void Save()
+        {
+            if (SecilenId > 0)
             {
                 Update();
             }
-            this.Close();
+            else
+            {
+                Insert();
+            }
         }
     }
 }

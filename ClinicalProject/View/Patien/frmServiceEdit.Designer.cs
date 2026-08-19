@@ -29,8 +29,6 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmServiceEdit));
-            this.txt_ServiceId = new System.Windows.Forms.TextBox();
-            this.label8 = new System.Windows.Forms.Label();
             this.btn_Kaydet = new System.Windows.Forms.Button();
             this.label6 = new System.Windows.Forms.Label();
             this.nupd_FeePrice = new System.Windows.Forms.NumericUpDown();
@@ -40,30 +38,7 @@
             this.cmb_ServiceType = new System.Windows.Forms.ComboBox();
             this.panel2 = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_FeePrice)).BeginInit();
-            this.panel2.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // txt_ServiceId
-            // 
-            this.txt_ServiceId.Enabled = false;
-            this.txt_ServiceId.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_ServiceId.Location = new System.Drawing.Point(92, 4);
-            this.txt_ServiceId.Name = "txt_ServiceId";
-            this.txt_ServiceId.Size = new System.Drawing.Size(50, 27);
-            this.txt_ServiceId.TabIndex = 68;
-            this.txt_ServiceId.Visible = false;
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Enabled = false;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label8.Location = new System.Drawing.Point(7, 7);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(86, 20);
-            this.label8.TabIndex = 67;
-            this.label8.Text = "Hizmet Id:";
-            this.label8.Visible = false;
             // 
             // btn_Kaydet
             // 
@@ -140,8 +115,6 @@
             // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.txt_ServiceId);
-            this.panel2.Controls.Add(this.label8);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel2.Location = new System.Drawing.Point(0, 0);
             this.panel2.Name = "panel2";
@@ -166,16 +139,12 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Load += new System.EventHandler(this.frmServiceEdit_Load);
             ((System.ComponentModel.ISupportInitialize)(this.nupd_FeePrice)).EndInit();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
-        private System.Windows.Forms.TextBox txt_ServiceId;
-        private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Button btn_Kaydet;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.NumericUpDown nupd_FeePrice;

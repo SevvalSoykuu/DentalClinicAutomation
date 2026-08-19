@@ -205,6 +205,12 @@
     <Compile Include="View\Accounting\frmTracking.Designer.cs">
       <DependentUpon>frmTracking.cs</DependentUpon>
     </Compile>
+    <Compile Include="View\Patien\frmPatienAppointment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\Patien\frmPatienAppointment.Designer.cs">
+      <DependentUpon>frmPatienAppointment.cs</DependentUpon>
+    </Compile>
     <Compile Include="View\Patien\frmPatienFileList.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -292,6 +298,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="View\Accounting\frmTracking.resx">
       <DependentUpon>frmTracking.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\Patien\frmPatienAppointment.resx">
+      <DependentUpon>frmPatienAppointment.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="View\Patien\frmPatienFileList.resx">
       <DependentUpon>frmPatienFileList.cs</DependentUpon>

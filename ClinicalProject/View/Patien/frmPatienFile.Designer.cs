@@ -38,7 +38,7 @@
             this.bttn_Exit = new System.Windows.Forms.Button();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.label4 = new System.Windows.Forms.Label();
-            this.txtPatienFileId = new System.Windows.Forms.TextBox();
+            this.txt_PatienFileId = new System.Windows.Forms.TextBox();
             this.btn_PatienFileCancel = new System.Windows.Forms.Button();
             this.btn_PatienFileInsert = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
@@ -138,7 +138,7 @@
             // groupBox2
             // 
             this.groupBox2.Controls.Add(this.label4);
-            this.groupBox2.Controls.Add(this.txtPatienFileId);
+            this.groupBox2.Controls.Add(this.txt_PatienFileId);
             this.groupBox2.Controls.Add(this.btn_PatienFileCancel);
             this.groupBox2.Controls.Add(this.btn_PatienFileInsert);
             this.groupBox2.Dock = System.Windows.Forms.DockStyle.Left;
@@ -160,14 +160,14 @@
             this.label4.Text = "Dosya Numarası";
             this.label4.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
-            // txtPatienFileId
+            // txt_PatienFileId
             // 
-            this.txtPatienFileId.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txtPatienFileId.Location = new System.Drawing.Point(6, 54);
-            this.txtPatienFileId.Name = "txtPatienFileId";
-            this.txtPatienFileId.ReadOnly = true;
-            this.txtPatienFileId.Size = new System.Drawing.Size(123, 27);
-            this.txtPatienFileId.TabIndex = 9;
+            this.txt_PatienFileId.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_PatienFileId.Location = new System.Drawing.Point(6, 54);
+            this.txt_PatienFileId.Name = "txt_PatienFileId";
+            this.txt_PatienFileId.ReadOnly = true;
+            this.txt_PatienFileId.Size = new System.Drawing.Size(123, 27);
+            this.txt_PatienFileId.TabIndex = 9;
             // 
             // btn_PatienFileCancel
             // 
@@ -357,7 +357,7 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.TextBox txtPatienFileId;
+        private System.Windows.Forms.TextBox txt_PatienFileId;
         private System.Windows.Forms.Button btn_PatienFileCancel;
         private System.Windows.Forms.Button btn_PatienFileInsert;
         private System.Windows.Forms.GroupBox groupBox1;
