@@ -300,6 +300,7 @@ namespace ClinicalProject.View
             //    ana.AnaSayfaGoster();
             //}
             //this.Close();
+            this.Close();
         }
     }
 }

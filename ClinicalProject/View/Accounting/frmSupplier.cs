@@ -363,5 +363,10 @@ order by SupplierId DESC", Connection);
             dataGridView1.ClearSelection(); // Clear selection yazmamızın sebebi : 
             dataGridView1.DataSource = null;
         }
+
+        private void bttnExit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

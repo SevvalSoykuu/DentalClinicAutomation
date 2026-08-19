@@ -35,6 +35,8 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.btn_Duzenle = new System.Windows.Forms.Button();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.panel4 = new System.Windows.Forms.Panel();
+            this.bttnExit = new System.Windows.Forms.Button();
             this.bttnAddService = new System.Windows.Forms.Button();
             this.bttn_Listele = new System.Windows.Forms.Button();
             this.checkDeleted = new System.Windows.Forms.CheckBox();
@@ -44,6 +46,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pb_Delete)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel3.SuspendLayout();
+            this.panel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -108,6 +111,7 @@
             // 
             // panel3
             // 
+            this.panel3.Controls.Add(this.panel4);
             this.panel3.Controls.Add(this.bttnAddService);
             this.panel3.Controls.Add(this.bttn_Listele);
             this.panel3.Controls.Add(this.checkDeleted);
@@ -117,6 +121,26 @@
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(1215, 89);
             this.panel3.TabIndex = 2;
+            // 
+            // panel4
+            // 
+            this.panel4.Controls.Add(this.bttnExit);
+            this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel4.Location = new System.Drawing.Point(0, 0);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(1215, 31);
+            this.panel4.TabIndex = 57;
+            // 
+            // bttnExit
+            // 
+            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
+            this.bttnExit.Location = new System.Drawing.Point(1179, 0);
+            this.bttnExit.Name = "bttnExit";
+            this.bttnExit.Size = new System.Drawing.Size(36, 31);
+            this.bttnExit.TabIndex = 16;
+            this.bttnExit.UseVisualStyleBackColor = true;
+            this.bttnExit.Click += new System.EventHandler(this.bttnExit_Click);
             // 
             // bttnAddService
             // 
@@ -197,6 +221,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
+            this.panel4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);
 
@@ -214,5 +239,7 @@
         private System.Windows.Forms.PictureBox pb_Delete;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Button bttnAddService;
+        private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Button bttnExit;
     }
 }

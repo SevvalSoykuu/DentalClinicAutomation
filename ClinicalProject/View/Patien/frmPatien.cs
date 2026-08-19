@@ -423,5 +423,10 @@ Order by PatienId desc ", Baglanti);
                 dtp_EndTime.Enabled = false;
             }
         }
+
+        private void bttnExit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

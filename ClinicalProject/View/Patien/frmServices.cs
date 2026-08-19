@@ -172,5 +172,10 @@ namespace ClinicalProject.View.Patien
             frmServiceEdit frmServiceEdit = new frmServiceEdit();
             frmServiceEdit.ShowDialog();
         }
+
+        private void bttnExit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

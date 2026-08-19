@@ -139,5 +139,10 @@ namespace ClinicalProject.View.Patien
             komut.ExecuteNonQuery();
             Connection.Close();
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

@@ -251,5 +251,10 @@ Order By STC.StockId DESC", Connection);
         {
             verileriGoster();
         }
+
+        private void bttnExit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

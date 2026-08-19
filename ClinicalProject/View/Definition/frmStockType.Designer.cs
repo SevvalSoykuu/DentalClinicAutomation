@@ -31,8 +31,8 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmStockType));
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel3 = new System.Windows.Forms.Panel();
-            this.btn_Temizle = new System.Windows.Forms.Button();
             this.m_checkDeleted = new System.Windows.Forms.CheckBox();
+            this.btn_Temizle = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.txt_Deger = new System.Windows.Forms.TextBox();
@@ -65,18 +65,6 @@
             this.panel3.Size = new System.Drawing.Size(152, 31);
             this.panel3.TabIndex = 49;
             // 
-            // btn_Temizle
-            // 
-            this.btn_Temizle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Temizle.ForeColor = System.Drawing.Color.Black;
-            this.btn_Temizle.Location = new System.Drawing.Point(10, 387);
-            this.btn_Temizle.Name = "btn_Temizle";
-            this.btn_Temizle.Size = new System.Drawing.Size(130, 40);
-            this.btn_Temizle.TabIndex = 48;
-            this.btn_Temizle.Text = "Temizle";
-            this.btn_Temizle.UseVisualStyleBackColor = true;
-            this.btn_Temizle.Click += new System.EventHandler(this.btn_Temizle_Click);
-            // 
             // m_checkDeleted
             // 
             this.m_checkDeleted.AutoSize = true;
@@ -88,6 +76,18 @@
             this.m_checkDeleted.TabIndex = 47;
             this.m_checkDeleted.Text = "Silinenler";
             this.m_checkDeleted.UseVisualStyleBackColor = true;
+            // 
+            // btn_Temizle
+            // 
+            this.btn_Temizle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Temizle.ForeColor = System.Drawing.Color.Black;
+            this.btn_Temizle.Location = new System.Drawing.Point(10, 387);
+            this.btn_Temizle.Name = "btn_Temizle";
+            this.btn_Temizle.Size = new System.Drawing.Size(130, 40);
+            this.btn_Temizle.TabIndex = 48;
+            this.btn_Temizle.Text = "Temizle";
+            this.btn_Temizle.UseVisualStyleBackColor = true;
+            this.btn_Temizle.Click += new System.EventHandler(this.btn_Temizle_Click);
             // 
             // panel2
             // 

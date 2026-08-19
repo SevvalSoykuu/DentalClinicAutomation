@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ClosedXML.Excel;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -8,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Windows.Forms.VisualStyles;
 
 namespace ClinicalProject.View.Patien
 {
@@ -27,16 +29,16 @@ namespace ClinicalProject.View.Patien
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
             SqlDataAdapter da = new SqlDataAdapter(@" Select
-  Pt.PatienId As 'id'
-,Pt.Name + ' ' + Pt.Surname As'Hasta Adı'
-,Pt.Phone As 'Telefon'
-,Pt.Adress As 'Adres'
-  From Patien As Pt 
-  Where Pt.Status =@Status
-AND (@name = '' OR Pt.Name Like @name)
-AND (@Surname='' OR Pt.Surname Like @Surname)
-AND (@DateFilterActive =0 OR Pt.InsertDateTime BETWEEN @StartTime AND @EndTime)
-  Order By Pt.InsertDateTime", Connection);
+  PatienId As 'id'
+,Name + ' ' + Surname As'Hasta Adı'
+,Phone As 'Telefon'
+,Adress As 'Adres'
+  From Patien  
+  Where Status =@Status
+AND (@name = '' OR Name Like @name)
+AND (@Surname='' OR Surname Like @Surname)
+AND (@DateFilterActive =0 OR InsertDateTime BETWEEN @StartTime AND @EndTime)
+  Order By InsertDateTime desc", Connection);
             da.SelectCommand.Parameters.AddWithValue("@Status", checkDeleted.Checked ? 0 : 1);
             da.SelectCommand.Parameters.AddWithValue("@name", "%" + txtSearchName.Text + "%");
             da.SelectCommand.Parameters.AddWithValue("@Surname", "%" + txtSearchSurname.Text + "%");
@@ -99,11 +101,11 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
                 this.DialogResult = DialogResult.OK;
                 this.Close();
             }
-            else 
+            else
             {
                 frmPatienFile frm = new frmPatienFile();
                 frm.PatienId = id;
-                frm.ShowDialog();   
+                frm.ShowDialog();
             }
         }
         private void frmPatienFileList_Load(object sender, EventArgs e)
@@ -113,7 +115,8 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
                 HastalariGoster();
                 this.Text = "Hasta Seç";
                 checkDeleted.Visible = false;
-                bttnExit.Visible = true;
+                bttnExit.Visible = false;
+                bttn_ExceldeAc.Visible = false;
             }
             else if (!SecimModu)
             {
@@ -142,11 +145,17 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
             txtSearchSurname.Text = "";
             checkDateFilter.Checked = false;
             checkDeleted.Checked = false;
-            VerileriGoster();
+
+            if (SecimModu) { HastalariGoster(); }
+
+            else VerileriGoster();
         }
         private void btn_Listele_Click(object sender, EventArgs e)
         {
-            VerileriGoster();
+            if (SecimModu) { HastalariGoster(); }
+
+            else VerileriGoster();
+
         }
         private void dataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -168,6 +177,63 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
         {
             frmPatien frmPatien = new frmPatien();
             frmPatien.ShowDialog();
+        }
+
+        private void bttnExit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void bttn_ExceldeAc_Click(object sender, EventArgs e)
+        {
+            if (!SecimModu)
+            {
+                if (dataGridView1.Rows.Count == 0)
+                {
+                    MessageBox.Show("Excele aktarılacak veri bulunamadı!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                using (var WorkBook = new XLWorkbook())
+                {
+                    var workSheet = WorkBook.Worksheets.Add("PatienFile");
+                    for (int clmn = 0; clmn < dataGridView1.Columns.Count; clmn++)
+                    {
+                        workSheet.Cell(1, clmn + 1).Value = dataGridView1.Columns[clmn].HeaderText;
+                        workSheet.Cell(1, clmn + 1).Style.Font.Bold = true;
+                    }
+                    for (int row = 0; row < dataGridView1.Rows.Count; row++)
+                    {
+                        if (dataGridView1.Rows[row].IsNewRow) continue;
+                        for (int clmn = 0; clmn < dataGridView1.Columns.Count; clmn++)
+                        {
+                            var cellValue = dataGridView1.Rows[row].Cells[clmn].Value;
+                            workSheet.Cell(row + 2, clmn + 1).Value = cellValue?.ToString() ?? "";
+                        }
+                    }
+                    workSheet.Columns().AdjustToContents();
+                    SaveFileDialog saveDialog = new SaveFileDialog();
+                    saveDialog.Filter = "Excel Dosyası|*.xlcx";
+                    saveDialog.FileName = $"PatienFile_{DateTime.Now:yyyMMdd.HHmm}.xlsx";
+                    if (saveDialog.ShowDialog() == DialogResult.OK)
+                    {
+                        try
+                        {
+                            WorkBook.SaveAs(saveDialog.FileName);
+                            MessageBox.Show("Excel dosyası oluşturuldu.");
+                            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                            {
+                                FileName = saveDialog.FileName,
+                                UseShellExecute = true
+                            });
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show("Dosya kaydedilemedi: " + ex.Message);
+                        }
+                    }
+                }
+
+            }
         }
     }
 }

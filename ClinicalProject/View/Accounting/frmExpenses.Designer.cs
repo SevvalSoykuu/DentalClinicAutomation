@@ -101,6 +101,7 @@
             this.bttnExit.Size = new System.Drawing.Size(36, 31);
             this.bttnExit.TabIndex = 16;
             this.bttnExit.UseVisualStyleBackColor = true;
+            this.bttnExit.Click += new System.EventHandler(this.bttnExit_Click);
             // 
             // txt_ExpenseId
             // 

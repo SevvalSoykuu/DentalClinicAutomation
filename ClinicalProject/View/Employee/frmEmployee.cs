@@ -205,6 +205,7 @@ Order By EmployeeId asc", Connection);
         {
             txtName.Focus();
             txtName.Select();
+            cmb_EmployeeType.SelectedIndex = -1;
             CitySelect();
             GetPersonelType();
         }
@@ -489,6 +490,11 @@ Order By EmployeeId asc", Connection);
             {
                 cmb_EmpType.Visible = false;
             }
+        }
+
+        private void bttnExit_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

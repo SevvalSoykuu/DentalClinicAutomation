@@ -120,6 +120,9 @@
   <metadata name="menuStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
+  <metadata name="menuStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="toolStripMenuItem1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -647,17 +650,20 @@
         jxAAMB4hAGA8QgDAeIQAgPEIAQDjEQIAxiMEAIxHCAAYjxAAMB7/AkyIHtvIA7MmAAAAAElFTkSuQmCC
 </value>
   </data>
+  <data name="bttn_BackToHomePage.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAACmSURBVEhL7ZFBCsJAEAQHX+XNB/gpX+Q1R3P1S4IoDdvQdBhnE7O3FDRsZmpmYRNxsDP3liG8
+        IuLTgvNunGWxB72/mGTZU+o4sw5nE29ZcvVmq7EPt5uLPcPJBQE9dTFbQnm2+k16OCtw2SvJxF8XgGxu
+        gYtYhjykhzPr2VyKi/zO4l6Ji77Q416Ji8OfiAz7yWT4BRXdc92i0T1HcWtKfGBtDtbxBd/Aj9VesMw2
+        AAAAAElFTkSuQmCC
+</value>
+  </data>
   <data name="label1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAADcAAAA3CAYAAACo29JGAAAABGdBTUEAALGPC/xhBQAAAcdJREFUaEPt
-        2UFqwmAQBWARb9AL9B6C4MLTdNfezYUKPYar0nu0hVd+OsLrI38yE5M0ofOBG/Py/hn4ceNqlVJKKU0D
-        wAE/Dvps0QCcbbGbs2YWB8AGwIcsdlO+3+g7i0DXsMuyrimAi25gHvULc9GO2QGwBvCpkwO4Su6qAXtv
-        zbnZALDXac2TZovyvQbNXrN/quHX8OZBs6w81xfMPH5NK9fwTXNtSl4LSq/mJgNgp9OYZ816lPe0yOw0
-        OyoAJ53AtF7DLi3X9KTZUQD40pMBvGvuHqVPDyjnam4wALZ6mnnR7BBKrx5ktpq9C4CjnmDuuoZdWq7p
-        UbO9afPQ17BL0zXVTG/S+6rPp1DO5SH0eW9cmsuNIJfrg0tzuRHkcn1w6b9fzgYJfbRDzWm5MO1QuVwf
-        XJrLOfLRYaN5Ny6tDcs8+eiw0bwbl9aGZZ58dNho3o1La8MyTz46bDTvxqW1YZknHx02mnfj0tqwzJOP
-        DhvNu3FpbVjmyUeHjebduLQ2LPPko8NG825cWhuWefLRYaN5Ny6tDcs8+eiw0bwbl9oh5U/Ets+vvPYV
-        OmxDh34mWS7Ku1yI9vWmxUG5XJT2pZRSSg2+AWwOPk8uNUvTAAAAAElFTkSuQmCC
+        iVBORw0KGgoAAAANSUhEUgAAACMAAAAjCAYAAAAe2bNZAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAABQSURBVFhH7dPBDcAgCEZh91/GERylo7ze8dKobdC+L+HIDyGhFEn6M6DxjRZnd1ItI20NqMA1
+        WzF3yKrXjrlDUl1G2tqT1449r0m1jCSd7AaHnO94pBlbnAAAAABJRU5ErkJggg==
 </value>
   </data>
   <data name="bttn_Tracking.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">

@@ -30,9 +30,9 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmCityDesign));
             this.panel1 = new System.Windows.Forms.Panel();
+            this.m_checkDeleted = new System.Windows.Forms.CheckBox();
             this.panel3 = new System.Windows.Forms.Panel();
             this.btn_Temizle = new System.Windows.Forms.Button();
-            this.m_checkDeleted = new System.Windows.Forms.CheckBox();
             this.panel2 = new System.Windows.Forms.Panel();
             this.bttn_IlceleriDuzenle = new System.Windows.Forms.Button();
             this.btn_Duzenle = new System.Windows.Forms.Button();
@@ -57,6 +57,18 @@
             this.panel1.Size = new System.Drawing.Size(152, 439);
             this.panel1.TabIndex = 0;
             // 
+            // m_checkDeleted
+            // 
+            this.m_checkDeleted.AutoSize = true;
+            this.m_checkDeleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.m_checkDeleted.Location = new System.Drawing.Point(0, 4);
+            this.m_checkDeleted.Name = "m_checkDeleted";
+            this.m_checkDeleted.Size = new System.Drawing.Size(100, 24);
+            this.m_checkDeleted.TabIndex = 49;
+            this.m_checkDeleted.Text = "Silinenler";
+            this.m_checkDeleted.UseVisualStyleBackColor = true;
+            this.m_checkDeleted.CheckedChanged += new System.EventHandler(this.m_checkDeleted_CheckedChanged);
+            // 
             // panel3
             // 
             this.panel3.Controls.Add(this.m_checkDeleted);
@@ -76,19 +88,6 @@
             this.btn_Temizle.TabIndex = 50;
             this.btn_Temizle.Text = "Temizle";
             this.btn_Temizle.UseVisualStyleBackColor = true;
-            // 
-            // m_checkDeleted
-            // 
-            this.m_checkDeleted.AutoSize = true;
-            this.m_checkDeleted.Dock = System.Windows.Forms.DockStyle.Left;
-            this.m_checkDeleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_checkDeleted.Location = new System.Drawing.Point(0, 0);
-            this.m_checkDeleted.Name = "m_checkDeleted";
-            this.m_checkDeleted.Size = new System.Drawing.Size(100, 31);
-            this.m_checkDeleted.TabIndex = 49;
-            this.m_checkDeleted.Text = "Silinenler";
-            this.m_checkDeleted.UseVisualStyleBackColor = true;
-            this.m_checkDeleted.CheckedChanged += new System.EventHandler(this.m_checkDeleted_CheckedChanged);
             // 
             // panel2
             // 

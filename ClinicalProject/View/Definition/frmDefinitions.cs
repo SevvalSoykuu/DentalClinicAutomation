@@ -56,5 +56,10 @@ namespace ClinicalProject.View.Dashboard
             frmServices frm = new frmServices();
             frm.ShowDialog();
         }
+
+        private void bttnExit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

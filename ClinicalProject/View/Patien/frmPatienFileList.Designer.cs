@@ -34,17 +34,17 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.bttn_Duzenle = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
             this.panel4 = new System.Windows.Forms.Panel();
             this.bttnExit = new System.Windows.Forms.Button();
-            this.bttn_HastaEkle = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.label1 = new System.Windows.Forms.Label();
             this.checkDeleted = new System.Windows.Forms.CheckBox();
             this.checkDateFilter = new System.Windows.Forms.CheckBox();
+            this.bttn_HastaEkle = new System.Windows.Forms.Button();
             this.dtp_BeginTime = new System.Windows.Forms.DateTimePicker();
             this.dtp_EndTime = new System.Windows.Forms.DateTimePicker();
             this.label13 = new System.Windows.Forms.Label();
-            this.btn_ExceldeAc = new System.Windows.Forms.Button();
+            this.bttn_ExceldeAc = new System.Windows.Forms.Button();
             this.btn_Listele = new System.Windows.Forms.Button();
             this.btn_Temizle = new System.Windows.Forms.Button();
             this.txtSearchName = new System.Windows.Forms.TextBox();
@@ -107,9 +107,7 @@
             // 
             // panel1
             // 
-            this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.panel4);
-            this.panel1.Controls.Add(this.bttn_HastaEkle);
             this.panel1.Controls.Add(this.groupBox1);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
@@ -117,55 +115,36 @@
             this.panel1.Size = new System.Drawing.Size(878, 143);
             this.panel1.TabIndex = 6;
             // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.Location = new System.Drawing.Point(763, 76);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(80, 18);
-            this.label1.TabIndex = 58;
-            this.label1.Text = "Hasta Ekle";
-            this.label1.Visible = false;
-            // 
             // panel4
             // 
             this.panel4.Controls.Add(this.bttnExit);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel4.Location = new System.Drawing.Point(760, 0);
+            this.panel4.Location = new System.Drawing.Point(787, 0);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(118, 31);
+            this.panel4.Size = new System.Drawing.Size(91, 31);
             this.panel4.TabIndex = 18;
             // 
             // bttnExit
             // 
             this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
             this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
-            this.bttnExit.Location = new System.Drawing.Point(82, 0);
+            this.bttnExit.Location = new System.Drawing.Point(55, 0);
             this.bttnExit.Name = "bttnExit";
             this.bttnExit.Size = new System.Drawing.Size(36, 31);
             this.bttnExit.TabIndex = 16;
             this.bttnExit.UseVisualStyleBackColor = true;
-            // 
-            // bttn_HastaEkle
-            // 
-            this.bttn_HastaEkle.Image = ((System.Drawing.Image)(resources.GetObject("bttn_HastaEkle.Image")));
-            this.bttn_HastaEkle.Location = new System.Drawing.Point(775, 97);
-            this.bttn_HastaEkle.Name = "bttn_HastaEkle";
-            this.bttn_HastaEkle.Size = new System.Drawing.Size(55, 46);
-            this.bttn_HastaEkle.TabIndex = 17;
-            this.bttn_HastaEkle.UseVisualStyleBackColor = true;
-            this.bttn_HastaEkle.Click += new System.EventHandler(this.bttn_HastaEkle_Click);
+            this.bttnExit.Click += new System.EventHandler(this.bttnExit_Click);
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Controls.Add(this.checkDeleted);
             this.groupBox1.Controls.Add(this.checkDateFilter);
+            this.groupBox1.Controls.Add(this.bttn_HastaEkle);
             this.groupBox1.Controls.Add(this.dtp_BeginTime);
             this.groupBox1.Controls.Add(this.dtp_EndTime);
             this.groupBox1.Controls.Add(this.label13);
-            this.groupBox1.Controls.Add(this.btn_ExceldeAc);
+            this.groupBox1.Controls.Add(this.bttn_ExceldeAc);
             this.groupBox1.Controls.Add(this.btn_Listele);
             this.groupBox1.Controls.Add(this.btn_Temizle);
             this.groupBox1.Controls.Add(this.txtSearchName);
@@ -175,10 +154,22 @@
             this.groupBox1.Dock = System.Windows.Forms.DockStyle.Left;
             this.groupBox1.Location = new System.Drawing.Point(0, 0);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(760, 143);
+            this.groupBox1.Size = new System.Drawing.Size(787, 143);
             this.groupBox1.TabIndex = 6;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Hasta Bilgileri";
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Dock = System.Windows.Forms.DockStyle.Right;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label1.ForeColor = System.Drawing.Color.Black;
+            this.label1.Location = new System.Drawing.Point(704, 18);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(80, 18);
+            this.label1.TabIndex = 58;
+            this.label1.Text = "Hasta Ekle";
             // 
             // checkDeleted
             // 
@@ -203,6 +194,16 @@
             this.checkDateFilter.Text = "Tarihe Göre Filtrele";
             this.checkDateFilter.UseVisualStyleBackColor = true;
             this.checkDateFilter.CheckedChanged += new System.EventHandler(this.m_checkDateFilter_CheckedChanged);
+            // 
+            // bttn_HastaEkle
+            // 
+            this.bttn_HastaEkle.Image = ((System.Drawing.Image)(resources.GetObject("bttn_HastaEkle.Image")));
+            this.bttn_HastaEkle.Location = new System.Drawing.Point(718, 39);
+            this.bttn_HastaEkle.Name = "bttn_HastaEkle";
+            this.bttn_HastaEkle.Size = new System.Drawing.Size(54, 35);
+            this.bttn_HastaEkle.TabIndex = 17;
+            this.bttn_HastaEkle.UseVisualStyleBackColor = true;
+            this.bttn_HastaEkle.Click += new System.EventHandler(this.bttn_HastaEkle_Click);
             // 
             // dtp_BeginTime
             // 
@@ -236,17 +237,18 @@
             this.label13.Text = "Kayıt Tarihi";
             this.label13.Visible = false;
             // 
-            // btn_ExceldeAc
+            // bttn_ExceldeAc
             // 
-            this.btn_ExceldeAc.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_ExceldeAc.ForeColor = System.Drawing.Color.Black;
-            this.btn_ExceldeAc.Location = new System.Drawing.Point(372, 94);
-            this.btn_ExceldeAc.Margin = new System.Windows.Forms.Padding(4);
-            this.btn_ExceldeAc.Name = "btn_ExceldeAc";
-            this.btn_ExceldeAc.Size = new System.Drawing.Size(147, 38);
-            this.btn_ExceldeAc.TabIndex = 50;
-            this.btn_ExceldeAc.Text = "Excele Çevir";
-            this.btn_ExceldeAc.UseVisualStyleBackColor = true;
+            this.bttn_ExceldeAc.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.bttn_ExceldeAc.ForeColor = System.Drawing.Color.Black;
+            this.bttn_ExceldeAc.Location = new System.Drawing.Point(372, 94);
+            this.bttn_ExceldeAc.Margin = new System.Windows.Forms.Padding(4);
+            this.bttn_ExceldeAc.Name = "bttn_ExceldeAc";
+            this.bttn_ExceldeAc.Size = new System.Drawing.Size(147, 38);
+            this.bttn_ExceldeAc.TabIndex = 50;
+            this.bttn_ExceldeAc.Text = "Excele Çevir";
+            this.bttn_ExceldeAc.UseVisualStyleBackColor = true;
+            this.bttn_ExceldeAc.Click += new System.EventHandler(this.bttn_ExceldeAc_Click);
             // 
             // btn_Listele
             // 
@@ -326,13 +328,13 @@
             this.Controls.Add(this.panel1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "frmPatienFileList";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Hasta Dosya Listesi Sayfası";
             this.Load += new System.EventHandler(this.frmPatienFileList_Load);
             this.panel3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel2.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
             this.panel4.ResumeLayout(false);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
@@ -350,7 +352,7 @@
         private System.Windows.Forms.DateTimePicker dtp_BeginTime;
         private System.Windows.Forms.DateTimePicker dtp_EndTime;
         private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.Button btn_ExceldeAc;
+        private System.Windows.Forms.Button bttn_ExceldeAc;
         private System.Windows.Forms.Button btn_Listele;
         private System.Windows.Forms.Button btn_Temizle;
         private System.Windows.Forms.TextBox txtSearchName;

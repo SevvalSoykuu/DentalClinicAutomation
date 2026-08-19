@@ -131,16 +131,29 @@ namespace ClinicalProject.View
             Form form = new frmStockEdit();
             form.ShowDialog();
         }
-        //public void AnaSayfaGoster()
-        //{
-        //    PanelContent.Controls.Clear();
-        //    pnlAnaSayfaIcerik1.Dock = DockStyle.Fill;
-        //    PanelContent.Controls.Add(pnlAnaSayfaIcerik1);
-        //    pnlAnaSayfaIcerik1.Visible = true;
-        //}
+        public void AnaSayfaGoster()
+        {
+            PanelContent.Controls.Clear();
+            pnlAnaSayfaIcerik1.Dock = DockStyle.Fill;
+            PanelContent.Controls.Add(pnlAnaSayfaIcerik1);
+            pnlAnaSayfaIcerik1.Visible = true;
+        }
         private void frmAnaSayfa_Load(object sender, EventArgs e)
         {
 
+        }
+
+        private void bttn_BackToHomePage_Click(object sender, EventArgs e)
+        {
+            if (aktifForm != null)
+            {
+                PanelContent.Controls.Remove(aktifForm);
+                aktifForm.Close();
+                aktifForm.Dispose();
+                aktifForm = null;
+            }
+            pnlAnaSayfaIcerik1.Visible = true;
+            pnlAnaSayfaIcerik1.BringToFront();
         }
     }
 }

@@ -147,5 +147,6 @@ namespace ClinicalProject.View.Definition
             frmDistrictDesign.CityName = selectedCityName;
             frmDistrictDesign.ShowDialog();
         }
+
     }
 }

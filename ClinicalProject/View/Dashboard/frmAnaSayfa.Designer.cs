@@ -110,6 +110,7 @@
             this.label37 = new System.Windows.Forms.Label();
             this.label38 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.bttn_BackToHomePage = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.bttn_Tracking = new System.Windows.Forms.Button();
             this.PanelContent = new System.Windows.Forms.Panel();
@@ -850,6 +851,7 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(73)))), ((int)(((byte)(84)))));
+            this.panel1.Controls.Add(this.bttn_BackToHomePage);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.bttn_Tracking);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Left;
@@ -857,6 +859,20 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(228, 663);
             this.panel1.TabIndex = 0;
+            // 
+            // bttn_BackToHomePage
+            // 
+            this.bttn_BackToHomePage.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.bttn_BackToHomePage.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.bttn_BackToHomePage.Image = ((System.Drawing.Image)(resources.GetObject("bttn_BackToHomePage.Image")));
+            this.bttn_BackToHomePage.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.bttn_BackToHomePage.Location = new System.Drawing.Point(9, 124);
+            this.bttn_BackToHomePage.Name = "bttn_BackToHomePage";
+            this.bttn_BackToHomePage.Size = new System.Drawing.Size(213, 38);
+            this.bttn_BackToHomePage.TabIndex = 4;
+            this.bttn_BackToHomePage.Text = "      Ana Sayfaya Dön";
+            this.bttn_BackToHomePage.UseVisualStyleBackColor = false;
+            this.bttn_BackToHomePage.Click += new System.EventHandler(this.bttn_BackToHomePage_Click);
             // 
             // label1
             // 
@@ -879,7 +895,7 @@
             this.bttn_Tracking.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.bttn_Tracking.Location = new System.Drawing.Point(9, 72);
             this.bttn_Tracking.Name = "bttn_Tracking";
-            this.bttn_Tracking.Size = new System.Drawing.Size(198, 38);
+            this.bttn_Tracking.Size = new System.Drawing.Size(213, 38);
             this.bttn_Tracking.TabIndex = 3;
             this.bttn_Tracking.Text = "      Günlük Takip ";
             this.bttn_Tracking.UseVisualStyleBackColor = false;
@@ -1018,5 +1034,6 @@
         private System.Windows.Forms.ToolStripMenuItem hastaDosyaKayıtToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem stokEkleToolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem stokDüzenleToolStripMenuItem1;
+        private System.Windows.Forms.Button bttn_BackToHomePage;
     }
 }

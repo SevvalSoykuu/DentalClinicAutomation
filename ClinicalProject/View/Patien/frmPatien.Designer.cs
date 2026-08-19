@@ -404,6 +404,7 @@
             this.bttnExit.Size = new System.Drawing.Size(36, 31);
             this.bttnExit.TabIndex = 16;
             this.bttnExit.UseVisualStyleBackColor = true;
+            this.bttnExit.Click += new System.EventHandler(this.bttnExit_Click);
             // 
             // bttn_Sil
             // 
@@ -503,6 +504,7 @@
             this.panel4.Controls.Add(this.bttn_Duzenle);
             this.panel4.Controls.Add(this.bttn_Sil);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panel4.ForeColor = System.Drawing.Color.Black;
             this.panel4.Location = new System.Drawing.Point(0, 600);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(1008, 63);
@@ -511,14 +513,14 @@
             // label11
             // 
             this.label11.AutoSize = true;
-            this.label11.Dock = System.Windows.Forms.DockStyle.Left;
+            this.label11.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label11.ForeColor = System.Drawing.Color.Black;
-            this.label11.Location = new System.Drawing.Point(0, 0);
+            this.label11.Location = new System.Drawing.Point(0, 35);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(146, 28);
+            this.label11.Size = new System.Drawing.Size(181, 28);
             this.label11.TabIndex = 18;
-            this.label11.Text = "Hasta İşlemleri";
+            this.label11.Text = "Hasta Kayıt Sayfası";
             // 
             // bttn_Duzenle
             // 
@@ -539,6 +541,7 @@
             // 
             this.panel5.Controls.Add(this.dataGridView1);
             this.panel5.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel5.ForeColor = System.Drawing.Color.Black;
             this.panel5.Location = new System.Drawing.Point(0, 129);
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(1008, 471);
@@ -558,7 +561,6 @@
             this.Name = "frmPatien";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Hasta Kayıt";
-            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.frmPatien_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel1.ResumeLayout(false);
