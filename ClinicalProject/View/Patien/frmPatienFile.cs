@@ -1,4 +1,5 @@
-﻿using DocumentFormat.OpenXml.Wordprocessing;
+﻿using DocumentFormat.OpenXml.Office2010.Excel;
+using DocumentFormat.OpenXml.Wordprocessing;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -33,6 +34,7 @@ namespace ClinicalProject.View.Patien
                 txtPatienId.Text = secilenHastaId.ToString();
                 GetPatienInfo(secilenHastaId);
             }
+            VerileriGoster();
         }
         private void GetPatienInfo(int secilenHastaId)
         {
@@ -126,7 +128,25 @@ namespace ClinicalProject.View.Patien
                 MessageBox.Show("Lütfen silmek istediğiniz dosyayı seçiniz!");
                 return;
             }
-            else { Delete(); }
+            DialogResult secim = MessageBox.Show(
+              "Bu Dosyayı iptal etmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
+              "İptal Onayı",
+              MessageBoxButtons.YesNo,
+              MessageBoxIcon.Warning
+          );
+            if (secim == DialogResult.Yes)
+            {
+                try
+                {
+                    Delete();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Silme işlemi sırasında hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    if (Connection.State == ConnectionState.Open) Connection.Close();
+                }
+                VerileriGoster();
+            }
         }
 
         private void Delete()

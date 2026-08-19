@@ -213,7 +213,7 @@
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "frmServices";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Hizmet Sayfası";
+            this.Text = "Hizmetler Sayfası";
             this.Load += new System.EventHandler(this.frmServices_Load);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
