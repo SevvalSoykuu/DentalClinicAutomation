@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmServiceEdit));
-            this.txtServiceId = new System.Windows.Forms.TextBox();
+            this.txt_ServiceId = new System.Windows.Forms.TextBox();
             this.label8 = new System.Windows.Forms.Label();
             this.btn_Kaydet = new System.Windows.Forms.Button();
             this.label6 = new System.Windows.Forms.Label();
@@ -43,15 +43,15 @@
             this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
-            // txtServiceId
+            // txt_ServiceId
             // 
-            this.txtServiceId.Enabled = false;
-            this.txtServiceId.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txtServiceId.Location = new System.Drawing.Point(92, 4);
-            this.txtServiceId.Name = "txtServiceId";
-            this.txtServiceId.Size = new System.Drawing.Size(50, 27);
-            this.txtServiceId.TabIndex = 68;
-            this.txtServiceId.Visible = false;
+            this.txt_ServiceId.Enabled = false;
+            this.txt_ServiceId.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_ServiceId.Location = new System.Drawing.Point(92, 4);
+            this.txt_ServiceId.Name = "txt_ServiceId";
+            this.txt_ServiceId.Size = new System.Drawing.Size(50, 27);
+            this.txt_ServiceId.TabIndex = 68;
+            this.txt_ServiceId.Visible = false;
             // 
             // label8
             // 
@@ -140,7 +140,7 @@
             // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.txtServiceId);
+            this.panel2.Controls.Add(this.txt_ServiceId);
             this.panel2.Controls.Add(this.label8);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel2.Location = new System.Drawing.Point(0, 0);
@@ -174,7 +174,7 @@
         }
 
         #endregion
-        private System.Windows.Forms.TextBox txtServiceId;
+        private System.Windows.Forms.TextBox txt_ServiceId;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Button btn_Kaydet;
         private System.Windows.Forms.Label label6;

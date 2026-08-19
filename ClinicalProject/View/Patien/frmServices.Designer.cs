@@ -30,21 +30,19 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmServices));
             this.panel2 = new System.Windows.Forms.Panel();
+            this.btn_Delete = new System.Windows.Forms.Button();
+            this.btn_Update = new System.Windows.Forms.Button();
             this.label11 = new System.Windows.Forms.Label();
-            this.pb_Delete = new System.Windows.Forms.PictureBox();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.btn_Duzenle = new System.Windows.Forms.Button();
             this.panel3 = new System.Windows.Forms.Panel();
             this.panel4 = new System.Windows.Forms.Panel();
             this.bttnExit = new System.Windows.Forms.Button();
-            this.bttnAddService = new System.Windows.Forms.Button();
-            this.bttn_Listele = new System.Windows.Forms.Button();
-            this.checkDeleted = new System.Windows.Forms.CheckBox();
+            this.btn_AddService = new System.Windows.Forms.Button();
+            this.btn_Listele = new System.Windows.Forms.Button();
+            this.check_Deleted = new System.Windows.Forms.CheckBox();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pb_Delete)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -52,15 +50,37 @@
             // 
             // panel2
             // 
+            this.panel2.Controls.Add(this.btn_Delete);
+            this.panel2.Controls.Add(this.btn_Update);
             this.panel2.Controls.Add(this.label11);
-            this.panel2.Controls.Add(this.pb_Delete);
-            this.panel2.Controls.Add(this.pictureBox1);
             this.panel2.Controls.Add(this.btn_Duzenle);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel2.Location = new System.Drawing.Point(0, 595);
+            this.panel2.Location = new System.Drawing.Point(0, 601);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1215, 84);
+            this.panel2.Size = new System.Drawing.Size(1215, 78);
             this.panel2.TabIndex = 1;
+            // 
+            // btn_Delete
+            // 
+            this.btn_Delete.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btn_Delete.Image = global::ClinicalProject.Properties.Resources.delete_30dp_000000_FILL0_wght400_GRAD0_opsz24;
+            this.btn_Delete.Location = new System.Drawing.Point(947, 0);
+            this.btn_Delete.Name = "btn_Delete";
+            this.btn_Delete.Size = new System.Drawing.Size(69, 50);
+            this.btn_Delete.TabIndex = 53;
+            this.btn_Delete.UseVisualStyleBackColor = true;
+            this.btn_Delete.Click += new System.EventHandler(this.btn_Delete_Click);
+            // 
+            // btn_Update
+            // 
+            this.btn_Update.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btn_Update.Image = ((System.Drawing.Image)(resources.GetObject("btn_Update.Image")));
+            this.btn_Update.Location = new System.Drawing.Point(1016, 0);
+            this.btn_Update.Name = "btn_Update";
+            this.btn_Update.Size = new System.Drawing.Size(69, 50);
+            this.btn_Update.TabIndex = 52;
+            this.btn_Update.UseVisualStyleBackColor = true;
+            this.btn_Update.Click += new System.EventHandler(this.btn_Update_Click);
             // 
             // label11
             // 
@@ -68,33 +88,11 @@
             this.label11.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label11.ForeColor = System.Drawing.Color.Black;
-            this.label11.Location = new System.Drawing.Point(0, 56);
+            this.label11.Location = new System.Drawing.Point(0, 50);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(206, 28);
             this.label11.TabIndex = 51;
             this.label11.Text = "Hizmet Listesi Ekranı ";
-            // 
-            // pb_Delete
-            // 
-            this.pb_Delete.Image = global::ClinicalProject.Properties.Resources.trash_full_recycle_delete_delete_9751;
-            this.pb_Delete.Location = new System.Drawing.Point(67, 6);
-            this.pb_Delete.Name = "pb_Delete";
-            this.pb_Delete.Size = new System.Drawing.Size(55, 47);
-            this.pb_Delete.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pb_Delete.TabIndex = 50;
-            this.pb_Delete.TabStop = false;
-            this.pb_Delete.Click += new System.EventHandler(this.pb_Delete_Click);
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::ClinicalProject.Properties.Resources.embleminsyncsyncing_103746;
-            this.pictureBox1.Location = new System.Drawing.Point(6, 6);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(55, 47);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 49;
-            this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
             // btn_Duzenle
             // 
@@ -103,7 +101,7 @@
             this.btn_Duzenle.ForeColor = System.Drawing.Color.Black;
             this.btn_Duzenle.Location = new System.Drawing.Point(1085, 0);
             this.btn_Duzenle.Name = "btn_Duzenle";
-            this.btn_Duzenle.Size = new System.Drawing.Size(130, 84);
+            this.btn_Duzenle.Size = new System.Drawing.Size(130, 78);
             this.btn_Duzenle.TabIndex = 49;
             this.btn_Duzenle.Text = "Düzenle";
             this.btn_Duzenle.UseVisualStyleBackColor = true;
@@ -112,9 +110,9 @@
             // panel3
             // 
             this.panel3.Controls.Add(this.panel4);
-            this.panel3.Controls.Add(this.bttnAddService);
-            this.panel3.Controls.Add(this.bttn_Listele);
-            this.panel3.Controls.Add(this.checkDeleted);
+            this.panel3.Controls.Add(this.btn_AddService);
+            this.panel3.Controls.Add(this.btn_Listele);
+            this.panel3.Controls.Add(this.check_Deleted);
             this.panel3.Controls.Add(this.btn_ExceldeAc);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel3.Location = new System.Drawing.Point(0, 0);
@@ -142,41 +140,41 @@
             this.bttnExit.UseVisualStyleBackColor = true;
             this.bttnExit.Click += new System.EventHandler(this.bttnExit_Click);
             // 
-            // bttnAddService
+            // btn_AddService
             // 
-            this.bttnAddService.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.bttnAddService.ForeColor = System.Drawing.Color.Black;
-            this.bttnAddService.Location = new System.Drawing.Point(431, 35);
-            this.bttnAddService.Name = "bttnAddService";
-            this.bttnAddService.Size = new System.Drawing.Size(130, 40);
-            this.bttnAddService.TabIndex = 56;
-            this.bttnAddService.Text = "Hizmet Ekle";
-            this.bttnAddService.UseVisualStyleBackColor = true;
-            this.bttnAddService.Click += new System.EventHandler(this.bttnAddService_Click);
+            this.btn_AddService.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_AddService.ForeColor = System.Drawing.Color.Black;
+            this.btn_AddService.Location = new System.Drawing.Point(431, 35);
+            this.btn_AddService.Name = "btn_AddService";
+            this.btn_AddService.Size = new System.Drawing.Size(130, 40);
+            this.btn_AddService.TabIndex = 56;
+            this.btn_AddService.Text = "Hizmet Ekle";
+            this.btn_AddService.UseVisualStyleBackColor = true;
+            this.btn_AddService.Click += new System.EventHandler(this.btn_AddService_Click);
             // 
-            // bttn_Listele
+            // btn_Listele
             // 
-            this.bttn_Listele.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.bttn_Listele.ForeColor = System.Drawing.Color.Black;
-            this.bttn_Listele.Location = new System.Drawing.Point(160, 35);
-            this.bttn_Listele.Name = "bttn_Listele";
-            this.bttn_Listele.Size = new System.Drawing.Size(130, 40);
-            this.bttn_Listele.TabIndex = 55;
-            this.bttn_Listele.Text = "Listele";
-            this.bttn_Listele.UseVisualStyleBackColor = true;
-            this.bttn_Listele.Click += new System.EventHandler(this.bttn_Listele_Click);
+            this.btn_Listele.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Listele.ForeColor = System.Drawing.Color.Black;
+            this.btn_Listele.Location = new System.Drawing.Point(160, 35);
+            this.btn_Listele.Name = "btn_Listele";
+            this.btn_Listele.Size = new System.Drawing.Size(130, 40);
+            this.btn_Listele.TabIndex = 55;
+            this.btn_Listele.Text = "Listele";
+            this.btn_Listele.UseVisualStyleBackColor = true;
+            this.btn_Listele.Click += new System.EventHandler(this.btn_Listele_Click);
             // 
-            // checkDeleted
+            // check_Deleted
             // 
-            this.checkDeleted.AutoSize = true;
-            this.checkDeleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.checkDeleted.Location = new System.Drawing.Point(40, 45);
-            this.checkDeleted.Name = "checkDeleted";
-            this.checkDeleted.Size = new System.Drawing.Size(100, 24);
-            this.checkDeleted.TabIndex = 51;
-            this.checkDeleted.Text = "Silinenler";
-            this.checkDeleted.UseVisualStyleBackColor = true;
-            this.checkDeleted.CheckedChanged += new System.EventHandler(this.m_checkDeleted_CheckedChanged);
+            this.check_Deleted.AutoSize = true;
+            this.check_Deleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.check_Deleted.Location = new System.Drawing.Point(40, 45);
+            this.check_Deleted.Name = "check_Deleted";
+            this.check_Deleted.Size = new System.Drawing.Size(100, 24);
+            this.check_Deleted.TabIndex = 51;
+            this.check_Deleted.Text = "Silinenler";
+            this.check_Deleted.UseVisualStyleBackColor = true;
+            this.check_Deleted.CheckedChanged += new System.EventHandler(this.check_Deleted_CheckedChanged);
             // 
             // btn_ExceldeAc
             // 
@@ -199,7 +197,7 @@
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(1215, 506);
+            this.dataGridView1.Size = new System.Drawing.Size(1215, 512);
             this.dataGridView1.TabIndex = 3;
             // 
             // frmServices
@@ -217,8 +215,6 @@
             this.Load += new System.EventHandler(this.frmServices_Load);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pb_Delete)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
             this.panel4.ResumeLayout(false);
@@ -230,16 +226,16 @@
         #endregion
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Button bttn_Listele;
-        private System.Windows.Forms.CheckBox checkDeleted;
+        private System.Windows.Forms.Button btn_Listele;
+        private System.Windows.Forms.CheckBox check_Deleted;
         private System.Windows.Forms.Button btn_ExceldeAc;
         private System.Windows.Forms.Button btn_Duzenle;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.PictureBox pb_Delete;
-        private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.Button bttnAddService;
+        private System.Windows.Forms.Button btn_AddService;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Button bttnExit;
+        private System.Windows.Forms.Button btn_Delete;
+        private System.Windows.Forms.Button btn_Update;
     }
 }

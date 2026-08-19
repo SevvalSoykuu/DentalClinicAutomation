@@ -35,7 +35,7 @@ namespace ClinicalProject.View.Patien
  LEFT JOIN ServiceTypes As St ON Sr.ServiceTypeId = St.ServiceTypeId
  Where Sr.Status =@Status
  Order By Sr.InsertDateTime", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@Status", checkDeleted.Checked ? 0 : 1);
+            da.SelectCommand.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 0 : 1);
             DataTable dt = new DataTable();
             da.Fill(dt);
             dataGridView1.DataSource = dt;
@@ -49,33 +49,6 @@ namespace ClinicalProject.View.Patien
         {
             verileriGoster();
         }
-        private void m_checkDeleted_CheckedChanged(object sender, EventArgs e)
-        {
-            if (checkDeleted.Checked)
-            {
-                pb_Delete.Visible = false;
-                btn_Duzenle.Visible = false;
-            }
-            else
-            {
-                pb_Delete.Visible = true;
-                btn_Duzenle.Visible = true;
-            }
-            verileriGoster();
-        }
-        private void btn_Duzenle_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.SelectedRows.Count <= 0)
-            {
-                MessageBox.Show("Lütfen önce listeden bir Hizmet seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information); return;
-            }
-            int SecilenId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["id"].Value);
-            frmServiceEdit frmServiceEdit = new frmServiceEdit();
-            frmServiceEdit.SecilenId = SecilenId;
-            frmServiceEdit.ShowDialog();
-
-        }
-
         private void Delete(int id)
         {
             if (Connection.State == ConnectionState.Closed)
@@ -85,36 +58,31 @@ namespace ClinicalProject.View.Patien
             komut.ExecuteNonQuery();
             Connection.Close();
         }
-
-        private void bttn_Listele_Click(object sender, EventArgs e)
+        private void bttnExit_Click(object sender, EventArgs e)
         {
-            verileriGoster();
+            this.Close();
         }
-
-        private void pb_Delete_Click(object sender, EventArgs e)
+        private void check_Deleted_CheckedChanged(object sender, EventArgs e)
         {
-            if (dataGridView1.SelectedRows.Count <= 0)
+            if (check_Deleted.Checked)
             {
-                MessageBox.Show("Lütfen silmek istediğiniz Hizmeti seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information); return;
+                btn_Delete.Visible = false;
+                btn_Duzenle.Visible = false;
             }
-            var idValue = dataGridView1.SelectedRows[0].Cells["id"].Value;
-            if (idValue == null || idValue == DBNull.Value)
+            else
             {
-                MessageBox.Show("Geçerli bir kayıt seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                btn_Delete.Visible = true;
+                btn_Duzenle.Visible = true;
             }
-            int id = Convert.ToInt32(idValue);
-            Delete(id);
             verileriGoster();
         }
-
-        private void pictureBox1_Click(object sender, EventArgs e)
+        private void btn_Listele_Click(object sender, EventArgs e)
         {
             verileriGoster();
         }
-
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {
+
             if (dataGridView1.Rows.Count == 0)
             {
                 MessageBox.Show("Excel'e aktarılacak veri bulunamadı.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -166,16 +134,42 @@ namespace ClinicalProject.View.Patien
                 }
             }
         }
-
-        private void bttnAddService_Click(object sender, EventArgs e)
+        private void btn_AddService_Click(object sender, EventArgs e)
         {
             frmServiceEdit frmServiceEdit = new frmServiceEdit();
             frmServiceEdit.ShowDialog();
         }
 
-        private void bttnExit_Click(object sender, EventArgs e)
+        private void btn_Duzenle_Click(object sender, EventArgs e)
         {
-            this.Close();
+            if (dataGridView1.SelectedRows.Count <= 0)
+            {
+                MessageBox.Show("Lütfen önce listeden bir Hizmet seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information); return;
+            }
+            int SecilenId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["id"].Value);
+            frmServiceEdit frmServiceEdit = new frmServiceEdit();
+            frmServiceEdit.SecilenId = SecilenId;
+            frmServiceEdit.ShowDialog();
+        }
+        private void btn_Delete_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count <= 0)
+            {
+                MessageBox.Show("Lütfen silmek istediğiniz Hizmeti seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information); return;
+            }
+            var idValue = dataGridView1.SelectedRows[0].Cells["id"].Value;
+            if (idValue == null || idValue == DBNull.Value)
+            {
+                MessageBox.Show("Geçerli bir kayıt seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            int id = Convert.ToInt32(idValue);
+            Delete(id);
+            verileriGoster();
+        }
+        private void btn_Update_Click(object sender, EventArgs e)
+        {
+            verileriGoster();
         }
     }
 }

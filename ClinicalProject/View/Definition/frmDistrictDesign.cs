@@ -37,7 +37,7 @@ namespace ClinicalProject.View.Definition
      AND CityId = @CityId
 	 ORDER BY DistrictId", Connection);
             DataTable dt = new DataTable();
-            da.SelectCommand.Parameters.AddWithValue("@Status", m_checkDeleted.Checked ? 0 : 1);
+            da.SelectCommand.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 0 : 1);
             da.SelectCommand.Parameters.AddWithValue("@CityId",CityId);
             da.Fill(dt);
 
@@ -46,8 +46,8 @@ namespace ClinicalProject.View.Definition
             dataGridView1.Columns["id"].MinimumWidth = 2;   
             dataGridView1.Columns["id"].AutoSizeMode= DataGridViewAutoSizeColumnMode.NotSet;
             GridButonlariniEkle();
-            dataGridView1.Columns["colSil"].HeaderText = m_checkDeleted.Checked ? "Geri Yükle" : "Sil";
-            ((DataGridViewButtonColumn)dataGridView1.Columns["colSil"]).Text = m_checkDeleted.Checked ? "Geri Yükle" : "sil";
+            dataGridView1.Columns["colSil"].HeaderText = check_Deleted.Checked ? "Geri Yükle" : "Sil";
+            ((DataGridViewButtonColumn)dataGridView1.Columns["colSil"]).Text = check_Deleted.Checked ? "Geri Yükle" : "sil";
         }
         private void GridButonlariniEkle()
         {
@@ -107,7 +107,7 @@ namespace ClinicalProject.View.Definition
         }
         private void SilVeyaGeriYukle(int id)
         {
-            bool showDeleted = m_checkDeleted.Checked;
+            bool showDeleted = check_Deleted.Checked;
             int YeniStatus= showDeleted ? 1 : 0;
             string mesaj = showDeleted ? "Geri yüklemek istediğinize emin misiniz?" : "Silmek istediğinize emin misiniz?";
             if (MessageBox.Show(mesaj, "onay", MessageBoxButtons.YesNo) != DialogResult.Yes)

@@ -30,14 +30,14 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmDefinitions));
             this.panel1 = new System.Windows.Forms.Panel();
-            this.button1 = new System.Windows.Forms.Button();
-            this.bttnServiceTypes = new System.Windows.Forms.Button();
-            this.frmExpenseType = new System.Windows.Forms.Button();
-            this.frmStockType = new System.Windows.Forms.Button();
-            this.btnEmployePaymentType = new System.Windows.Forms.Button();
-            this.bttn_EmployeeTypes = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.bttnExit = new System.Windows.Forms.Button();
+            this.btn_Exit = new System.Windows.Forms.Button();
+            this.btn_frmServiceListDesign = new System.Windows.Forms.Button();
+            this.btn_ServiceTypesDesign = new System.Windows.Forms.Button();
+            this.btn_frmExpenseTypeDesign = new System.Windows.Forms.Button();
+            this.btn_frmStockTypeDesign = new System.Windows.Forms.Button();
+            this.btn_EmployePaymentTypeDesign = new System.Windows.Forms.Button();
+            this.btn_EmployeeTypesDesign = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
@@ -45,103 +45,103 @@
             // panel1
             // 
             this.panel1.Controls.Add(this.panel2);
-            this.panel1.Controls.Add(this.button1);
-            this.panel1.Controls.Add(this.bttnServiceTypes);
-            this.panel1.Controls.Add(this.frmExpenseType);
-            this.panel1.Controls.Add(this.frmStockType);
-            this.panel1.Controls.Add(this.btnEmployePaymentType);
-            this.panel1.Controls.Add(this.bttn_EmployeeTypes);
+            this.panel1.Controls.Add(this.btn_frmServiceListDesign);
+            this.panel1.Controls.Add(this.btn_ServiceTypesDesign);
+            this.panel1.Controls.Add(this.btn_frmExpenseTypeDesign);
+            this.panel1.Controls.Add(this.btn_frmStockTypeDesign);
+            this.panel1.Controls.Add(this.btn_EmployePaymentTypeDesign);
+            this.panel1.Controls.Add(this.btn_EmployeeTypesDesign);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1096, 607);
             this.panel1.TabIndex = 0;
             // 
-            // button1
-            // 
-            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.button1.Location = new System.Drawing.Point(479, 46);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(348, 58);
-            this.button1.TabIndex = 5;
-            this.button1.Text = "Hizmet Listesini Düzenle";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
-            // 
-            // bttnServiceTypes
-            // 
-            this.bttnServiceTypes.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.bttnServiceTypes.Location = new System.Drawing.Point(479, 124);
-            this.bttnServiceTypes.Name = "bttnServiceTypes";
-            this.bttnServiceTypes.Size = new System.Drawing.Size(348, 58);
-            this.bttnServiceTypes.TabIndex = 4;
-            this.bttnServiceTypes.Text = "Hizmet Çeşitlerini Düzenle";
-            this.bttnServiceTypes.UseVisualStyleBackColor = true;
-            this.bttnServiceTypes.Click += new System.EventHandler(this.bttnServiceTypes_Click);
-            // 
-            // frmExpenseType
-            // 
-            this.frmExpenseType.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.frmExpenseType.Location = new System.Drawing.Point(67, 278);
-            this.frmExpenseType.Name = "frmExpenseType";
-            this.frmExpenseType.Size = new System.Drawing.Size(348, 58);
-            this.frmExpenseType.TabIndex = 3;
-            this.frmExpenseType.Text = "Gider Çeşitlerini Düzenle";
-            this.frmExpenseType.UseVisualStyleBackColor = true;
-            this.frmExpenseType.Click += new System.EventHandler(this.frmExpenseType_Click);
-            // 
-            // frmStockType
-            // 
-            this.frmStockType.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.frmStockType.Location = new System.Drawing.Point(67, 198);
-            this.frmStockType.Name = "frmStockType";
-            this.frmStockType.Size = new System.Drawing.Size(348, 58);
-            this.frmStockType.TabIndex = 2;
-            this.frmStockType.Text = "Stok Çeşitlerini Düzenle";
-            this.frmStockType.UseVisualStyleBackColor = true;
-            this.frmStockType.Click += new System.EventHandler(this.frmStockType_Click);
-            // 
-            // btnEmployePaymentType
-            // 
-            this.btnEmployePaymentType.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btnEmployePaymentType.Location = new System.Drawing.Point(67, 124);
-            this.btnEmployePaymentType.Name = "btnEmployePaymentType";
-            this.btnEmployePaymentType.Size = new System.Drawing.Size(348, 58);
-            this.btnEmployePaymentType.TabIndex = 1;
-            this.btnEmployePaymentType.Text = "Çalışan Ödeme Tiplerini Düzenle";
-            this.btnEmployePaymentType.UseVisualStyleBackColor = true;
-            this.btnEmployePaymentType.Click += new System.EventHandler(this.btnEmployePaymentType_Click);
-            // 
-            // bttn_EmployeeTypes
-            // 
-            this.bttn_EmployeeTypes.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.bttn_EmployeeTypes.Location = new System.Drawing.Point(67, 46);
-            this.bttn_EmployeeTypes.Name = "bttn_EmployeeTypes";
-            this.bttn_EmployeeTypes.Size = new System.Drawing.Size(348, 58);
-            this.bttn_EmployeeTypes.TabIndex = 0;
-            this.bttn_EmployeeTypes.Text = "Çalışan Tiplerini Düzenle";
-            this.bttn_EmployeeTypes.UseVisualStyleBackColor = true;
-            this.bttn_EmployeeTypes.Click += new System.EventHandler(this.bttn_EmployeeTypes_Click);
-            // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.bttnExit);
+            this.panel2.Controls.Add(this.btn_Exit);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel2.Location = new System.Drawing.Point(0, 0);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(1096, 31);
             this.panel2.TabIndex = 73;
             // 
-            // bttnExit
+            // btn_Exit
             // 
-            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
-            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
-            this.bttnExit.Location = new System.Drawing.Point(1060, 0);
-            this.bttnExit.Name = "bttnExit";
-            this.bttnExit.Size = new System.Drawing.Size(36, 31);
-            this.bttnExit.TabIndex = 16;
-            this.bttnExit.UseVisualStyleBackColor = true;
-            this.bttnExit.Click += new System.EventHandler(this.bttnExit_Click);
+            this.btn_Exit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btn_Exit.Image = ((System.Drawing.Image)(resources.GetObject("btn_Exit.Image")));
+            this.btn_Exit.Location = new System.Drawing.Point(1060, 0);
+            this.btn_Exit.Name = "btn_Exit";
+            this.btn_Exit.Size = new System.Drawing.Size(36, 31);
+            this.btn_Exit.TabIndex = 16;
+            this.btn_Exit.UseVisualStyleBackColor = true;
+            this.btn_Exit.Click += new System.EventHandler(this.btn_Exit_Click);
+            // 
+            // btn_frmServiceListDesign
+            // 
+            this.btn_frmServiceListDesign.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_frmServiceListDesign.Location = new System.Drawing.Point(479, 46);
+            this.btn_frmServiceListDesign.Name = "btn_frmServiceListDesign";
+            this.btn_frmServiceListDesign.Size = new System.Drawing.Size(348, 58);
+            this.btn_frmServiceListDesign.TabIndex = 5;
+            this.btn_frmServiceListDesign.Text = "Hizmet Listesini Düzenle";
+            this.btn_frmServiceListDesign.UseVisualStyleBackColor = true;
+            this.btn_frmServiceListDesign.Click += new System.EventHandler(this.btn_frmServiceListDesign_Click);
+            // 
+            // btn_ServiceTypesDesign
+            // 
+            this.btn_ServiceTypesDesign.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_ServiceTypesDesign.Location = new System.Drawing.Point(479, 124);
+            this.btn_ServiceTypesDesign.Name = "btn_ServiceTypesDesign";
+            this.btn_ServiceTypesDesign.Size = new System.Drawing.Size(348, 58);
+            this.btn_ServiceTypesDesign.TabIndex = 4;
+            this.btn_ServiceTypesDesign.Text = "Hizmet Çeşitlerini Düzenle";
+            this.btn_ServiceTypesDesign.UseVisualStyleBackColor = true;
+            this.btn_ServiceTypesDesign.Click += new System.EventHandler(this.btn_ServiceTypesDesign_Click);
+            // 
+            // btn_frmExpenseTypeDesign
+            // 
+            this.btn_frmExpenseTypeDesign.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_frmExpenseTypeDesign.Location = new System.Drawing.Point(67, 278);
+            this.btn_frmExpenseTypeDesign.Name = "btn_frmExpenseTypeDesign";
+            this.btn_frmExpenseTypeDesign.Size = new System.Drawing.Size(348, 58);
+            this.btn_frmExpenseTypeDesign.TabIndex = 3;
+            this.btn_frmExpenseTypeDesign.Text = "Gider Çeşitlerini Düzenle";
+            this.btn_frmExpenseTypeDesign.UseVisualStyleBackColor = true;
+            this.btn_frmExpenseTypeDesign.Click += new System.EventHandler(this.btn_frmExpenseTypeDesign_Click);
+            // 
+            // btn_frmStockTypeDesign
+            // 
+            this.btn_frmStockTypeDesign.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_frmStockTypeDesign.Location = new System.Drawing.Point(67, 198);
+            this.btn_frmStockTypeDesign.Name = "btn_frmStockTypeDesign";
+            this.btn_frmStockTypeDesign.Size = new System.Drawing.Size(348, 58);
+            this.btn_frmStockTypeDesign.TabIndex = 2;
+            this.btn_frmStockTypeDesign.Text = "Stok Çeşitlerini Düzenle";
+            this.btn_frmStockTypeDesign.UseVisualStyleBackColor = true;
+            this.btn_frmStockTypeDesign.Click += new System.EventHandler(this.btn_frmStockTypeDesign_Click);
+            // 
+            // btn_EmployePaymentTypeDesign
+            // 
+            this.btn_EmployePaymentTypeDesign.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_EmployePaymentTypeDesign.Location = new System.Drawing.Point(67, 124);
+            this.btn_EmployePaymentTypeDesign.Name = "btn_EmployePaymentTypeDesign";
+            this.btn_EmployePaymentTypeDesign.Size = new System.Drawing.Size(348, 58);
+            this.btn_EmployePaymentTypeDesign.TabIndex = 1;
+            this.btn_EmployePaymentTypeDesign.Text = "Çalışan Ödeme Tiplerini Düzenle";
+            this.btn_EmployePaymentTypeDesign.UseVisualStyleBackColor = true;
+            this.btn_EmployePaymentTypeDesign.Click += new System.EventHandler(this.btn_EmployePaymentTypeDesign_Click);
+            // 
+            // btn_EmployeeTypesDesign
+            // 
+            this.btn_EmployeeTypesDesign.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_EmployeeTypesDesign.Location = new System.Drawing.Point(67, 46);
+            this.btn_EmployeeTypesDesign.Name = "btn_EmployeeTypesDesign";
+            this.btn_EmployeeTypesDesign.Size = new System.Drawing.Size(348, 58);
+            this.btn_EmployeeTypesDesign.TabIndex = 0;
+            this.btn_EmployeeTypesDesign.Text = "Çalışan Tiplerini Düzenle";
+            this.btn_EmployeeTypesDesign.UseVisualStyleBackColor = true;
+            this.btn_EmployeeTypesDesign.Click += new System.EventHandler(this.btn_EmployeeTypesDesign_Click);
             // 
             // frmDefinitions
             // 
@@ -160,13 +160,13 @@
         #endregion
 
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Button bttn_EmployeeTypes;
-        private System.Windows.Forms.Button btnEmployePaymentType;
-        private System.Windows.Forms.Button frmExpenseType;
-        private System.Windows.Forms.Button frmStockType;
-        private System.Windows.Forms.Button bttnServiceTypes;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btn_EmployeeTypesDesign;
+        private System.Windows.Forms.Button btn_EmployePaymentTypeDesign;
+        private System.Windows.Forms.Button btn_frmExpenseTypeDesign;
+        private System.Windows.Forms.Button btn_frmStockTypeDesign;
+        private System.Windows.Forms.Button btn_ServiceTypesDesign;
+        private System.Windows.Forms.Button btn_frmServiceListDesign;
         private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Button bttnExit;
+        private System.Windows.Forms.Button btn_Exit;
     }
 }

@@ -21,43 +21,43 @@ namespace ClinicalProject.View.Dashboard
             InitializeComponent();
         }
 
-        private void bttn_EmployeeTypes_Click(object sender, EventArgs e)
+        private void btn_EmployeeTypesDesign_Click(object sender, EventArgs e)
         {
             frmEmployeeTypes frm = new frmEmployeeTypes();
             frm.ShowDialog();
         }
 
-        private void btnEmployePaymentType_Click(object sender, EventArgs e)
+        private void btn_EmployePaymentTypeDesign_Click(object sender, EventArgs e)
         {
             frmEmployeePaymentTypes frm = new frmEmployeePaymentTypes();
             frm.ShowDialog();
         }
 
-        private void frmStockType_Click(object sender, EventArgs e)
+        private void btn_frmStockTypeDesign_Click(object sender, EventArgs e)
         {
             frmStockType frm = new frmStockType();
             frm.ShowDialog();
         }
 
-        private void frmExpenseType_Click(object sender, EventArgs e)
+        private void btn_frmExpenseTypeDesign_Click(object sender, EventArgs e)
         {
             frmExpenseCategory frm = new frmExpenseCategory();
             frm.ShowDialog();
         }
 
-        private void bttnServiceTypes_Click(object sender, EventArgs e)
-        {
-            frmServiceTypes frm = new frmServiceTypes();
-            frm.ShowDialog();
-        }
-
-        private void button1_Click(object sender, EventArgs e)
+        private void btn_frmServiceListDesign_Click(object sender, EventArgs e)
         {
             frmServices frm = new frmServices();
             frm.ShowDialog();
         }
 
-        private void bttnExit_Click(object sender, EventArgs e)
+        private void btn_ServiceTypesDesign_Click(object sender, EventArgs e)
+        {
+            frmServiceTypes frm = new frmServiceTypes();
+            frm.ShowDialog();
+        }
+
+        private void btn_Exit_Click(object sender, EventArgs e)
         {
             this.Close();
         }

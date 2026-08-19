@@ -58,8 +58,8 @@ Order By EmployeeId asc", Connection);
 
             da.SelectCommand.Parameters.AddWithValue("@name", "%" + Name + "%");
             da.SelectCommand.Parameters.AddWithValue("@surname", "%" + surname + "%");
-            da.SelectCommand.Parameters.AddWithValue("@DateFiltreAktif", m_checkDateFilter.Checked ? 1 : 0);
-            da.SelectCommand.Parameters.AddWithValue("@EmployeeTypeFilterAktif", chck_EmployeeType.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@DateFiltreAktif", check_DateFilter.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@EmployeeTypeFilterAktif", check_EmployeeType.Checked ? 1 : 0);
             da.SelectCommand.Parameters.AddWithValue("@BaslangicTarihi", dtp_BeginTime.Value.Date);
             da.SelectCommand.Parameters.AddWithValue("@BitisTarihi", dtp_EndTime.Value.Date.AddDays(1).AddTicks(-1));
             da.SelectCommand.Parameters.AddWithValue("@EmployeeTypeId", cmb_EmpType.SelectedValue);
@@ -87,13 +87,13 @@ Order By EmployeeId asc", Connection);
                 Connection.Open();
             }
             SqlCommand komut = new SqlCommand("Insert into Employees (Name,Surname,BirthDay,Phone,Adress,CityId,DistrictId,EmployeeTypeId) Values (@Name,@Surname,@BirthDay,@Phone,@Adress,@CityId,@DistrictId,@EmployeeTypeId)", Connection);
-            komut.Parameters.AddWithValue("@Name", txtName.Text);
-            komut.Parameters.AddWithValue("@Surname", txtSurname.Text);
-            komut.Parameters.AddWithValue("@BirthDay", m_dtBirthDay.Value.ToString("yyyy-MM-dd"));
-            komut.Parameters.AddWithValue("@Phone", txtPhone.Text);
-            komut.Parameters.AddWithValue("@Adress", txtAdres.Text);
-            komut.Parameters.AddWithValue("@CityId", comCity.SelectedValue);
-            komut.Parameters.AddWithValue("@DistrictId", comDistrict.SelectedValue);
+            komut.Parameters.AddWithValue("@Name", txt_Name.Text);
+            komut.Parameters.AddWithValue("@Surname", txt_Surname.Text);
+            komut.Parameters.AddWithValue("@BirthDay", dtp_BirthDay.Value.ToString("yyyy-MM-dd"));
+            komut.Parameters.AddWithValue("@Phone", txt_Phone.Text);
+            komut.Parameters.AddWithValue("@Adress", txt_Adres.Text);
+            komut.Parameters.AddWithValue("@CityId", cmb_City.SelectedValue);
+            komut.Parameters.AddWithValue("@DistrictId", cmb_District.SelectedValue);
             komut.Parameters.AddWithValue("@EmployeeTypeId", cmb_EmployeeType.SelectedValue);
             komut.ExecuteNonQuery();
 
@@ -103,20 +103,20 @@ Order By EmployeeId asc", Connection);
         {
             dtp_BeginTime.AccessibilityObject.Value = DateTime.Now.ToString("yyyy-MM-dd");
             dtp_EndTime.AccessibilityObject.Value = DateTime.Now.ToString("yyyy-MM-dd");
-            txtSearchName.Text = string.Empty;
-            txtSearchSurname.Text = string.Empty;
-            txtName.Text = string.Empty;
-            txtSurname.Text = string.Empty;
-            txtPhone.Text = string.Empty;
-            m_dtBirthDay.Value = DateTime.Now;
-            txtAdres.Text = string.Empty;
-            comCity.SelectedIndex = -1;
-            comDistrict.DataSource = null;
+            txt_SearchName.Text = string.Empty;
+            txt_SearchSurname.Text = string.Empty;
+            txt_Name.Text = string.Empty;
+            txt_Surname.Text = string.Empty;
+            txt_Phone.Text = string.Empty;
+            dtp_BirthDay.Value = DateTime.Now;
+            txt_Adres.Text = string.Empty;
+            cmb_City.SelectedIndex = -1;
+            cmb_District.DataSource = null;
             cmb_EmployeeType.SelectedIndex = -1;
             txtCustomerId.Text = "0";
 
-            txtName.Focus();
-            txtName.Select(); // İmleci her seferinde adı yazılacak alana getirir.
+            txt_Name.Focus();
+            txt_Name.Select(); // İmleci her seferinde adı yazılacak alana getirir.
         }
 
         void KayitSil(int EmployeeId)
@@ -143,10 +143,10 @@ Order By EmployeeId asc", Connection);
             SqlDataAdapter da = new SqlDataAdapter(komut);
             da.Fill(dt);
 
-            comDistrict.DataSource = dt;
-            comDistrict.DisplayMember = "DistrictName";
-            comDistrict.ValueMember = "DistrictId";
-            comDistrict.SelectedIndex = -1;
+            cmb_District.DataSource = dt;
+            cmb_District.DisplayMember = "DistrictName";
+            cmb_District.ValueMember = "DistrictId";
+            cmb_District.SelectedIndex = -1;
             Connection.Close();
 
         }
@@ -159,24 +159,13 @@ Order By EmployeeId asc", Connection);
             DataTable dt = new DataTable();
             SqlDataAdapter da = new SqlDataAdapter("SELECT CityId, CityName FROM City ORDER BY CityName", Connection);
             da.Fill(dt);
-            comCity.DataSource = null;
-            comCity.DataSource = dt;        // 1. önce DataSource
-            comCity.DisplayMember = "CityName";  // 2. sonra DisplayMember
-            comCity.ValueMember = "CityId";  // 3. en son ValueMember
+            cmb_City.DataSource = null;
+            cmb_City.DataSource = dt;        // 1. önce DataSource
+            cmb_City.DisplayMember = "CityName";  // 2. sonra DisplayMember
+            cmb_City.ValueMember = "CityId";  // 3. en son ValueMember
 
-            comCity.SelectedIndex = -1;
+            cmb_City.SelectedIndex = -1;
             Connection.Close();
-        }
-        private void comCity_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (comCity.SelectedIndex == null)
-                return;
-            DataRowView row = comCity.SelectedItem as DataRowView;
-            if (row == null)
-                return;
-
-            int cityId = Convert.ToInt32(row["CityId"]);
-            GetDistricts(cityId);
         }
         public void Update()
         {
@@ -186,149 +175,67 @@ Order By EmployeeId asc", Connection);
                 Connection.Open();
             }
             SqlCommand komut = new SqlCommand("UPDATE Employees SET Name=@Name, Surname=@Surname, Phone=@Phone, BirthDay=@BirthDay,Adress=@Adress,CityId=@CityId,DistrictId=@DistrictId ,EmployeeTypeId=@EmployeeTypeId,UpdateDateTime = @UpdateDateTime WHERE EmployeeId = @id ", Connection);
-            komut.Parameters.AddWithValue("@Name", txtName.Text);
-            komut.Parameters.AddWithValue("@Surname", txtSurname.Text);
-            komut.Parameters.AddWithValue("@Phone", txtPhone.Text);
-            komut.Parameters.AddWithValue("@BirthDay", m_dtBirthDay.Value.ToString("yyyy-MM-dd"));
-            komut.Parameters.AddWithValue("@Adress", txtAdres.Text);
-            komut.Parameters.AddWithValue("@CityId", comCity.SelectedValue);
-            komut.Parameters.AddWithValue("@DistrictId", comDistrict.SelectedValue);
+            komut.Parameters.AddWithValue("@Name", txt_Name.Text);
+            komut.Parameters.AddWithValue("@Surname", txt_Surname.Text);
+            komut.Parameters.AddWithValue("@Phone", txt_Phone.Text);
+            komut.Parameters.AddWithValue("@BirthDay", dtp_BirthDay.Value.ToString("yyyy-MM-dd"));
+            komut.Parameters.AddWithValue("@Adress", txt_Adres.Text);
+            komut.Parameters.AddWithValue("@CityId", cmb_City.SelectedValue);
+            komut.Parameters.AddWithValue("@DistrictId", cmb_District.SelectedValue);
             komut.Parameters.AddWithValue("@EmployeeTypeId", cmb_EmployeeType.SelectedValue);
             komut.Parameters.AddWithValue("@id", Convert.ToInt32(txtCustomerId.Text));
             komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
 
             komut.ExecuteNonQuery();
             Connection.Close();
-            VerileriGoster(txtSearchName.Text, txtSearchSurname.Text);
+            VerileriGoster(txt_SearchName.Text, txt_SearchSurname.Text);
         }
         private void frmEmployee_Load(object sender, EventArgs e)
         {
-            txtName.Focus();
-            txtName.Select();
+            txt_Name.Focus();
+            txt_Name.Select();
             cmb_EmployeeType.SelectedIndex = -1;
             CitySelect();
             GetPersonelType();
         }
-
-
-        private void Kaydet_bttn_Click_1(object sender, EventArgs e)
+        private void GetPersonelType()
         {
-            #region Validasyon Kontrolleri
-            //Validasyon: Ad, Soyad ve Telefon alanlarının boş olup olmadığını kontrol ediyoruz. Eğer herhangi biri boşsa, kullanıcıya uyarı veriyoruz ve işlemi durduruyoruz.
-            if (string.IsNullOrWhiteSpace(txtName.Text) || string.IsNullOrWhiteSpace(txtSurname.Text) || string.IsNullOrWhiteSpace(txtPhone.Text))
+            if (Connection.State == ConnectionState.Closed)
             {
-                MessageBox.Show("Lütfen tüm bilgileri eksiksiz giriniz!");
-                return;
+                Connection.Open();
             }
+            DataTable dt = new DataTable();
+            SqlDataAdapter da = new SqlDataAdapter("Select TypeName,EmployeeTypeId from EmployeeTypes order by EmployeeTypeId", Connection);
+            da.Fill(dt);
+            cmb_EmployeeType.DataSource = null;
+            cmb_EmployeeType.DataSource = dt.Copy();
+            cmb_EmployeeType.DisplayMember = "TypeName";
+            cmb_EmployeeType.ValueMember = "EmployeeTypeId";
 
-            if (comCity.SelectedIndex == -1 || comDistrict.SelectedIndex == -1)
-            {
-                MessageBox.Show("Lütfen geçerli bir şehir ve ilçe seçiniz!");
-                return;
-            }
-
-            if (m_dtBirthDay.Value > DateTime.Now)
-            {
-                MessageBox.Show("Doğum tarihi bugünden büyük olamaz!");
-                return;
-            }
-
-            if (txtPhone.Text.Length < 10 || txtPhone.Text.Length > 12)
-            {
-                MessageBox.Show("Lütfen geçerli bir telefon numarası giriniz!");
-                return;
-            }
-
-            if (!txtPhone.Text.All(char.IsDigit))
-            {
-                MessageBox.Show("Telefon numarası sadece rakamlardan oluşmalıdır!");
-                return;
-            }
-
-            if (txtName.Text.Length > 50 || txtSurname.Text.Length > 50)
-            {
-                MessageBox.Show("Ad ve soyad 50 karakteri geçemez!");
-                return;
-            }
-            #endregion
-
-            if (Convert.ToInt32(txtCustomerId.Text) > 0)
-            {
-                Update();
-            }
-            else
-            {
-                Save();
-            }
-            Clean();
-            VerileriGoster(txtSearchName.Text, txtSearchSurname.Text);
-        }
-        private void btn_Sil_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Lütfen listeden bir kayıt seçin.");
-                return;
-            }
-
-            if (dataGridView1.SelectedRows[0].Cells["İsim"].Value == DBNull.Value)
-            {
-                MessageBox.Show("Lütfen geçerli bir personel seçin.");
-                return;
-            }
-
-            if (dataGridView1.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Lütfen önce listeden silmek istediğiniz kolonu seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-
-            int id;
-
-            id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["EmployeeId"].Value);
-            if (id == 0)
-            {
-                MessageBox.Show("Lütfen önce listeden silmek istediğiniz Çalışanı seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-
-            DialogResult secim = MessageBox.Show(
-                "Bu Çalışanı silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
-                "Silme Onayı",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning
-            );
-
-            if (secim == DialogResult.Yes)
-            {
-                try
-                {
-                    KayitSil(id);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Silme işlemi sırasında hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    if (Connection.State == ConnectionState.Open) Connection.Close();
-                }
-            }
-            else
-            {
-                MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
+            cmb_EmpType.DataSource = null;
+            cmb_EmpType.DataSource = dt.Copy();
+            cmb_EmpType.DisplayMember = "TypeName";
+            cmb_EmpType.ValueMember = "EmployeeTypeId";
             Connection.Close();
         }
-        private void btn_Listele_Click(object sender, EventArgs e)
+        private void bttnExit_Click(object sender, EventArgs e)
         {
-            VerileriGoster(txtSearchName.Text, txtSearchSurname.Text);
+            this.Close();
         }
 
-        private void btn_Temizle_Click(object sender, EventArgs e)
+        private void bttn_Listele_Click(object sender, EventArgs e)
+        {
+            VerileriGoster(txt_SearchName.Text, txt_SearchSurname.Text);
+        }
+
+        private void bttn_Temizle_Click(object sender, EventArgs e)
         {
             Clean();
             dataGridView1.ClearSelection();
             dataGridView1.DataSource = null;
         }
-        private void btn_ExceldeAc_Click(object sender, EventArgs e)
+
+        private void bttn_ExceldeAc_Click(object sender, EventArgs e)
         {
             if (dataGridView1.Rows.Count == 0)
             {
@@ -382,7 +289,87 @@ Order By EmployeeId asc", Connection);
             }
         }
 
-        private void btnfrmEmployeeAccounting_Click(object sender, EventArgs e)
+        private void check_DateFilter_CheckedChanged(object sender, EventArgs e)
+        {
+            if (check_DateFilter.Checked == true)
+            {
+                dtp_BeginTime.Enabled = true;
+                dtp_EndTime.Enabled = true;
+            }
+            else
+            {
+                dtp_BeginTime.Enabled = false;
+                dtp_EndTime.Enabled = false;
+            }
+        }
+
+        private void check_EmployeeType_CheckedChanged(object sender, EventArgs e)
+        {
+            if (check_EmployeeType.Checked)
+            {
+                cmb_EmpType.Visible = true;
+                cmb_EmployeeType.SelectedIndex = 0;
+            }
+            else
+            {
+                cmb_EmpType.Visible = false;
+            }
+        }
+
+        private void bttn_Kaydet_Click(object sender, EventArgs e)
+        {
+            #region Validasyon Kontrolleri
+            //Validasyon: Ad, Soyad ve Telefon alanlarının boş olup olmadığını kontrol ediyoruz. Eğer herhangi biri boşsa, kullanıcıya uyarı veriyoruz ve işlemi durduruyoruz.
+            if (string.IsNullOrWhiteSpace(txt_Name.Text) || string.IsNullOrWhiteSpace(txt_Surname.Text) || string.IsNullOrWhiteSpace(txt_Phone.Text))
+            {
+                MessageBox.Show("Lütfen tüm bilgileri eksiksiz giriniz!");
+                return;
+            }
+
+            if (cmb_City.SelectedIndex == -1 || cmb_District.SelectedIndex == -1)
+            {
+                MessageBox.Show("Lütfen geçerli bir şehir ve ilçe seçiniz!");
+                return;
+            }
+
+            if (dtp_BirthDay.Value > DateTime.Now)
+            {
+                MessageBox.Show("Doğum tarihi bugünden büyük olamaz!");
+                return;
+            }
+
+            if (txt_Phone.Text.Length < 10 || txt_Phone.Text.Length > 12)
+            {
+                MessageBox.Show("Lütfen geçerli bir telefon numarası giriniz!");
+                return;
+            }
+
+            if (!txt_Phone.Text.All(char.IsDigit))
+            {
+                MessageBox.Show("Telefon numarası sadece rakamlardan oluşmalıdır!");
+                return;
+            }
+
+            if (txt_Name.Text.Length > 50 || txt_Surname.Text.Length > 50)
+            {
+                MessageBox.Show("Ad ve soyad 50 karakteri geçemez!");
+                return;
+            }
+            #endregion
+
+            if (Convert.ToInt32(txtCustomerId.Text) > 0)
+            {
+                Update();
+            }
+            else
+            {
+                Save();
+            }
+            Clean();
+            VerileriGoster(txt_SearchName.Text, txt_SearchSurname.Text);
+        }
+
+        private void bttn_frmEmployeeAccounting_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count == 0)
             {
@@ -395,42 +382,7 @@ Order By EmployeeId asc", Connection);
 
             frmEmployeeAccounting.ShowDialog();
         }
-        private void GetPersonelType()
-        {
-            if (Connection.State == ConnectionState.Closed)
-            {
-                Connection.Open();
-            }
-            DataTable dt = new DataTable();
-            SqlDataAdapter da = new SqlDataAdapter("Select TypeName,EmployeeTypeId from EmployeeTypes order by EmployeeTypeId", Connection);
-            da.Fill(dt);
-            cmb_EmployeeType.DataSource = null;
-            cmb_EmployeeType.DataSource = dt.Copy();
-            cmb_EmployeeType.DisplayMember = "TypeName";
-            cmb_EmployeeType.ValueMember = "EmployeeTypeId";
-
-            cmb_EmpType.DataSource = null;
-            cmb_EmpType.DataSource = dt.Copy();
-            cmb_EmpType.DisplayMember = "TypeName";
-            cmb_EmpType.ValueMember = "EmployeeTypeId";
-            Connection.Close();
-        }
-
-        private void m_checkDateFilter_CheckedChanged(object sender, EventArgs e)
-        {
-            if (m_checkDateFilter.Checked == true)
-            {
-                dtp_BeginTime.Enabled = true;
-                dtp_EndTime.Enabled = true;
-            }
-            else
-            {
-                dtp_BeginTime.Enabled = false;
-                dtp_EndTime.Enabled = false;
-            }
-        }
-
-        private void duzenle_bttn_Click(object sender, EventArgs e)
+        private void bttn_Duzenle_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count == 0)
             {
@@ -458,43 +410,85 @@ Order By EmployeeId asc", Connection);
                     DataRow satir = dtEmployee.Rows[0];
 
                     txtCustomerId.Text = satir["EmployeeId"].ToString();
-                    txtName.Text = satir["Name"].ToString();
-                    txtSurname.Text = satir["Surname"].ToString();
-                    txtPhone.Text = satir["Phone"].ToString();
-                    txtAdres.Text = satir["Adress"].ToString();
-                    m_dtBirthDay.Value = Convert.ToDateTime(satir["BirthDay"]);
+                    txt_Name.Text = satir["Name"].ToString();
+                    txt_Surname.Text = satir["Surname"].ToString();
+                    txt_Phone.Text = satir["Phone"].ToString();
+                    txt_Adres.Text = satir["Adress"].ToString();
+                    dtp_BirthDay.Value = Convert.ToDateTime(satir["BirthDay"]);
 
                     if (satir["CityId"] != DBNull.Value)
                     {
-                        comCity.SelectedValue = satir["CityId"];
+                        cmb_City.SelectedValue = satir["CityId"];
                     }
                     // İlçe atamasını yapıyoruz
                     if (satir["DistrictId"] != DBNull.Value)
                     {
-                        comDistrict.SelectedValue = satir["DistrictId"];
+                        cmb_District.SelectedValue = satir["DistrictId"];
                     }
                     MessageBox.Show("Hasta bilgileri başarıyla getirildi.");
                 }
             }
             Connection.Close();
         }
-
-        private void chck_EmployeeType_CheckedChanged(object sender, EventArgs e)
+        private void bttn_Delete_Click(object sender, EventArgs e)
         {
-            if (chck_EmployeeType.Checked)
+            if (dataGridView1.SelectedRows.Count == 0)
             {
-                cmb_EmpType.Visible = true;
-                cmb_EmployeeType.SelectedIndex = 0;
+                MessageBox.Show("Lütfen listeden bir kayıt seçin.");
+                return;
+            }
+            if (dataGridView1.SelectedRows[0].Cells["İsim"].Value == DBNull.Value)
+            {
+                MessageBox.Show("Lütfen geçerli bir personel seçin.");
+                return;
+            }
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Lütfen önce listeden silmek istediğiniz kolonu seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            int id;
+            id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["EmployeeId"].Value);
+            if (id == 0)
+            {
+                MessageBox.Show("Lütfen önce listeden silmek istediğiniz Çalışanı seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            DialogResult secim = MessageBox.Show(
+                "Bu Çalışanı silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
+                "Silme Onayı",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+            if (secim == DialogResult.Yes)
+            {
+                try
+                {
+                    KayitSil(id);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Silme işlemi sırasında hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    if (Connection.State == ConnectionState.Open) Connection.Close();
+                }
             }
             else
             {
-                cmb_EmpType.Visible = false;
+                MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+            Connection.Close();
         }
 
-        private void bttnExit_Click(object sender, EventArgs e)
+        private void cmb_City_SelectedIndexChanged(object sender, EventArgs e)
         {
-            this.Close();
+            if (cmb_City.SelectedIndex == null)
+                return;
+            DataRowView row = cmb_City.SelectedItem as DataRowView;
+            if (row == null)
+                return;
+
+            int cityId = Convert.ToInt32(row["CityId"]);
+            GetDistricts(cityId);
         }
     }
 }

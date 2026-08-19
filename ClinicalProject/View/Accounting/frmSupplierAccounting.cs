@@ -19,7 +19,6 @@ namespace ClinicalProject.View.Accounting
         {
             InitializeComponent();
         }
-
         public int SupplierId { get; set; }
 
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog=Hastane;Integrated Security=True;Connect Timeout=30");
@@ -71,11 +70,11 @@ AND (
 AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @bitisTarihi)", Connection);
             DataTable dt = new DataTable();
             da.SelectCommand.Parameters.AddWithValue("@SupplierId", SupplierId);
-            da.SelectCommand.Parameters.AddWithValue("@checkDateFilter", checkDateFilter.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@checkDateFilter", check_DateFilter.Checked ? 1 : 0);
             da.SelectCommand.Parameters.AddWithValue("@baslangicTarihi", dtp_BeginTime.Value);
             da.SelectCommand.Parameters.AddWithValue("@bitisTarihi", dtp_EndTime.Value);
-            da.SelectCommand.Parameters.AddWithValue("@chck_Paid", chck_Paid.Checked ? 1 : 0);
-            da.SelectCommand.Parameters.AddWithValue("@chck_Unpaid", chck_Unpaid.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@chck_Paid", check_Paid.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@chck_Unpaid", check_Unpaid.Checked ? 1 : 0);
             da.Fill(dt);
 
             dataGridView1.DataSource = dt;
@@ -112,7 +111,7 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
             komut.Parameters.AddWithValue("@Amount", nupd_Tutar.Value);
             komut.Parameters.AddWithValue("@Description", txt_Description.Text);
             komut.Parameters.AddWithValue("@PaymentDate", dtp_PaymentDate.Value);
-            komut.Parameters.AddWithValue("@IsPaid", chk_IsPaid.Checked);
+            komut.Parameters.AddWithValue("@IsPaid", check_IsPaid.Checked);
             komut.Parameters.AddWithValue("@SupplierId", SupplierId);
             komut.ExecuteNonQuery();
             Connection.Close();
@@ -123,11 +122,11 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
                 Connection.Open();
             SqlCommand komut = new SqlCommand(@" Update SupplierAccounting Set ExpenseCategoryId=@ExpenseCategoryId ,Amount=@Amount, Description = @Description, PaymentDate=@PaymentDate,IsPaid=@IsPaid,UpdateDateTime=@UpdateDateTime WHERE SupplierAccountingId =@SupplierAccountingId", Connection);
             komut.Parameters.AddWithValue("@ExpenseCategoryId", cmb_ProductType.SelectedValue);
-            komut.Parameters.AddWithValue("@SupplierAccountingId", Convert.ToInt32(txtSupplierAccountingId.Text));
+            komut.Parameters.AddWithValue("@SupplierAccountingId", Convert.ToInt32(txt_SupplierAccountingId.Text));
             komut.Parameters.AddWithValue("@Amount", nupd_Tutar.Value);
             komut.Parameters.AddWithValue("@Description", txt_Description.Text);
             komut.Parameters.AddWithValue("@PaymentDate", dtp_PaymentDate.Value);
-            komut.Parameters.AddWithValue("@IsPaid", chk_IsPaid.Checked);
+            komut.Parameters.AddWithValue("@IsPaid", check_IsPaid.Checked);
             komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
             komut.ExecuteNonQuery();
             Connection.Close();
@@ -135,7 +134,7 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
 
         private void btn_Kaydet_Click(object sender, EventArgs e)
         {
-            if (Convert.ToInt32(txtSupplierAccountingId.Text) > 0)
+            if (Convert.ToInt32(txt_SupplierAccountingId.Text) > 0)
             {
                 Update();
                 MessageBox.Show("Güncelleme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -150,104 +149,16 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
         }
         private void Clean()
         {
-            txtSupplierAccountingId.Text = "";
+            txt_SupplierAccountingId.Text = "";
             txt_Description.Text = "";
             cmb_ProductType.SelectedIndex = -1;
             nupd_Tutar.Value = 0;
-            chk_IsPaid.Checked = false;
+            check_IsPaid.Checked = false;
             dtp_PaymentDate.Value = DateTime.Now;
         }
-        private void chk_IsPaid_CheckedChanged(object sender, EventArgs e)
-        {
-            if (chk_IsPaid.Checked)
-            {
-                dtp_PaymentDate.Enabled = true;
-            }
-            else
-            {
-                dtp_PaymentDate.Enabled = false;
-            }
-        }
-
-        private void m_checkDateFilter_CheckedChanged(object sender, EventArgs e)
-        {
-            if (checkDateFilter.Checked)
-            {
-                dtp_BeginTime.Enabled = true;
-                dtp_EndTime.Enabled = true;
-            }
-            else
-            {
-                dtp_BeginTime.Enabled = false;
-                dtp_EndTime.Enabled = false;
-            }
-        }
-
-        private void bttn_Duzenle_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Lütfen listeden bir kayıt seçin.");
-                return;
-            }
-            if (dataGridView1.SelectedRows.Count > 0)
-            {
-                int SecilenId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierAccountingId"].Value);
-                txtSupplierAccountingId.Text = Convert.ToString(SecilenId);
-                SqlDataAdapter da = new SqlDataAdapter(@"Select * from SupplierAccounting where SupplierAccountingId=@SupplierAccountingId", Connection);
-                DataTable dt = new DataTable();
-                da.SelectCommand.Parameters.AddWithValue("@SupplierAccountingId", SecilenId);
-                da.Fill(dt);
-                if (dt.Rows.Count > 0)
-                {
-                    DataRow satir = dt.Rows[0];
-                    txt_Description.Text = satir["Description"].ToString();
-                    cmb_ProductType.SelectedValue = Convert.ToInt32(satir["ExpenseCategoryId"]);
-                    nupd_Tutar.Value = Convert.ToDecimal(satir["Amount"]);
-                    chk_IsPaid.Checked = Convert.ToBoolean(satir["IsPaid"]);
-                    if (chk_IsPaid.Checked)
-                    {
-                        dtp_PaymentDate.Value = Convert.ToDateTime(satir["PaymentDate"]);
-                        dtp_PaymentDate.Enabled = true;
-                    }
-                    else
-                    {
-                        dtp_PaymentDate.Value = DateTime.Now;
-                        dtp_PaymentDate.Enabled = false;
-                    }
-                    MessageBox.Show("Düzenleme için gerekli bilgiler yüklendi. Lütfen değişiklikleri yapıp kaydedin.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-            }
-        }
-
         private void btn_Listele_Click(object sender, EventArgs e)
         {
 
-            VerileriGoster();
-        }
-
-        private void chck_Paid_CheckedChanged(object sender, EventArgs e)
-        {
-            if (chck_Paid.Checked)
-            {
-                chck_Unpaid.Checked = false;
-            }
-            else
-            {
-                chck_Unpaid.Checked = true;
-            }
-            VerileriGoster();
-        }
-        private void chck_Unpaid_CheckedChanged(object sender, EventArgs e)
-        {
-            if (chck_Unpaid.Checked)
-            {
-                chck_Paid.Checked = false;
-            }
-            else
-            {
-                chck_Paid.Checked = true;
-            }
             VerileriGoster();
         }
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
@@ -352,10 +263,95 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
             }
             VerileriGoster();
         }
-
         private void bttnExit_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+        private void check_Paid_CheckedChanged(object sender, EventArgs e)
+        {
+            if (check_Paid.Checked)
+            {
+                check_Unpaid.Checked = false;
+            }
+            else
+            {
+                check_Unpaid.Checked = true;
+            }
+            VerileriGoster();
+        }
+        private void check_Unpaid_CheckedChanged(object sender, EventArgs e)
+        {
+            if (check_Unpaid.Checked)
+            {
+                check_Paid.Checked = false;
+            }
+            else
+            {
+                check_Paid.Checked = true;
+            }
+            VerileriGoster();
+        }
+        private void check_DateFilter_CheckedChanged(object sender, EventArgs e)
+        {
+            if (check_DateFilter.Checked)
+            {
+                dtp_BeginTime.Enabled = true;
+                dtp_EndTime.Enabled = true;
+            }
+            else
+            {
+                dtp_BeginTime.Enabled = false;
+                dtp_EndTime.Enabled = false;
+            }
+        }
+
+        private void check_IsPaid_CheckedChanged(object sender, EventArgs e)
+        {
+            if (check_IsPaid.Checked)
+            {
+                dtp_PaymentDate.Enabled = true;
+            }
+            else
+            {
+                dtp_PaymentDate.Enabled = false;
+            }
+        }
+
+        private void btn_Duzenle_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Lütfen listeden bir kayıt seçin.");
+                return;
+            }
+            if (dataGridView1.SelectedRows.Count > 0)
+            {
+                int SecilenId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierAccountingId"].Value);
+                txt_SupplierAccountingId.Text = Convert.ToString(SecilenId);
+                SqlDataAdapter da = new SqlDataAdapter(@"Select * from SupplierAccounting where SupplierAccountingId=@SupplierAccountingId", Connection);
+                DataTable dt = new DataTable();
+                da.SelectCommand.Parameters.AddWithValue("@SupplierAccountingId", SecilenId);
+                da.Fill(dt);
+                if (dt.Rows.Count > 0)
+                {
+                    DataRow satir = dt.Rows[0];
+                    txt_Description.Text = satir["Description"].ToString();
+                    cmb_ProductType.SelectedValue = Convert.ToInt32(satir["ExpenseCategoryId"]);
+                    nupd_Tutar.Value = Convert.ToDecimal(satir["Amount"]);
+                    check_IsPaid.Checked = Convert.ToBoolean(satir["IsPaid"]);
+                    if (check_IsPaid.Checked)
+                    {
+                        dtp_PaymentDate.Value = Convert.ToDateTime(satir["PaymentDate"]);
+                        dtp_PaymentDate.Enabled = true;
+                    }
+                    else
+                    {
+                        dtp_PaymentDate.Value = DateTime.Now;
+                        dtp_PaymentDate.Enabled = false;
+                    }
+                    MessageBox.Show("Düzenleme için gerekli bilgiler yüklendi. Lütfen değişiklikleri yapıp kaydedin.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
         }
     }
 }

@@ -24,18 +24,7 @@ namespace ClinicalProject.View.Patien
 
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
 
-        private void btn_PatienSearch_Click(object sender, EventArgs e)
-        {
-            frmPatienFileList frmPatienFileList = new frmPatienFileList();
-            frmPatienFileList.SecimModu = true;
-            if (frmPatienFileList.ShowDialog() == DialogResult.OK)
-            {
-                secilenHastaId = frmPatienFileList.SecilenId;
-                txtPatienId.Text = secilenHastaId.ToString();
-                GetPatienInfo(secilenHastaId);
-            }
-            VerileriGoster();
-        }
+
         private void GetPatienInfo(int secilenHastaId)
         {
             if (Connection.State == ConnectionState.Closed)
@@ -52,10 +41,10 @@ namespace ClinicalProject.View.Patien
             if (dt.Rows.Count > 0)
             {
                 DataRow satir = dt.Rows[0];
-                txtAdres.Text = satir["Adress"].ToString();
-                txtPatienName.Text = satir["Name"].ToString();
-                txtPatienSurname.Text = satir["Surname"].ToString();
-                txtPhoneNumber.Text = satir["Phone"].ToString();
+                txt_Adres.Text = satir["Adress"].ToString();
+                txt_PatienName.Text = satir["Name"].ToString();
+                txt_PatienSurname.Text = satir["Surname"].ToString();
+                txt_PhoneNumber.Text = satir["Phone"].ToString();
 
             }
             Connection.Close();
@@ -73,7 +62,7 @@ namespace ClinicalProject.View.Patien
   Where  Pt.PatienId= @PatienId
   AND PF.Status=1
   Order By PF.InsertDateTime", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@PatienId", Convert.ToInt32(txtPatienId.Text));
+            da.SelectCommand.Parameters.AddWithValue("@PatienId", Convert.ToInt32(txt_PatienId.Text));
             DataTable dt = new DataTable();
             da.Fill(dt);
             dataGridView1.DataSource = dt;
@@ -81,13 +70,13 @@ namespace ClinicalProject.View.Patien
         }
         private void frmPatienFile_Load(object sender, EventArgs e)
         {
-            if (!string.IsNullOrWhiteSpace(txtPatienId.Text))
+            if (!string.IsNullOrWhiteSpace(txt_PatienId.Text))
             {
                 VerileriGoster();
             }
             if (PatienId!=0) {
                 secilenHastaId = PatienId;
-                txtPatienId.Text = PatienId.ToString();
+                txt_PatienId.Text = PatienId.ToString();
                 GetPatienInfo(PatienId);
                 VerileriGoster();
             } 
@@ -97,32 +86,46 @@ namespace ClinicalProject.View.Patien
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
             SqlCommand komut = new SqlCommand(@"Insert Into PatienFile (PatienId) Values (@PatienId)", Connection);
-            komut.Parameters.AddWithValue("@PatienId", Convert.ToInt32(txtPatienId.Text));
+            komut.Parameters.AddWithValue("@PatienId", Convert.ToInt32(txt_PatienId.Text));
             komut.ExecuteNonQuery();
             Connection.Close();
         }
+
+        private void Clean()
+        {
+            txt_Adres.Text = "";
+            txtPatienFileId.Text = "";
+            txt_PatienName.Text = "";
+            txt_PatienSurname.Text = "";
+            txt_PhoneNumber.Text = "";
+
+        }
+        private void Delete()
+        {
+            var id = dataGridView1.SelectedRows[0].Cells["Dosya Numarası"].Value;
+            if (Connection.State == ConnectionState.Closed)
+                Connection.Open();
+            SqlCommand komut = new SqlCommand("Update PatienFile Set Status =0 Where PatienFileId =@PatienFileId", Connection);
+            komut.Parameters.AddWithValue("@PatienFileId", id);
+            komut.ExecuteNonQuery();
+            Connection.Close();
+        }
+        private void bttn_Exit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
         private void btn_PatienFileInsert_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtPatienName.Text))
+            if (string.IsNullOrWhiteSpace(txt_PatienName.Text))
             {
                 MessageBox.Show("Lütfen önce kayıtlı bir hasta seçiniz!"); return;
             }
             SaveFile();
             VerileriGoster();
         }
-        private void Clean()
-        {
-            txtAdres.Text = "";
-            txtPatienFileId.Text = "";
-            txtPatienName.Text = "";
-            txtPatienSurname.Text = "";
-            txtPhoneNumber.Text = "";
 
-        }
         private void btn_PatienFileCancel_Click(object sender, EventArgs e)
         {
-           
-
             if (dataGridView1.SelectedRows.Count <= 0)
             {
                 MessageBox.Show("Lütfen silmek istediğiniz dosyayı seçiniz!");
@@ -149,20 +152,17 @@ namespace ClinicalProject.View.Patien
             }
         }
 
-        private void Delete()
+        private void btn_PatienSearch_Click(object sender, EventArgs e)
         {
-            var id = dataGridView1.SelectedRows[0].Cells["Dosya Numarası"].Value;
-            if (Connection.State == ConnectionState.Closed)
-                Connection.Open();
-            SqlCommand komut = new SqlCommand("Update PatienFile Set Status =0 Where PatienFileId =@PatienFileId", Connection);
-            komut.Parameters.AddWithValue("@PatienFileId", id);
-            komut.ExecuteNonQuery();
-            Connection.Close();
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            this.Close();
+            frmPatienFileList frmPatienFileList = new frmPatienFileList();
+            frmPatienFileList.SecimModu = true;
+            if (frmPatienFileList.ShowDialog() == DialogResult.OK)
+            {
+                secilenHastaId = frmPatienFileList.SecilenId;
+                txt_PatienId.Text = secilenHastaId.ToString();
+                GetPatienInfo(secilenHastaId);
+            }
+            VerileriGoster();
         }
     }
 }

@@ -45,7 +45,7 @@
             this.label7 = new System.Windows.Forms.Label();
             this.btn_Kaydet = new System.Windows.Forms.Button();
             this.label8 = new System.Windows.Forms.Label();
-            this.txtStockId = new System.Windows.Forms.TextBox();
+            this.txt_StockId = new System.Windows.Forms.TextBox();
             this.nupd_MinCount = new System.Windows.Forms.NumericUpDown();
             this.label9 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
@@ -232,16 +232,16 @@
             this.label8.Text = "Stock Id:";
             this.label8.Visible = false;
             // 
-            // txtStockId
+            // txt_StockId
             // 
-            this.txtStockId.Dock = System.Windows.Forms.DockStyle.Left;
-            this.txtStockId.Enabled = false;
-            this.txtStockId.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txtStockId.Location = new System.Drawing.Point(74, 0);
-            this.txtStockId.Name = "txtStockId";
-            this.txtStockId.Size = new System.Drawing.Size(50, 27);
-            this.txtStockId.TabIndex = 49;
-            this.txtStockId.Visible = false;
+            this.txt_StockId.Dock = System.Windows.Forms.DockStyle.Left;
+            this.txt_StockId.Enabled = false;
+            this.txt_StockId.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_StockId.Location = new System.Drawing.Point(74, 0);
+            this.txt_StockId.Name = "txt_StockId";
+            this.txt_StockId.Size = new System.Drawing.Size(50, 27);
+            this.txt_StockId.TabIndex = 49;
+            this.txt_StockId.Visible = false;
             // 
             // nupd_MinCount
             // 
@@ -268,7 +268,7 @@
             // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.txtStockId);
+            this.panel2.Controls.Add(this.txt_StockId);
             this.panel2.Controls.Add(this.label8);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel2.Location = new System.Drawing.Point(0, 0);
@@ -332,7 +332,7 @@
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Button btn_Kaydet;
         private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.TextBox txtStockId;
+        private System.Windows.Forms.TextBox txt_StockId;
         private System.Windows.Forms.NumericUpDown nupd_MinCount;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Panel panel2;

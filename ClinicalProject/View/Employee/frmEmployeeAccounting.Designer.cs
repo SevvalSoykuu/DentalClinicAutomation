@@ -37,7 +37,7 @@
             this.btn_Sil = new System.Windows.Forms.Button();
             this.label11 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
-            this.m_checkDateFilter = new System.Windows.Forms.CheckBox();
+            this.check_DateFilter = new System.Windows.Forms.CheckBox();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
             this.dtp_EndTime = new System.Windows.Forms.DateTimePicker();
             this.btn_Temizle = new System.Windows.Forms.Button();
@@ -47,7 +47,7 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel6 = new System.Windows.Forms.Panel();
             this.bttnExit = new System.Windows.Forms.Button();
-            this.txtEmployeeAccountingId = new System.Windows.Forms.TextBox();
+            this.txt_EmployeeAccountingId = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.dtp_PaymentDate = new System.Windows.Forms.DateTimePicker();
@@ -156,7 +156,7 @@
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.Silver;
-            this.panel3.Controls.Add(this.m_checkDateFilter);
+            this.panel3.Controls.Add(this.check_DateFilter);
             this.panel3.Controls.Add(this.btn_ExceldeAc);
             this.panel3.Controls.Add(this.dtp_EndTime);
             this.panel3.Controls.Add(this.btn_Temizle);
@@ -169,17 +169,17 @@
             this.panel3.Size = new System.Drawing.Size(875, 129);
             this.panel3.TabIndex = 3;
             // 
-            // m_checkDateFilter
+            // check_DateFilter
             // 
-            this.m_checkDateFilter.AutoSize = true;
-            this.m_checkDateFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_checkDateFilter.Location = new System.Drawing.Point(155, 9);
-            this.m_checkDateFilter.Name = "m_checkDateFilter";
-            this.m_checkDateFilter.Size = new System.Drawing.Size(176, 24);
-            this.m_checkDateFilter.TabIndex = 58;
-            this.m_checkDateFilter.Text = "Tarihe Göre Filtrele";
-            this.m_checkDateFilter.UseVisualStyleBackColor = true;
-            this.m_checkDateFilter.CheckedChanged += new System.EventHandler(this.m_checkDateFilter_CheckedChanged);
+            this.check_DateFilter.AutoSize = true;
+            this.check_DateFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.check_DateFilter.Location = new System.Drawing.Point(155, 9);
+            this.check_DateFilter.Name = "check_DateFilter";
+            this.check_DateFilter.Size = new System.Drawing.Size(176, 24);
+            this.check_DateFilter.TabIndex = 58;
+            this.check_DateFilter.Text = "Tarihe Göre Filtrele";
+            this.check_DateFilter.UseVisualStyleBackColor = true;
+            this.check_DateFilter.CheckedChanged += new System.EventHandler(this.check_DateFilter_CheckedChanged);
             // 
             // btn_ExceldeAc
             // 
@@ -271,7 +271,7 @@
             // panel6
             // 
             this.panel6.Controls.Add(this.bttnExit);
-            this.panel6.Controls.Add(this.txtEmployeeAccountingId);
+            this.panel6.Controls.Add(this.txt_EmployeeAccountingId);
             this.panel6.Controls.Add(this.label2);
             this.panel6.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel6.Location = new System.Drawing.Point(0, 0);
@@ -290,16 +290,16 @@
             this.bttnExit.UseVisualStyleBackColor = true;
             this.bttnExit.Click += new System.EventHandler(this.bttnExit_Click);
             // 
-            // txtEmployeeAccountingId
+            // txt_EmployeeAccountingId
             // 
-            this.txtEmployeeAccountingId.Enabled = false;
-            this.txtEmployeeAccountingId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txtEmployeeAccountingId.Location = new System.Drawing.Point(35, 3);
-            this.txtEmployeeAccountingId.Margin = new System.Windows.Forms.Padding(5);
-            this.txtEmployeeAccountingId.Name = "txtEmployeeAccountingId";
-            this.txtEmployeeAccountingId.Size = new System.Drawing.Size(61, 28);
-            this.txtEmployeeAccountingId.TabIndex = 89;
-            this.txtEmployeeAccountingId.Text = "0";
+            this.txt_EmployeeAccountingId.Enabled = false;
+            this.txt_EmployeeAccountingId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_EmployeeAccountingId.Location = new System.Drawing.Point(35, 3);
+            this.txt_EmployeeAccountingId.Margin = new System.Windows.Forms.Padding(5);
+            this.txt_EmployeeAccountingId.Name = "txt_EmployeeAccountingId";
+            this.txt_EmployeeAccountingId.Size = new System.Drawing.Size(61, 28);
+            this.txt_EmployeeAccountingId.TabIndex = 89;
+            this.txt_EmployeeAccountingId.Text = "0";
             // 
             // label2
             // 
@@ -477,8 +477,8 @@
         private System.Windows.Forms.Label lblEmployeeName;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.DateTimePicker dtp_PaymentDate;
-        private System.Windows.Forms.CheckBox m_checkDateFilter;
-        private System.Windows.Forms.TextBox txtEmployeeAccountingId;
+        private System.Windows.Forms.CheckBox check_DateFilter;
+        private System.Windows.Forms.TextBox txt_EmployeeAccountingId;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Panel panel6;
         private System.Windows.Forms.Button bttnExit;

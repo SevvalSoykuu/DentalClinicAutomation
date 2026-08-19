@@ -46,7 +46,7 @@ namespace ClinicalProject.View.Patien
                 nupd_FeePrice.Value = Convert.ToDecimal(satir["Fee"]);
             }
             Connection.Close();
-            txtServiceId.Text = SecilenId.ToString();
+            txt_ServiceId.Text = SecilenId.ToString();
         }
         private void GetServiceTypes()
         {
@@ -92,13 +92,14 @@ namespace ClinicalProject.View.Patien
             komut.ExecuteNonQuery();
             Connection.Close();
         }
+
         private void btn_Kaydet_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtServiceId.Text))
+            if (string.IsNullOrWhiteSpace(txt_ServiceId.Text))
             {
                 Save();
             }
-            else if(!string.IsNullOrWhiteSpace(txtServiceId.Text))
+            else if (!string.IsNullOrWhiteSpace(txt_ServiceId.Text))
             {
                 Update();
             }

@@ -21,7 +21,6 @@ namespace ClinicalProject.View.Accounting
             InitializeComponent();
         }
         SqlConnection Connection = new SqlConnection("Data Source=SEVVALL\\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
-
         private void VerileriGoster()
         {
             if (Connection.State == ConnectionState.Closed)
@@ -42,8 +41,8 @@ OR (@CheckActive = 1 AND Sp.Status = 1)
 OR (@CheckDeleted = 0 AND @CheckActive = 0 AND Sp.Status=1)
 order by SupplierId DESC", Connection);
 
-            da.SelectCommand.Parameters.AddWithValue("@CheckDeleted", checkDeleted.Checked ? 1 : 0);
-            da.SelectCommand.Parameters.AddWithValue("@CheckActive", checkActive.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@CheckDeleted", check_Deleted.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@CheckActive", check_Active.Checked ? 1 : 0);
 
             DataTable dt = new DataTable();
             da.Fill(dt);
@@ -52,37 +51,32 @@ order by SupplierId DESC", Connection);
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.Columns["SupplierId"].Visible = false;
         }
-
         private void Save()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-
             SqlCommand komut = new SqlCommand(@"Insert into Supplier(Name , CityId , DistrictId,Phone) Values (@Name , @CityId , @DistrictId,@Phone)", Connection);
-            komut.Parameters.AddWithValue("@Name", txtName.Text);
-            komut.Parameters.AddWithValue("@CityId", comCity.SelectedValue);
-            komut.Parameters.AddWithValue("@DistrictId", comDistrict.SelectedValue);
-            komut.Parameters.AddWithValue("@Phone", txtPhone.Text);
+            komut.Parameters.AddWithValue("@Name", txt_Name.Text);
+            komut.Parameters.AddWithValue("@CityId", cmb_City.SelectedValue);
+            komut.Parameters.AddWithValue("@DistrictId", cmb_District.SelectedValue);
+            komut.Parameters.AddWithValue("@Phone", txt_Phone.Text);
             komut.ExecuteNonQuery();
             Connection.Close();
-
         }
-
         private void Update()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
             SqlCommand komut = new SqlCommand(@"Update Supplier Set Name=@Name , CityId=@CityId , DistrictId=@DistrictId, Phone=@Phone,UpdateDateTime=@UpdateDateTime Where SupplierId=@SupplierId", Connection);
-            komut.Parameters.AddWithValue("@SupplierId", txtSupplierId.Text);
-            komut.Parameters.AddWithValue("@Name", txtName.Text);
-            komut.Parameters.AddWithValue("@CityId", comCity.SelectedValue);
-            komut.Parameters.AddWithValue("@DistrictId", comDistrict.SelectedValue);
-            komut.Parameters.AddWithValue("@Phone", txtPhone.Text);
+            komut.Parameters.AddWithValue("@SupplierId", txt_SupplierId.Text);
+            komut.Parameters.AddWithValue("@Name", txt_Name.Text);
+            komut.Parameters.AddWithValue("@CityId", cmb_City.SelectedValue);
+            komut.Parameters.AddWithValue("@DistrictId", cmb_District.SelectedValue);
+            komut.Parameters.AddWithValue("@Phone", txt_Phone.Text);
             komut.Parameters.AddWithValue("@UpdateDateTime",DateTime.Now);
             komut.ExecuteNonQuery();
             Connection.Close();
         }
-
         private void Delete(int SupplierId)
         {
             if (Connection.State == ConnectionState.Closed)
@@ -92,14 +86,12 @@ order by SupplierId DESC", Connection);
             komut.ExecuteNonQuery();
             Connection.Close();
         }
-
         private void frmSupplier_Load(object sender, EventArgs e)
 
         {
             CitySelect();
             VerileriGoster();
         }
-
         private void CitySelect()
         {
             if (Connection.State == ConnectionState.Closed)
@@ -108,10 +100,10 @@ order by SupplierId DESC", Connection);
             DataTable dt = new DataTable();
             da.Fill(dt);
 
-            comCity.DataSource = dt;
-            comCity.DisplayMember = "CityName";
-            comCity.ValueMember = "CityId";
-            comCity.SelectedIndex = -1;
+            cmb_City.DataSource = dt;
+            cmb_City.DisplayMember = "CityName";
+            cmb_City.ValueMember = "CityId";
+            cmb_City.SelectedIndex = -1;
             Connection.Close();
         }
         private void getDistricts(int CityId)
@@ -124,23 +116,11 @@ order by SupplierId DESC", Connection);
             SqlDataAdapter da = new SqlDataAdapter(komut);
             da.Fill(dt);
 
-            comDistrict.DataSource = dt;
-            comDistrict.DisplayMember = "DistrictName";
-            comDistrict.ValueMember = "DistrictId";
-            comDistrict.SelectedIndex = -1;
+            cmb_District.DataSource = dt;
+            cmb_District.DisplayMember = "DistrictName";
+            cmb_District.ValueMember = "DistrictId";
+            cmb_District.SelectedIndex = -1;
             Connection.Close();
-        }
-
-        private void comCity_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (comCity.SelectedIndex == null)
-                return;
-            DataRowView row = comCity.SelectedItem as DataRowView;
-            if (row == null)
-                return;
-
-            int cityId = Convert.ToInt32(row["CityId"]);
-            getDistricts(cityId);
         }
 
         private void btn_Sil_Click(object sender, EventArgs e)
@@ -177,7 +157,6 @@ order by SupplierId DESC", Connection);
             Connection.Close();
             VerileriGoster();
         }
-
         private void btn_duzenle_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count == 0)
@@ -196,16 +175,16 @@ order by SupplierId DESC", Connection);
                 if (dt.Rows.Count > 0)
                 {
                     DataRow satir = dt.Rows[0];
-                    txtSupplierId.Text = satir["SupplierId"].ToString();
-                    txtName.Text = satir["Name"].ToString();
-                    txtPhone.Text = satir["Phone"].ToString();
+                    txt_SupplierId.Text = satir["SupplierId"].ToString();
+                    txt_Name.Text = satir["Name"].ToString();
+                    txt_Phone.Text = satir["Phone"].ToString();
                     if (satir["CityId"] != DBNull.Value)
                     {
-                        comCity.SelectedValue = Convert.ToInt32(satir["CityId"]);
+                        cmb_City.SelectedValue = Convert.ToInt32(satir["CityId"]);
                     }
                     if (satir["DistrictId"] != DBNull.Value)
                     {
-                        comDistrict.SelectedValue = Convert.ToInt32(satir["DistrictId"]);
+                        cmb_District.SelectedValue = Convert.ToInt32(satir["DistrictId"]);
                     }
                     MessageBox.Show("Firma bilgileri düzenleme için yüklendi. Lütfen gerekli değişiklikleri yapın ve kaydedin.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
@@ -213,94 +192,13 @@ order by SupplierId DESC", Connection);
         }
         private void Clean()
         {
-            txtSupplierId.Text = "0";
-            txtName.Text = "";
-            txtPhone.Text = "";
-            comCity.SelectedIndex = -1;
-            comDistrict.SelectedIndex = -1;
-            dtpDate.Value = DateTime.Now;
-
+            txt_SupplierId.Text = "0";
+            txt_Name.Text = "";
+            txt_Phone.Text = "";
+            cmb_City.SelectedIndex = -1;
+            cmb_District.SelectedIndex = -1;
+            dtp_Date.Value = DateTime.Now;
         }
-
-        private void Kaydet_bttn_Click(object sender, EventArgs e)
-        {
-            #region
-            if (string.IsNullOrWhiteSpace(txtName.Text) || string.IsNullOrWhiteSpace(txtPhone.Text))
-            {
-                MessageBox.Show("Lütfen tüm bilgileri eksiksiz giriniz!");
-                return;
-            }
-
-            if (comCity.SelectedIndex == -1 || comDistrict.SelectedIndex == -1)
-            {
-                MessageBox.Show("Lütfen geçerli bir şehir ve ilçe seçiniz!");
-                return;
-            }
-
-            if (dtpDate.Value > DateTime.Now)
-            {
-                MessageBox.Show("Satın alım tarihi bugünden büyük olamaz!");
-                return;
-            }
-
-            if (txtPhone.Text.Length < 10 || txtPhone.Text.Length > 12)
-            {
-                MessageBox.Show("Lütfen geçerli bir telefon numarası giriniz!");
-                return;
-            }
-
-            if (!txtPhone.Text.All(char.IsDigit))
-            {
-                MessageBox.Show("Telefon numarası sadece rakamlardan oluşmalıdır!");
-                return;
-            }
-            #endregion
-
-            if (Convert.ToInt32(txtSupplierId.Text) > 0)
-            {
-                Update();
-                MessageBox.Show("Firma bilgileri başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            else
-            {
-                Save();
-                MessageBox.Show("Firma başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            Clean();
-            VerileriGoster();
-        }
-
-        private void btnSupplierAccounting_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Lütfen önce listeden bir firma seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            int SelectedSupplierId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierId"].Value);
-            frmSupplierAccounting frmSupplierAccounting = new frmSupplierAccounting();
-            frmSupplierAccounting.SupplierId = SelectedSupplierId;
-
-            frmSupplierAccounting.ShowDialog();
-        }
-
-        private void checkActive_CheckedChanged(object sender, EventArgs e)
-        {
-            if (checkActive.Checked)
-            {
-                checkDeleted.Checked = false;
-            }
-            VerileriGoster();
-        }
-        private void checkDeleted_CheckedChanged(object sender, EventArgs e)
-        {
-            if (checkDeleted.Checked)
-            {
-                checkActive.Checked = false;
-            }
-            VerileriGoster();
-        }
-
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {
 
@@ -356,17 +254,102 @@ order by SupplierId DESC", Connection);
                 }
             }
         }
-
         private void btn_Temizle_Click(object sender, EventArgs e)
         {
             Clean();
             dataGridView1.ClearSelection(); // Clear selection yazmamızın sebebi : 
             dataGridView1.DataSource = null;
         }
-
         private void bttnExit_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+        private void cmb_City_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cmb_City.SelectedIndex == null)
+                return;
+            DataRowView row = cmb_City.SelectedItem as DataRowView;
+            if (row == null)
+                return;
+
+            int cityId = Convert.ToInt32(row["CityId"]);
+            getDistricts(cityId);
+        }
+        private void btn_Kaydet_Click(object sender, EventArgs e)
+        {
+            #region
+            if (string.IsNullOrWhiteSpace(txt_Name.Text) || string.IsNullOrWhiteSpace(txt_Phone.Text))
+            {
+                MessageBox.Show("Lütfen tüm bilgileri eksiksiz giriniz!");
+                return;
+            }
+
+            if (cmb_City.SelectedIndex == -1 || cmb_District.SelectedIndex == -1)
+            {
+                MessageBox.Show("Lütfen geçerli bir şehir ve ilçe seçiniz!");
+                return;
+            }
+
+            if (dtp_Date.Value > DateTime.Now)
+            {
+                MessageBox.Show("Satın alım tarihi bugünden büyük olamaz!");
+                return;
+            }
+
+            if (txt_Phone.Text.Length < 10 || txt_Phone.Text.Length > 12)
+            {
+                MessageBox.Show("Lütfen geçerli bir telefon numarası giriniz!");
+                return;
+            }
+
+            if (!txt_Phone.Text.All(char.IsDigit))
+            {
+                MessageBox.Show("Telefon numarası sadece rakamlardan oluşmalıdır!");
+                return;
+            }
+            #endregion
+
+            if (Convert.ToInt32(txt_SupplierId.Text) > 0)
+            {
+                Update();
+                MessageBox.Show("Firma bilgileri başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                Save();
+                MessageBox.Show("Firma başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            Clean();
+            VerileriGoster();
+        }
+        private void btn_SupplierAccounting_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Lütfen önce listeden bir firma seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            int SelectedSupplierId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierId"].Value);
+            frmSupplierAccounting frmSupplierAccounting = new frmSupplierAccounting();
+            frmSupplierAccounting.SupplierId = SelectedSupplierId;
+
+            frmSupplierAccounting.ShowDialog();
+        }
+        private void check_Active_CheckedChanged(object sender, EventArgs e)
+        {
+            if (check_Active.Checked)
+            {
+                check_Deleted.Checked = false;
+            }
+            VerileriGoster();
+        }
+        private void check_Deleted_CheckedChanged(object sender, EventArgs e)
+        {
+            if (check_Deleted.Checked)
+            {
+                check_Active.Checked = false;
+            }
+            VerileriGoster();
         }
     }
 }

@@ -28,7 +28,7 @@ namespace ClinicalProject.View.Definition
      WHERE Status = @Status
 	 Order By CityId", Connection);
 
-            da.SelectCommand.Parameters.AddWithValue("@Status", m_checkDeleted.Checked ? 0 : 1);
+            da.SelectCommand.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 0 : 1);
             DataTable dt = new DataTable();
             da.Fill(dt);
             dataGridView1.DataSource = dt;
@@ -38,8 +38,8 @@ namespace ClinicalProject.View.Definition
 
             Connection.Close();
             GridButonlariniGoster();
-            dataGridView1.Columns["colSil"].HeaderText = m_checkDeleted.Checked ? "Geri Yükle" : "Sil";
-            ((DataGridViewButtonColumn)dataGridView1.Columns["colSil"]).Text = m_checkDeleted.Checked ? "Geri Yükle" : "sil";
+            dataGridView1.Columns["colSil"].HeaderText = check_Deleted.Checked ? "Geri Yükle" : "Sil";
+            ((DataGridViewButtonColumn)dataGridView1.Columns["colSil"]).Text = check_Deleted.Checked ? "Geri Yükle" : "sil";
         }
 
         private void GridButonlariniGoster()
@@ -82,7 +82,7 @@ namespace ClinicalProject.View.Definition
         }
         private void SilveyaGeriYukle(int id)
         {
-            bool silinenlerGosteriliyor = m_checkDeleted.Checked;
+            bool silinenlerGosteriliyor = check_Deleted.Checked;
             int yenistatus = silinenlerGosteriliyor ? 1 : 0;
             string mesaj = silinenlerGosteriliyor ? "Geri yüklemek istediğinize emin misiniz?" : "Silmek istediğinize emin misiniz?";
             if (MessageBox.Show(mesaj, "Onay", MessageBoxButtons.YesNo) != DialogResult.Yes)

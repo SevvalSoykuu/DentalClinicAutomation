@@ -30,7 +30,7 @@ namespace ClinicalProject.View.Employee
 where Status = @Status
 Order By InsertDateTime DESC
  ", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@Status", m_checkDeleted.Checked ? 0:1);
+            da.SelectCommand.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 0:1);
             DataTable dt = new DataTable();
             da.Fill(dt);
             dataGridView1.DataSource = dt;
@@ -41,8 +41,8 @@ Order By InsertDateTime DESC
 
             Connection.Close();
             GridButonlariniEkle();
-            dataGridView1.Columns["colSil"].HeaderText=m_checkDeleted.Checked ? "Geri Yükle" : "Sil";  // Header text of the delete button changes based on the checkbox state
-            ((DataGridViewButtonColumn)dataGridView1.Columns["colSil"]).Text = m_checkDeleted.Checked ? "Geri Yükle" : "sil";  // Button text of the delete button changes based on the checkbox state
+            dataGridView1.Columns["colSil"].HeaderText=check_Deleted.Checked ? "Geri Yükle" : "Sil";  // Header text of the delete button changes based on the checkbox state
+            ((DataGridViewButtonColumn)dataGridView1.Columns["colSil"]).Text = check_Deleted.Checked ? "Geri Yükle" : "sil";  // Button text of the delete button changes based on the checkbox state
           
         }
         private void frmEmployeeTypes_Load(object sender, EventArgs e)
@@ -78,7 +78,7 @@ Order By InsertDateTime DESC
         }
         private void SilVeyaGeriYukle(int id)
         {
-            bool silinenlerGosteriliyor=m_checkDeleted.Checked;
+            bool silinenlerGosteriliyor=check_Deleted.Checked;
             int yeniStatus = silinenlerGosteriliyor ? 1 : 0;
             
             string mesaj = silinenlerGosteriliyor ? "Geri yüklemek istediğinize emin misiniz?" : "Silmek istediğinize emin misiniz?";

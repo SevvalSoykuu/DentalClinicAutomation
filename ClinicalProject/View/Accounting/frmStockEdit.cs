@@ -32,7 +32,7 @@ namespace ClinicalProject.View.Accounting
         private void AddStockLoad()
         {
             label8.Visible = true;
-            txtStockId.Visible = true;
+            txt_StockId.Visible = true;
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
             DataTable dt = new DataTable();
@@ -63,7 +63,7 @@ namespace ClinicalProject.View.Accounting
                 MessageBox.Show("Lütfen bir stok türü seçin!");
                 return;
             }
-            if (!string.IsNullOrEmpty(txtStockId.Text))
+            if (!string.IsNullOrEmpty(txt_StockId.Text))
             {
                 Update();
                 MessageBox.Show("Stok başarıyla Güncellendi!", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -92,7 +92,7 @@ namespace ClinicalProject.View.Accounting
             komut.Parameters.AddWithValue("@MinimumStockCount", nupd_MinCount.Value);
             komut.ExecuteNonQuery();
             Connection.Close();
-            txtStockId.Text = "";
+            txt_StockId.Text = "";
         }
 
         private void AddStockInfo()
@@ -123,13 +123,13 @@ namespace ClinicalProject.View.Accounting
                 nupd_MinCount.Value = Convert.ToDecimal(Satir["MinimumStockCount"]);
             }
             Connection.Close();
-            txtStockId.Text = StockId.ToString();
+            txt_StockId.Text = StockId.ToString();
 
         }
 
         private void frmStockEdit_Load(object sender, EventArgs e)
         {
-            txtStockId.Text = "";
+            txt_StockId.Text = "";
             AddStockLoad();
             AddStockInfo();
         }

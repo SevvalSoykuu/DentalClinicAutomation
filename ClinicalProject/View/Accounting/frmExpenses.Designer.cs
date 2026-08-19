@@ -31,7 +31,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmExpenses));
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.bttnExit = new System.Windows.Forms.Button();
+            this.btn_Exit = new System.Windows.Forms.Button();
             this.txt_ExpenseId = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
             this.nupd_Tutar = new System.Windows.Forms.NumericUpDown();
@@ -47,12 +47,12 @@
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel3 = new System.Windows.Forms.Panel();
             this.label11 = new System.Windows.Forms.Label();
-            this.bttn_Duzenle = new System.Windows.Forms.Button();
+            this.btn_Duzenle = new System.Windows.Forms.Button();
             this.dtp_BeginTime = new System.Windows.Forms.DateTimePicker();
             this.label1 = new System.Windows.Forms.Label();
             this.dtp_EndTime = new System.Windows.Forms.DateTimePicker();
             this.panel4 = new System.Windows.Forms.Panel();
-            this.m_checkDateFilter = new System.Windows.Forms.CheckBox();
+            this.check_DateFilter = new System.Windows.Forms.CheckBox();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
             this.panel5 = new System.Windows.Forms.Panel();
             this.panel1.SuspendLayout();
@@ -83,7 +83,7 @@
             // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.bttnExit);
+            this.panel2.Controls.Add(this.btn_Exit);
             this.panel2.Controls.Add(this.txt_ExpenseId);
             this.panel2.Controls.Add(this.label6);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
@@ -92,16 +92,16 @@
             this.panel2.Size = new System.Drawing.Size(440, 31);
             this.panel2.TabIndex = 42;
             // 
-            // bttnExit
+            // btn_Exit
             // 
-            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
-            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
-            this.bttnExit.Location = new System.Drawing.Point(404, 0);
-            this.bttnExit.Name = "bttnExit";
-            this.bttnExit.Size = new System.Drawing.Size(36, 31);
-            this.bttnExit.TabIndex = 16;
-            this.bttnExit.UseVisualStyleBackColor = true;
-            this.bttnExit.Click += new System.EventHandler(this.bttnExit_Click);
+            this.btn_Exit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btn_Exit.Image = ((System.Drawing.Image)(resources.GetObject("btn_Exit.Image")));
+            this.btn_Exit.Location = new System.Drawing.Point(404, 0);
+            this.btn_Exit.Name = "btn_Exit";
+            this.btn_Exit.Size = new System.Drawing.Size(36, 31);
+            this.btn_Exit.TabIndex = 16;
+            this.btn_Exit.UseVisualStyleBackColor = true;
+            this.btn_Exit.Click += new System.EventHandler(this.btn_Exit_Click);
             // 
             // txt_ExpenseId
             // 
@@ -259,7 +259,7 @@
             // 
             this.panel3.BackColor = System.Drawing.Color.Silver;
             this.panel3.Controls.Add(this.label11);
-            this.panel3.Controls.Add(this.bttn_Duzenle);
+            this.panel3.Controls.Add(this.btn_Duzenle);
             this.panel3.Controls.Add(this.btn_Sil);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel3.Location = new System.Drawing.Point(0, 600);
@@ -279,18 +279,18 @@
             this.label11.TabIndex = 31;
             this.label11.Text = "Giderler";
             // 
-            // bttn_Duzenle
+            // btn_Duzenle
             // 
-            this.bttn_Duzenle.Dock = System.Windows.Forms.DockStyle.Right;
-            this.bttn_Duzenle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.bttn_Duzenle.ForeColor = System.Drawing.Color.Black;
-            this.bttn_Duzenle.Location = new System.Drawing.Point(615, 0);
-            this.bttn_Duzenle.Name = "bttn_Duzenle";
-            this.bttn_Duzenle.Size = new System.Drawing.Size(130, 63);
-            this.bttn_Duzenle.TabIndex = 30;
-            this.bttn_Duzenle.Text = "Düzenle";
-            this.bttn_Duzenle.UseVisualStyleBackColor = true;
-            this.bttn_Duzenle.Click += new System.EventHandler(this.bttn_Duzenle_Click);
+            this.btn_Duzenle.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btn_Duzenle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Duzenle.ForeColor = System.Drawing.Color.Black;
+            this.btn_Duzenle.Location = new System.Drawing.Point(615, 0);
+            this.btn_Duzenle.Name = "btn_Duzenle";
+            this.btn_Duzenle.Size = new System.Drawing.Size(130, 63);
+            this.btn_Duzenle.TabIndex = 30;
+            this.btn_Duzenle.Text = "Düzenle";
+            this.btn_Duzenle.UseVisualStyleBackColor = true;
+            this.btn_Duzenle.Click += new System.EventHandler(this.btn_Duzenle_Click);
             // 
             // dtp_BeginTime
             // 
@@ -326,7 +326,7 @@
             // panel4
             // 
             this.panel4.BackColor = System.Drawing.Color.Silver;
-            this.panel4.Controls.Add(this.m_checkDateFilter);
+            this.panel4.Controls.Add(this.check_DateFilter);
             this.panel4.Controls.Add(this.btn_ExceldeAc);
             this.panel4.Controls.Add(this.btn_Temizle);
             this.panel4.Controls.Add(this.btn_Listele);
@@ -339,17 +339,17 @@
             this.panel4.Size = new System.Drawing.Size(875, 129);
             this.panel4.TabIndex = 3;
             // 
-            // m_checkDateFilter
+            // check_DateFilter
             // 
-            this.m_checkDateFilter.AutoSize = true;
-            this.m_checkDateFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_checkDateFilter.Location = new System.Drawing.Point(155, 9);
-            this.m_checkDateFilter.Name = "m_checkDateFilter";
-            this.m_checkDateFilter.Size = new System.Drawing.Size(176, 24);
-            this.m_checkDateFilter.TabIndex = 44;
-            this.m_checkDateFilter.Text = "Tarihe Göre Filtrele";
-            this.m_checkDateFilter.UseVisualStyleBackColor = true;
-            this.m_checkDateFilter.CheckedChanged += new System.EventHandler(this.m_checkDateFilter_CheckedChanged);
+            this.check_DateFilter.AutoSize = true;
+            this.check_DateFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.check_DateFilter.Location = new System.Drawing.Point(155, 9);
+            this.check_DateFilter.Name = "check_DateFilter";
+            this.check_DateFilter.Size = new System.Drawing.Size(176, 24);
+            this.check_DateFilter.TabIndex = 44;
+            this.check_DateFilter.Text = "Tarihe Göre Filtrele";
+            this.check_DateFilter.UseVisualStyleBackColor = true;
+            this.check_DateFilter.CheckedChanged += new System.EventHandler(this.check_DateFilter_CheckedChanged);
             // 
             // btn_ExceldeAc
             // 
@@ -421,14 +421,14 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Panel panel5;
-        private System.Windows.Forms.Button bttn_Duzenle;
+        private System.Windows.Forms.Button btn_Duzenle;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.TextBox txt_ExpenseId;
         private System.Windows.Forms.Button btn_ExceldeAc;
         private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.CheckBox m_checkDateFilter;
+        private System.Windows.Forms.CheckBox check_DateFilter;
         private System.Windows.Forms.NumericUpDown nupd_Tutar;
         private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Button bttnExit;
+        private System.Windows.Forms.Button btn_Exit;
     }
 }

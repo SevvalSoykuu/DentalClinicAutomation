@@ -39,7 +39,7 @@
             this.label4 = new System.Windows.Forms.Label();
             this.cmb_startHour = new System.Windows.Forms.ComboBox();
             this.cmb_FinishHour = new System.Windows.Forms.ComboBox();
-            this.bttn_Sil = new System.Windows.Forms.Button();
+            this.btn_Sil = new System.Windows.Forms.Button();
             this.btn_Temizle = new System.Windows.Forms.Button();
             this.btn_Listele = new System.Windows.Forms.Button();
             this.dtp_EndTime = new System.Windows.Forms.DateTimePicker();
@@ -47,7 +47,7 @@
             this.dtp_BeginTime = new System.Windows.Forms.DateTimePicker();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel3 = new System.Windows.Forms.Panel();
-            this.m_checkDateFilter = new System.Windows.Forms.CheckBox();
+            this.check_DateFilter = new System.Windows.Forms.CheckBox();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
             this.panel4 = new System.Windows.Forms.Panel();
             this.label11 = new System.Windows.Forms.Label();
@@ -231,18 +231,18 @@
             this.cmb_FinishHour.Size = new System.Drawing.Size(101, 28);
             this.cmb_FinishHour.TabIndex = 9;
             // 
-            // bttn_Sil
+            // btn_Sil
             // 
-            this.bttn_Sil.Dock = System.Windows.Forms.DockStyle.Right;
-            this.bttn_Sil.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.bttn_Sil.ForeColor = System.Drawing.Color.Black;
-            this.bttn_Sil.Location = new System.Drawing.Point(745, 0);
-            this.bttn_Sil.Name = "bttn_Sil";
-            this.bttn_Sil.Size = new System.Drawing.Size(130, 63);
-            this.bttn_Sil.TabIndex = 13;
-            this.bttn_Sil.Text = "Sil";
-            this.bttn_Sil.UseVisualStyleBackColor = true;
-            this.bttn_Sil.Click += new System.EventHandler(this.bttn_Sil_Click);
+            this.btn_Sil.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btn_Sil.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Sil.ForeColor = System.Drawing.Color.Black;
+            this.btn_Sil.Location = new System.Drawing.Point(745, 0);
+            this.btn_Sil.Name = "btn_Sil";
+            this.btn_Sil.Size = new System.Drawing.Size(130, 63);
+            this.btn_Sil.TabIndex = 13;
+            this.btn_Sil.Text = "Sil";
+            this.btn_Sil.UseVisualStyleBackColor = true;
+            this.btn_Sil.Click += new System.EventHandler(this.btn_Sil_Click);
             // 
             // btn_Temizle
             // 
@@ -314,7 +314,7 @@
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.Silver;
-            this.panel3.Controls.Add(this.m_checkDateFilter);
+            this.panel3.Controls.Add(this.check_DateFilter);
             this.panel3.Controls.Add(this.btn_ExceldeAc);
             this.panel3.Controls.Add(this.dtp_BeginTime);
             this.panel3.Controls.Add(this.label1);
@@ -328,18 +328,18 @@
             this.panel3.Size = new System.Drawing.Size(875, 129);
             this.panel3.TabIndex = 2;
             // 
-            // m_checkDateFilter
+            // check_DateFilter
             // 
-            this.m_checkDateFilter.AutoSize = true;
-            this.m_checkDateFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.m_checkDateFilter.ForeColor = System.Drawing.Color.Black;
-            this.m_checkDateFilter.Location = new System.Drawing.Point(155, 9);
-            this.m_checkDateFilter.Name = "m_checkDateFilter";
-            this.m_checkDateFilter.Size = new System.Drawing.Size(176, 24);
-            this.m_checkDateFilter.TabIndex = 44;
-            this.m_checkDateFilter.Text = "Tarihe Göre Filtrele";
-            this.m_checkDateFilter.UseVisualStyleBackColor = true;
-            this.m_checkDateFilter.CheckedChanged += new System.EventHandler(this.m_checkDateFilter_CheckedChanged);
+            this.check_DateFilter.AutoSize = true;
+            this.check_DateFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.check_DateFilter.ForeColor = System.Drawing.Color.Black;
+            this.check_DateFilter.Location = new System.Drawing.Point(155, 9);
+            this.check_DateFilter.Name = "check_DateFilter";
+            this.check_DateFilter.Size = new System.Drawing.Size(176, 24);
+            this.check_DateFilter.TabIndex = 44;
+            this.check_DateFilter.Text = "Tarihe Göre Filtrele";
+            this.check_DateFilter.UseVisualStyleBackColor = true;
+            this.check_DateFilter.CheckedChanged += new System.EventHandler(this.check_DateFilter_CheckedChanged);
             // 
             // btn_ExceldeAc
             // 
@@ -357,7 +357,7 @@
             // 
             this.panel4.BackColor = System.Drawing.Color.Silver;
             this.panel4.Controls.Add(this.label11);
-            this.panel4.Controls.Add(this.bttn_Sil);
+            this.panel4.Controls.Add(this.btn_Sil);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel4.Location = new System.Drawing.Point(0, 600);
             this.panel4.Name = "panel4";
@@ -431,11 +431,11 @@
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Panel panel4;
-        private System.Windows.Forms.Button bttn_Sil;
+        private System.Windows.Forms.Button btn_Sil;
         private System.Windows.Forms.Panel panel5;
         private System.Windows.Forms.Button btn_ExceldeAc;
         private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.CheckBox m_checkDateFilter;
+        private System.Windows.Forms.CheckBox check_DateFilter;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Button bttnExit;
     }

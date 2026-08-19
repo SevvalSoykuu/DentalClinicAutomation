@@ -32,13 +32,13 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel4 = new System.Windows.Forms.Panel();
-            this.bttn_Duzenle = new System.Windows.Forms.Button();
+            this.btn_Duzenle = new System.Windows.Forms.Button();
             this.btn_Sil = new System.Windows.Forms.Button();
             this.label11 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
-            this.chck_Unpaid = new System.Windows.Forms.CheckBox();
-            this.chck_Paid = new System.Windows.Forms.CheckBox();
-            this.checkDateFilter = new System.Windows.Forms.CheckBox();
+            this.check_Unpaid = new System.Windows.Forms.CheckBox();
+            this.check_Paid = new System.Windows.Forms.CheckBox();
+            this.check_DateFilter = new System.Windows.Forms.CheckBox();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
             this.dtp_EndTime = new System.Windows.Forms.DateTimePicker();
             this.btn_Temizle = new System.Windows.Forms.Button();
@@ -48,9 +48,9 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel5 = new System.Windows.Forms.Panel();
             this.bttnExit = new System.Windows.Forms.Button();
-            this.txtSupplierAccountingId = new System.Windows.Forms.TextBox();
+            this.txt_SupplierAccountingId = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
-            this.chk_IsPaid = new System.Windows.Forms.CheckBox();
+            this.check_IsPaid = new System.Windows.Forms.CheckBox();
             this.label7 = new System.Windows.Forms.Label();
             this.dtp_PaymentDate = new System.Windows.Forms.DateTimePicker();
             this.lblSupplierName = new System.Windows.Forms.Label();
@@ -97,7 +97,7 @@
             // panel4
             // 
             this.panel4.BackColor = System.Drawing.Color.Silver;
-            this.panel4.Controls.Add(this.bttn_Duzenle);
+            this.panel4.Controls.Add(this.btn_Duzenle);
             this.panel4.Controls.Add(this.btn_Sil);
             this.panel4.Controls.Add(this.label11);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Bottom;
@@ -106,18 +106,18 @@
             this.panel4.Size = new System.Drawing.Size(875, 63);
             this.panel4.TabIndex = 1;
             // 
-            // bttn_Duzenle
+            // btn_Duzenle
             // 
-            this.bttn_Duzenle.Dock = System.Windows.Forms.DockStyle.Right;
-            this.bttn_Duzenle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.bttn_Duzenle.ForeColor = System.Drawing.Color.Black;
-            this.bttn_Duzenle.Location = new System.Drawing.Point(615, 0);
-            this.bttn_Duzenle.Name = "bttn_Duzenle";
-            this.bttn_Duzenle.Size = new System.Drawing.Size(130, 35);
-            this.bttn_Duzenle.TabIndex = 36;
-            this.bttn_Duzenle.Text = "Düzenle";
-            this.bttn_Duzenle.UseVisualStyleBackColor = true;
-            this.bttn_Duzenle.Click += new System.EventHandler(this.bttn_Duzenle_Click);
+            this.btn_Duzenle.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btn_Duzenle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Duzenle.ForeColor = System.Drawing.Color.Black;
+            this.btn_Duzenle.Location = new System.Drawing.Point(615, 0);
+            this.btn_Duzenle.Name = "btn_Duzenle";
+            this.btn_Duzenle.Size = new System.Drawing.Size(130, 35);
+            this.btn_Duzenle.TabIndex = 36;
+            this.btn_Duzenle.Text = "Düzenle";
+            this.btn_Duzenle.UseVisualStyleBackColor = true;
+            this.btn_Duzenle.Click += new System.EventHandler(this.btn_Duzenle_Click);
             // 
             // btn_Sil
             // 
@@ -147,9 +147,9 @@
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.Silver;
-            this.panel3.Controls.Add(this.chck_Unpaid);
-            this.panel3.Controls.Add(this.chck_Paid);
-            this.panel3.Controls.Add(this.checkDateFilter);
+            this.panel3.Controls.Add(this.check_Unpaid);
+            this.panel3.Controls.Add(this.check_Paid);
+            this.panel3.Controls.Add(this.check_DateFilter);
             this.panel3.Controls.Add(this.btn_ExceldeAc);
             this.panel3.Controls.Add(this.dtp_EndTime);
             this.panel3.Controls.Add(this.btn_Temizle);
@@ -162,41 +162,41 @@
             this.panel3.Size = new System.Drawing.Size(875, 129);
             this.panel3.TabIndex = 1;
             // 
-            // chck_Unpaid
+            // check_Unpaid
             // 
-            this.chck_Unpaid.AutoSize = true;
-            this.chck_Unpaid.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.chck_Unpaid.Location = new System.Drawing.Point(455, 70);
-            this.chck_Unpaid.Name = "chck_Unpaid";
-            this.chck_Unpaid.Size = new System.Drawing.Size(125, 24);
-            this.chck_Unpaid.TabIndex = 75;
-            this.chck_Unpaid.Text = "Ödenecekler";
-            this.chck_Unpaid.UseVisualStyleBackColor = true;
-            this.chck_Unpaid.CheckedChanged += new System.EventHandler(this.chck_Unpaid_CheckedChanged);
+            this.check_Unpaid.AutoSize = true;
+            this.check_Unpaid.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.check_Unpaid.Location = new System.Drawing.Point(455, 70);
+            this.check_Unpaid.Name = "check_Unpaid";
+            this.check_Unpaid.Size = new System.Drawing.Size(125, 24);
+            this.check_Unpaid.TabIndex = 75;
+            this.check_Unpaid.Text = "Ödenecekler";
+            this.check_Unpaid.UseVisualStyleBackColor = true;
+            this.check_Unpaid.CheckedChanged += new System.EventHandler(this.check_Unpaid_CheckedChanged);
             // 
-            // chck_Paid
+            // check_Paid
             // 
-            this.chck_Paid.AutoSize = true;
-            this.chck_Paid.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.chck_Paid.Location = new System.Drawing.Point(455, 40);
-            this.chck_Paid.Name = "chck_Paid";
-            this.chck_Paid.Size = new System.Drawing.Size(108, 24);
-            this.chck_Paid.TabIndex = 74;
-            this.chck_Paid.Text = "Ödenenler";
-            this.chck_Paid.UseVisualStyleBackColor = true;
-            this.chck_Paid.CheckedChanged += new System.EventHandler(this.chck_Paid_CheckedChanged);
+            this.check_Paid.AutoSize = true;
+            this.check_Paid.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.check_Paid.Location = new System.Drawing.Point(455, 40);
+            this.check_Paid.Name = "check_Paid";
+            this.check_Paid.Size = new System.Drawing.Size(108, 24);
+            this.check_Paid.TabIndex = 74;
+            this.check_Paid.Text = "Ödenenler";
+            this.check_Paid.UseVisualStyleBackColor = true;
+            this.check_Paid.CheckedChanged += new System.EventHandler(this.check_Paid_CheckedChanged);
             // 
-            // checkDateFilter
+            // check_DateFilter
             // 
-            this.checkDateFilter.AutoSize = true;
-            this.checkDateFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.checkDateFilter.Location = new System.Drawing.Point(155, 9);
-            this.checkDateFilter.Name = "checkDateFilter";
-            this.checkDateFilter.Size = new System.Drawing.Size(176, 24);
-            this.checkDateFilter.TabIndex = 65;
-            this.checkDateFilter.Text = "Tarihe Göre Filtrele";
-            this.checkDateFilter.UseVisualStyleBackColor = true;
-            this.checkDateFilter.CheckedChanged += new System.EventHandler(this.m_checkDateFilter_CheckedChanged);
+            this.check_DateFilter.AutoSize = true;
+            this.check_DateFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.check_DateFilter.Location = new System.Drawing.Point(155, 9);
+            this.check_DateFilter.Name = "check_DateFilter";
+            this.check_DateFilter.Size = new System.Drawing.Size(176, 24);
+            this.check_DateFilter.TabIndex = 65;
+            this.check_DateFilter.Text = "Tarihe Göre Filtrele";
+            this.check_DateFilter.UseVisualStyleBackColor = true;
+            this.check_DateFilter.CheckedChanged += new System.EventHandler(this.check_DateFilter_CheckedChanged);
             // 
             // btn_ExceldeAc
             // 
@@ -267,7 +267,7 @@
             // panel2
             // 
             this.panel2.Controls.Add(this.panel5);
-            this.panel2.Controls.Add(this.chk_IsPaid);
+            this.panel2.Controls.Add(this.check_IsPaid);
             this.panel2.Controls.Add(this.label7);
             this.panel2.Controls.Add(this.dtp_PaymentDate);
             this.panel2.Controls.Add(this.lblSupplierName);
@@ -287,7 +287,7 @@
             // panel5
             // 
             this.panel5.Controls.Add(this.bttnExit);
-            this.panel5.Controls.Add(this.txtSupplierAccountingId);
+            this.panel5.Controls.Add(this.txt_SupplierAccountingId);
             this.panel5.Controls.Add(this.label2);
             this.panel5.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel5.Location = new System.Drawing.Point(0, 0);
@@ -306,16 +306,16 @@
             this.bttnExit.UseVisualStyleBackColor = true;
             this.bttnExit.Click += new System.EventHandler(this.bttnExit_Click);
             // 
-            // txtSupplierAccountingId
+            // txt_SupplierAccountingId
             // 
-            this.txtSupplierAccountingId.Enabled = false;
-            this.txtSupplierAccountingId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txtSupplierAccountingId.Location = new System.Drawing.Point(34, 3);
-            this.txtSupplierAccountingId.Margin = new System.Windows.Forms.Padding(5);
-            this.txtSupplierAccountingId.Name = "txtSupplierAccountingId";
-            this.txtSupplierAccountingId.Size = new System.Drawing.Size(60, 28);
-            this.txtSupplierAccountingId.TabIndex = 87;
-            this.txtSupplierAccountingId.Text = "0";
+            this.txt_SupplierAccountingId.Enabled = false;
+            this.txt_SupplierAccountingId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_SupplierAccountingId.Location = new System.Drawing.Point(34, 3);
+            this.txt_SupplierAccountingId.Margin = new System.Windows.Forms.Padding(5);
+            this.txt_SupplierAccountingId.Name = "txt_SupplierAccountingId";
+            this.txt_SupplierAccountingId.Size = new System.Drawing.Size(60, 28);
+            this.txt_SupplierAccountingId.TabIndex = 87;
+            this.txt_SupplierAccountingId.Text = "0";
             // 
             // label2
             // 
@@ -330,17 +330,17 @@
             this.label2.TabIndex = 86;
             this.label2.Text = "no";
             // 
-            // chk_IsPaid
+            // check_IsPaid
             // 
-            this.chk_IsPaid.AutoSize = true;
-            this.chk_IsPaid.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.chk_IsPaid.Location = new System.Drawing.Point(284, 492);
-            this.chk_IsPaid.Name = "chk_IsPaid";
-            this.chk_IsPaid.Size = new System.Drawing.Size(84, 24);
-            this.chk_IsPaid.TabIndex = 73;
-            this.chk_IsPaid.Text = "Ödendi";
-            this.chk_IsPaid.UseVisualStyleBackColor = true;
-            this.chk_IsPaid.CheckedChanged += new System.EventHandler(this.chk_IsPaid_CheckedChanged);
+            this.check_IsPaid.AutoSize = true;
+            this.check_IsPaid.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.check_IsPaid.Location = new System.Drawing.Point(284, 492);
+            this.check_IsPaid.Name = "check_IsPaid";
+            this.check_IsPaid.Size = new System.Drawing.Size(84, 24);
+            this.check_IsPaid.TabIndex = 73;
+            this.check_IsPaid.Text = "Ödendi";
+            this.check_IsPaid.UseVisualStyleBackColor = true;
+            this.check_IsPaid.CheckedChanged += new System.EventHandler(this.check_IsPaid_CheckedChanged);
             // 
             // label7
             // 
@@ -484,7 +484,7 @@
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.CheckBox checkDateFilter;
+        private System.Windows.Forms.CheckBox check_DateFilter;
         private System.Windows.Forms.Button btn_ExceldeAc;
         private System.Windows.Forms.DateTimePicker dtp_EndTime;
         private System.Windows.Forms.Button btn_Temizle;
@@ -502,13 +502,13 @@
         private System.Windows.Forms.Button btn_Kaydet;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.CheckBox chk_IsPaid;
-        private System.Windows.Forms.Button bttn_Duzenle;
+        private System.Windows.Forms.CheckBox check_IsPaid;
+        private System.Windows.Forms.Button btn_Duzenle;
         private System.Windows.Forms.Button btn_Sil;
-        private System.Windows.Forms.TextBox txtSupplierAccountingId;
+        private System.Windows.Forms.TextBox txt_SupplierAccountingId;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.CheckBox chck_Unpaid;
-        private System.Windows.Forms.CheckBox chck_Paid;
+        private System.Windows.Forms.CheckBox check_Unpaid;
+        private System.Windows.Forms.CheckBox check_Paid;
         private System.Windows.Forms.Panel panel5;
         private System.Windows.Forms.Button bttnExit;
     }

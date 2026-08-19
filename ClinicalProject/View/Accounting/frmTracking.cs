@@ -42,7 +42,7 @@ namespace ClinicalProject.View
     
        ORDER BY DT.InsertDateTime DESC
        ", Connection);
-            Da.SelectCommand.Parameters.AddWithValue("@checkDateFilter", m_checkDateFilter.Checked ? 1 : 0);
+            Da.SelectCommand.Parameters.AddWithValue("@checkDateFilter", check_DateFilter.Checked ? 1 : 0);
             Da.SelectCommand.Parameters.AddWithValue("@StartTime", new DateTime(StartTime.Year, StartTime.Month, StartTime.Day, 00, 00, 00));
             Da.SelectCommand.Parameters.AddWithValue("@EndTime", new DateTime(EndTime.Year, EndTime.Month, EndTime.Day, 23, 59, 59));
 
@@ -181,42 +181,6 @@ namespace ClinicalProject.View
             komut.ExecuteNonQuery();
             Connection.Close();
         }
-        private void bttn_Sil_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.SelectedRows[0].Cells["Açıklama"].Value == DBNull.Value)
-            {
-                MessageBox.Show("Lütfen geçerli bir kayıt seçin.");
-                return;
-            }
-
-            if (dataGridView1.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Lütfen önce listeden silmek istediğiniz kolonu seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            int id;
-            id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["Id"].Value);
-            if (id == 0)
-            {
-                MessageBox.Show("Lütfen önce listeden silmek istediğiniz kolonu seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            DialogResult secim = MessageBox.Show(
-                "Bu kolonu silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
-                "Silme Onayı",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning
-            );
-            if (secim == DialogResult.Yes)
-            {
-                Sil(id);
-                VerileriGoster(dtp_BeginTime.Value.Date, dtp_EndTime.Value.Date);
-            }
-            else
-            {
-                MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-        }
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {
             if (dataGridView1.Rows.Count == 0)
@@ -265,20 +229,6 @@ namespace ClinicalProject.View
                 }
             }
         }
-        private void m_checkDateFilter_CheckedChanged(object sender, EventArgs e)
-        {
-            if (m_checkDateFilter.Checked == true)
-            {
-                dtp_BeginTime.Enabled = true;
-                dtp_EndTime.Enabled = true;
-            }
-            else
-            {
-                dtp_BeginTime.Enabled = false;
-                dtp_EndTime.Enabled = false;
-            }
-        }
-
         private void frmTracking_Load(object sender, EventArgs e)
         {
 
@@ -292,7 +242,6 @@ namespace ClinicalProject.View
         //    PanelContent.Controls.Add(f);
         //    f.Show();
         //}
-
         private void bttnExit_Click(object sender, EventArgs e)
         {
             //if (this.ParentForm is frmAnaSayfa ana)
@@ -301,6 +250,56 @@ namespace ClinicalProject.View
             //}
             //this.Close();
             this.Close();
+        }
+        private void check_DateFilter_CheckedChanged(object sender, EventArgs e)
+        {
+            if (check_DateFilter.Checked == true)
+            {
+                dtp_BeginTime.Enabled = true;
+                dtp_EndTime.Enabled = true;
+            }
+            else
+            {
+                dtp_BeginTime.Enabled = false;
+                dtp_EndTime.Enabled = false;
+            }
+        }
+
+        private void btn_Sil_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows[0].Cells["Açıklama"].Value == DBNull.Value)
+            {
+                MessageBox.Show("Lütfen geçerli bir kayıt seçin.");
+                return;
+            }
+
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Lütfen önce listeden silmek istediğiniz kolonu seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            int id;
+            id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["Id"].Value);
+            if (id == 0)
+            {
+                MessageBox.Show("Lütfen önce listeden silmek istediğiniz kolonu seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            DialogResult secim = MessageBox.Show(
+                "Bu kolonu silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
+                "Silme Onayı",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+            if (secim == DialogResult.Yes)
+            {
+                Sil(id);
+                VerileriGoster(dtp_BeginTime.Value.Date, dtp_EndTime.Value.Date);
+            }
+            else
+            {
+                MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
     }
 }

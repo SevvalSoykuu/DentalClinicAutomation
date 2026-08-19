@@ -45,7 +45,7 @@ namespace ClinicalProject.View
             //       and ex.GiderTarihi >= @BaslangicTarihi and ex.GiderTarihi <= @BitisTarihi
             Da.SelectCommand.Parameters.AddWithValue("@BaslangicTarihi", BaslangicTarihi);
             Da.SelectCommand.Parameters.AddWithValue("@BitisTarihi", BitisTarihi);
-            Da.SelectCommand.Parameters.AddWithValue("@DateFilterAktif", m_checkDateFilter.Checked ? 1 : 0);
+            Da.SelectCommand.Parameters.AddWithValue("@DateFilterAktif", check_DateFilter.Checked ? 1 : 0);
 
             DataTable dt = new DataTable();
             Da.Fill(dt);
@@ -247,41 +247,6 @@ namespace ClinicalProject.View
             Connection.Close();
             MessageBox.Show("Bilgiler başarıyla güncellendi.");
         }
-        private void bttn_Duzenle_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.SelectedRows.Count <= 0)
-            {
-                MessageBox.Show("Lütfen geçerli bir personel seçin.");
-                return;
-            }
-
-            if (dataGridView1.SelectedRows[0].Cells["Kategori Adı"].Value == DBNull.Value)
-            {
-                MessageBox.Show("Lütfen geçerli bir personel seçin.");
-                return;
-            }
-            if (dataGridView1.SelectedRows.Count > 0)
-            {
-                int secilenExpenseId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["Id"].Value);
-                DataTable dt = new DataTable();
-                SqlDataAdapter daExpense = new SqlDataAdapter("Select * from Expenses where ExpenseId = @Id", Connection);
-                daExpense.SelectCommand.Parameters.AddWithValue("@Id", secilenExpenseId);
-                daExpense.Fill(dt);
-                if (dt.Rows.Count > 0)
-                {
-                    DataRow satir = dt.Rows[0];
-                    txt_ExpenseId.Text = satir["ExpenseId"].ToString();
-                    txt_Description.Text = satir["Descriptionn"].ToString();
-                    nupd_Tutar.Value = Convert.ToDecimal(satir["Amount"]);
-                    //cmb_Category.SelectedValue = Convert.ToInt32(satir["CategoryId"]);
-                    if (satir["ExpenseCategoryId"] != DBNull.Value)
-                    {
-                        cmb_Category.SelectedValue = Convert.ToInt32(satir["ExpenseCategoryId"]);
-                    }
-
-                }
-            }
-        }
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {
             if (dataGridView1.Rows.Count == 0)
@@ -332,9 +297,48 @@ namespace ClinicalProject.View
                 }
             }
         }
-        private void m_checkDateFilter_CheckedChanged(object sender, EventArgs e)
+        private void btn_Duzenle_Click(object sender, EventArgs e)
         {
-            if (m_checkDateFilter.Checked == true)
+            if (dataGridView1.SelectedRows.Count <= 0)
+            {
+                MessageBox.Show("Lütfen geçerli bir personel seçin.");
+                return;
+            }
+
+            if (dataGridView1.SelectedRows[0].Cells["Kategori Adı"].Value == DBNull.Value)
+            {
+                MessageBox.Show("Lütfen geçerli bir personel seçin.");
+                return;
+            }
+            if (dataGridView1.SelectedRows.Count > 0)
+            {
+                int secilenExpenseId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["Id"].Value);
+                DataTable dt = new DataTable();
+                SqlDataAdapter daExpense = new SqlDataAdapter("Select * from Expenses where ExpenseId = @Id", Connection);
+                daExpense.SelectCommand.Parameters.AddWithValue("@Id", secilenExpenseId);
+                daExpense.Fill(dt);
+                if (dt.Rows.Count > 0)
+                {
+                    DataRow satir = dt.Rows[0];
+                    txt_ExpenseId.Text = satir["ExpenseId"].ToString();
+                    txt_Description.Text = satir["Descriptionn"].ToString();
+                    nupd_Tutar.Value = Convert.ToDecimal(satir["Amount"]);
+                    //cmb_Category.SelectedValue = Convert.ToInt32(satir["CategoryId"]);
+                    if (satir["ExpenseCategoryId"] != DBNull.Value)
+                    {
+                        cmb_Category.SelectedValue = Convert.ToInt32(satir["ExpenseCategoryId"]);
+                    }
+
+                }
+            }
+        }
+        private void btn_Exit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+        private void check_DateFilter_CheckedChanged(object sender, EventArgs e)
+        {
+            if (check_DateFilter.Checked == true)
             {
                 dtp_BeginTime.Enabled = true;
                 dtp_EndTime.Enabled = true;
@@ -344,11 +348,6 @@ namespace ClinicalProject.View
                 dtp_BeginTime.Enabled = false;
                 dtp_EndTime.Enabled = false;
             }
-        }
-
-        private void bttnExit_Click(object sender, EventArgs e)
-        {
-            this.Close();
         }
     }
 }

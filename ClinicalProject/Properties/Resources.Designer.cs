@@ -163,6 +163,16 @@ namespace ClinicalProject.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap delete_30dp_000000_FILL0_wght400_GRAD0_opsz24 {
+            get {
+                object obj = ResourceManager.GetObject("delete_30dp_000000_FILL0_wght400_GRAD0_opsz24", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap dental_checkup_odontology_dentist_dental_treatment_icon_226796__1_ {
             get {
                 object obj = ResourceManager.GetObject("dental_checkup_odontology_dentist_dental_treatment_icon_226796 (1)", resourceCulture);
@@ -196,6 +206,16 @@ namespace ClinicalProject.Properties {
         internal static System.Drawing.Bitmap embleminsyncsyncing_103746 {
             get {
                 object obj = ResourceManager.GetObject("embleminsyncsyncing_103746", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap embleminsyncsyncing_1037461 {
+            get {
+                object obj = ResourceManager.GetObject("embleminsyncsyncing_1037461", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -283,6 +303,26 @@ namespace ClinicalProject.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap search_25dp_000000_FILL0_wght400_GRAD0_opsz24 {
+            get {
+                object obj = ResourceManager.GetObject("search_25dp_000000_FILL0_wght400_GRAD0_opsz24", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap search_25dp_000000_FILL0_wght400_GRAD0_opsz241 {
+            get {
+                object obj = ResourceManager.GetObject("search_25dp_000000_FILL0_wght400_GRAD0_opsz241", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap searchmagnifierinterfacesymbol_79894__1_ {
             get {
                 object obj = ResourceManager.GetObject("searchmagnifierinterfacesymbol_79894 (1)", resourceCulture);
@@ -326,6 +366,16 @@ namespace ClinicalProject.Properties {
         internal static System.Drawing.Bitmap trash_full_recycle_delete_delete_9751 {
             get {
                 object obj = ResourceManager.GetObject("trash_full_recycle_delete_delete_9751", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap update_24dp_000000_FILL0_wght400_GRAD0_opsz24 {
+            get {
+                object obj = ResourceManager.GetObject("update_24dp_000000_FILL0_wght400_GRAD0_opsz24", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

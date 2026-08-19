@@ -39,10 +39,10 @@ AND (@name = '' OR Name Like @name)
 AND (@Surname='' OR Surname Like @Surname)
 AND (@DateFilterActive =0 OR InsertDateTime BETWEEN @StartTime AND @EndTime)
   Order By InsertDateTime desc", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@Status", checkDeleted.Checked ? 0 : 1);
-            da.SelectCommand.Parameters.AddWithValue("@name", "%" + txtSearchName.Text + "%");
-            da.SelectCommand.Parameters.AddWithValue("@Surname", "%" + txtSearchSurname.Text + "%");
-            da.SelectCommand.Parameters.AddWithValue("@DateFilterActive", checkDateFilter.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 0 : 1);
+            da.SelectCommand.Parameters.AddWithValue("@name", "%" + txt_SearchName.Text + "%");
+            da.SelectCommand.Parameters.AddWithValue("@Surname", "%" + txt_SearchSurname.Text + "%");
+            da.SelectCommand.Parameters.AddWithValue("@DateFilterActive", check_DateFilter.Checked ? 1 : 0);
             da.SelectCommand.Parameters.AddWithValue("@StartTime", dtp_BeginTime.Value.Date);
             da.SelectCommand.Parameters.AddWithValue("@EndTime", dtp_EndTime.Value.Date);
             DataTable dt = new DataTable();
@@ -70,10 +70,10 @@ AND (@name = '' OR Pt.Name Like @name)
 AND (@Surname='' OR Pt.Surname Like @Surname)
 AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
   Order By PF.InsertDateTime", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@Status", checkDeleted.Checked ? 0 : 1);
-            da.SelectCommand.Parameters.AddWithValue("@name", "%" + txtSearchName.Text + "%");
-            da.SelectCommand.Parameters.AddWithValue("@Surname", "%" + txtSearchSurname.Text + "%");
-            da.SelectCommand.Parameters.AddWithValue("@DateFilterActive", checkDateFilter.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 0 : 1);
+            da.SelectCommand.Parameters.AddWithValue("@name", "%" + txt_SearchName.Text + "%");
+            da.SelectCommand.Parameters.AddWithValue("@Surname", "%" + txt_SearchSurname.Text + "%");
+            da.SelectCommand.Parameters.AddWithValue("@DateFilterActive", check_DateFilter.Checked ? 1 : 0);
             da.SelectCommand.Parameters.AddWithValue("@StartTime", dtp_BeginTime.Value.Date);
             da.SelectCommand.Parameters.AddWithValue("@EndTime", dtp_EndTime.Value.Date);
             DataTable dt = new DataTable();
@@ -85,48 +85,25 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
             dataGridView1.DataSource = dt;
             Connection.Close();
         }
-        private void bttn_Duzenle_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.CurrentRow == null)
-            {
-                MessageBox.Show("Lütfen bir kayıt seçin.");
-                return;
-            }
-            int id = Convert.ToInt32(dataGridView1.CurrentRow.Cells["id"].Value);
-
-            if (SecimModu)
-            {
-                SecilenId = id;
-                HastalariGoster();
-                this.DialogResult = DialogResult.OK;
-                this.Close();
-            }
-            else
-            {
-                frmPatienFile frm = new frmPatienFile();
-                frm.PatienId = id;
-                frm.ShowDialog();
-            }
-        }
         private void frmPatienFileList_Load(object sender, EventArgs e)
         {
             if (SecimModu)
             {
                 HastalariGoster();
                 this.Text = "Hasta Seç";
-                checkDeleted.Visible = false;
-                bttnExit.Visible = false;
-                bttn_ExceldeAc.Visible = false;
+                check_Deleted.Visible = false;
+                btn_Exit.Visible = false;
+                btn_ExceldeAc.Visible = false;
             }
             else if (!SecimModu)
             {
                 VerileriGoster();
-                bttnExit.Visible = false;
+                btn_Exit.Visible = false;
             }
         }
         private void m_checkDateFilter_CheckedChanged(object sender, EventArgs e)
         {
-            if (checkDateFilter.Checked)
+            if (check_DateFilter.Checked)
             {
                 dtp_BeginTime.Visible = true;
                 dtp_EndTime.Visible = true;
@@ -139,28 +116,10 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
                 label13.Visible = false;
             }
         }
-        private void btn_Temizle_Click(object sender, EventArgs e)
-        {
-            txtSearchName.Text = "";
-            txtSearchSurname.Text = "";
-            checkDateFilter.Checked = false;
-            checkDeleted.Checked = false;
-
-            if (SecimModu) { HastalariGoster(); }
-
-            else VerileriGoster();
-        }
-        private void btn_Listele_Click(object sender, EventArgs e)
-        {
-            if (SecimModu) { HastalariGoster(); }
-
-            else VerileriGoster();
-
-        }
         private void dataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
-                bttn_Duzenle_Click(sender, e);
+                btn_Duzenle_Click(sender, e);
         }
         private void checkDeleted_CheckedChanged(object sender, EventArgs e)
         {
@@ -173,18 +132,25 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
                 VerileriGoster();
             }
         }
-        private void bttn_HastaEkle_Click(object sender, EventArgs e)
+        private void btn_Listele_Click(object sender, EventArgs e)
         {
-            frmPatien frmPatien = new frmPatien();
-            frmPatien.ShowDialog();
+            if (SecimModu) { HastalariGoster(); }
+
+            else VerileriGoster();
+        }
+        private void btn_Temizle_Click(object sender, EventArgs e)
+        {
+            txt_SearchName.Text = "";
+            txt_SearchSurname.Text = "";
+            check_DateFilter.Checked = false;
+            check_Deleted.Checked = false;
+
+            if (SecimModu) { HastalariGoster(); }
+
+            else VerileriGoster();
         }
 
-        private void bttnExit_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
-
-        private void bttn_ExceldeAc_Click(object sender, EventArgs e)
+        private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {
             if (!SecimModu)
             {
@@ -234,6 +200,40 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
                 }
 
             }
+        }
+        private void btn_Duzenle_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.CurrentRow == null)
+            {
+                MessageBox.Show("Lütfen bir kayıt seçin.");
+                return;
+            }
+            int id = Convert.ToInt32(dataGridView1.CurrentRow.Cells["id"].Value);
+
+            if (SecimModu)
+            {
+                SecilenId = id;
+                HastalariGoster();
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+            }
+            else
+            {
+                frmPatienFile frm = new frmPatienFile();
+                frm.PatienId = id;
+                frm.ShowDialog();
+            }
+        }
+
+        private void btn_HastaEkle_Click(object sender, EventArgs e)
+        {
+            frmPatien frmPatien = new frmPatien();
+            frmPatien.ShowDialog();
+        }
+
+        private void btn_Exit_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

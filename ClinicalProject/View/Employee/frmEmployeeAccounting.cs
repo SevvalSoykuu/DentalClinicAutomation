@@ -82,7 +82,7 @@ namespace ClinicalProject.View.Employee
         Order By EP.PaymentDate Desc", Connection);
 
             da.SelectCommand.Parameters.AddWithValue("@EmployeeId", EmployeeId);
-            da.SelectCommand.Parameters.AddWithValue("@DateFiltreAktif", m_checkDateFilter.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@DateFiltreAktif", check_DateFilter.Checked ? 1 : 0);
             da.SelectCommand.Parameters.AddWithValue("@BaslangicTarihi", dtp_BeginTime.Value);
             da.SelectCommand.Parameters.AddWithValue("@BitisTarihi", dtp_EndTime.Value);
            
@@ -146,7 +146,7 @@ namespace ClinicalProject.View.Employee
             nupd_Tutar.Value = 0;
             cmb_PaymentType.SelectedIndex = -1;
             dtp_PaymentDate.Text = DateTime.Now.ToString();
-            txtEmployeeAccountingId.Text = "";
+            txt_EmployeeAccountingId.Text = "";
         }
         private void btn_Kaydet_Click(object sender, EventArgs e)
         {
@@ -155,7 +155,7 @@ namespace ClinicalProject.View.Employee
                 MessageBox.Show("Lütfen bir ödeme tipi seçin!");
                 return;
             }
-            if (Convert.ToInt32(txtEmployeeAccountingId.Text) > 0)
+            if (Convert.ToInt32(txt_EmployeeAccountingId.Text) > 0)
             {
                 Update();
                 MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -261,19 +261,6 @@ namespace ClinicalProject.View.Employee
         {
             VerileriGoster();
         }
-        private void m_checkDateFilter_CheckedChanged(object sender, EventArgs e)
-        {
-            if (m_checkDateFilter.Checked)
-            {
-                dtp_BeginTime.Enabled = true;
-                dtp_EndTime.Enabled = true;
-            }
-            else
-            {
-                dtp_BeginTime.Enabled = false;
-                dtp_EndTime.Enabled = false;
-            }
-        }
         private void Update()
         {
             if (Connection.State == ConnectionState.Closed)
@@ -310,15 +297,27 @@ namespace ClinicalProject.View.Employee
                     nupd_Tutar.Value = Convert.ToDecimal(satir["Amount"]);
                     dtp_PaymentDate.Value = Convert.ToDateTime(satir["PaymentDate"]);
                 }
-                txtEmployeeAccountingId.Text = secilenId.ToString();
+                txt_EmployeeAccountingId.Text = secilenId.ToString();
                 MessageBox.Show("Düzenleme için gerekli bilgiler yüklendi. Lütfen değişiklikleri yapıp kaydedin.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
 
         }
-
         private void bttnExit_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+        private void check_DateFilter_CheckedChanged(object sender, EventArgs e)
+        {
+            if (check_DateFilter.Checked)
+            {
+                dtp_BeginTime.Enabled = true;
+                dtp_EndTime.Enabled = true;
+            }
+            else
+            {
+                dtp_BeginTime.Enabled = false;
+                dtp_EndTime.Enabled = false;
+            }
         }
     }
 }
