@@ -30,10 +30,12 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmExpenses));
             this.panel1 = new System.Windows.Forms.Panel();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.bttnExit = new System.Windows.Forms.Button();
+            this.txt_ExpenseId = new System.Windows.Forms.TextBox();
+            this.label6 = new System.Windows.Forms.Label();
             this.nupd_Tutar = new System.Windows.Forms.NumericUpDown();
             this.label5 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
-            this.txt_ExpenseId = new System.Windows.Forms.TextBox();
             this.cmb_Category = new System.Windows.Forms.ComboBox();
             this.txt_Description = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
@@ -53,15 +55,13 @@
             this.m_checkDateFilter = new System.Windows.Forms.CheckBox();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
             this.panel5 = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.bttnExit = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
+            this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_Tutar)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel5.SuspendLayout();
-            this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -80,6 +80,51 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(440, 663);
             this.panel1.TabIndex = 0;
+            // 
+            // panel2
+            // 
+            this.panel2.Controls.Add(this.bttnExit);
+            this.panel2.Controls.Add(this.txt_ExpenseId);
+            this.panel2.Controls.Add(this.label6);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel2.Location = new System.Drawing.Point(0, 0);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(440, 31);
+            this.panel2.TabIndex = 42;
+            // 
+            // bttnExit
+            // 
+            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
+            this.bttnExit.Location = new System.Drawing.Point(404, 0);
+            this.bttnExit.Name = "bttnExit";
+            this.bttnExit.Size = new System.Drawing.Size(36, 31);
+            this.bttnExit.TabIndex = 16;
+            this.bttnExit.UseVisualStyleBackColor = true;
+            // 
+            // txt_ExpenseId
+            // 
+            this.txt_ExpenseId.Enabled = false;
+            this.txt_ExpenseId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_ExpenseId.Location = new System.Drawing.Point(84, 3);
+            this.txt_ExpenseId.Margin = new System.Windows.Forms.Padding(4);
+            this.txt_ExpenseId.Name = "txt_ExpenseId";
+            this.txt_ExpenseId.Size = new System.Drawing.Size(74, 28);
+            this.txt_ExpenseId.TabIndex = 28;
+            this.txt_ExpenseId.Text = "0";
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Enabled = false;
+            this.label6.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label6.ForeColor = System.Drawing.Color.Black;
+            this.label6.Location = new System.Drawing.Point(3, 4);
+            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(74, 21);
+            this.label6.TabIndex = 27;
+            this.label6.Text = "Gider No";
             // 
             // nupd_Tutar
             // 
@@ -104,30 +149,6 @@
             this.label5.Size = new System.Drawing.Size(48, 20);
             this.label5.TabIndex = 41;
             this.label5.Text = "Tutar";
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Enabled = false;
-            this.label6.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label6.ForeColor = System.Drawing.Color.Black;
-            this.label6.Location = new System.Drawing.Point(3, 4);
-            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(74, 21);
-            this.label6.TabIndex = 27;
-            this.label6.Text = "Gider No";
-            // 
-            // txt_ExpenseId
-            // 
-            this.txt_ExpenseId.Enabled = false;
-            this.txt_ExpenseId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_ExpenseId.Location = new System.Drawing.Point(84, 3);
-            this.txt_ExpenseId.Margin = new System.Windows.Forms.Padding(4);
-            this.txt_ExpenseId.Name = "txt_ExpenseId";
-            this.txt_ExpenseId.Size = new System.Drawing.Size(74, 28);
-            this.txt_ExpenseId.TabIndex = 28;
-            this.txt_ExpenseId.Text = "0";
             // 
             // cmb_Category
             // 
@@ -350,27 +371,6 @@
             this.panel5.Size = new System.Drawing.Size(875, 471);
             this.panel5.TabIndex = 4;
             // 
-            // panel2
-            // 
-            this.panel2.Controls.Add(this.bttnExit);
-            this.panel2.Controls.Add(this.txt_ExpenseId);
-            this.panel2.Controls.Add(this.label6);
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel2.Location = new System.Drawing.Point(0, 0);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(440, 31);
-            this.panel2.TabIndex = 42;
-            // 
-            // bttnExit
-            // 
-            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
-            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
-            this.bttnExit.Location = new System.Drawing.Point(404, 0);
-            this.bttnExit.Name = "bttnExit";
-            this.bttnExit.Size = new System.Drawing.Size(36, 31);
-            this.bttnExit.TabIndex = 16;
-            this.bttnExit.UseVisualStyleBackColor = true;
-            // 
             // frmExpenses
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -388,6 +388,8 @@
             this.Load += new System.EventHandler(this.frmExpenses_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_Tutar)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel3.ResumeLayout(false);
@@ -395,8 +397,6 @@
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
             this.panel5.ResumeLayout(false);
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
             this.ResumeLayout(false);
 
         }

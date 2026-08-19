@@ -879,7 +879,7 @@
             this.bttn_Tracking.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.bttn_Tracking.Location = new System.Drawing.Point(9, 72);
             this.bttn_Tracking.Name = "bttn_Tracking";
-            this.bttn_Tracking.Size = new System.Drawing.Size(165, 38);
+            this.bttn_Tracking.Size = new System.Drawing.Size(198, 38);
             this.bttn_Tracking.TabIndex = 3;
             this.bttn_Tracking.Text = "      Günlük Takip ";
             this.bttn_Tracking.UseVisualStyleBackColor = false;

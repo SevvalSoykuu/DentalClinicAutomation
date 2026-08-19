@@ -90,15 +90,21 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
                 MessageBox.Show("Lütfen bir kayıt seçin.");
                 return;
             }
+            int id = Convert.ToInt32(dataGridView1.CurrentRow.Cells["id"].Value);
+
             if (SecimModu)
             {
-                HastalariGoster();
-                int id = Convert.ToInt32(dataGridView1.CurrentRow.Cells["id"].Value);
                 SecilenId = id;
+                HastalariGoster();
                 this.DialogResult = DialogResult.OK;
                 this.Close();
             }
-
+            else 
+            {
+                frmPatienFile frm = new frmPatienFile();
+                frm.PatienId = id;
+                frm.ShowDialog();   
+            }
         }
         private void frmPatienFileList_Load(object sender, EventArgs e)
         {
@@ -107,14 +113,11 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
                 HastalariGoster();
                 this.Text = "Hasta Seç";
                 checkDeleted.Visible = false;
-                bttn_Duzenle.Visible = true;
                 bttnExit.Visible = true;
             }
             else if (!SecimModu)
             {
                 VerileriGoster();
-
-                bttn_Duzenle.Visible = false;
                 bttnExit.Visible = false;
             }
         }
@@ -133,7 +136,6 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
                 label13.Visible = false;
             }
         }
-
         private void btn_Temizle_Click(object sender, EventArgs e)
         {
             txtSearchName.Text = "";
@@ -142,19 +144,15 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
             checkDeleted.Checked = false;
             VerileriGoster();
         }
-
         private void btn_Listele_Click(object sender, EventArgs e)
         {
-            
-
+            VerileriGoster();
         }
-
         private void dataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
                 bttn_Duzenle_Click(sender, e);
         }
-
         private void checkDeleted_CheckedChanged(object sender, EventArgs e)
         {
             if (SecimModu)
@@ -165,6 +163,11 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
             {
                 VerileriGoster();
             }
+        }
+        private void bttn_HastaEkle_Click(object sender, EventArgs e)
+        {
+            frmPatien frmPatien = new frmPatien();
+            frmPatien.ShowDialog();
         }
     }
 }

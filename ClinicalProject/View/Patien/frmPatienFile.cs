@@ -18,7 +18,9 @@ namespace ClinicalProject.View.Patien
         {
             InitializeComponent();
         }
-        private int secilenHastaId;
+        public int secilenHastaId;  //Hasta bul için 
+        public int PatienId { get; set; } = 0; // dışardan aldığım 
+
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
 
         private void btn_PatienSearch_Click(object sender, EventArgs e)
@@ -52,7 +54,7 @@ namespace ClinicalProject.View.Patien
                 txtPatienName.Text = satir["Name"].ToString();
                 txtPatienSurname.Text = satir["Surname"].ToString();
                 txtPhoneNumber.Text = satir["Phone"].ToString();
-             
+
             }
             Connection.Close();
         }
@@ -81,6 +83,12 @@ namespace ClinicalProject.View.Patien
             {
                 VerileriGoster();
             }
+            if (PatienId!=0) {
+                secilenHastaId = PatienId;
+                txtPatienId.Text = PatienId.ToString();
+                GetPatienInfo(PatienId);
+                VerileriGoster();
+            } 
         }
         public void SaveFile()
         {
@@ -93,10 +101,6 @@ namespace ClinicalProject.View.Patien
         }
         private void btn_PatienFileInsert_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtPatienFileId.Text))
-            {
-                MessageBox.Show("Lütfen dosya Numarası giriniz!"); return;
-            }
             if (string.IsNullOrWhiteSpace(txtPatienName.Text))
             {
                 MessageBox.Show("Lütfen önce kayıtlı bir hasta seçiniz!"); return;
@@ -111,12 +115,29 @@ namespace ClinicalProject.View.Patien
             txtPatienName.Text = "";
             txtPatienSurname.Text = "";
             txtPhoneNumber.Text = "";
-                
+
         }
         private void btn_PatienFileCancel_Click(object sender, EventArgs e)
         {
-            Clean();
-            txtPatienId.Text = "";
+           
+
+            if (dataGridView1.SelectedRows.Count <= 0)
+            {
+                MessageBox.Show("Lütfen silmek istediğiniz dosyayı seçiniz!");
+                return;
+            }
+            else { Delete(); }
+        }
+
+        private void Delete()
+        {
+            var id = dataGridView1.SelectedRows[0].Cells["Dosya Numarası"].Value;
+            if (Connection.State == ConnectionState.Closed)
+                Connection.Open();
+            SqlCommand komut = new SqlCommand("Update PatienFile Set Status =0 Where PatienFileId =@PatienFileId", Connection);
+            komut.Parameters.AddWithValue("@PatienFileId", id);
+            komut.ExecuteNonQuery();
+            Connection.Close();
         }
     }
 }

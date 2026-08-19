@@ -21,7 +21,7 @@ namespace ClinicalProject.View
             InitializeComponent();
         }
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
-      
+
         private void Verilerigoster(DateTime BaslangicTarihi, DateTime BitisTarihi)
         {
             if (Connection.State == ConnectionState.Closed)
@@ -39,10 +39,10 @@ namespace ClinicalProject.View
        left Join ExpenseCategory as ct ON ex.ExpenseCategoryId = ct.ExpenseCategoryId
        where ex.Status =1
        And(@DateFilterAktif =0 OR ex.InsertDateTime Between @BaslangicTarihi AND @BitisTarihi)
-       and ex.GiderTarihi >= @BaslangicTarihi and ex.GiderTarihi <= @BitisTarihi
+
        Order By ex.ExpenseId desc
        ", Connection);
-
+            //       and ex.GiderTarihi >= @BaslangicTarihi and ex.GiderTarihi <= @BitisTarihi
             Da.SelectCommand.Parameters.AddWithValue("@BaslangicTarihi", BaslangicTarihi);
             Da.SelectCommand.Parameters.AddWithValue("@BitisTarihi", BitisTarihi);
             Da.SelectCommand.Parameters.AddWithValue("@DateFilterAktif", m_checkDateFilter.Checked ? 1 : 0);
@@ -92,8 +92,6 @@ namespace ClinicalProject.View
 
             Verilerigoster(BaslangicTarihi, BitisTarihi);
         }
-
-
         private void Clean()
         {
             dtp_BeginTime.AccessibilityObject.Value = DateTime.Now.ToString("yyyy-MM-dd");
@@ -103,13 +101,11 @@ namespace ClinicalProject.View
             txt_ExpenseId.Text = "0";
             cmb_Category.SelectedIndex = -1;
             dataGridView1.DataSource = null;
-
         }
         private void btn_Temizle_Click(object sender, EventArgs e)
         {
             Clean();
         }
-
         private void GetCategory()
         {
             if (Connection.State == ConnectionState.Closed)
@@ -127,14 +123,12 @@ namespace ClinicalProject.View
             cmb_Category.SelectedIndex = -1;
             Connection.Close();
         }
-
         private void frmExpenses_Load(object sender, EventArgs e)
         {
             GetCategory();
         }
         private void Save()
         {
-
             if (cmb_Category.SelectedValue == null || cmb_Category.SelectedIndex == -1)
             {
                 MessageBox.Show("Lütfen bir kategori seçin.");
@@ -145,7 +139,6 @@ namespace ClinicalProject.View
                 MessageBox.Show("Açıklama alanı boş olamaz.");
                 return;
             }
-
             if (nupd_Tutar.Value <= 0)
             {
                 MessageBox.Show("Lütfen geçerli bir tutar girin.");
@@ -165,7 +158,6 @@ namespace ClinicalProject.View
             komut.Parameters.AddWithValue("@ExpenseCategoryId", kategoriId);
             komut.Parameters.AddWithValue("@Amount", tutar);
             komut.Parameters.AddWithValue("@Description", txt_Description.Text.Trim());
-
             komut.ExecuteNonQuery();
             if (Connection.State == ConnectionState.Open)
             {
@@ -214,7 +206,6 @@ namespace ClinicalProject.View
                 MessageBox.Show("Lütfen önce listeden silmek istediğiniz kolonu seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-
             int id;
             id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["Id"].Value);
             if (id == 0)
@@ -238,7 +229,6 @@ namespace ClinicalProject.View
                 MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
-
         public void Update()
         {
             if (Connection.State == ConnectionState.Closed)
@@ -257,9 +247,13 @@ namespace ClinicalProject.View
             Connection.Close();
             MessageBox.Show("Bilgiler başarıyla güncellendi.");
         }
-
         private void bttn_Duzenle_Click(object sender, EventArgs e)
         {
+            if (dataGridView1.SelectedRows.Count <= 0)
+            {
+                MessageBox.Show("Lütfen geçerli bir personel seçin.");
+                return;
+            }
 
             if (dataGridView1.SelectedRows[0].Cells["Kategori Adı"].Value == DBNull.Value)
             {
@@ -288,7 +282,6 @@ namespace ClinicalProject.View
                 }
             }
         }
-
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {
             if (dataGridView1.Rows.Count == 0)
@@ -339,7 +332,6 @@ namespace ClinicalProject.View
                 }
             }
         }
-
         private void m_checkDateFilter_CheckedChanged(object sender, EventArgs e)
         {
             if (m_checkDateFilter.Checked == true)

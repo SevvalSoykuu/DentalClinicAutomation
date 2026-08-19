@@ -334,7 +334,7 @@
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.Name = "frmPatienFile";
-            this.Text = " ";
+            this.Text = " Hasta dosyaları ";
             this.Load += new System.EventHandler(this.frmPatienFile_Load);
             this.panel3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();

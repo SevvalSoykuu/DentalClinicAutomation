@@ -34,8 +34,10 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.bttn_Duzenle = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
             this.panel4 = new System.Windows.Forms.Panel();
             this.bttnExit = new System.Windows.Forms.Button();
+            this.bttn_HastaEkle = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.checkDeleted = new System.Windows.Forms.CheckBox();
             this.checkDateFilter = new System.Windows.Forms.CheckBox();
@@ -93,10 +95,10 @@
             this.bttn_Duzenle.Dock = System.Windows.Forms.DockStyle.Right;
             this.bttn_Duzenle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.bttn_Duzenle.ForeColor = System.Drawing.Color.Black;
-            this.bttn_Duzenle.Location = new System.Drawing.Point(739, 0);
+            this.bttn_Duzenle.Location = new System.Drawing.Point(681, 0);
             this.bttn_Duzenle.Margin = new System.Windows.Forms.Padding(4);
             this.bttn_Duzenle.Name = "bttn_Duzenle";
-            this.bttn_Duzenle.Size = new System.Drawing.Size(139, 66);
+            this.bttn_Duzenle.Size = new System.Drawing.Size(197, 66);
             this.bttn_Duzenle.TabIndex = 18;
             this.bttn_Duzenle.TabStop = false;
             this.bttn_Duzenle.Text = "Hasta Dosyası Düzenle";
@@ -105,13 +107,27 @@
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.panel4);
+            this.panel1.Controls.Add(this.bttn_HastaEkle);
             this.panel1.Controls.Add(this.groupBox1);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(878, 143);
             this.panel1.TabIndex = 6;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label1.ForeColor = System.Drawing.Color.Black;
+            this.label1.Location = new System.Drawing.Point(763, 76);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(80, 18);
+            this.label1.TabIndex = 58;
+            this.label1.Text = "Hasta Ekle";
+            this.label1.Visible = false;
             // 
             // panel4
             // 
@@ -131,6 +147,16 @@
             this.bttnExit.Size = new System.Drawing.Size(36, 31);
             this.bttnExit.TabIndex = 16;
             this.bttnExit.UseVisualStyleBackColor = true;
+            // 
+            // bttn_HastaEkle
+            // 
+            this.bttn_HastaEkle.Image = ((System.Drawing.Image)(resources.GetObject("bttn_HastaEkle.Image")));
+            this.bttn_HastaEkle.Location = new System.Drawing.Point(775, 97);
+            this.bttn_HastaEkle.Name = "bttn_HastaEkle";
+            this.bttn_HastaEkle.Size = new System.Drawing.Size(55, 46);
+            this.bttn_HastaEkle.TabIndex = 17;
+            this.bttn_HastaEkle.UseVisualStyleBackColor = true;
+            this.bttn_HastaEkle.Click += new System.EventHandler(this.bttn_HastaEkle_Click);
             // 
             // groupBox1
             // 
@@ -158,7 +184,7 @@
             // 
             this.checkDeleted.AutoSize = true;
             this.checkDeleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.checkDeleted.Location = new System.Drawing.Point(584, 57);
+            this.checkDeleted.Location = new System.Drawing.Point(593, 62);
             this.checkDeleted.Name = "checkDeleted";
             this.checkDeleted.Size = new System.Drawing.Size(100, 24);
             this.checkDeleted.TabIndex = 57;
@@ -306,6 +332,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel2.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             this.panel4.ResumeLayout(false);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
@@ -335,5 +362,7 @@
         private System.Windows.Forms.CheckBox checkDeleted;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Button bttnExit;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Button bttn_HastaEkle;
     }
 }
