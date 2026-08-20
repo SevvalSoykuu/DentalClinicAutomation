@@ -217,6 +217,12 @@
     <Compile Include="View\Patien\frmPatienFileList.Designer.cs">
       <DependentUpon>frmPatienFileList.cs</DependentUpon>
     </Compile>
+    <Compile Include="View\Patien\frmPatientSelection.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\Patien\frmPatientSelection.Designer.cs">
+      <DependentUpon>frmPatientSelection.cs</DependentUpon>
+    </Compile>
     <Compile Include="View\Patien\frmServiceEdit.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -304,6 +310,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="View\Patien\frmPatienFileList.resx">
       <DependentUpon>frmPatienFileList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\Patien\frmPatientSelection.resx">
+      <DependentUpon>frmPatientSelection.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="View\Patien\frmServiceEdit.resx">
       <DependentUpon>frmServiceEdit.cs</DependentUpon>

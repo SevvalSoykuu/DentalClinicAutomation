@@ -215,7 +215,7 @@ Order by PatienId desc ", Connection);
                 return;
             }
 
-            VerileriGoster(txt_SearchName.Text, txt_SearchSurname.Text, BaslangicTarihi, BitisTarihi);
+            GetFilterList();
         }
         private void btn_Temizle_Click(object sender, EventArgs e)
         {
@@ -401,6 +401,7 @@ Order by PatienId desc ", Connection);
                 {
                     MessageBox.Show("Silme işlemi sırasında hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     if (Connection.State == ConnectionState.Open) Connection.Close();
+                    GetFilterList();
                 }
             }
             else
@@ -445,5 +446,20 @@ Order by PatienId desc ", Connection);
             }
 
         }
+
+        private void GetFilterList()
+        {
+            string Name = txt_SearchName.Text;
+            string Surname = txt_SearchSurname.Text;
+            DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
+            DateTime BitisTarihi = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
+            if (BaslangicTarihi > BitisTarihi)
+            {
+                MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
+                return;
+            }
+            VerileriGoster(Name, Surname, BaslangicTarihi, BitisTarihi);
+        }
+
     }
 }

@@ -22,7 +22,7 @@ namespace ClinicalProject.View
         }
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
 
-        private void Verilerigoster(DateTime BaslangicTarihi, DateTime BitisTarihi)
+        private void VerileriGoster(DateTime BaslangicTarihi, DateTime BitisTarihi)
         {
             if (Connection.State == ConnectionState.Closed)
             {
@@ -64,33 +64,35 @@ namespace ClinicalProject.View
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.Columns["id"].Visible = false;
 
-            //if (dataGridView1.Columns["id"] != null)
-            //    dataGridView1.Columns["id"].FillWeight = 40;
+            if (dataGridView1.Columns["id"] != null)
+                dataGridView1.Columns["id"].FillWeight = 40;
 
-            //if (dataGridView1.Columns["Kategori Adı"] != null)
-            //    dataGridView1.Columns["Kategori Adı"].FillWeight = 100;
+            if (dataGridView1.Columns["Kategori Adı"] != null)
+                dataGridView1.Columns["Kategori Adı"].FillWeight = 100;
 
-            //if (dataGridView1.Columns["Tutar"] != null)
-            //    dataGridView1.Columns["Tutar"].FillWeight = 80;
+            if (dataGridView1.Columns["Tutar"] != null)
+                dataGridView1.Columns["Tutar"].FillWeight = 80;
 
-            //if (dataGridView1.Columns["Açıklama"] != null)
-            //    dataGridView1.Columns["Açıklama"].FillWeight = 180;
+            if (dataGridView1.Columns["Açıklama"] != null)
+                dataGridView1.Columns["Açıklama"].FillWeight = 180;
 
-            //if (dataGridView1.Columns["Tarih"] != null)
-            //    dataGridView1.Columns["Tarih"].FillWeight = 100;
+            if (dataGridView1.Columns["Tarih"] != null)
+                dataGridView1.Columns["Tarih"].FillWeight = 100;
         }
         private void btn_Listele_Click(object sender, EventArgs e)
         {
-
+            GetFilterList();
+        }
+        private void GetFilterList()
+        {
             DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
-            DateTime BitisTarihi = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1); // Include the entire end date by setting it to the last second of the day 
+            DateTime BitisTarihi = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
             if (BaslangicTarihi > BitisTarihi)
             {
                 MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
                 return;
             }
-
-            Verilerigoster(BaslangicTarihi, BitisTarihi);
+            VerileriGoster(BaslangicTarihi, BitisTarihi);
         }
         private void Clean()
         {
@@ -177,10 +179,7 @@ namespace ClinicalProject.View
                 Save();
             }
             Clean();
-            DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
-            DateTime BitisTarihi = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
-
-            Verilerigoster(BaslangicTarihi, BitisTarihi);
+            GetFilterList();
         }
         private void Sil(int ExpenseId)
         {
@@ -222,7 +221,7 @@ namespace ClinicalProject.View
             if (secim == DialogResult.Yes)
             {
                 Sil(id);
-                Verilerigoster(dtp_BeginTime.Value.Date, dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1));
+                GetFilterList();
             }
             else
             {
@@ -304,7 +303,6 @@ namespace ClinicalProject.View
                 MessageBox.Show("Lütfen geçerli bir personel seçin.");
                 return;
             }
-
             if (dataGridView1.SelectedRows[0].Cells["Kategori Adı"].Value == DBNull.Value)
             {
                 MessageBox.Show("Lütfen geçerli bir personel seçin.");
@@ -328,7 +326,6 @@ namespace ClinicalProject.View
                     {
                         cmb_Category.SelectedValue = Convert.ToInt32(satir["ExpenseCategoryId"]);
                     }
-
                 }
             }
         }

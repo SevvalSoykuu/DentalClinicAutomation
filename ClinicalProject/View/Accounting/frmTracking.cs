@@ -104,9 +104,7 @@ namespace ClinicalProject.View
         }
         private void btn_Listele_Click(object sender, EventArgs e)
         {
-            DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
-            DateTime BitisTarihi = dtp_EndTime.Value.Date;
-            VerileriGoster(BaslangicTarihi, BitisTarihi);
+            GetFilterList();
         }
         private void Clean()
         {
@@ -231,24 +229,24 @@ namespace ClinicalProject.View
         }
         private void frmTracking_Load(object sender, EventArgs e)
         {
-
+            //DateTime BaslangicTarihi = DateTime.Today;
+            //DateTime BitisTarihi = DateTime.Today.AddDays(1).AddSeconds(-1);
+            //VerileriGoster(BaslangicTarihi, BitisTarihi);
+            GetFilterList();
         }
-        //private void OpenForm(Form f)
-        //{
-        //    PanelContent.Controls.Clear();
-        //    f.TopLevel = false;
-        //    f.FormBorderStyle = FormBorderStyle.None;
-        //    f.Dock = DockStyle.Fill;
-        //    PanelContent.Controls.Add(f);
-        //    f.Show();
-        //}
+        private void GetFilterList()
+        {
+            DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
+            DateTime BitisTarihi = dtp_EndTime.Value.Date;
+            if (BaslangicTarihi > BitisTarihi)
+            {
+                MessageBox.Show("Başlangıç tarihi bitiş tarihinden büyük olamaz!");
+                return;
+            }
+            VerileriGoster(BaslangicTarihi, BitisTarihi);
+        }
         private void bttnExit_Click(object sender, EventArgs e)
         {
-            //if (this.ParentForm is frmAnaSayfa ana)
-            //{
-            //    ana.AnaSayfaGoster();
-            //}
-            //this.Close();
             this.Close();
         }
         private void check_DateFilter_CheckedChanged(object sender, EventArgs e)
@@ -294,7 +292,7 @@ namespace ClinicalProject.View
             if (secim == DialogResult.Yes)
             {
                 Sil(id);
-                VerileriGoster(dtp_BeginTime.Value.Date, dtp_EndTime.Value.Date);
+                GetFilterList();
             }
             else
             {

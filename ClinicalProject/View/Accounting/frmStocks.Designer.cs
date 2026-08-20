@@ -41,10 +41,10 @@
             this.btn_Duzenle = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel3 = new System.Windows.Forms.Panel();
-            this.label11 = new System.Windows.Forms.Label();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.bttn_Delete = new System.Windows.Forms.Button();
             this.bttn_Update = new System.Windows.Forms.Button();
+            this.label11 = new System.Windows.Forms.Label();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel1.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel2.SuspendLayout();
@@ -187,6 +187,28 @@
             this.panel3.Size = new System.Drawing.Size(1220, 82);
             this.panel3.TabIndex = 1;
             // 
+            // bttn_Delete
+            // 
+            this.bttn_Delete.Dock = System.Windows.Forms.DockStyle.Right;
+            this.bttn_Delete.Image = global::ClinicalProject.Properties.Resources.delete_30dp_000000_FILL0_wght400_GRAD0_opsz24;
+            this.bttn_Delete.Location = new System.Drawing.Point(1082, 0);
+            this.bttn_Delete.Name = "bttn_Delete";
+            this.bttn_Delete.Size = new System.Drawing.Size(69, 54);
+            this.bttn_Delete.TabIndex = 55;
+            this.bttn_Delete.UseVisualStyleBackColor = true;
+            this.bttn_Delete.Click += new System.EventHandler(this.bttn_Delete_Click);
+            // 
+            // bttn_Update
+            // 
+            this.bttn_Update.Dock = System.Windows.Forms.DockStyle.Right;
+            this.bttn_Update.Image = ((System.Drawing.Image)(resources.GetObject("bttn_Update.Image")));
+            this.bttn_Update.Location = new System.Drawing.Point(1151, 0);
+            this.bttn_Update.Name = "bttn_Update";
+            this.bttn_Update.Size = new System.Drawing.Size(69, 54);
+            this.bttn_Update.TabIndex = 54;
+            this.bttn_Update.UseVisualStyleBackColor = true;
+            this.bttn_Update.Click += new System.EventHandler(this.bttn_Update_Click);
+            // 
             // label11
             // 
             this.label11.AutoSize = true;
@@ -211,28 +233,6 @@
             this.dataGridView1.Size = new System.Drawing.Size(1220, 556);
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView1_CellFormatting);
-            // 
-            // bttn_Delete
-            // 
-            this.bttn_Delete.Dock = System.Windows.Forms.DockStyle.Right;
-            this.bttn_Delete.Image = global::ClinicalProject.Properties.Resources.delete_30dp_000000_FILL0_wght400_GRAD0_opsz24;
-            this.bttn_Delete.Location = new System.Drawing.Point(1082, 0);
-            this.bttn_Delete.Name = "bttn_Delete";
-            this.bttn_Delete.Size = new System.Drawing.Size(69, 54);
-            this.bttn_Delete.TabIndex = 55;
-            this.bttn_Delete.UseVisualStyleBackColor = true;
-            this.bttn_Delete.Click += new System.EventHandler(this.bttn_Delete_Click);
-            // 
-            // bttn_Update
-            // 
-            this.bttn_Update.Dock = System.Windows.Forms.DockStyle.Right;
-            this.bttn_Update.Image = ((System.Drawing.Image)(resources.GetObject("bttn_Update.Image")));
-            this.bttn_Update.Location = new System.Drawing.Point(1151, 0);
-            this.bttn_Update.Name = "bttn_Update";
-            this.bttn_Update.Size = new System.Drawing.Size(69, 54);
-            this.bttn_Update.TabIndex = 54;
-            this.bttn_Update.UseVisualStyleBackColor = true;
-            this.bttn_Update.Click += new System.EventHandler(this.bttn_Update_Click);
             // 
             // frmStocks
             // 

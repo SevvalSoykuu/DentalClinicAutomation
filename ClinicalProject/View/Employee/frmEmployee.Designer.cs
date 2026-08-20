@@ -40,7 +40,6 @@
             this.bttn_Kaydet = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.bttn_frmEmployeeAccounting = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.bttnExit = new System.Windows.Forms.Button();
             this.txtCustomerId = new System.Windows.Forms.TextBox();
@@ -61,6 +60,7 @@
             this.label1 = new System.Windows.Forms.Label();
             this.txt_Name = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
+            this.bttn_frmEmployeeAccounting = new System.Windows.Forms.Button();
             this.panel3 = new System.Windows.Forms.Panel();
             this.check_EmployeeType = new System.Windows.Forms.CheckBox();
             this.check_DateFilter = new System.Windows.Forms.CheckBox();
@@ -201,7 +201,6 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.panel1.Controls.Add(this.bttn_frmEmployeeAccounting);
             this.panel1.Controls.Add(this.panel2);
             this.panel1.Controls.Add(this.label12);
             this.panel1.Controls.Add(this.cmb_EmployeeType);
@@ -225,18 +224,6 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(440, 663);
             this.panel1.TabIndex = 54;
-            // 
-            // bttn_frmEmployeeAccounting
-            // 
-            this.bttn_frmEmployeeAccounting.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.bttn_frmEmployeeAccounting.Location = new System.Drawing.Point(0, 600);
-            this.bttn_frmEmployeeAccounting.Margin = new System.Windows.Forms.Padding(4);
-            this.bttn_frmEmployeeAccounting.Name = "bttn_frmEmployeeAccounting";
-            this.bttn_frmEmployeeAccounting.Size = new System.Drawing.Size(184, 63);
-            this.bttn_frmEmployeeAccounting.TabIndex = 40;
-            this.bttn_frmEmployeeAccounting.Text = "Personel Muahsebe";
-            this.bttn_frmEmployeeAccounting.UseVisualStyleBackColor = true;
-            this.bttn_frmEmployeeAccounting.Click += new System.EventHandler(this.bttn_frmEmployeeAccounting_Click);
             // 
             // panel2
             // 
@@ -462,6 +449,19 @@
             this.label2.TabIndex = 54;
             this.label2.Text = "İsim";
             // 
+            // bttn_frmEmployeeAccounting
+            // 
+            this.bttn_frmEmployeeAccounting.Dock = System.Windows.Forms.DockStyle.Right;
+            this.bttn_frmEmployeeAccounting.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.bttn_frmEmployeeAccounting.Location = new System.Drawing.Point(440, 0);
+            this.bttn_frmEmployeeAccounting.Margin = new System.Windows.Forms.Padding(4);
+            this.bttn_frmEmployeeAccounting.Name = "bttn_frmEmployeeAccounting";
+            this.bttn_frmEmployeeAccounting.Size = new System.Drawing.Size(169, 35);
+            this.bttn_frmEmployeeAccounting.TabIndex = 40;
+            this.bttn_frmEmployeeAccounting.Text = "Personel Muahsebe";
+            this.bttn_frmEmployeeAccounting.UseVisualStyleBackColor = true;
+            this.bttn_frmEmployeeAccounting.Click += new System.EventHandler(this.bttn_frmEmployeeAccounting_Click);
+            // 
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.Silver;
@@ -565,6 +565,7 @@
             // panel4
             // 
             this.panel4.BackColor = System.Drawing.Color.Silver;
+            this.panel4.Controls.Add(this.bttn_frmEmployeeAccounting);
             this.panel4.Controls.Add(this.label11);
             this.panel4.Controls.Add(this.bttn_Duzenle);
             this.panel4.Controls.Add(this.bttn_Delete);

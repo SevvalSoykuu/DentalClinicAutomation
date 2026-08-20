@@ -20,11 +20,10 @@ namespace ClinicalProject.View.Patien
             InitializeComponent();
         }
         public int SelectedPatienId;  //Hasta bul için 
-        public int PatienId { get; set; }  // Hasta Id
-        public int PatienFileId { get; set; }  // Hasta Dosya Id
+        public int PatienId { get; set; }  // Listeden seçtiğimiz hasta
+        public int PatienFileId { get; set; }  // listeden seçtiğimiz hastanın dosya idsi
 
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
-
 
         private void GetPatienInfo(int secilenHastaId)
         {
@@ -46,35 +45,11 @@ namespace ClinicalProject.View.Patien
                 txt_PatienName.Text = satir["Name"].ToString();
                 txt_PatienSurname.Text = satir["Surname"].ToString();
                 txt_PhoneNumber.Text = satir["Phone"].ToString();
-
             }
             Connection.Close();
         }
-  //      public void VerileriGoster()
-  //      {
-  //          if (Connection.State == ConnectionState.Closed)
-  //              Connection.Open();
-  //          SqlDataAdapter da = new SqlDataAdapter(@"Select PF.PatienFileId As 'Dosya Numarası'
-  //,Pt.Name + Pt.Surname As 'Hasta Adı'
-  //,PF.InsertDateTime As 'Kayıt Tarihi'
-  //,PF.UpdateDateTime As 'Güncelleme Tarihi' 
-  //From PatienFile As PF 
-  //LEFT JOIN Patien AS Pt ON PF.PatienId = Pt.PatienId 
-  //Where  Pt.PatienId= @PatienId
-  //AND PF.Status=1
-  //Order By PF.InsertDateTime", Connection);
-  //          da.SelectCommand.Parameters.AddWithValue("@PatienId", Convert.ToInt32(txt_PatienId.Text));
-  //          DataTable dt = new DataTable();
-  //          da.Fill(dt);
-  //          dataGridView1.DataSource = dt;
-  //          Connection.Close();
-  //      }
         private void frmPatienFile_Load(object sender, EventArgs e)
         {
-            if (!string.IsNullOrWhiteSpace(txt_PatienId.Text))
-            {
-               // VerileriGoster();
-            }
             if (PatienFileId != 0 && PatienId !=0) {
                 SelectedPatienId = PatienId;
                 txt_PatienId.Text = PatienId.ToString();
@@ -82,8 +57,7 @@ namespace ClinicalProject.View.Patien
                 btn_PatienFileInsert.Enabled = false;
                 btn_PatienSearch.Enabled = false;
                 GetPatienInfo(PatienId);
-              //  VerileriGoster();
-            } 
+            }
         }
         public void SaveFile_()
         {
@@ -94,7 +68,6 @@ namespace ClinicalProject.View.Patien
             komut.ExecuteNonQuery();
             Connection.Close();
         }
-
         public void SaveFile()
         {
             if (Connection.State == ConnectionState.Closed)
@@ -105,17 +78,12 @@ namespace ClinicalProject.View.Patien
         Values (@PatienId);
         SELECT CAST(SCOPE_IDENTITY() AS int);", Connection);
 
-            komut.Parameters.AddWithValue("@PatienId", PatienId);
-
+            komut.Parameters.AddWithValue("@PatienId", SelectedPatienId);
             int yeniId = Convert.ToInt32(komut.ExecuteScalar());
-
             Connection.Close();
-
-            txt_PatienFileId.Text = yeniId.ToString();
-
             MessageBox.Show("Hasta Dosyası Başarı ile oluşturuldu");
+            txt_PatienFileId.Text = yeniId.ToString();
         }
-
         private void Clean()
         {
             txt_Adres.Text = "";
@@ -127,7 +95,6 @@ namespace ClinicalProject.View.Patien
             SelectedPatienId = 0;
             PatienFileId = 0; 
             PatienId = 0; 
-
         }
         private void Delete()
         {
@@ -152,17 +119,9 @@ namespace ClinicalProject.View.Patien
             SaveFile();
             btn_PatienFileInsert.Enabled = false;
             btn_PatienSearch.Enabled = false;
-
-            //  VerileriGoster();
         }
-
         private void btn_PatienFileCancel_Click(object sender, EventArgs e)
         {
-            //if (dataGridView1.SelectedRows.Count <= 0)
-            //{
-            //    MessageBox.Show("Lütfen silmek istediğiniz dosyayı seçiniz!");
-            //    return;
-            //}
             DialogResult secim = MessageBox.Show(
               "Bu Dosyayı iptal etmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
               "İptal Onayı",
@@ -177,28 +136,31 @@ namespace ClinicalProject.View.Patien
                     btn_PatienFileInsert.Enabled = true;
                     btn_PatienSearch.Enabled = true;
                     Clean();
-
                 }
                 catch (Exception ex)
                 {
                     MessageBox.Show("Silme işlemi sırasında hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     if (Connection.State == ConnectionState.Open) Connection.Close();
                 }
-               // VerileriGoster();
             }
+            this.DialogResult = DialogResult.OK;
+            this.Close();
         }
-
         private void btn_PatienSearch_Click(object sender, EventArgs e)
         {
-            frmPatienFileList frmPatienFileList = new frmPatienFileList();
-            frmPatienFileList.SecimModu = true;
-            if (frmPatienFileList.ShowDialog() == DialogResult.OK)
+            frmPatientSelection frmPatientSelection = new frmPatientSelection();
+            if (frmPatientSelection.ShowDialog() == DialogResult.OK)
             {
-                SelectedPatienId = frmPatienFileList.SecilenId;
+                SelectedPatienId = frmPatientSelection.SelectedPatiendId;
                 txt_PatienId.Text = SelectedPatienId.ToString();
                 GetPatienInfo(SelectedPatienId);
+                btn_PatienFileInsert.Enabled = true; 
+                btn_PatienFileCancel.Enabled = false;
             }
-          //  VerileriGoster();
+        }
+        private void btn_Clean_Click(object sender, EventArgs e)
+        {
+            Clean();
         }
     }
 }

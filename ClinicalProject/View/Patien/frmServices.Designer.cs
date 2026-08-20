@@ -35,6 +35,9 @@
             this.label11 = new System.Windows.Forms.Label();
             this.btn_Duzenle = new System.Windows.Forms.Button();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.check_EmpTypes = new System.Windows.Forms.CheckBox();
+            this.lbl_EmpTypes = new System.Windows.Forms.Label();
+            this.cmb_EmployeeTypes = new System.Windows.Forms.ComboBox();
             this.panel4 = new System.Windows.Forms.Panel();
             this.bttnExit = new System.Windows.Forms.Button();
             this.btn_AddService = new System.Windows.Forms.Button();
@@ -97,7 +100,7 @@
             // btn_Duzenle
             // 
             this.btn_Duzenle.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btn_Duzenle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Duzenle.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_Duzenle.ForeColor = System.Drawing.Color.Black;
             this.btn_Duzenle.Location = new System.Drawing.Point(1085, 0);
             this.btn_Duzenle.Name = "btn_Duzenle";
@@ -109,6 +112,9 @@
             // 
             // panel3
             // 
+            this.panel3.Controls.Add(this.check_EmpTypes);
+            this.panel3.Controls.Add(this.lbl_EmpTypes);
+            this.panel3.Controls.Add(this.cmb_EmployeeTypes);
             this.panel3.Controls.Add(this.panel4);
             this.panel3.Controls.Add(this.btn_AddService);
             this.panel3.Controls.Add(this.btn_Listele);
@@ -120,13 +126,46 @@
             this.panel3.Size = new System.Drawing.Size(1215, 89);
             this.panel3.TabIndex = 2;
             // 
+            // check_EmpTypes
+            // 
+            this.check_EmpTypes.AutoSize = true;
+            this.check_EmpTypes.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.check_EmpTypes.Location = new System.Drawing.Point(688, 34);
+            this.check_EmpTypes.Name = "check_EmpTypes";
+            this.check_EmpTypes.Size = new System.Drawing.Size(220, 22);
+            this.check_EmpTypes.TabIndex = 60;
+            this.check_EmpTypes.Text = "Hizmet Tiplerine Göre Listele";
+            this.check_EmpTypes.UseVisualStyleBackColor = true;
+            this.check_EmpTypes.CheckedChanged += new System.EventHandler(this.check_EmpTypes_CheckedChanged);
+            // 
+            // lbl_EmpTypes
+            // 
+            this.lbl_EmpTypes.AutoSize = true;
+            this.lbl_EmpTypes.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lbl_EmpTypes.Location = new System.Drawing.Point(576, 59);
+            this.lbl_EmpTypes.Name = "lbl_EmpTypes";
+            this.lbl_EmpTypes.Size = new System.Drawing.Size(98, 18);
+            this.lbl_EmpTypes.TabIndex = 59;
+            this.lbl_EmpTypes.Text = "Hizmet Tipleri";
+            this.lbl_EmpTypes.Visible = false;
+            // 
+            // cmb_EmployeeTypes
+            // 
+            this.cmb_EmployeeTypes.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_EmployeeTypes.FormattingEnabled = true;
+            this.cmb_EmployeeTypes.Location = new System.Drawing.Point(688, 57);
+            this.cmb_EmployeeTypes.Name = "cmb_EmployeeTypes";
+            this.cmb_EmployeeTypes.Size = new System.Drawing.Size(220, 26);
+            this.cmb_EmployeeTypes.TabIndex = 58;
+            this.cmb_EmployeeTypes.Visible = false;
+            // 
             // panel4
             // 
             this.panel4.Controls.Add(this.bttnExit);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel4.Location = new System.Drawing.Point(0, 0);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(1215, 31);
+            this.panel4.Size = new System.Drawing.Size(1215, 29);
             this.panel4.TabIndex = 57;
             // 
             // bttnExit
@@ -135,16 +174,16 @@
             this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
             this.bttnExit.Location = new System.Drawing.Point(1179, 0);
             this.bttnExit.Name = "bttnExit";
-            this.bttnExit.Size = new System.Drawing.Size(36, 31);
+            this.bttnExit.Size = new System.Drawing.Size(36, 29);
             this.bttnExit.TabIndex = 16;
             this.bttnExit.UseVisualStyleBackColor = true;
             this.bttnExit.Click += new System.EventHandler(this.bttnExit_Click);
             // 
             // btn_AddService
             // 
-            this.btn_AddService.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_AddService.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_AddService.ForeColor = System.Drawing.Color.Black;
-            this.btn_AddService.Location = new System.Drawing.Point(431, 35);
+            this.btn_AddService.Location = new System.Drawing.Point(431, 43);
             this.btn_AddService.Name = "btn_AddService";
             this.btn_AddService.Size = new System.Drawing.Size(130, 40);
             this.btn_AddService.TabIndex = 56;
@@ -154,9 +193,9 @@
             // 
             // btn_Listele
             // 
-            this.btn_Listele.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Listele.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_Listele.ForeColor = System.Drawing.Color.Black;
-            this.btn_Listele.Location = new System.Drawing.Point(160, 35);
+            this.btn_Listele.Location = new System.Drawing.Point(160, 43);
             this.btn_Listele.Name = "btn_Listele";
             this.btn_Listele.Size = new System.Drawing.Size(130, 40);
             this.btn_Listele.TabIndex = 55;
@@ -167,10 +206,10 @@
             // check_Deleted
             // 
             this.check_Deleted.AutoSize = true;
-            this.check_Deleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.check_Deleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.check_Deleted.Location = new System.Drawing.Point(40, 45);
             this.check_Deleted.Name = "check_Deleted";
-            this.check_Deleted.Size = new System.Drawing.Size(100, 24);
+            this.check_Deleted.Size = new System.Drawing.Size(89, 22);
             this.check_Deleted.TabIndex = 51;
             this.check_Deleted.Text = "Silinenler";
             this.check_Deleted.UseVisualStyleBackColor = true;
@@ -178,9 +217,9 @@
             // 
             // btn_ExceldeAc
             // 
-            this.btn_ExceldeAc.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_ExceldeAc.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_ExceldeAc.ForeColor = System.Drawing.Color.Black;
-            this.btn_ExceldeAc.Location = new System.Drawing.Point(295, 35);
+            this.btn_ExceldeAc.Location = new System.Drawing.Point(295, 43);
             this.btn_ExceldeAc.Name = "btn_ExceldeAc";
             this.btn_ExceldeAc.Size = new System.Drawing.Size(130, 40);
             this.btn_ExceldeAc.TabIndex = 50;
@@ -237,5 +276,8 @@
         private System.Windows.Forms.Button bttnExit;
         private System.Windows.Forms.Button btn_Delete;
         private System.Windows.Forms.Button btn_Update;
+        private System.Windows.Forms.Label lbl_EmpTypes;
+        private System.Windows.Forms.ComboBox cmb_EmployeeTypes;
+        private System.Windows.Forms.CheckBox check_EmpTypes;
     }
 }

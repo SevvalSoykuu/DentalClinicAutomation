@@ -25,7 +25,7 @@ namespace ClinicalProject.View
         }
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
 
-        private void VerileriGoster(string Name, string surname)
+        private void VerileriGoster(string Name, string surname,DateTime BaslangicTarihi,DateTime BitisTarihi)
         {
             if (Connection.State == ConnectionState.Closed)
             {
@@ -60,13 +60,11 @@ Order By EmployeeId asc", Connection);
             da.SelectCommand.Parameters.AddWithValue("@surname", "%" + surname + "%");
             da.SelectCommand.Parameters.AddWithValue("@DateFiltreAktif", check_DateFilter.Checked ? 1 : 0);
             da.SelectCommand.Parameters.AddWithValue("@EmployeeTypeFilterAktif", check_EmployeeType.Checked ? 1 : 0);
-            da.SelectCommand.Parameters.AddWithValue("@BaslangicTarihi", dtp_BeginTime.Value.Date);
-            da.SelectCommand.Parameters.AddWithValue("@BitisTarihi", dtp_EndTime.Value.Date.AddDays(1).AddTicks(-1));
+            da.SelectCommand.Parameters.AddWithValue("@BaslangicTarihi", BaslangicTarihi);
+            da.SelectCommand.Parameters.AddWithValue("@BitisTarihi", BitisTarihi);
             da.SelectCommand.Parameters.AddWithValue("@EmployeeTypeId", cmb_EmpType.SelectedValue);
             da.Fill(dt);
             Connection.Close();
-
-
             int toplamKayit = dt.Rows.Count;
             DataRow toplamSatir = dt.NewRow();
             toplamSatir["İsim"] = $"Kayıt Sayısı: {toplamKayit}";
@@ -79,7 +77,6 @@ Order By EmployeeId asc", Connection);
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.Columns["EmployeeId"].Visible = false;
         }
-
         void Save()
         {
             if (Connection.State == ConnectionState.Closed)
@@ -118,7 +115,6 @@ Order By EmployeeId asc", Connection);
             txt_Name.Focus();
             txt_Name.Select(); // İmleci her seferinde adı yazılacak alana getirir.
         }
-
         void KayitSil(int EmployeeId)
         {
             if (Connection.State == ConnectionState.Closed)
@@ -130,7 +126,6 @@ Order By EmployeeId asc", Connection);
             komut.ExecuteNonQuery();
             Connection.Close();
         }
-
         void GetDistricts(int CityId)
         {
             if (Connection.State == ConnectionState.Closed)
@@ -148,7 +143,6 @@ Order By EmployeeId asc", Connection);
             cmb_District.ValueMember = "DistrictId";
             cmb_District.SelectedIndex = -1;
             Connection.Close();
-
         }
         private void CitySelect()
         {
@@ -169,7 +163,6 @@ Order By EmployeeId asc", Connection);
         }
         public void Update()
         {
-
             if (Connection.State == ConnectionState.Closed)
             {
                 Connection.Open();
@@ -185,10 +178,9 @@ Order By EmployeeId asc", Connection);
             komut.Parameters.AddWithValue("@EmployeeTypeId", cmb_EmployeeType.SelectedValue);
             komut.Parameters.AddWithValue("@id", Convert.ToInt32(txtCustomerId.Text));
             komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
-
             komut.ExecuteNonQuery();
             Connection.Close();
-            VerileriGoster(txt_SearchName.Text, txt_SearchSurname.Text);
+            GetFilterList();
         }
         private void frmEmployee_Load(object sender, EventArgs e)
         {
@@ -196,9 +188,9 @@ Order By EmployeeId asc", Connection);
             txt_Name.Select();
             cmb_EmployeeType.SelectedIndex = -1;
             CitySelect();
-            GetPersonelType();
+            GetEmployeeType();
         }
-        private void GetPersonelType()
+        private void GetEmployeeType()
         {
             if (Connection.State == ConnectionState.Closed)
             {
@@ -222,19 +214,16 @@ Order By EmployeeId asc", Connection);
         {
             this.Close();
         }
-
         private void bttn_Listele_Click(object sender, EventArgs e)
         {
-            VerileriGoster(txt_SearchName.Text, txt_SearchSurname.Text);
+            GetFilterList();
         }
-
         private void bttn_Temizle_Click(object sender, EventArgs e)
         {
             Clean();
             dataGridView1.ClearSelection();
             dataGridView1.DataSource = null;
         }
-
         private void bttn_ExceldeAc_Click(object sender, EventArgs e)
         {
             if (dataGridView1.Rows.Count == 0)
@@ -288,7 +277,6 @@ Order By EmployeeId asc", Connection);
                 }
             }
         }
-
         private void check_DateFilter_CheckedChanged(object sender, EventArgs e)
         {
             if (check_DateFilter.Checked == true)
@@ -302,7 +290,6 @@ Order By EmployeeId asc", Connection);
                 dtp_EndTime.Enabled = false;
             }
         }
-
         private void check_EmployeeType_CheckedChanged(object sender, EventArgs e)
         {
             if (check_EmployeeType.Checked)
@@ -315,7 +302,6 @@ Order By EmployeeId asc", Connection);
                 cmb_EmpType.Visible = false;
             }
         }
-
         private void bttn_Kaydet_Click(object sender, EventArgs e)
         {
             #region Validasyon Kontrolleri
@@ -366,9 +352,8 @@ Order By EmployeeId asc", Connection);
                 Save();
             }
             Clean();
-            VerileriGoster(txt_SearchName.Text, txt_SearchSurname.Text);
+            GetFilterList();
         }
-
         private void bttn_frmEmployeeAccounting_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count == 0)
@@ -489,6 +474,19 @@ Order By EmployeeId asc", Connection);
 
             int cityId = Convert.ToInt32(row["CityId"]);
             GetDistricts(cityId);
+        }
+        private void GetFilterList()
+        {
+            string Name = txt_SearchName.Text;
+            string Surname = txt_SearchSurname.Text;
+            DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
+            DateTime BitisTarihi = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
+            if (BaslangicTarihi > BitisTarihi)
+            {
+                MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
+                return;
+            }
+            VerileriGoster(Name, Surname, BaslangicTarihi, BitisTarihi);
         }
     }
 }

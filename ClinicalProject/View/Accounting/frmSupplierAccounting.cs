@@ -42,9 +42,9 @@ namespace ClinicalProject.View.Accounting
         {
             LoadSupplierInfo();
             LoadPaymentTypes();
-            VerileriGoster();
+            GetFilterList();
         }
-        private void VerileriGoster()
+        private void VerileriGoster(DateTime BaslangicTarihi,DateTime BitisTarihi)
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -71,8 +71,8 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
             DataTable dt = new DataTable();
             da.SelectCommand.Parameters.AddWithValue("@SupplierId", SupplierId);
             da.SelectCommand.Parameters.AddWithValue("@checkDateFilter", check_DateFilter.Checked ? 1 : 0);
-            da.SelectCommand.Parameters.AddWithValue("@baslangicTarihi", dtp_BeginTime.Value);
-            da.SelectCommand.Parameters.AddWithValue("@bitisTarihi", dtp_EndTime.Value);
+            da.SelectCommand.Parameters.AddWithValue("@baslangicTarihi", BaslangicTarihi);
+            da.SelectCommand.Parameters.AddWithValue("@bitisTarihi",BitisTarihi);
             da.SelectCommand.Parameters.AddWithValue("@chck_Paid", check_Paid.Checked ? 1 : 0);
             da.SelectCommand.Parameters.AddWithValue("@chck_Unpaid", check_Unpaid.Checked ? 1 : 0);
             da.Fill(dt);
@@ -144,7 +144,7 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
                 Save();
                 MessageBox.Show("Kayıt işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            VerileriGoster();
+            GetFilterList();
             Clean();
         }
         private void Clean()
@@ -158,8 +158,7 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
         }
         private void btn_Listele_Click(object sender, EventArgs e)
         {
-
-            VerileriGoster();
+            GetFilterList();
         }
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {
@@ -261,7 +260,7 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
             {
                 MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            VerileriGoster();
+            GetFilterList();
         }
         private void bttnExit_Click(object sender, EventArgs e)
         {
@@ -277,7 +276,7 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
             {
                 check_Unpaid.Checked = true;
             }
-            VerileriGoster();
+            GetFilterList();
         }
         private void check_Unpaid_CheckedChanged(object sender, EventArgs e)
         {
@@ -289,7 +288,7 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
             {
                 check_Paid.Checked = true;
             }
-            VerileriGoster();
+            GetFilterList();
         }
         private void check_DateFilter_CheckedChanged(object sender, EventArgs e)
         {
@@ -316,7 +315,17 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
                 dtp_PaymentDate.Enabled = false;
             }
         }
-
+        private void GetFilterList()
+        {
+            DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
+            DateTime BitisTarihi = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
+            if (BaslangicTarihi > BitisTarihi)
+            {
+                MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
+                return;
+            }
+            VerileriGoster(BaslangicTarihi, BitisTarihi);
+        }
         private void btn_Duzenle_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count == 0)

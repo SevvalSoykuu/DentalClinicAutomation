@@ -34,8 +34,11 @@ namespace ClinicalProject.View.Patien
  from Services AS Sr 
  LEFT JOIN ServiceTypes As St ON Sr.ServiceTypeId = St.ServiceTypeId
  Where Sr.Status =@Status
+AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
  Order By Sr.InsertDateTime", Connection);
             da.SelectCommand.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 0 : 1);
+            da.SelectCommand.Parameters.AddWithValue("@checkTypes", check_EmpTypes.Checked ? 0 : 1);
+            da.SelectCommand.Parameters.AddWithValue("@ServiceTypeId",Convert.ToInt32(cmb_EmployeeTypes.SelectedValue));
             DataTable dt = new DataTable();
             da.Fill(dt);
             dataGridView1.DataSource = dt;
@@ -48,6 +51,21 @@ namespace ClinicalProject.View.Patien
         private void frmServices_Load(object sender, EventArgs e)
         {
             verileriGoster();
+            GetEmployeeTypes();
+        }
+        private void GetEmployeeTypes()
+        {
+            Connection.Open();
+            SqlDataAdapter da = new SqlDataAdapter(@"SELECT TypeName,ServiceTypeId FROM ServiceTypes Order By TypeName",Connection);
+            DataTable dt = new DataTable();
+            da.Fill(dt);
+            cmb_EmployeeTypes.DataSource = null;
+            cmb_EmployeeTypes.DataSource = dt.Copy();
+            cmb_EmployeeTypes.DisplayMember= "TypeName";
+            cmb_EmployeeTypes.ValueMember = "ServiceTypeId";
+            cmb_EmployeeTypes.SelectedIndex = -1;
+
+            Connection.Close();
         }
         private void Delete(int id)
         {
@@ -170,6 +188,12 @@ namespace ClinicalProject.View.Patien
         private void btn_Update_Click(object sender, EventArgs e)
         {
             verileriGoster();
+        }
+
+        private void check_EmpTypes_CheckedChanged(object sender, EventArgs e)
+        {
+            if (!check_EmpTypes.Checked) { cmb_EmployeeTypes.Visible = false; lbl_EmpTypes.Visible = false; }
+            else { cmb_EmployeeTypes.Visible = true; lbl_EmpTypes.Visible = true; }
         }
     }
 }

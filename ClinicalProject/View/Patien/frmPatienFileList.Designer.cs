@@ -32,15 +32,14 @@
             this.panel3 = new System.Windows.Forms.Panel();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.label2 = new System.Windows.Forms.Label();
             this.btn_Duzenle = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel4 = new System.Windows.Forms.Panel();
             this.btn_Exit = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.label1 = new System.Windows.Forms.Label();
             this.check_Deleted = new System.Windows.Forms.CheckBox();
             this.check_DateFilter = new System.Windows.Forms.CheckBox();
-            this.btn_HastaEkle = new System.Windows.Forms.Button();
             this.dtp_BeginTime = new System.Windows.Forms.DateTimePicker();
             this.dtp_EndTime = new System.Windows.Forms.DateTimePicker();
             this.label13 = new System.Windows.Forms.Label();
@@ -83,12 +82,24 @@
             // 
             // panel2
             // 
+            this.panel2.Controls.Add(this.label2);
             this.panel2.Controls.Add(this.btn_Duzenle);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel2.Location = new System.Drawing.Point(0, 488);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(878, 66);
             this.panel2.TabIndex = 7;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Dock = System.Windows.Forms.DockStyle.Left;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label2.Location = new System.Drawing.Point(0, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(117, 18);
+            this.label2.TabIndex = 19;
+            this.label2.Text = "Hasta Dosyaları ";
             // 
             // btn_Duzenle
             // 
@@ -137,10 +148,8 @@
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Controls.Add(this.check_Deleted);
             this.groupBox1.Controls.Add(this.check_DateFilter);
-            this.groupBox1.Controls.Add(this.btn_HastaEkle);
             this.groupBox1.Controls.Add(this.dtp_BeginTime);
             this.groupBox1.Controls.Add(this.dtp_EndTime);
             this.groupBox1.Controls.Add(this.label13);
@@ -159,23 +168,11 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Hasta Bilgileri";
             // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.Location = new System.Drawing.Point(704, 18);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(80, 18);
-            this.label1.TabIndex = 58;
-            this.label1.Text = "Hasta Ekle";
-            // 
             // check_Deleted
             // 
             this.check_Deleted.AutoSize = true;
             this.check_Deleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.check_Deleted.Location = new System.Drawing.Point(593, 62);
+            this.check_Deleted.Location = new System.Drawing.Point(593, 57);
             this.check_Deleted.Name = "check_Deleted";
             this.check_Deleted.Size = new System.Drawing.Size(100, 24);
             this.check_Deleted.TabIndex = 57;
@@ -194,16 +191,6 @@
             this.check_DateFilter.Text = "Tarihe Göre Filtrele";
             this.check_DateFilter.UseVisualStyleBackColor = true;
             this.check_DateFilter.CheckedChanged += new System.EventHandler(this.m_checkDateFilter_CheckedChanged);
-            // 
-            // btn_HastaEkle
-            // 
-            this.btn_HastaEkle.Image = ((System.Drawing.Image)(resources.GetObject("btn_HastaEkle.Image")));
-            this.btn_HastaEkle.Location = new System.Drawing.Point(718, 39);
-            this.btn_HastaEkle.Name = "btn_HastaEkle";
-            this.btn_HastaEkle.Size = new System.Drawing.Size(54, 35);
-            this.btn_HastaEkle.TabIndex = 17;
-            this.btn_HastaEkle.UseVisualStyleBackColor = true;
-            this.btn_HastaEkle.Click += new System.EventHandler(this.btn_HastaEkle_Click);
             // 
             // dtp_BeginTime
             // 
@@ -334,6 +321,7 @@
             this.panel3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel4.ResumeLayout(false);
             this.groupBox1.ResumeLayout(false);
@@ -364,7 +352,6 @@
         private System.Windows.Forms.CheckBox check_Deleted;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Button btn_Exit;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button btn_HastaEkle;
+        private System.Windows.Forms.Label label2;
     }
 }
