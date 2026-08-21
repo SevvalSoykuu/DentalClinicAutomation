@@ -33,8 +33,9 @@
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.btn_Clean = new System.Windows.Forms.Button();
             this.panel4 = new System.Windows.Forms.Panel();
-            this.bttn_Exit = new System.Windows.Forms.Button();
+            this.btn_Exit = new System.Windows.Forms.Button();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.label4 = new System.Windows.Forms.Label();
             this.txt_PatienFileId = new System.Windows.Forms.TextBox();
@@ -52,7 +53,6 @@
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.txt_PatienSurname = new System.Windows.Forms.TextBox();
-            this.btn_Clean = new System.Windows.Forms.Button();
             this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel1.SuspendLayout();
@@ -102,25 +102,34 @@
             this.panel1.Size = new System.Drawing.Size(800, 143);
             this.panel1.TabIndex = 3;
             // 
+            // btn_Clean
+            // 
+            this.btn_Clean.Location = new System.Drawing.Point(644, 120);
+            this.btn_Clean.Name = "btn_Clean";
+            this.btn_Clean.Size = new System.Drawing.Size(89, 23);
+            this.btn_Clean.TabIndex = 11;
+            this.btn_Clean.Text = "Temizle";
+            this.btn_Clean.UseVisualStyleBackColor = true;
+            this.btn_Clean.Click += new System.EventHandler(this.btn_Clean_Click);
+            // 
             // panel4
             // 
-            this.panel4.Controls.Add(this.bttn_Exit);
+            this.panel4.Controls.Add(this.btn_Exit);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel4.Location = new System.Drawing.Point(644, 0);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(156, 31);
             this.panel4.TabIndex = 18;
             // 
-            // bttn_Exit
+            // btn_Exit
             // 
-            this.bttn_Exit.Dock = System.Windows.Forms.DockStyle.Right;
-            this.bttn_Exit.Image = ((System.Drawing.Image)(resources.GetObject("bttn_Exit.Image")));
-            this.bttn_Exit.Location = new System.Drawing.Point(120, 0);
-            this.bttn_Exit.Name = "bttn_Exit";
-            this.bttn_Exit.Size = new System.Drawing.Size(36, 31);
-            this.bttn_Exit.TabIndex = 16;
-            this.bttn_Exit.UseVisualStyleBackColor = true;
-            this.bttn_Exit.Click += new System.EventHandler(this.bttn_Exit_Click);
+            this.btn_Exit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btn_Exit.Image = ((System.Drawing.Image)(resources.GetObject("btn_Exit.Image")));
+            this.btn_Exit.Location = new System.Drawing.Point(120, 0);
+            this.btn_Exit.Name = "btn_Exit";
+            this.btn_Exit.Size = new System.Drawing.Size(36, 31);
+            this.btn_Exit.TabIndex = 16;
+            this.btn_Exit.UseVisualStyleBackColor = true;
             // 
             // groupBox2
             // 
@@ -313,16 +322,6 @@
             this.txt_PatienSurname.Size = new System.Drawing.Size(162, 27);
             this.txt_PatienSurname.TabIndex = 2;
             // 
-            // btn_Clean
-            // 
-            this.btn_Clean.Location = new System.Drawing.Point(644, 120);
-            this.btn_Clean.Name = "btn_Clean";
-            this.btn_Clean.Size = new System.Drawing.Size(89, 23);
-            this.btn_Clean.TabIndex = 11;
-            this.btn_Clean.Text = "Temizle";
-            this.btn_Clean.UseVisualStyleBackColor = true;
-            this.btn_Clean.Click += new System.EventHandler(this.btn_Clean_Click);
-            // 
             // frmPatienFile
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -372,7 +371,7 @@
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.Panel panel4;
-        private System.Windows.Forms.Button bttn_Exit;
+        private System.Windows.Forms.Button btn_Exit;
         private System.Windows.Forms.Button btn_Clean;
     }
 }

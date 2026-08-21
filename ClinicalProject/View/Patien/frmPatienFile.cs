@@ -58,6 +58,15 @@ namespace ClinicalProject.View.Patien
                 btn_PatienSearch.Enabled = false;
                 GetPatienInfo(PatienId);
             }
+            this.KeyPreview = true;
+            this.KeyDown += frmExitToKeyDown;
+        }
+        private void frmExitToKeyDown(object sender ,KeyEventArgs e)
+        {
+            if(e.KeyCode == Keys.Escape)
+            {
+                btn_Exit.PerformClick();
+            }
         }
         public void SaveFile_()
         {
@@ -105,10 +114,6 @@ namespace ClinicalProject.View.Patien
             komut.Parameters.AddWithValue("@PatienFileId", id);
             komut.ExecuteNonQuery();
             Connection.Close();
-        }
-        private void bttn_Exit_Click(object sender, EventArgs e)
-        {
-            this.Close();
         }
         private void btn_PatienFileInsert_Click(object sender, EventArgs e)
         {

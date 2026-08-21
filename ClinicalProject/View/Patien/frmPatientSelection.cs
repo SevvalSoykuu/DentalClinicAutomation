@@ -91,6 +91,7 @@ AND (@DateFilterActive =0 OR InsertDateTime BETWEEN @StartTime AND @EndTime)
         private void frmPatientSelection_Load(object sender, EventArgs e)
         {
             HastalariGoster();
+            HastalariGoster();
             this.Text = "Hasta Seç";
             btn_Exit.Visible = false;
             btn_ExceldeAc.Visible = false;

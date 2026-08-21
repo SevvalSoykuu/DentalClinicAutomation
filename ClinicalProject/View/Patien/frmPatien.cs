@@ -196,9 +196,9 @@ Order by PatienId desc ", Connection);
             txt_Name.Select();
             CitySelect();
             this.KeyPreview = true;
-            this.KeyDown += FrmXXX_KeyDown;
+            this.KeyDown += FrmExitToKeyDown;
         }
-        private void FrmXXX_KeyDown(object sender, KeyEventArgs e)
+        private void FrmExitToKeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Escape)
             {

@@ -58,9 +58,18 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
             DateTime BaslangicTarihi = DateTime.Now;
             DateTime BitisTarihi = DateTime.Today.AddDays(1).AddSeconds(-1);
             string name = txt_SearchName.Text;
-            string surname= txt_SearchSurname.Text;
-            VerileriGoster(name,surname,BaslangicTarihi,BitisTarihi);
+            string surname = txt_SearchSurname.Text;
+            VerileriGoster(name, surname, BaslangicTarihi, BitisTarihi);
             btn_Exit.Visible = false;
+            this.KeyPreview = true;
+            this.KeyDown += frmExitToKeyDown;
+        }
+        private void frmExitToKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape)
+            {
+                btn_Exit.PerformClick();
+            }
         }
         private void m_checkDateFilter_CheckedChanged(object sender, EventArgs e)
         {
@@ -174,7 +183,7 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
                 MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
                 return;
             }
-            VerileriGoster(Name,Surname,BaslangicTarihi,BitisTarihi);
+            VerileriGoster(Name, Surname, BaslangicTarihi, BitisTarihi);
         }
     }
 }
