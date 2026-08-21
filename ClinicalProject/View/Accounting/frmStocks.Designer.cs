@@ -72,9 +72,9 @@
             // btn_Search
             // 
             this.btn_Search.Image = global::ClinicalProject.Properties.Resources.search_25dp_000000_FILL0_wght400_GRAD0_opsz241;
-            this.btn_Search.Location = new System.Drawing.Point(882, 39);
+            this.btn_Search.Location = new System.Drawing.Point(861, 42);
             this.btn_Search.Name = "btn_Search";
-            this.btn_Search.Size = new System.Drawing.Size(40, 36);
+            this.btn_Search.Size = new System.Drawing.Size(42, 30);
             this.btn_Search.TabIndex = 49;
             this.btn_Search.UseVisualStyleBackColor = true;
             this.btn_Search.Click += new System.EventHandler(this.btn_Search_Click);
@@ -101,7 +101,7 @@
             // 
             // btn_List
             // 
-            this.btn_List.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_List.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_List.ForeColor = System.Drawing.Color.Black;
             this.btn_List.Location = new System.Drawing.Point(285, 32);
             this.btn_List.Name = "btn_List";
@@ -114,28 +114,28 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label1.Location = new System.Drawing.Point(591, 46);
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label1.Location = new System.Drawing.Point(582, 47);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(71, 20);
+            this.label1.Size = new System.Drawing.Size(63, 18);
             this.label1.TabIndex = 45;
             this.label1.Text = "Stok Adı";
             // 
             // txt_StockNameSearch
             // 
             this.txt_StockNameSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_StockNameSearch.Location = new System.Drawing.Point(672, 43);
+            this.txt_StockNameSearch.Location = new System.Drawing.Point(651, 42);
             this.txt_StockNameSearch.Name = "txt_StockNameSearch";
             this.txt_StockNameSearch.Size = new System.Drawing.Size(204, 27);
-            this.txt_StockNameSearch.TabIndex = 44;
+            this.txt_StockNameSearch.TabIndex = 1;
             // 
             // check_Deleted
             // 
             this.check_Deleted.AutoSize = true;
-            this.check_Deleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.check_Deleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.check_Deleted.Location = new System.Drawing.Point(13, 43);
             this.check_Deleted.Name = "check_Deleted";
-            this.check_Deleted.Size = new System.Drawing.Size(100, 24);
+            this.check_Deleted.Size = new System.Drawing.Size(89, 22);
             this.check_Deleted.TabIndex = 43;
             this.check_Deleted.Text = "Silinenler";
             this.check_Deleted.UseVisualStyleBackColor = true;
@@ -143,7 +143,7 @@
             // 
             // btn_ExceldeAc
             // 
-            this.btn_ExceldeAc.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_ExceldeAc.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_ExceldeAc.ForeColor = System.Drawing.Color.Black;
             this.btn_ExceldeAc.Location = new System.Drawing.Point(420, 32);
             this.btn_ExceldeAc.Name = "btn_ExceldeAc";
@@ -155,7 +155,7 @@
             // 
             // btn_Edit
             // 
-            this.btn_Edit.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Edit.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_Edit.ForeColor = System.Drawing.Color.Black;
             this.btn_Edit.Location = new System.Drawing.Point(149, 32);
             this.btn_Edit.Name = "btn_Edit";
@@ -243,6 +243,7 @@
             this.Controls.Add(this.panel1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "frmStocks";
+            this.Text = "Stok Ekranı";
             this.Load += new System.EventHandler(this.frmStocks_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();

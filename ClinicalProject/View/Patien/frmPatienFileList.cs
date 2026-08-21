@@ -92,7 +92,12 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
         }
         private void checkDeleted_CheckedChanged(object sender, EventArgs e)
         {
-            GetFilterList();
+            if (check_Deleted.Checked)
+            {
+                btn_EditPatienFile.Visible = false;
+            }
+            else { btn_EditPatienFile.Visible = true; }
+                GetFilterList();
         }
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {

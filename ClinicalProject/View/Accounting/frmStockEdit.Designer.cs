@@ -57,27 +57,27 @@
             // 
             // txt_StockName
             // 
-            this.txt_StockName.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_StockName.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txt_StockName.Location = new System.Drawing.Point(152, 59);
             this.txt_StockName.Name = "txt_StockName";
-            this.txt_StockName.Size = new System.Drawing.Size(204, 27);
-            this.txt_StockName.TabIndex = 0;
+            this.txt_StockName.Size = new System.Drawing.Size(204, 26);
+            this.txt_StockName.TabIndex = 1;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label1.Location = new System.Drawing.Point(71, 62);
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label1.Location = new System.Drawing.Point(85, 63);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(71, 20);
+            this.label1.Size = new System.Drawing.Size(63, 18);
             this.label1.TabIndex = 1;
             this.label1.Text = "Stok Adı";
             // 
             // cmb_StockType
             // 
-            this.cmb_StockType.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_StockType.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.cmb_StockType.FormattingEnabled = true;
-            this.cmb_StockType.Location = new System.Drawing.Point(152, 112);
+            this.cmb_StockType.Location = new System.Drawing.Point(152, 92);
             this.cmb_StockType.Name = "cmb_StockType";
             this.cmb_StockType.Size = new System.Drawing.Size(204, 28);
             this.cmb_StockType.TabIndex = 2;
@@ -85,36 +85,36 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label2.Location = new System.Drawing.Point(61, 115);
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label2.Location = new System.Drawing.Point(75, 96);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(81, 20);
+            this.label2.Size = new System.Drawing.Size(73, 18);
             this.label2.TabIndex = 3;
             this.label2.Text = "Stok Türü";
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label3.Location = new System.Drawing.Point(479, 63);
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label3.Location = new System.Drawing.Point(440, 67);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(55, 20);
+            this.label3.Size = new System.Drawing.Size(49, 18);
             this.label3.TabIndex = 4;
             this.label3.Text = "Miktar";
             // 
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label4.Location = new System.Drawing.Point(484, 145);
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label4.Location = new System.Drawing.Point(447, 132);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(49, 20);
+            this.label4.Size = new System.Drawing.Size(42, 18);
             this.label4.TabIndex = 5;
             this.label4.Text = "Birim";
             // 
             // cmb_Unit
             // 
-            this.cmb_Unit.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_Unit.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.cmb_Unit.FormattingEnabled = true;
             this.cmb_Unit.Items.AddRange(new object[] {
             "Adet",
@@ -129,91 +129,91 @@
             "Rulo",
             "Çift",
             "Şırınga"});
-            this.cmb_Unit.Location = new System.Drawing.Point(545, 141);
+            this.cmb_Unit.Location = new System.Drawing.Point(495, 128);
             this.cmb_Unit.Name = "cmb_Unit";
-            this.cmb_Unit.Size = new System.Drawing.Size(111, 28);
+            this.cmb_Unit.Size = new System.Drawing.Size(137, 28);
             this.cmb_Unit.TabIndex = 7;
             // 
             // txt_Description
             // 
-            this.txt_Description.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_Description.Location = new System.Drawing.Point(152, 163);
+            this.txt_Description.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_Description.Location = new System.Drawing.Point(152, 126);
             this.txt_Description.Multiline = true;
             this.txt_Description.Name = "txt_Description";
-            this.txt_Description.Size = new System.Drawing.Size(204, 168);
+            this.txt_Description.Size = new System.Drawing.Size(204, 145);
             this.txt_Description.TabIndex = 8;
             // 
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label5.Location = new System.Drawing.Point(65, 166);
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label5.Location = new System.Drawing.Point(79, 130);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(77, 20);
+            this.label5.Size = new System.Drawing.Size(68, 18);
             this.label5.TabIndex = 9;
             this.label5.Text = "Açıklama";
             // 
             // nupd_Count
             // 
-            this.nupd_Count.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.nupd_Count.Location = new System.Drawing.Point(545, 60);
+            this.nupd_Count.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.nupd_Count.Location = new System.Drawing.Point(495, 60);
             this.nupd_Count.Maximum = new decimal(new int[] {
             100000,
             0,
             0,
             0});
             this.nupd_Count.Name = "nupd_Count";
-            this.nupd_Count.Size = new System.Drawing.Size(111, 27);
+            this.nupd_Count.Size = new System.Drawing.Size(137, 26);
             this.nupd_Count.TabIndex = 10;
             // 
             // nupd_PurchasePrise
             // 
-            this.nupd_PurchasePrise.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.nupd_PurchasePrise.Location = new System.Drawing.Point(545, 185);
+            this.nupd_PurchasePrise.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.nupd_PurchasePrise.Location = new System.Drawing.Point(495, 165);
             this.nupd_PurchasePrise.Maximum = new decimal(new int[] {
             9999999,
             0,
             0,
             0});
             this.nupd_PurchasePrise.Name = "nupd_PurchasePrise";
-            this.nupd_PurchasePrise.Size = new System.Drawing.Size(111, 27);
+            this.nupd_PurchasePrise.Size = new System.Drawing.Size(137, 26);
             this.nupd_PurchasePrise.TabIndex = 11;
             // 
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label6.Location = new System.Drawing.Point(451, 186);
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label6.Location = new System.Drawing.Point(420, 168);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(82, 20);
+            this.label6.Size = new System.Drawing.Size(69, 18);
             this.label6.TabIndex = 12;
             this.label6.Text = "Alış Fiyatı";
             // 
             // txt_ProductCode
             // 
-            this.txt_ProductCode.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_ProductCode.Location = new System.Drawing.Point(545, 235);
+            this.txt_ProductCode.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_ProductCode.Location = new System.Drawing.Point(495, 199);
             this.txt_ProductCode.Name = "txt_ProductCode";
-            this.txt_ProductCode.Size = new System.Drawing.Size(148, 27);
+            this.txt_ProductCode.Size = new System.Drawing.Size(137, 26);
             this.txt_ProductCode.TabIndex = 13;
             // 
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label7.Location = new System.Drawing.Point(447, 238);
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label7.Location = new System.Drawing.Point(410, 203);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(88, 20);
+            this.label7.Size = new System.Drawing.Size(79, 18);
             this.label7.TabIndex = 14;
             this.label7.Text = "Ürün Kodu";
             // 
             // btn_Save
             // 
-            this.btn_Save.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Save.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_Save.ForeColor = System.Drawing.Color.Black;
-            this.btn_Save.Location = new System.Drawing.Point(545, 290);
+            this.btn_Save.Location = new System.Drawing.Point(495, 231);
             this.btn_Save.Name = "btn_Save";
-            this.btn_Save.Size = new System.Drawing.Size(148, 40);
+            this.btn_Save.Size = new System.Drawing.Size(137, 40);
             this.btn_Save.TabIndex = 46;
             this.btn_Save.Text = "Kaydet";
             this.btn_Save.UseVisualStyleBackColor = true;
@@ -224,10 +224,10 @@
             this.label8.AutoSize = true;
             this.label8.Dock = System.Windows.Forms.DockStyle.Left;
             this.label8.Enabled = false;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label8.Location = new System.Drawing.Point(0, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(74, 20);
+            this.label8.Size = new System.Drawing.Size(66, 18);
             this.label8.TabIndex = 47;
             this.label8.Text = "Stock Id:";
             this.label8.Visible = false;
@@ -236,33 +236,33 @@
             // 
             this.txt_StockId.Dock = System.Windows.Forms.DockStyle.Left;
             this.txt_StockId.Enabled = false;
-            this.txt_StockId.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_StockId.Location = new System.Drawing.Point(74, 0);
+            this.txt_StockId.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_StockId.Location = new System.Drawing.Point(66, 0);
             this.txt_StockId.Name = "txt_StockId";
-            this.txt_StockId.Size = new System.Drawing.Size(50, 27);
+            this.txt_StockId.Size = new System.Drawing.Size(50, 24);
             this.txt_StockId.TabIndex = 49;
             this.txt_StockId.Visible = false;
             // 
             // nupd_MinCount
             // 
-            this.nupd_MinCount.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.nupd_MinCount.Location = new System.Drawing.Point(545, 101);
+            this.nupd_MinCount.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.nupd_MinCount.Location = new System.Drawing.Point(495, 94);
             this.nupd_MinCount.Maximum = new decimal(new int[] {
             10000,
             0,
             0,
             0});
             this.nupd_MinCount.Name = "nupd_MinCount";
-            this.nupd_MinCount.Size = new System.Drawing.Size(111, 27);
+            this.nupd_MinCount.Size = new System.Drawing.Size(137, 26);
             this.nupd_MinCount.TabIndex = 51;
             // 
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label9.Location = new System.Drawing.Point(408, 103);
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label9.Location = new System.Drawing.Point(375, 97);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(129, 20);
+            this.label9.Size = new System.Drawing.Size(115, 18);
             this.label9.TabIndex = 50;
             this.label9.Text = "Min Stok Miktarı";
             // 
@@ -273,14 +273,14 @@
             this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel2.Location = new System.Drawing.Point(0, 0);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(784, 31);
+            this.panel2.Size = new System.Drawing.Size(718, 27);
             this.panel2.TabIndex = 52;
             // 
             // frmStockEdit
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(784, 431);
+            this.ClientSize = new System.Drawing.Size(718, 338);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.nupd_MinCount);
             this.Controls.Add(this.label9);
