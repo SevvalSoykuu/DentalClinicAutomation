@@ -33,7 +33,7 @@
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel2 = new System.Windows.Forms.Panel();
             this.label2 = new System.Windows.Forms.Label();
-            this.btn_Duzenle = new System.Windows.Forms.Button();
+            this.btn_EditPatienFile = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel4 = new System.Windows.Forms.Panel();
             this.btn_Exit = new System.Windows.Forms.Button();
@@ -44,8 +44,8 @@
             this.dtp_EndTime = new System.Windows.Forms.DateTimePicker();
             this.label13 = new System.Windows.Forms.Label();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
-            this.btn_Listele = new System.Windows.Forms.Button();
-            this.btn_Temizle = new System.Windows.Forms.Button();
+            this.btn_List = new System.Windows.Forms.Button();
+            this.btn_Clean = new System.Windows.Forms.Button();
             this.txt_SearchName = new System.Windows.Forms.TextBox();
             this.label8 = new System.Windows.Forms.Label();
             this.txt_SearchSurname = new System.Windows.Forms.TextBox();
@@ -83,7 +83,7 @@
             // panel2
             // 
             this.panel2.Controls.Add(this.label2);
-            this.panel2.Controls.Add(this.btn_Duzenle);
+            this.panel2.Controls.Add(this.btn_EditPatienFile);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel2.Location = new System.Drawing.Point(0, 488);
             this.panel2.Name = "panel2";
@@ -101,20 +101,20 @@
             this.label2.TabIndex = 19;
             this.label2.Text = "Hasta Dosyaları ";
             // 
-            // btn_Duzenle
+            // btn_EditPatienFile
             // 
-            this.btn_Duzenle.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btn_Duzenle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Duzenle.ForeColor = System.Drawing.Color.Black;
-            this.btn_Duzenle.Location = new System.Drawing.Point(681, 0);
-            this.btn_Duzenle.Margin = new System.Windows.Forms.Padding(4);
-            this.btn_Duzenle.Name = "btn_Duzenle";
-            this.btn_Duzenle.Size = new System.Drawing.Size(197, 66);
-            this.btn_Duzenle.TabIndex = 18;
-            this.btn_Duzenle.TabStop = false;
-            this.btn_Duzenle.Text = "Hasta Dosyası Düzenle";
-            this.btn_Duzenle.UseVisualStyleBackColor = true;
-            this.btn_Duzenle.Click += new System.EventHandler(this.btn_Duzenle_Click);
+            this.btn_EditPatienFile.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btn_EditPatienFile.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_EditPatienFile.ForeColor = System.Drawing.Color.Black;
+            this.btn_EditPatienFile.Location = new System.Drawing.Point(681, 0);
+            this.btn_EditPatienFile.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_EditPatienFile.Name = "btn_EditPatienFile";
+            this.btn_EditPatienFile.Size = new System.Drawing.Size(197, 66);
+            this.btn_EditPatienFile.TabIndex = 18;
+            this.btn_EditPatienFile.TabStop = false;
+            this.btn_EditPatienFile.Text = "Hasta Dosyası Düzenle";
+            this.btn_EditPatienFile.UseVisualStyleBackColor = true;
+            this.btn_EditPatienFile.Click += new System.EventHandler(this.btn_EditPatienFile_Click);
             // 
             // panel1
             // 
@@ -154,8 +154,8 @@
             this.groupBox1.Controls.Add(this.dtp_EndTime);
             this.groupBox1.Controls.Add(this.label13);
             this.groupBox1.Controls.Add(this.btn_ExceldeAc);
-            this.groupBox1.Controls.Add(this.btn_Listele);
-            this.groupBox1.Controls.Add(this.btn_Temizle);
+            this.groupBox1.Controls.Add(this.btn_List);
+            this.groupBox1.Controls.Add(this.btn_Clean);
             this.groupBox1.Controls.Add(this.txt_SearchName);
             this.groupBox1.Controls.Add(this.label8);
             this.groupBox1.Controls.Add(this.txt_SearchSurname);
@@ -237,31 +237,31 @@
             this.btn_ExceldeAc.UseVisualStyleBackColor = true;
             this.btn_ExceldeAc.Click += new System.EventHandler(this.btn_ExceldeAc_Click);
             // 
-            // btn_Listele
+            // btn_List
             // 
-            this.btn_Listele.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Listele.ForeColor = System.Drawing.Color.Black;
-            this.btn_Listele.Location = new System.Drawing.Point(62, 94);
-            this.btn_Listele.Margin = new System.Windows.Forms.Padding(4);
-            this.btn_Listele.Name = "btn_Listele";
-            this.btn_Listele.Size = new System.Drawing.Size(147, 38);
-            this.btn_Listele.TabIndex = 44;
-            this.btn_Listele.Text = "Listele";
-            this.btn_Listele.UseVisualStyleBackColor = true;
-            this.btn_Listele.Click += new System.EventHandler(this.btn_Listele_Click);
+            this.btn_List.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_List.ForeColor = System.Drawing.Color.Black;
+            this.btn_List.Location = new System.Drawing.Point(62, 94);
+            this.btn_List.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_List.Name = "btn_List";
+            this.btn_List.Size = new System.Drawing.Size(147, 38);
+            this.btn_List.TabIndex = 44;
+            this.btn_List.Text = "Listele";
+            this.btn_List.UseVisualStyleBackColor = true;
+            this.btn_List.Click += new System.EventHandler(this.btn_List_Click);
             // 
-            // btn_Temizle
+            // btn_Clean
             // 
-            this.btn_Temizle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Temizle.ForeColor = System.Drawing.Color.Black;
-            this.btn_Temizle.Location = new System.Drawing.Point(217, 94);
-            this.btn_Temizle.Margin = new System.Windows.Forms.Padding(4);
-            this.btn_Temizle.Name = "btn_Temizle";
-            this.btn_Temizle.Size = new System.Drawing.Size(147, 38);
-            this.btn_Temizle.TabIndex = 45;
-            this.btn_Temizle.Text = "Temizle";
-            this.btn_Temizle.UseVisualStyleBackColor = true;
-            this.btn_Temizle.Click += new System.EventHandler(this.btn_Temizle_Click);
+            this.btn_Clean.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Clean.ForeColor = System.Drawing.Color.Black;
+            this.btn_Clean.Location = new System.Drawing.Point(217, 94);
+            this.btn_Clean.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_Clean.Name = "btn_Clean";
+            this.btn_Clean.Size = new System.Drawing.Size(147, 38);
+            this.btn_Clean.TabIndex = 45;
+            this.btn_Clean.Text = "Temizle";
+            this.btn_Clean.UseVisualStyleBackColor = true;
+            this.btn_Clean.Click += new System.EventHandler(this.btn_Clean_Click);
             // 
             // txt_SearchName
             // 
@@ -341,13 +341,13 @@
         private System.Windows.Forms.DateTimePicker dtp_EndTime;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.Button btn_ExceldeAc;
-        private System.Windows.Forms.Button btn_Listele;
-        private System.Windows.Forms.Button btn_Temizle;
+        private System.Windows.Forms.Button btn_List;
+        private System.Windows.Forms.Button btn_Clean;
         private System.Windows.Forms.TextBox txt_SearchName;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.TextBox txt_SearchSurname;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Button btn_Duzenle;
+        private System.Windows.Forms.Button btn_EditPatienFile;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.CheckBox check_Deleted;
         private System.Windows.Forms.Panel panel4;

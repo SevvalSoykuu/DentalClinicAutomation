@@ -24,7 +24,7 @@ namespace ClinicalProject.View
         }
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
 
-        private void VerileriGoster(string Name, string surname, DateTime BaslangicTarihi, DateTime BitisTarihi)
+        private void GetFilterList(string Name, string surname, DateTime BaslangicTarihi, DateTime BitisTarihi)
         {
             if(Connection.State==ConnectionState.Closed)
             Connection.Open();
@@ -214,13 +214,6 @@ Order by PatienId desc ", Connection);
 
             GetFilterList();
         }
-        private void btn_Temizle_Click(object sender, EventArgs e)
-        {
-            Clean();
-            dataGridView1.ClearSelection();
-            dataGridView1.DataSource = null;
-        }
-
         private void m_comCity_SelectedIndexChanged_1(object sender, EventArgs e)
         {
             if (cmb_City.SelectedValue == null || cmb_City.SelectedValue is DataRowView)
@@ -306,8 +299,108 @@ Order by PatienId desc ", Connection);
                 dtp_EndTime.Enabled = false;
             }
         }
+        private void GetFilterList()
+        {
+            string Name = txt_SearchName.Text;
+            string Surname = txt_SearchSurname.Text;
+            DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
+            DateTime BitisTarihi = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
+            if (BaslangicTarihi > BitisTarihi)
+            {
+                MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
+                return;
+            }
+            GetFilterList(Name, Surname, BaslangicTarihi, BitisTarihi);
+        }
+        private void btn_Clean_Click(object sender, EventArgs e)
+        {
+            Clean();
+            dataGridView1.ClearSelection();
+            dataGridView1.DataSource = null;
+        }
+        private void btn_Edit_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count > 0)
+            {
+                int secilenPatienId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["PatienId"].Value);
 
-        private void btn_Kaydet_Click(object sender, EventArgs e)
+                // DataReader yerine DataTable kullanarak veriyi hafızaya alıyoruz
+                DataTable dtHasta = new DataTable();
+                SqlDataAdapter da = new SqlDataAdapter("Select * from Patien where PatienId = @id", Connection);
+                da.SelectCommand.Parameters.AddWithValue("@id", secilenPatienId);
+
+                da.Fill(dtHasta); // Bağlantı burada açılır, veriyi çeker ve hemen kapanır!
+
+                if (dtHasta.Rows.Count > 0)
+                {
+                    DataRow satir = dtHasta.Rows[0]; // İlk satırı alıyoruz
+
+                    txt_PatienId.Text = satir["PatienId"].ToString();
+                    txt_Name.Text = satir["Name"].ToString();
+                    txt_Surname.Text = satir["Surname"].ToString();
+                    txt_Phone.Text = satir["Phone"].ToString();
+                    txt_Adres.Text = satir["Adress"].ToString();
+                    dtp_BirthDay.Value = Convert.ToDateTime(satir["BirthDay"]);
+                    if (satir["CityId"] != DBNull.Value)
+                    {
+                        cmb_City.SelectedValue = satir["CityId"];
+                    }
+                    if (satir["DistrictId"] != DBNull.Value)
+                    {
+                        cmb_District.SelectedValue = satir["DistrictId"];
+                    }
+                    MessageBox.Show("Hasta bilgileri başarıyla getirildi.");
+                }
+            }
+        }
+
+        private void btn_Delete_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows[0].Cells["İsim"].Value == DBNull.Value)
+            {
+                MessageBox.Show("Lütfen geçerli bir personel seçin.");
+                return;
+            }
+
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Lütfen önce listeden silmek istediğiniz kolonu seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            int id;
+
+            id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["PatienId"].Value);
+            if (id == 0)
+            {
+                MessageBox.Show("Lütfen önce listeden silmek istediğiniz hastayı seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            DialogResult secim = MessageBox.Show(
+                "Bu hastayı silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
+                "Silme Onayı",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+
+            if (secim == DialogResult.Yes)
+            {
+                try
+                {
+                    KayitSil(id);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Silme işlemi sırasında hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    if (Connection.State == ConnectionState.Open) Connection.Close();
+                    GetFilterList();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+        private void btn_Save_Click(object sender, EventArgs e)
         {
             #region Validasyon Kontrolleri
             //Validasyon: Ad, Soyad ve Telefon alanlarının boş olup olmadığını kontrol ediyoruz. Eğer herhangi biri boşsa, kullanıcıya uyarı veriyoruz ve işlemi durduruyoruz.
@@ -358,105 +451,5 @@ Order by PatienId desc ", Connection);
             }
             Clean();
         }
-
-        private void btn_Sil_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.SelectedRows[0].Cells["İsim"].Value == DBNull.Value)
-            {
-                MessageBox.Show("Lütfen geçerli bir personel seçin.");
-                return;
-            }
-
-            if (dataGridView1.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Lütfen önce listeden silmek istediğiniz kolonu seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            int id;
-
-            id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["PatienId"].Value);
-            if (id == 0)
-            {
-                MessageBox.Show("Lütfen önce listeden silmek istediğiniz hastayı seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            DialogResult secim = MessageBox.Show(
-                "Bu hastayı silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
-                "Silme Onayı",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning
-            );
-
-            if (secim == DialogResult.Yes)
-            {
-                try
-                {
-
-                    KayitSil(id);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Silme işlemi sırasında hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    if (Connection.State == ConnectionState.Open) Connection.Close();
-                    GetFilterList();
-                }
-            }
-            else
-            {
-                MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-        }
-
-        private void btn_Duzenle_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.SelectedRows.Count > 0)
-            {
-                int secilenPatienId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["PatienId"].Value);
-
-                // DataReader yerine DataTable kullanarak veriyi hafızaya alıyoruz
-                DataTable dtHasta = new DataTable();
-                SqlDataAdapter da = new SqlDataAdapter("Select * from Patien where PatienId = @id", Connection);
-                da.SelectCommand.Parameters.AddWithValue("@id", secilenPatienId);
-
-                da.Fill(dtHasta); // Bağlantı burada açılır, veriyi çeker ve hemen kapanır!
-
-                if (dtHasta.Rows.Count > 0)
-                {
-                    DataRow satir = dtHasta.Rows[0]; // İlk satırı alıyoruz
-
-                    txt_PatienId.Text = satir["PatienId"].ToString();
-                    txt_Name.Text = satir["Name"].ToString();
-                    txt_Surname.Text = satir["Surname"].ToString();
-                    txt_Phone.Text = satir["Phone"].ToString();
-                    txt_Adres.Text = satir["Adress"].ToString();
-                    dtp_BirthDay.Value = Convert.ToDateTime(satir["BirthDay"]);
-                    if (satir["CityId"] != DBNull.Value)
-                    {
-                        cmb_City.SelectedValue = satir["CityId"];
-                    }
-                    if (satir["DistrictId"] != DBNull.Value)
-                    {
-                        cmb_District.SelectedValue = satir["DistrictId"];
-                    }
-                    MessageBox.Show("Hasta bilgileri başarıyla getirildi.");
-                }
-            }
-
-        }
-
-        private void GetFilterList()
-        {
-            string Name = txt_SearchName.Text;
-            string Surname = txt_SearchSurname.Text;
-            DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
-            DateTime BitisTarihi = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
-            if (BaslangicTarihi > BitisTarihi)
-            {
-                MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
-                return;
-            }
-            VerileriGoster(Name, Surname, BaslangicTarihi, BitisTarihi);
-        }
-
     }
 }

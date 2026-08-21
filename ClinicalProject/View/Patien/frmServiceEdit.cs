@@ -95,12 +95,6 @@ Order By St.TypeName asc", Connection);
             MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        private void btn_Kaydet_Click(object sender, EventArgs e)
-        {
-            Save();
-            this.Close();
-        }
-
         private void Save()
         {
             if (SecilenId > 0)
@@ -112,6 +106,11 @@ Order By St.TypeName asc", Connection);
             {
                 Insert();
             }
+        }
+        private void btn_Save_Click(object sender, EventArgs e)
+        {
+            Save();
+            this.Close();
         }
     }
 }

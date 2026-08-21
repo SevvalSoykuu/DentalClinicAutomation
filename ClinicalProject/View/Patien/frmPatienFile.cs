@@ -68,16 +68,7 @@ namespace ClinicalProject.View.Patien
                 btn_Exit.PerformClick();
             }
         }
-        public void SaveFile_()
-        {
-            if (Connection.State == ConnectionState.Closed)
-                Connection.Open();
-            SqlCommand komut = new SqlCommand(@"Insert Into PatienFile (PatienId) Values (@PatienId)", Connection);
-            komut.Parameters.AddWithValue("@PatienId", Convert.ToInt32(txt_PatienId.Text));
-            komut.ExecuteNonQuery();
-            Connection.Close();
-        }
-        public void SaveFile()
+        public void Insert()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -121,7 +112,7 @@ namespace ClinicalProject.View.Patien
             {
                 MessageBox.Show("Lütfen önce kayıtlı bir hasta seçiniz!"); return;
             }
-            SaveFile();
+            Insert();
             btn_PatienFileInsert.Enabled = false;
             btn_PatienSearch.Enabled = false;
         }

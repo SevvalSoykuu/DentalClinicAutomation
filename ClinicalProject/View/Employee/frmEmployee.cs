@@ -116,7 +116,7 @@ Order By EmployeeId asc", Connection);
             txt_Name.Focus();
             txt_Name.Select(); // İmleci her seferinde adı yazılacak alana getirir.
         }
-        void KayitSil(int EmployeeId)
+        void Delete(int EmployeeId)
         {
             if (Connection.State == ConnectionState.Closed)
             {
@@ -382,7 +382,6 @@ Order By EmployeeId asc", Connection);
             if (Convert.ToInt32(txtCustomerId.Text) > 0)
             {
                 Update();
-
             }
             else
             {
@@ -391,7 +390,6 @@ Order By EmployeeId asc", Connection);
             Clean();
             GetFilterList();
         }
-
         private void btn_Delete_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count == 0)
@@ -426,7 +424,7 @@ Order By EmployeeId asc", Connection);
             {
                 try
                 {
-                    KayitSil(id);
+                    Delete(id);
                 }
                 catch (Exception ex)
                 {
@@ -440,7 +438,6 @@ Order By EmployeeId asc", Connection);
             }
             Connection.Close();
         }
-
         private void btn_Edit_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count == 0)

@@ -21,7 +21,7 @@ namespace ClinicalProject.View.Patien
 
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
         public int SelectedPatiendId { get; set; }
-        private void HastalariGoster()
+        private void GetPatienInfo()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -52,11 +52,6 @@ AND (@DateFilterActive =0 OR InsertDateTime BETWEEN @StartTime AND @EndTime)
             CreatingSelectionColumns();
             dataGridView1.Columns["colSelect"].HeaderText = "Seç";
             ((DataGridViewButtonColumn)dataGridView1.Columns["colSelect"]).Text = "Seç";
-        }
-
-        private void btn_Listele_Click(object sender, EventArgs e)
-        {
-            HastalariGoster();
         }
         private void CreatingSelectionColumns()
         {
@@ -90,8 +85,7 @@ AND (@DateFilterActive =0 OR InsertDateTime BETWEEN @StartTime AND @EndTime)
         }
         private void frmPatientSelection_Load(object sender, EventArgs e)
         {
-            HastalariGoster();
-            HastalariGoster();
+            GetPatienInfo();
             this.Text = "Hasta Seç";
             btn_Exit.Visible = false;
             btn_ExceldeAc.Visible = false;
@@ -116,10 +110,29 @@ AND (@DateFilterActive =0 OR InsertDateTime BETWEEN @StartTime AND @EndTime)
             this.DialogResult = DialogResult.OK;
             this.Close();
         }
-
-        private void PatientSelection()
+        private void btn_List_Click(object sender, EventArgs e)
         {
-           
+            GetPatienInfo();
+        }
+        private void btn_AddPatien_Click(object sender, EventArgs e)
+        {
+            frmPatien frmPatien = new frmPatien();
+            frmPatien.ShowDialog();
+        }
+
+        private void btn_Clean_Click(object sender, EventArgs e)
+        {
+            Clean();
+        }
+
+        private void Clean()
+        {
+            txt_SearchName.Text = "";
+            txt_SearchSurname.Text = "";
+            dtp_BeginTime.Value = DateTime.Now;
+            dtp_EndTime.Value = DateTime.Now;
+            check_DateFilter.Checked = false;
+            check_Deleted.Checked = false;
         }
     }
 }

@@ -20,10 +20,9 @@ namespace ClinicalProject.View.Patien
         {
             InitializeComponent();
         }
-
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
 
-        private void VerileriGoster(string Name, string surname, DateTime BaslangicTarihi, DateTime BitisTarihi)
+        private void GetFilterList(string Name, string surname, DateTime BaslangicTarihi, DateTime BitisTarihi)
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -59,7 +58,7 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
             DateTime BitisTarihi = DateTime.Today.AddDays(1).AddSeconds(-1);
             string name = txt_SearchName.Text;
             string surname = txt_SearchSurname.Text;
-            VerileriGoster(name, surname, BaslangicTarihi, BitisTarihi);
+            GetFilterList(name, surname, BaslangicTarihi, BitisTarihi);
             btn_Exit.Visible = false;
             this.KeyPreview = true;
             this.KeyDown += frmExitToKeyDown;
@@ -89,22 +88,10 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
         private void dataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
-                btn_Duzenle_Click(sender, e);
+                btn_EditPatienFile_Click(sender, e);
         }
         private void checkDeleted_CheckedChanged(object sender, EventArgs e)
         {
-            GetFilterList();
-        }
-        private void btn_Listele_Click(object sender, EventArgs e)
-        {
-            GetFilterList();
-        }
-        private void btn_Temizle_Click(object sender, EventArgs e)
-        {
-            txt_SearchName.Text = "";
-            txt_SearchSurname.Text = "";
-            check_DateFilter.Checked = false;
-            check_Deleted.Checked = false;
             GetFilterList();
         }
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
@@ -154,20 +141,6 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
                 }
             }
         }
-        private void btn_Duzenle_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.CurrentRow == null)
-            {
-                MessageBox.Show("Lütfen bir kayıt seçin.");
-                return;
-            }
-            int patienFileId = Convert.ToInt32(dataGridView1.CurrentRow.Cells["PatienFileId"].Value);
-            int patienId = Convert.ToInt32(dataGridView1.CurrentRow.Cells["PatienId"].Value);
-            frmPatienFile frm = new frmPatienFile();
-            frm.PatienId = patienId;
-            frm.PatienFileId = patienFileId;
-            frm.ShowDialog();
-        }
         private void btn_Exit_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -183,7 +156,33 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
                 MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
                 return;
             }
-            VerileriGoster(Name, Surname, BaslangicTarihi, BitisTarihi);
+            GetFilterList(Name, Surname, BaslangicTarihi, BitisTarihi);
+        }
+        private void btn_EditPatienFile_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.CurrentRow == null)
+            {
+                MessageBox.Show("Lütfen bir kayıt seçin.");
+                return;
+            }
+            int patienFileId = Convert.ToInt32(dataGridView1.CurrentRow.Cells["PatienFileId"].Value);
+            int patienId = Convert.ToInt32(dataGridView1.CurrentRow.Cells["PatienId"].Value);
+            frmPatienFile frm = new frmPatienFile();
+            frm.PatienId = patienId;
+            frm.PatienFileId = patienFileId;
+            frm.ShowDialog();
+        }
+        private void btn_Clean_Click(object sender, EventArgs e)
+        {
+            txt_SearchName.Text = "";
+            txt_SearchSurname.Text = "";
+            check_DateFilter.Checked = false;
+            check_Deleted.Checked = false;
+            GetFilterList();
+        }
+        private void btn_List_Click(object sender, EventArgs e)
+        {
+            GetFilterList();
         }
     }
 }

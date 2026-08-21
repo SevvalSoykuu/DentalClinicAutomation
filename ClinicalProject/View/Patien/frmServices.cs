@@ -21,7 +21,7 @@ namespace ClinicalProject.View.Patien
         }
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
 
-        private void verileriGoster()
+        private void GetList()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -50,7 +50,7 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
         }
         private void frmServices_Load(object sender, EventArgs e)
         {
-            verileriGoster();
+            GetList();
             GetEmployeeTypes();
             this.KeyPreview = true;
             this.KeyDown += FrmExitToKeyDown;
@@ -98,11 +98,7 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
                 btn_Delete.Visible = true;
                 btn_Duzenle.Visible = true;
             }
-            verileriGoster();
-        }
-        private void btn_Listele_Click(object sender, EventArgs e)
-        {
-            verileriGoster();
+            GetList();
         }
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {
@@ -200,7 +196,7 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
             if (secim == DialogResult.Yes)
             {
                 Delete(id);
-                verileriGoster();
+                GetList();
             }
             else
             {
@@ -209,7 +205,7 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
         }
         private void btn_Update_Click(object sender, EventArgs e)
         {
-            verileriGoster();
+            GetList();
         }
         private void check_EmpTypes_CheckedChanged(object sender, EventArgs e)
         {
@@ -219,6 +215,10 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
         private void btn_Exit_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+        private void btn_List_Click(object sender, EventArgs e)
+        {
+            GetList();
         }
     }
 }

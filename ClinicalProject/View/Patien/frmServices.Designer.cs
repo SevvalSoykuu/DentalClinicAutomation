@@ -41,7 +41,7 @@
             this.panel4 = new System.Windows.Forms.Panel();
             this.btn_Exit = new System.Windows.Forms.Button();
             this.btn_AddService = new System.Windows.Forms.Button();
-            this.btn_Listele = new System.Windows.Forms.Button();
+            this.btn_List = new System.Windows.Forms.Button();
             this.check_Deleted = new System.Windows.Forms.CheckBox();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
@@ -117,7 +117,7 @@
             this.panel3.Controls.Add(this.cmb_EmployeeTypes);
             this.panel3.Controls.Add(this.panel4);
             this.panel3.Controls.Add(this.btn_AddService);
-            this.panel3.Controls.Add(this.btn_Listele);
+            this.panel3.Controls.Add(this.btn_List);
             this.panel3.Controls.Add(this.check_Deleted);
             this.panel3.Controls.Add(this.btn_ExceldeAc);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Top;
@@ -191,17 +191,17 @@
             this.btn_AddService.UseVisualStyleBackColor = true;
             this.btn_AddService.Click += new System.EventHandler(this.btn_AddService_Click);
             // 
-            // btn_Listele
+            // btn_List
             // 
-            this.btn_Listele.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Listele.ForeColor = System.Drawing.Color.Black;
-            this.btn_Listele.Location = new System.Drawing.Point(160, 43);
-            this.btn_Listele.Name = "btn_Listele";
-            this.btn_Listele.Size = new System.Drawing.Size(130, 40);
-            this.btn_Listele.TabIndex = 55;
-            this.btn_Listele.Text = "Listele";
-            this.btn_Listele.UseVisualStyleBackColor = true;
-            this.btn_Listele.Click += new System.EventHandler(this.btn_Listele_Click);
+            this.btn_List.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_List.ForeColor = System.Drawing.Color.Black;
+            this.btn_List.Location = new System.Drawing.Point(160, 43);
+            this.btn_List.Name = "btn_List";
+            this.btn_List.Size = new System.Drawing.Size(130, 40);
+            this.btn_List.TabIndex = 55;
+            this.btn_List.Text = "Listele";
+            this.btn_List.UseVisualStyleBackColor = true;
+            this.btn_List.Click += new System.EventHandler(this.btn_List_Click);
             // 
             // check_Deleted
             // 
@@ -265,7 +265,7 @@
         #endregion
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Button btn_Listele;
+        private System.Windows.Forms.Button btn_List;
         private System.Windows.Forms.CheckBox check_Deleted;
         private System.Windows.Forms.Button btn_ExceldeAc;
         private System.Windows.Forms.Button btn_Duzenle;

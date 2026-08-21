@@ -25,7 +25,6 @@ namespace ClinicalProject.View.Employee
         public int EmployeeId { get; set; }
 
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog=Hastane;Integrated Security=True;Connect Timeout=30");
-
         private void LoadEmployeeInfo()
         {
             if (Connection.State == ConnectionState.Closed)
@@ -57,9 +56,7 @@ namespace ClinicalProject.View.Employee
 
             Connection.Close();
         }
-
-
-        private void VerileriGoster()
+        private void ShowData()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -89,13 +86,10 @@ namespace ClinicalProject.View.Employee
            
             DataTable dt = new DataTable();
             da.Fill(dt);
-
             Connection.Close();
             //dataGridView1.Columns["Id"].Visible = false;
-
             int toplamKayit = dt.Rows.Count;
             decimal toplamTutarDegeri = dt.Rows.Count > 0 ? Convert.ToDecimal(dt.Compute("SUM(Tutar)", string.Empty)) : 0;
-
             DataRow toplamSatir = dt.NewRow();
             toplamSatir["Personel Adı"] = $"Kayıt Sayısı: {toplamKayit}";
             dt.Rows.Add(toplamSatir);
@@ -108,7 +102,7 @@ namespace ClinicalProject.View.Employee
             dataGridView1.AllowUserToAddRows = false;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
-        private void Save()
+        private void Insert()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -121,6 +115,7 @@ namespace ClinicalProject.View.Employee
 
             komut.ExecuteNonQuery();
             Connection.Close();
+            MessageBox.Show("Kayıt başarıyla eklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void Delete(int id)
         {
@@ -137,7 +132,7 @@ namespace ClinicalProject.View.Employee
         {
             LoadEmployeeInfo();
             LoadPaymentTypes();
-            VerileriGoster();
+            ShowData();
             this.KeyPreview = true;
             this.KeyDown += FrmExitToKeyDown;
         }
@@ -158,78 +153,6 @@ namespace ClinicalProject.View.Employee
             dtp_PaymentDate.Text = DateTime.Now.ToString();
             txt_EmployeeAccountingId.Text = "";
         }
-        private void btn_Kaydet_Click(object sender, EventArgs e)
-        {
-            if (cmb_PaymentType.SelectedIndex == -1)
-            {
-                MessageBox.Show("Lütfen bir ödeme tipi seçin!");
-                return;
-            }
-            if (Convert.ToInt32(txt_EmployeeAccountingId.Text) > 0)
-            {
-                Update();
-                MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            else
-            {
-                Save();
-                MessageBox.Show("Kayıt başarıyla eklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            VerileriGoster();
-            Clean();
-        }
-
-        private void btn_Sil_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.SelectedRows[0].Cells["Personel Adı"].Value == DBNull.Value)
-            {
-                MessageBox.Show("Lütfen geçerli bir personel seçin.");
-                return;
-            }
-
-            if (dataGridView1.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Lütfen silmek istediğiniz kaydı seçin!");
-                return;
-            }
-
-            if (dataGridView1.SelectedRows[0].Cells["Id"].Value == DBNull.Value)
-            {
-                MessageBox.Show("Bu satır bir kayıt değil, toplam satırıdır.");
-                return;
-            }
-
-            int paymentId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["Id"].Value);
-            if (paymentId == 0)
-            {
-                MessageBox.Show("Lütfen önce listeden silmek istediğiniz kaydı seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            DialogResult secim = MessageBox.Show(
-                "Bu kaydı silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
-                "Silme Onayı",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning
-            );
-            if (secim == DialogResult.Yes)
-            {
-                Delete(paymentId);
-                VerileriGoster();
-                Clean();
-            }
-            else
-            {
-                MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-        }
-
-        private void btn_Temizle_Click(object sender, EventArgs e)
-        {
-            Clean();
-            dataGridView1.DataSource = null;
-            dataGridView1.ClearSelection();
-        }
-
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {
 
@@ -285,10 +208,6 @@ namespace ClinicalProject.View.Employee
                 }
             }
         }
-        private void btn_Listele_Click(object sender, EventArgs e)
-        {
-            VerileriGoster();
-        }
         private void Update()
         {
             if (Connection.State == ConnectionState.Closed)
@@ -305,32 +224,8 @@ namespace ClinicalProject.View.Employee
             komut.Parameters.AddWithValue("@EmployeePaymentId", Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["Id"].Value));
             komut.ExecuteNonQuery();
             Connection.Close();
+            MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
-
-        private void bttn_Duzenle_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.SelectedRows.Count > 0)
-            {
-                int secilenId =Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["Id"].Value);
-
-                SqlDataAdapter da = new SqlDataAdapter("Select * from EmployeePayments where EmployeePaymentId=@Id", Connection);
-                da.SelectCommand.Parameters.AddWithValue("@Id", secilenId);
-                DataTable dt= new DataTable();
-                da.Fill(dt);
-                if (dt.Rows.Count > 0)
-                {
-                    DataRow satir = dt.Rows[0];
-                    txt_Description.Text = satir["Description"].ToString();
-                    cmb_PaymentType.SelectedValue = Convert.ToInt32(satir["PaymentTypeId"]);
-                    nupd_Tutar.Value = Convert.ToDecimal(satir["Amount"]);
-                    dtp_PaymentDate.Value = Convert.ToDateTime(satir["PaymentDate"]);
-                }
-                txt_EmployeeAccountingId.Text = secilenId.ToString();
-                MessageBox.Show("Düzenleme için gerekli bilgiler yüklendi. Lütfen değişiklikleri yapıp kaydedin.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-
-        }
-  
         private void check_DateFilter_CheckedChanged(object sender, EventArgs e)
         {
             if (check_DateFilter.Checked)
@@ -344,10 +239,102 @@ namespace ClinicalProject.View.Employee
                 dtp_EndTime.Enabled = false;
             }
         }
-
         private void btn_Exit_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+        private void btn_List_Click(object sender, EventArgs e)
+        {
+            ShowData();
+        }
+        private void btn_Clean_Click(object sender, EventArgs e)
+        {
+            Clean();
+            dataGridView1.DataSource = null;
+            dataGridView1.ClearSelection();
+        }
+        private void btn_Save_Click(object sender, EventArgs e)
+        {
+            if (cmb_PaymentType.SelectedIndex == -1)
+            {
+                MessageBox.Show("Lütfen bir ödeme tipi seçin!");
+                return;
+            }
+            if (Convert.ToInt32(txt_EmployeeAccountingId.Text) > 0)
+            {
+                Update();
+            }
+            else
+            {
+                Insert();
+            }
+            ShowData();
+            Clean();
+        }
+        private void btn_Edit_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count > 0)
+            {
+                int secilenId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["Id"].Value);
+
+                SqlDataAdapter da = new SqlDataAdapter("Select * from EmployeePayments where EmployeePaymentId=@Id", Connection);
+                da.SelectCommand.Parameters.AddWithValue("@Id", secilenId);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                if (dt.Rows.Count > 0)
+                {
+                    DataRow satir = dt.Rows[0];
+                    txt_Description.Text = satir["Description"].ToString();
+                    cmb_PaymentType.SelectedValue = Convert.ToInt32(satir["PaymentTypeId"]);
+                    nupd_Tutar.Value = Convert.ToDecimal(satir["Amount"]);
+                    dtp_PaymentDate.Value = Convert.ToDateTime(satir["PaymentDate"]);
+                }
+                txt_EmployeeAccountingId.Text = secilenId.ToString();
+                MessageBox.Show("Düzenleme için gerekli bilgiler yüklendi. Lütfen değişiklikleri yapıp kaydedin.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+        private void btn_Delete_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows[0].Cells["Personel Adı"].Value == DBNull.Value)
+            {
+                MessageBox.Show("Lütfen geçerli bir personel seçin.");
+                return;
+            }
+
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Lütfen silmek istediğiniz kaydı seçin!");
+                return;
+            }
+
+            if (dataGridView1.SelectedRows[0].Cells["Id"].Value == DBNull.Value)
+            {
+                MessageBox.Show("Bu satır bir kayıt değil, toplam satırıdır.");
+                return;
+            }
+
+            int paymentId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["Id"].Value);
+            if (paymentId == 0)
+            {
+                MessageBox.Show("Lütfen önce listeden silmek istediğiniz kaydı seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            DialogResult secim = MessageBox.Show(
+                "Bu kaydı silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
+                "Silme Onayı",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+            if (secim == DialogResult.Yes)
+            {
+                Delete(paymentId);
+                ShowData();
+                Clean();
+            }
+            else
+            {
+                MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
     }
 }
