@@ -25,7 +25,7 @@ namespace ClinicalProject.View
         }
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
 
-        private void VerileriGoster(string Name, string surname,DateTime BaslangicTarihi,DateTime BitisTarihi)
+        private void GetFilterList(string Name, string surname,DateTime BaslangicTarihi,DateTime BitisTarihi)
         {
             if (Connection.State == ConnectionState.Closed)
             {
@@ -77,7 +77,7 @@ Order By EmployeeId asc", Connection);
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.Columns["EmployeeId"].Visible = false;
         }
-        void Save()
+        void Insert()
         {
             if (Connection.State == ConnectionState.Closed)
             {
@@ -95,6 +95,7 @@ Order By EmployeeId asc", Connection);
             komut.ExecuteNonQuery();
 
             Connection.Close();
+            MessageBox.Show("Kayıt başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void Clean()
         {
@@ -125,6 +126,7 @@ Order By EmployeeId asc", Connection);
             komut.Parameters.AddWithValue("@EmployeeId", EmployeeId);
             komut.ExecuteNonQuery();
             Connection.Close();
+            MessageBox.Show("Silme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         void GetDistricts(int CityId)
         {
@@ -181,6 +183,7 @@ Order By EmployeeId asc", Connection);
             komut.ExecuteNonQuery();
             Connection.Close();
             GetFilterList();
+            MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void frmEmployee_Load(object sender, EventArgs e)
         {
@@ -189,6 +192,15 @@ Order By EmployeeId asc", Connection);
             cmb_EmployeeType.SelectedIndex = -1;
             CitySelect();
             GetEmployeeType();
+            this.KeyPreview = true;
+            this.KeyDown += FrmExitToKeyDown;
+        }
+        private void FrmExitToKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape)
+            {
+                btn_Exit.PerformClick();
+            }
         }
         private void GetEmployeeType()
         {
@@ -209,20 +221,6 @@ Order By EmployeeId asc", Connection);
             cmb_EmpType.DisplayMember = "TypeName";
             cmb_EmpType.ValueMember = "EmployeeTypeId";
             Connection.Close();
-        }
-        private void bttnExit_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
-        private void bttn_Listele_Click(object sender, EventArgs e)
-        {
-            GetFilterList();
-        }
-        private void bttn_Temizle_Click(object sender, EventArgs e)
-        {
-            Clean();
-            dataGridView1.ClearSelection();
-            dataGridView1.DataSource = null;
         }
         private void bttn_ExceldeAc_Click(object sender, EventArgs e)
         {
@@ -302,7 +300,45 @@ Order By EmployeeId asc", Connection);
                 cmb_EmpType.Visible = false;
             }
         }
-        private void bttn_Kaydet_Click(object sender, EventArgs e)
+        private void cmb_City_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cmb_City.SelectedIndex == null)
+                return;
+            DataRowView row = cmb_City.SelectedItem as DataRowView;
+            if (row == null)
+                return;
+
+            int cityId = Convert.ToInt32(row["CityId"]);
+            GetDistricts(cityId);
+        }
+        private void GetFilterList()
+        {
+            string Name = txt_SearchName.Text;
+            string Surname = txt_SearchSurname.Text;
+            DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
+            DateTime BitisTarihi = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
+            if (BaslangicTarihi > BitisTarihi)
+            {
+                MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
+                return;
+            }
+            GetFilterList(Name, Surname, BaslangicTarihi, BitisTarihi);
+        }
+        private void btn_Exit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+        private void btn_List_Click(object sender, EventArgs e)
+        {
+            GetFilterList();
+        }
+        private void btn_Clean_Click(object sender, EventArgs e)
+        {
+            Clean();
+            dataGridView1.ClearSelection();
+            dataGridView1.DataSource = null;
+        }
+        private void btn_Save_Click(object sender, EventArgs e)
         {
             #region Validasyon Kontrolleri
             //Validasyon: Ad, Soyad ve Telefon alanlarının boş olup olmadığını kontrol ediyoruz. Eğer herhangi biri boşsa, kullanıcıya uyarı veriyoruz ve işlemi durduruyoruz.
@@ -346,76 +382,17 @@ Order By EmployeeId asc", Connection);
             if (Convert.ToInt32(txtCustomerId.Text) > 0)
             {
                 Update();
+
             }
             else
             {
-                Save();
+                Insert();
             }
             Clean();
             GetFilterList();
         }
-        private void bttn_frmEmployeeAccounting_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Lütfen önce listeden bir çalışan seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            int SelectedEmployeeId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["EmployeeId"].Value);
-            frmEmployeeAccounting frmEmployeeAccounting = new frmEmployeeAccounting();
-            frmEmployeeAccounting.EmployeeId = SelectedEmployeeId;
 
-            frmEmployeeAccounting.ShowDialog();
-        }
-        private void bttn_Duzenle_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Lütfen listeden bir kayıt seçin.");
-                return;
-            }
-            if (dataGridView1.SelectedRows[0].Cells["İsim"].Value == DBNull.Value)
-            {
-                MessageBox.Show("Lütfen geçerli bir personel seçin.");
-                return;
-            }
-
-            if (dataGridView1.SelectedRows.Count > 0)
-            {
-                int secilenEmployeeId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["EmployeeId"].Value);
-
-                DataTable dtEmployee = new DataTable();
-                SqlDataAdapter da = new SqlDataAdapter("Select * from Employees where EmployeeId = @id", Connection);
-                da.SelectCommand.Parameters.AddWithValue("@id", secilenEmployeeId);
-
-                da.Fill(dtEmployee);
-
-                if (dtEmployee.Rows.Count > 0)
-                {
-                    DataRow satir = dtEmployee.Rows[0];
-
-                    txtCustomerId.Text = satir["EmployeeId"].ToString();
-                    txt_Name.Text = satir["Name"].ToString();
-                    txt_Surname.Text = satir["Surname"].ToString();
-                    txt_Phone.Text = satir["Phone"].ToString();
-                    txt_Adres.Text = satir["Adress"].ToString();
-                    dtp_BirthDay.Value = Convert.ToDateTime(satir["BirthDay"]);
-
-                    if (satir["CityId"] != DBNull.Value)
-                    {
-                        cmb_City.SelectedValue = satir["CityId"];
-                    }
-                    // İlçe atamasını yapıyoruz
-                    if (satir["DistrictId"] != DBNull.Value)
-                    {
-                        cmb_District.SelectedValue = satir["DistrictId"];
-                    }
-                    MessageBox.Show("Hasta bilgileri başarıyla getirildi.");
-                }
-            }
-            Connection.Close();
-        }
-        private void bttn_Delete_Click(object sender, EventArgs e)
+        private void btn_Delete_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count == 0)
             {
@@ -464,29 +441,66 @@ Order By EmployeeId asc", Connection);
             Connection.Close();
         }
 
-        private void cmb_City_SelectedIndexChanged(object sender, EventArgs e)
+        private void btn_Edit_Click(object sender, EventArgs e)
         {
-            if (cmb_City.SelectedIndex == null)
-                return;
-            DataRowView row = cmb_City.SelectedItem as DataRowView;
-            if (row == null)
-                return;
-
-            int cityId = Convert.ToInt32(row["CityId"]);
-            GetDistricts(cityId);
-        }
-        private void GetFilterList()
-        {
-            string Name = txt_SearchName.Text;
-            string Surname = txt_SearchSurname.Text;
-            DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
-            DateTime BitisTarihi = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
-            if (BaslangicTarihi > BitisTarihi)
+            if (dataGridView1.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
+                MessageBox.Show("Lütfen listeden bir kayıt seçin.");
                 return;
             }
-            VerileriGoster(Name, Surname, BaslangicTarihi, BitisTarihi);
+            if (dataGridView1.SelectedRows[0].Cells["İsim"].Value == DBNull.Value)
+            {
+                MessageBox.Show("Lütfen geçerli bir personel seçin.");
+                return;
+            }
+
+            if (dataGridView1.SelectedRows.Count > 0)
+            {
+                int secilenEmployeeId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["EmployeeId"].Value);
+
+                DataTable dtEmployee = new DataTable();
+                SqlDataAdapter da = new SqlDataAdapter("Select * from Employees where EmployeeId = @id", Connection);
+                da.SelectCommand.Parameters.AddWithValue("@id", secilenEmployeeId);
+
+                da.Fill(dtEmployee);
+
+                if (dtEmployee.Rows.Count > 0)
+                {
+                    DataRow satir = dtEmployee.Rows[0];
+
+                    txtCustomerId.Text = satir["EmployeeId"].ToString();
+                    txt_Name.Text = satir["Name"].ToString();
+                    txt_Surname.Text = satir["Surname"].ToString();
+                    txt_Phone.Text = satir["Phone"].ToString();
+                    txt_Adres.Text = satir["Adress"].ToString();
+                    dtp_BirthDay.Value = Convert.ToDateTime(satir["BirthDay"]);
+
+                    if (satir["CityId"] != DBNull.Value)
+                    {
+                        cmb_City.SelectedValue = satir["CityId"];
+                    }
+                    // İlçe atamasını yapıyoruz
+                    if (satir["DistrictId"] != DBNull.Value)
+                    {
+                        cmb_District.SelectedValue = satir["DistrictId"];
+                    }
+                    MessageBox.Show("Hasta bilgileri başarıyla getirildi.");
+                }
+            }
+            Connection.Close();
+        }
+        private void btn_frmEmployeeAccounting_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Lütfen önce listeden bir çalışan seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            int SelectedEmployeeId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["EmployeeId"].Value);
+            frmEmployeeAccounting frmEmployeeAccounting = new frmEmployeeAccounting();
+            frmEmployeeAccounting.EmployeeId = SelectedEmployeeId;
+
+            frmEmployeeAccounting.ShowDialog();
         }
     }
 }

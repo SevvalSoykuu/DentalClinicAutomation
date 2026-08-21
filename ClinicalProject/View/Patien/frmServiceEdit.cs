@@ -92,6 +92,7 @@ Order By St.TypeName asc", Connection);
             komut.Parameters.AddWithValue("@Fee", nupd_FeePrice.Value);
             komut.ExecuteNonQuery();
             Connection.Close();
+            MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void btn_Kaydet_Click(object sender, EventArgs e)
@@ -105,6 +106,7 @@ Order By St.TypeName asc", Connection);
             if (SecilenId > 0)
             {
                 Update();
+                MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {

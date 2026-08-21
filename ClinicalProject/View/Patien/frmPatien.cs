@@ -84,6 +84,7 @@ Order by PatienId desc ", Connection);
 
             komut.ExecuteNonQuery();
             Connection.Close();
+            MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void Clean()
         {
@@ -142,12 +143,9 @@ Order by PatienId desc ", Connection);
             DataTable dt = new DataTable();
             SqlDataAdapter da = new SqlDataAdapter("SELECT CityId, CityName FROM City ORDER BY CityName", Connection);
             da.Fill(dt);
-
             cmb_City.DisplayMember = "CityName";
             cmb_City.ValueMember = "CityId";
-
             cmb_City.DataSource = dt;
-
             cmb_City.SelectedIndex = -1;
             Connection.Close();
         }
@@ -176,8 +174,7 @@ Order by PatienId desc ", Connection);
 
             komut.ExecuteNonQuery();
             Connection.Close();
-
-            MessageBox.Show("Bilgiler başarıyla güncellendi.");
+            MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
   
         private void m_comCity_SelectedIndexChanged(object sender, EventArgs e)

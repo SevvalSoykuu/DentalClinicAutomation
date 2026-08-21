@@ -43,7 +43,7 @@
             this.label6 = new System.Windows.Forms.Label();
             this.txt_ProductCode = new System.Windows.Forms.TextBox();
             this.label7 = new System.Windows.Forms.Label();
-            this.btn_Kaydet = new System.Windows.Forms.Button();
+            this.btn_Save = new System.Windows.Forms.Button();
             this.label8 = new System.Windows.Forms.Label();
             this.txt_StockId = new System.Windows.Forms.TextBox();
             this.nupd_MinCount = new System.Windows.Forms.NumericUpDown();
@@ -207,17 +207,17 @@
             this.label7.TabIndex = 14;
             this.label7.Text = "Ürün Kodu";
             // 
-            // btn_Kaydet
+            // btn_Save
             // 
-            this.btn_Kaydet.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Kaydet.ForeColor = System.Drawing.Color.Black;
-            this.btn_Kaydet.Location = new System.Drawing.Point(545, 290);
-            this.btn_Kaydet.Name = "btn_Kaydet";
-            this.btn_Kaydet.Size = new System.Drawing.Size(148, 40);
-            this.btn_Kaydet.TabIndex = 46;
-            this.btn_Kaydet.Text = "Kaydet";
-            this.btn_Kaydet.UseVisualStyleBackColor = true;
-            this.btn_Kaydet.Click += new System.EventHandler(this.btn_Kaydet_Click);
+            this.btn_Save.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Save.ForeColor = System.Drawing.Color.Black;
+            this.btn_Save.Location = new System.Drawing.Point(545, 290);
+            this.btn_Save.Name = "btn_Save";
+            this.btn_Save.Size = new System.Drawing.Size(148, 40);
+            this.btn_Save.TabIndex = 46;
+            this.btn_Save.Text = "Kaydet";
+            this.btn_Save.UseVisualStyleBackColor = true;
+            this.btn_Save.Click += new System.EventHandler(this.btn_Save_Click);
             // 
             // label8
             // 
@@ -284,7 +284,7 @@
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.nupd_MinCount);
             this.Controls.Add(this.label9);
-            this.Controls.Add(this.btn_Kaydet);
+            this.Controls.Add(this.btn_Save);
             this.Controls.Add(this.label7);
             this.Controls.Add(this.txt_ProductCode);
             this.Controls.Add(this.label6);
@@ -330,7 +330,7 @@
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.TextBox txt_ProductCode;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Button btn_Kaydet;
+        private System.Windows.Forms.Button btn_Save;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.TextBox txt_StockId;
         private System.Windows.Forms.NumericUpDown nupd_MinCount;

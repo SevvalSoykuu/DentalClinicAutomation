@@ -21,7 +21,7 @@ namespace ClinicalProject.View.Accounting
             InitializeComponent();
         }
         SqlConnection Connection = new SqlConnection("Data Source=SEVVALL\\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
-        private void VerileriGoster()
+        private void ShowData()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -51,7 +51,7 @@ order by SupplierId DESC", Connection);
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.Columns["SupplierId"].Visible = false;
         }
-        private void Save()
+        private void Insert()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -85,12 +85,22 @@ order by SupplierId DESC", Connection);
             komut.Parameters.AddWithValue("@SupplierId", SupplierId);
             komut.ExecuteNonQuery();
             Connection.Close();
+            MessageBox.Show("Silme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
         }
         private void frmSupplier_Load(object sender, EventArgs e)
-
         {
             CitySelect();
-            VerileriGoster();
+            ShowData();
+            this.KeyPreview = true;
+            this.KeyDown += FrmExitToKeyDown;
+        }
+        private void FrmExitToKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape)
+            {
+                btn_Exit.PerformClick();
+            }
         }
         private void CitySelect()
         {
@@ -121,74 +131,6 @@ order by SupplierId DESC", Connection);
             cmb_District.ValueMember = "DistrictId";
             cmb_District.SelectedIndex = -1;
             Connection.Close();
-        }
-
-        private void btn_Sil_Click(object sender, EventArgs e)
-        {
-            int id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierId"].Value);
-            if (id == 0)
-            {
-                MessageBox.Show("Lütfen önce listeden silmek istediğiniz firmayı seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            DialogResult secim = MessageBox.Show(
-               "Bu firmayı silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
-               "Silme Onayı",
-               MessageBoxButtons.YesNo,
-               MessageBoxIcon.Warning
-           );
-            if (secim == DialogResult.Yes)
-            {
-                try
-                {
-                    Delete(id);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Silme işlemi sırasında hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    if (Connection.State == ConnectionState.Open) Connection.Close();
-                }
-            }
-            else
-            {
-                MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            Clean();
-            Connection.Close();
-            VerileriGoster();
-        }
-        private void btn_duzenle_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Lütfen listeden bir kayıt seçin.");
-                return;
-            }
-            if (dataGridView1.SelectedRows.Count > 0)
-            {
-                int SecilenSupplierId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierId"].Value);
-                DataTable dt = new DataTable();
-                SqlDataAdapter da = new SqlDataAdapter("Select * from Supplier where SupplierId = @SupplierId", Connection);
-                da.SelectCommand.Parameters.AddWithValue("@SupplierId", SecilenSupplierId);
-                da.Fill(dt);
-
-                if (dt.Rows.Count > 0)
-                {
-                    DataRow satir = dt.Rows[0];
-                    txt_SupplierId.Text = satir["SupplierId"].ToString();
-                    txt_Name.Text = satir["Name"].ToString();
-                    txt_Phone.Text = satir["Phone"].ToString();
-                    if (satir["CityId"] != DBNull.Value)
-                    {
-                        cmb_City.SelectedValue = Convert.ToInt32(satir["CityId"]);
-                    }
-                    if (satir["DistrictId"] != DBNull.Value)
-                    {
-                        cmb_District.SelectedValue = Convert.ToInt32(satir["DistrictId"]);
-                    }
-                    MessageBox.Show("Firma bilgileri düzenleme için yüklendi. Lütfen gerekli değişiklikleri yapın ve kaydedin.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-            }
         }
         private void Clean()
         {
@@ -254,16 +196,6 @@ order by SupplierId DESC", Connection);
                 }
             }
         }
-        private void btn_Temizle_Click(object sender, EventArgs e)
-        {
-            Clean();
-            dataGridView1.ClearSelection(); // Clear selection yazmamızın sebebi : 
-            dataGridView1.DataSource = null;
-        }
-        private void bttnExit_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
         private void cmb_City_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cmb_City.SelectedIndex == null)
@@ -275,7 +207,115 @@ order by SupplierId DESC", Connection);
             int cityId = Convert.ToInt32(row["CityId"]);
             getDistricts(cityId);
         }
-        private void btn_Kaydet_Click(object sender, EventArgs e)
+        private void btn_SupplierAccounting_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Lütfen önce listeden bir firma seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            int SelectedSupplierId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierId"].Value);
+            frmSupplierAccounting frmSupplierAccounting = new frmSupplierAccounting();
+            frmSupplierAccounting.SupplierId = SelectedSupplierId;
+
+            frmSupplierAccounting.ShowDialog();
+        }
+        private void check_Active_CheckedChanged(object sender, EventArgs e)
+        {
+            if (check_Active.Checked)
+            {
+                check_Deleted.Checked = false;
+            }
+            ShowData();
+        }
+        private void check_Deleted_CheckedChanged(object sender, EventArgs e)
+        {
+            if (check_Deleted.Checked)
+            {
+                check_Active.Checked = false;
+            }
+            ShowData();
+        }
+        private void btn_Exit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+        private void btn_Clean_Click(object sender, EventArgs e)
+        {
+            Clean();
+            dataGridView1.ClearSelection(); // Clear selection yazmamızın sebebi : 
+            dataGridView1.DataSource = null;
+        }
+        private void btn_Edit_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Lütfen listeden bir kayıt seçin.");
+                return;
+            }
+            if (dataGridView1.SelectedRows.Count > 0)
+            {
+                int SecilenSupplierId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierId"].Value);
+                DataTable dt = new DataTable();
+                SqlDataAdapter da = new SqlDataAdapter("Select * from Supplier where SupplierId = @SupplierId", Connection);
+                da.SelectCommand.Parameters.AddWithValue("@SupplierId", SecilenSupplierId);
+                da.Fill(dt);
+
+                if (dt.Rows.Count > 0)
+                {
+                    DataRow satir = dt.Rows[0];
+                    txt_SupplierId.Text = satir["SupplierId"].ToString();
+                    txt_Name.Text = satir["Name"].ToString();
+                    txt_Phone.Text = satir["Phone"].ToString();
+                    if (satir["CityId"] != DBNull.Value)
+                    {
+                        cmb_City.SelectedValue = Convert.ToInt32(satir["CityId"]);
+                    }
+                    if (satir["DistrictId"] != DBNull.Value)
+                    {
+                        cmb_District.SelectedValue = Convert.ToInt32(satir["DistrictId"]);
+                    }
+                    MessageBox.Show("Firma bilgileri düzenleme için yüklendi. Lütfen gerekli değişiklikleri yapın ve kaydedin.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+        }
+
+        private void btn_Delete_Click(object sender, EventArgs e)
+        {
+            int id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierId"].Value);
+            if (id == 0)
+            {
+                MessageBox.Show("Lütfen önce listeden silmek istediğiniz firmayı seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            DialogResult secim = MessageBox.Show(
+               "Bu firmayı silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
+               "Silme Onayı",
+               MessageBoxButtons.YesNo,
+               MessageBoxIcon.Warning
+           );
+            if (secim == DialogResult.Yes)
+            {
+                try
+                {
+                    Delete(id);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Silme işlemi sırasında hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    if (Connection.State == ConnectionState.Open) Connection.Close();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            Clean();
+            Connection.Close();
+            ShowData();
+        }
+
+        private void btn_Save_Click(object sender, EventArgs e)
         {
             #region
             if (string.IsNullOrWhiteSpace(txt_Name.Text) || string.IsNullOrWhiteSpace(txt_Phone.Text))
@@ -309,6 +349,10 @@ order by SupplierId DESC", Connection);
             }
             #endregion
 
+            Save();
+        }
+        private void Save()
+        {
             if (Convert.ToInt32(txt_SupplierId.Text) > 0)
             {
                 Update();
@@ -316,40 +360,11 @@ order by SupplierId DESC", Connection);
             }
             else
             {
-                Save();
+                Insert();
                 MessageBox.Show("Firma başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             Clean();
-            VerileriGoster();
-        }
-        private void btn_SupplierAccounting_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Lütfen önce listeden bir firma seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            int SelectedSupplierId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierId"].Value);
-            frmSupplierAccounting frmSupplierAccounting = new frmSupplierAccounting();
-            frmSupplierAccounting.SupplierId = SelectedSupplierId;
-
-            frmSupplierAccounting.ShowDialog();
-        }
-        private void check_Active_CheckedChanged(object sender, EventArgs e)
-        {
-            if (check_Active.Checked)
-            {
-                check_Deleted.Checked = false;
-            }
-            VerileriGoster();
-        }
-        private void check_Deleted_CheckedChanged(object sender, EventArgs e)
-        {
-            if (check_Deleted.Checked)
-            {
-                check_Active.Checked = false;
-            }
-            VerileriGoster();
+            ShowData();
         }
     }
 }

@@ -21,8 +21,7 @@ namespace ClinicalProject.View
             InitializeComponent();
         }
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
-
-        private void VerileriGoster(DateTime BaslangicTarihi, DateTime BitisTarihi)
+        private void ShowData(DateTime BaslangicTarihi, DateTime BitisTarihi)
         {
             if (Connection.State == ConnectionState.Closed)
             {
@@ -79,10 +78,6 @@ namespace ClinicalProject.View
             if (dataGridView1.Columns["Tarih"] != null)
                 dataGridView1.Columns["Tarih"].FillWeight = 100;
         }
-        private void btn_Listele_Click(object sender, EventArgs e)
-        {
-            GetFilterList();
-        }
         private void GetFilterList()
         {
             DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
@@ -92,7 +87,7 @@ namespace ClinicalProject.View
                 MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
                 return;
             }
-            VerileriGoster(BaslangicTarihi, BitisTarihi);
+            ShowData(BaslangicTarihi, BitisTarihi);
         }
         private void Clean()
         {
@@ -103,10 +98,6 @@ namespace ClinicalProject.View
             txt_ExpenseId.Text = "0";
             cmb_Category.SelectedIndex = -1;
             dataGridView1.DataSource = null;
-        }
-        private void btn_Temizle_Click(object sender, EventArgs e)
-        {
-            Clean();
         }
         private void GetCategory()
         {
@@ -128,6 +119,15 @@ namespace ClinicalProject.View
         private void frmExpenses_Load(object sender, EventArgs e)
         {
             GetCategory();
+            this.KeyPreview = true;
+            this.KeyDown += FrmExitToKeyDown;
+        }
+        private void FrmExitToKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape)
+            {
+                btn_Exit.PerformClick();
+            }
         }
         private void Save()
         {
@@ -165,23 +165,10 @@ namespace ClinicalProject.View
             {
                 Connection.Close();
             }
-            MessageBox.Show("Gider başarıyla kaydedildi.");
+            MessageBox.Show("Kayıt başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Clean();
         }
-        private void btn_Kaydet_Click(object sender, EventArgs e)
-        {
-            if (Convert.ToInt32(txt_ExpenseId.Text) > 0)
-            {
-                Update();
-            }
-            else
-            {
-                Save();
-            }
-            Clean();
-            GetFilterList();
-        }
-        private void Sil(int ExpenseId)
+        private void Delete(int ExpenseId)
         {
             if (Connection.State == ConnectionState.Closed)
             {
@@ -191,42 +178,7 @@ namespace ClinicalProject.View
             Komut.Parameters.AddWithValue("@ExpenseId", ExpenseId);
             Komut.ExecuteNonQuery();
             Connection.Close();
-        }
-        private void btn_Sil_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.SelectedRows[0].Cells["Kategori Adı"].Value == DBNull.Value)
-            {
-                MessageBox.Show("Lütfen geçerli bir personel seçin.");
-                return;
-            }
-
-            if (dataGridView1.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Lütfen önce listeden silmek istediğiniz kolonu seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            int id;
-            id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["Id"].Value);
-            if (id == 0)
-            {
-                MessageBox.Show("Lütfen önce listeden silmek istediğiniz gideri seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            DialogResult secim = MessageBox.Show(
-                "Bu gideri silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
-                "Silme Onayı",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning
-            );
-            if (secim == DialogResult.Yes)
-            {
-                Sil(id);
-                GetFilterList();
-            }
-            else
-            {
-                MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
+            MessageBox.Show("Silme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         public void Update()
         {
@@ -244,7 +196,7 @@ namespace ClinicalProject.View
 
             komut.ExecuteNonQuery();
             Connection.Close();
-            MessageBox.Show("Bilgiler başarıyla güncellendi.");
+            MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {
@@ -296,7 +248,37 @@ namespace ClinicalProject.View
                 }
             }
         }
-        private void btn_Duzenle_Click(object sender, EventArgs e)
+        private void btn_Exit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+        private void check_DateFilter_CheckedChanged(object sender, EventArgs e)
+        {
+            if (check_DateFilter.Checked == true)
+            {
+                dtp_BeginTime.Enabled = true;
+                dtp_EndTime.Enabled = true;
+            }
+            else
+            {
+                dtp_BeginTime.Enabled = false;
+                dtp_EndTime.Enabled = false;
+            }
+        }
+        private void btn_Save_Click(object sender, EventArgs e)
+        {
+            if (Convert.ToInt32(txt_ExpenseId.Text) > 0)
+            {
+                Update();
+            }
+            else
+            {
+                Save();
+            }
+            Clean();
+            GetFilterList();
+        }
+        private void btn_Edit_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count <= 0)
             {
@@ -329,22 +311,49 @@ namespace ClinicalProject.View
                 }
             }
         }
-        private void btn_Exit_Click(object sender, EventArgs e)
+        private void btn_Delete_Click(object sender, EventArgs e)
         {
-            this.Close();
-        }
-        private void check_DateFilter_CheckedChanged(object sender, EventArgs e)
-        {
-            if (check_DateFilter.Checked == true)
+            if (dataGridView1.SelectedRows[0].Cells["Kategori Adı"].Value == DBNull.Value)
             {
-                dtp_BeginTime.Enabled = true;
-                dtp_EndTime.Enabled = true;
+                MessageBox.Show("Lütfen geçerli bir personel seçin.");
+                return;
+            }
+
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Lütfen önce listeden silmek istediğiniz kolonu seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            int id;
+            id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["Id"].Value);
+            if (id == 0)
+            {
+                MessageBox.Show("Lütfen önce listeden silmek istediğiniz gideri seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            DialogResult secim = MessageBox.Show(
+                "Bu gideri silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
+                "Silme Onayı",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+            if (secim == DialogResult.Yes)
+            {
+                Delete(id);
+                GetFilterList();
             }
             else
             {
-                dtp_BeginTime.Enabled = false;
-                dtp_EndTime.Enabled = false;
+                MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+        }
+        private void btn_List_Click(object sender, EventArgs e)
+        {
+            GetFilterList();
+        }
+        private void btn_Clean_Click(object sender, EventArgs e)
+        {
+            Clean();
         }
     }
 }

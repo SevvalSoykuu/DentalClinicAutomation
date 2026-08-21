@@ -81,6 +81,7 @@ namespace ClinicalProject.View.Accounting
             else
             {
                 Update();
+                
             }
             VerileriGoster();
             Temizle();
@@ -95,6 +96,7 @@ namespace ClinicalProject.View.Accounting
             komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
             komut.ExecuteNonQuery();
             Connection.Close();
+            MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void Kaydet()
         {
@@ -105,6 +107,7 @@ namespace ClinicalProject.View.Accounting
             komut.Parameters.AddWithValue("@TypeName", txt_Deger.Text);
             komut.ExecuteNonQuery();
             Connection.Close();
+            MessageBox.Show("Kayıt başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void Temizle()

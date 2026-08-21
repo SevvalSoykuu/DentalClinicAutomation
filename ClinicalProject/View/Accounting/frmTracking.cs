@@ -102,10 +102,7 @@ namespace ClinicalProject.View
             dataGridView1.Columns["ToplamDakika"].Visible = false;
             dataGridView1.Columns["Güncelleme Tarihi"].DisplayIndex = dataGridView1.Columns.Count - 1;
         }
-        private void btn_Listele_Click(object sender, EventArgs e)
-        {
-            GetFilterList();
-        }
+
         private void Clean()
         {
             dtp_BeginTime.AccessibilityObject.Value = DateTime.Now.ToString("yyyy-MM-dd");
@@ -116,10 +113,6 @@ namespace ClinicalProject.View
 
             cmb_FinishHour.SelectedIndex = -1;
             dataGridView1.DataSource = null;
-        }
-        private void btn_Temizle_Click(object sender, EventArgs e)
-        {
-            Clean();
         }
         private void Save()
         {
@@ -161,12 +154,8 @@ namespace ClinicalProject.View
             komut.Parameters.AddWithValue("@EndDateTime", Bitis);
             komut.Parameters.AddWithValue("@Description", txt_Description.Text.Trim());
             komut.ExecuteNonQuery();
-            MessageBox.Show("Kayıt başarıyla eklendi.");
+            MessageBox.Show("Kayıt başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Clean();
-        }
-        private void btn_Kaydet_Click(object sender, EventArgs e)
-        {
-            Save();
         }
         private void Sil(int DailyTrackingId)
         {
@@ -178,6 +167,7 @@ namespace ClinicalProject.View
             komut.Parameters.AddWithValue("@DailyTrackingId", DailyTrackingId);
             komut.ExecuteNonQuery();
             Connection.Close();
+            MessageBox.Show("Silme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {
@@ -233,6 +223,15 @@ namespace ClinicalProject.View
             //DateTime BitisTarihi = DateTime.Today.AddDays(1).AddSeconds(-1);
             //VerileriGoster(BaslangicTarihi, BitisTarihi);
             GetFilterList();
+            this.KeyPreview = true;
+            this.KeyDown += FrmExitToKeyDown;
+        }
+        private void FrmExitToKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape)
+            {
+                btn_Exit.PerformClick();
+            }
         }
         private void GetFilterList()
         {
@@ -244,10 +243,6 @@ namespace ClinicalProject.View
                 return;
             }
             VerileriGoster(BaslangicTarihi, BitisTarihi);
-        }
-        private void bttnExit_Click(object sender, EventArgs e)
-        {
-            this.Close();
         }
         private void check_DateFilter_CheckedChanged(object sender, EventArgs e)
         {
@@ -262,8 +257,19 @@ namespace ClinicalProject.View
                 dtp_EndTime.Enabled = false;
             }
         }
-
-        private void btn_Sil_Click(object sender, EventArgs e)
+        private void btn_Exit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+        private void btn_List_Click(object sender, EventArgs e)
+        {
+            GetFilterList();
+        }
+        private void btn_Clean_Click(object sender, EventArgs e)
+        {
+            Clean();
+        }
+        private void btn_Delete_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows[0].Cells["Açıklama"].Value == DBNull.Value)
             {
@@ -298,6 +304,10 @@ namespace ClinicalProject.View
             {
                 MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+        }
+        private void btn_Save_Click(object sender, EventArgs e)
+        {
+            Save();
         }
     }
 }

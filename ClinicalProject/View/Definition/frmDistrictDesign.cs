@@ -80,6 +80,7 @@ namespace ClinicalProject.View.Definition
             komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
             komut.ExecuteNonQuery();
             Connection.Close();
+            MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void Kaydet()
         {
@@ -89,6 +90,7 @@ namespace ClinicalProject.View.Definition
             komut.Parameters.AddWithValue("@DistrictName", txt_Deger.Text);
             komut.ExecuteNonQuery();
             Connection.Close();
+            MessageBox.Show("Kayıt başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -120,6 +122,7 @@ namespace ClinicalProject.View.Definition
             komut.Parameters.AddWithValue("@DistrictId",id);
             komut.ExecuteNonQuery();
             Connection.Close();
+
         }
         private void btn_Kaydet_Click(object sender, EventArgs e)
         {

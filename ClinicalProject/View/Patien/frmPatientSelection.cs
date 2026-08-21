@@ -95,6 +95,16 @@ AND (@DateFilterActive =0 OR InsertDateTime BETWEEN @StartTime AND @EndTime)
             this.Text = "Hasta Seç";
             btn_Exit.Visible = false;
             btn_ExceldeAc.Visible = false;
+
+            this.KeyPreview = true;
+            this.KeyDown += FrmExitToKeyDown;
+        }
+        private void FrmExitToKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape)
+            {
+                btn_Exit.PerformClick();
+            }
         }
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {

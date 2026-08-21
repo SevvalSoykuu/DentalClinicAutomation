@@ -52,6 +52,15 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
         {
             verileriGoster();
             GetEmployeeTypes();
+            this.KeyPreview = true;
+            this.KeyDown += FrmExitToKeyDown;
+        }
+        private void FrmExitToKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape)
+            {
+                btn_Exit.PerformClick();
+            }
         }
         private void GetEmployeeTypes()
         {
@@ -75,10 +84,7 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
             komut.Parameters.AddWithValue("@ServiceId", id);
             komut.ExecuteNonQuery();
             Connection.Close();
-        }
-        private void bttnExit_Click(object sender, EventArgs e)
-        {
-            this.Close();
+            MessageBox.Show("Silme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void check_Deleted_CheckedChanged(object sender, EventArgs e)
         {
@@ -126,8 +132,6 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
                     }
                 }
                 worksheet.Columns().AdjustToContents();
-
-
                 SaveFileDialog saveDialog = new SaveFileDialog();
                 saveDialog.Filter = "Excel Dosyası|*.xlsx";
                 saveDialog.FileName = $"Sercives_{DateTime.Now:yyyyMMdd_HHmm}.xlsx";
@@ -182,18 +186,39 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
                 return;
             }
             int id = Convert.ToInt32(idValue);
-            Delete(id);
-            verileriGoster();
+            if (id == 0)
+            {
+                MessageBox.Show("Lütfen önce listeden silmek istediğiniz kaydı seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            DialogResult secim = MessageBox.Show(
+                "Bu kaydı silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
+                "Silme Onayı",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+            if (secim == DialogResult.Yes)
+            {
+                Delete(id);
+                verileriGoster();
+            }
+            else
+            {
+                MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
         private void btn_Update_Click(object sender, EventArgs e)
         {
             verileriGoster();
         }
-
         private void check_EmpTypes_CheckedChanged(object sender, EventArgs e)
         {
             if (!check_EmpTypes.Checked) { cmb_EmployeeTypes.Visible = false; lbl_EmpTypes.Visible = false; }
             else { cmb_EmployeeTypes.Visible = true; lbl_EmpTypes.Visible = true; }
+        }
+        private void btn_Exit_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

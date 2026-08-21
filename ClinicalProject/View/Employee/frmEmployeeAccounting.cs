@@ -1,5 +1,6 @@
 ﻿using ClinicalProject.View.Accounting;
 using ClosedXML.Excel;
+using DocumentFormat.OpenXml.Office2010.Excel;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -130,13 +131,22 @@ namespace ClinicalProject.View.Employee
             komut.Parameters.AddWithValue("@EmployeePaymentId",id);
             komut.ExecuteNonQuery();
             Connection.Close();
-
+            MessageBox.Show("Silme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void frmEmployeeAccounting_Load_1(object sender, EventArgs e)
         {
             LoadEmployeeInfo();
             LoadPaymentTypes();
             VerileriGoster();
+            this.KeyPreview = true;
+            this.KeyDown += FrmExitToKeyDown;
+        }
+        private void FrmExitToKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape)
+            {
+                btn_Exit.PerformClick();
+            }
         }
         private void Clean()
         {
@@ -190,9 +200,27 @@ namespace ClinicalProject.View.Employee
             }
 
             int paymentId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["Id"].Value);
-            Delete(paymentId);
-            VerileriGoster();
-            Clean();
+            if (paymentId == 0)
+            {
+                MessageBox.Show("Lütfen önce listeden silmek istediğiniz kaydı seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            DialogResult secim = MessageBox.Show(
+                "Bu kaydı silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
+                "Silme Onayı",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+            if (secim == DialogResult.Yes)
+            {
+                Delete(paymentId);
+                VerileriGoster();
+                Clean();
+            }
+            else
+            {
+                MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
 
         private void btn_Temizle_Click(object sender, EventArgs e)
@@ -302,10 +330,7 @@ namespace ClinicalProject.View.Employee
             }
 
         }
-        private void bttnExit_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
+  
         private void check_DateFilter_CheckedChanged(object sender, EventArgs e)
         {
             if (check_DateFilter.Checked)
@@ -318,6 +343,11 @@ namespace ClinicalProject.View.Employee
                 dtp_BeginTime.Enabled = false;
                 dtp_EndTime.Enabled = false;
             }
+        }
+
+        private void btn_Exit_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

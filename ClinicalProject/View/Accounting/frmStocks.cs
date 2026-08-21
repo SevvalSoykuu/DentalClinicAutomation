@@ -20,7 +20,7 @@ namespace ClinicalProject.View.Accounting
         }
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
 
-        private void verileriGoster()
+        private void ShowData()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -68,7 +68,16 @@ namespace ClinicalProject.View.Accounting
         }
         private void frmStocks_Load(object sender, EventArgs e)
         {
-            verileriGoster();
+            ShowData();
+            this.KeyPreview = true;
+            this.KeyDown += FrmExitToKeyDown;
+        }
+        private void FrmExitToKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape)
+            {
+                btn_Exit.PerformClick();
+            }
         }
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {
@@ -124,26 +133,7 @@ namespace ClinicalProject.View.Accounting
                 }
             }
         }
-        private void btn_Duzenle_Click(object sender, EventArgs e)
-        {
-            if (dataGridView1.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Lütfen önce listeden bir Stok seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-
-            int SelectedStockId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["StockId"].Value);
-            frmStockEdit frmStockEdit = new frmStockEdit();
-            frmStockEdit.StockId = SelectedStockId;
-
-            frmStockEdit.ShowDialog();
-        }
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-           
-        }
-
-        private void StockAra(String StockName)
+        private void SearchStock(String StockName)
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -189,13 +179,8 @@ Order By STC.StockId DESC", Connection);
             komut.Parameters.AddWithValue("@StockId", StockId);
             komut.ExecuteNonQuery();
             Connection.Close();
+            MessageBox.Show("Silme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
-        private void pb_Delete_Click(object sender, EventArgs e)
-        {
-        
-           
-        }
-
         private void dataGridView1_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
             if (e.RowIndex < 0) return;
@@ -222,26 +207,14 @@ Order By STC.StockId DESC", Connection);
                 }
             }
         }
-        private void bttnExit_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
-
-        private void btn_Listele_Click(object sender, EventArgs e)
-        {
-            verileriGoster();
-        }
-
         private void btn_Search_Click(object sender, EventArgs e)
         {
-            StockAra(txt_StockNameSearch.Text);
+            SearchStock(txt_StockNameSearch.Text);
         }
-
         private void check_Deleted_CheckedChanged(object sender, EventArgs e)
         {
-            verileriGoster();
+            ShowData();
         }
-
         private void bttn_Delete_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count == 0)
@@ -256,13 +229,52 @@ Order By STC.StockId DESC", Connection);
                 return;
             }
             int id = Convert.ToInt32(idValue);
-            Delete(id);
-            verileriGoster();
+            if (id == 0)
+            {
+                MessageBox.Show("Lütfen önce listeden silmek istediğiniz gideri seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            DialogResult secim = MessageBox.Show(
+                "Bu kaydı silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
+                "Silme Onayı",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+            if (secim == DialogResult.Yes)
+            {
+                Delete(id);
+                ShowData();
+            }
+            else
+            {
+                MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
-
         private void bttn_Update_Click(object sender, EventArgs e)
         {
-            verileriGoster();
+            ShowData();
+        }
+        private void btn_Exit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+        private void btn_Edit_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Lütfen önce listeden bir Stok seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            int SelectedStockId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["StockId"].Value);
+            frmStockEdit frmStockEdit = new frmStockEdit();
+            frmStockEdit.StockId = SelectedStockId;
+
+            frmStockEdit.ShowDialog();
+        }
+        private void btn_List_Click(object sender, EventArgs e)
+        {
+            ShowData();
         }
     }
 }

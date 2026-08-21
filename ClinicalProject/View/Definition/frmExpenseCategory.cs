@@ -105,6 +105,7 @@ namespace ClinicalProject.View.Accounting
             komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
             komut.ExecuteNonQuery();
             Connection.Close();
+            MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void Temizle()
         {
@@ -119,9 +120,8 @@ namespace ClinicalProject.View.Accounting
             SqlCommand komut = new SqlCommand(@"Insert into ExpenseCategory(CategoryName) Values (@CategoryName) ",Connection);
             komut.Parameters.AddWithValue("@CategoryName", txt_Deger.Text);
             komut.ExecuteNonQuery();
-
-
             Connection.Close();
+            MessageBox.Show("Kayıt başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
         }
 

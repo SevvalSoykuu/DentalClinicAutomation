@@ -143,6 +143,7 @@ where status = @Status
             komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
             komut.ExecuteNonQuery();
             Connection.Close();
+            MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void Kaydet()
         {
@@ -152,6 +153,7 @@ where status = @Status
             komut.Parameters.AddWithValue("@PaymentName", txt_Deger.Text);
             komut.ExecuteNonQuery();
             Connection.Close();
+            MessageBox.Show("Kayıt başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void btn_Temizle_Click(object sender, EventArgs e)

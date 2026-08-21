@@ -43,8 +43,17 @@ namespace ClinicalProject.View.Accounting
             LoadSupplierInfo();
             LoadPaymentTypes();
             GetFilterList();
+            this.KeyPreview = true;
+            this.KeyDown += FrmExitToKeyDown;
         }
-        private void VerileriGoster(DateTime BaslangicTarihi,DateTime BitisTarihi)
+        private void FrmExitToKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape)
+            {
+                btn_Exit.PerformClick();
+            }
+        }
+        private void ShowData(DateTime BaslangicTarihi,DateTime BitisTarihi)
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -102,7 +111,7 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
             cmb_ProductType.SelectedIndex = -1;
             Connection.Close();
         }
-        private void Save()
+        private void Insert()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -131,22 +140,6 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
             komut.ExecuteNonQuery();
             Connection.Close();
         }
-
-        private void btn_Kaydet_Click(object sender, EventArgs e)
-        {
-            if (Convert.ToInt32(txt_SupplierAccountingId.Text) > 0)
-            {
-                Update();
-                MessageBox.Show("Güncelleme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            else
-            {
-                Save();
-                MessageBox.Show("Kayıt işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            GetFilterList();
-            Clean();
-        }
         private void Clean()
         {
             txt_SupplierAccountingId.Text = "";
@@ -155,10 +148,6 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
             nupd_Tutar.Value = 0;
             check_IsPaid.Checked = false;
             dtp_PaymentDate.Value = DateTime.Now;
-        }
-        private void btn_Listele_Click(object sender, EventArgs e)
-        {
-            GetFilterList();
         }
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {
@@ -224,47 +213,7 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
             komut.Parameters.AddWithValue("@SupplierAccountingId",id);
             komut.ExecuteNonQuery();
             Connection.Close();
-        }
-        private void btn_Sil_Click(object sender, EventArgs e)
-        {
-            int id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierAccountingId"].Value);
-            if (id == 0)
-            {
-                MessageBox.Show("Lütfen listeden bir kayıt seçin.");
-                return;
-            }
-            if (dataGridView1.SelectedRows.Count < 0)
-            {
-                MessageBox.Show("Lütfen silmek istediğiniz kaydı seçiniz.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            DialogResult secim = MessageBox.Show(
-               "Bu hesabı silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
-               "Silme Onayı",
-               MessageBoxButtons.YesNo,
-               MessageBoxIcon.Warning
-           );
-            if (secim == DialogResult.Yes)
-            {
-                try
-                {
-                    Delete(id);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Silme işlemi sırasında hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    if (Connection.State == ConnectionState.Open) Connection.Close();
-                }
-            }
-            else
-            {
-                MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            GetFilterList();
-        }
-        private void bttnExit_Click(object sender, EventArgs e)
-        {
-            this.Close();
+            MessageBox.Show("Silme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void check_Paid_CheckedChanged(object sender, EventArgs e)
         {
@@ -303,7 +252,6 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
                 dtp_EndTime.Enabled = false;
             }
         }
-
         private void check_IsPaid_CheckedChanged(object sender, EventArgs e)
         {
             if (check_IsPaid.Checked)
@@ -324,9 +272,36 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
                 MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
                 return;
             }
-            VerileriGoster(BaslangicTarihi, BitisTarihi);
+            ShowData(BaslangicTarihi, BitisTarihi);
         }
-        private void btn_Duzenle_Click(object sender, EventArgs e)
+        private void btn_Exit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+        private void btn_List_Click(object sender, EventArgs e)
+        {
+            GetFilterList();
+        }
+        private void btn_Clean_Click(object sender, EventArgs e)
+        {
+
+        }
+        private void btn_Save_Click(object sender, EventArgs e)
+        {
+            if (Convert.ToInt32(txt_SupplierAccountingId.Text) > 0)
+            {
+                Update();
+                MessageBox.Show("Güncelleme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                Insert();
+                MessageBox.Show("Kayıt işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            GetFilterList();
+            Clean();
+        }
+        private void btn_Edit_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count == 0)
             {
@@ -361,6 +336,43 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
                     MessageBox.Show("Düzenleme için gerekli bilgiler yüklendi. Lütfen değişiklikleri yapıp kaydedin.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
+        }
+        private void btn_Delete_Click(object sender, EventArgs e)
+        {
+            int id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierAccountingId"].Value);
+            if (id == 0)
+            {
+                MessageBox.Show("Lütfen listeden bir kayıt seçin.");
+                return;
+            }
+            if (dataGridView1.SelectedRows.Count < 0)
+            {
+                MessageBox.Show("Lütfen silmek istediğiniz kaydı seçiniz.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            DialogResult secim = MessageBox.Show(
+               "Bu hesabı silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
+               "Silme Onayı",
+               MessageBoxButtons.YesNo,
+               MessageBoxIcon.Warning
+           );
+            if (secim == DialogResult.Yes)
+            {
+                try
+                {
+                    Delete(id);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Silme işlemi sırasında hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    if (Connection.State == ConnectionState.Open) Connection.Close();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            GetFilterList();
         }
     }
 }

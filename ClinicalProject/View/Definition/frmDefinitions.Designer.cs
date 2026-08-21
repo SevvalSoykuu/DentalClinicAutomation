@@ -151,6 +151,7 @@
             this.Controls.Add(this.panel1);
             this.Name = "frmDefinitions";
             this.Text = "Tanımlamalar";
+            this.Load += new System.EventHandler(this.frmDefinitions_Load);
             this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.ResumeLayout(false);

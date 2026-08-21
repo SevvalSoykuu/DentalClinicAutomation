@@ -75,6 +75,7 @@ namespace ClinicalProject.View.Definition
             komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
             komut.ExecuteNonQuery();
             Connection.Close();
+            MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void frmCityDesign_Load(object sender, EventArgs e)
         {
@@ -94,6 +95,9 @@ namespace ClinicalProject.View.Definition
             komut.Parameters.AddWithValue("@Id", id);
             komut.ExecuteNonQuery();
             Connection.Close();
+            //string mesaj2 = silinenlerGosteriliyor ? "Geri yükleme işlemi başarılı." : "Silme işlemi başarılı";
+            //if (MessageBox.Show(mesaj2, "Onay", MessageBoxButtons.YesNo) != DialogResult.Yes)
+            //    return;
             VerileriGoster();
         }
 

@@ -126,6 +126,7 @@ where status = @Status
             else
             {
                 Update();
+               
             }
             VerileriGoster();
             Temizle();
@@ -139,6 +140,7 @@ where status = @Status
             komut.Parameters.AddWithValue("@TypeName", txt_Deger.Text);
             komut.ExecuteNonQuery();
             Connection.Close();
+            MessageBox.Show("Kayıt başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void Update()
         {
@@ -150,6 +152,7 @@ where status = @Status
             komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
             komut.ExecuteNonQuery();
             Connection.Close();
+            MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

@@ -39,7 +39,7 @@
             this.lbl_EmpTypes = new System.Windows.Forms.Label();
             this.cmb_EmployeeTypes = new System.Windows.Forms.ComboBox();
             this.panel4 = new System.Windows.Forms.Panel();
-            this.bttnExit = new System.Windows.Forms.Button();
+            this.btn_Exit = new System.Windows.Forms.Button();
             this.btn_AddService = new System.Windows.Forms.Button();
             this.btn_Listele = new System.Windows.Forms.Button();
             this.check_Deleted = new System.Windows.Forms.CheckBox();
@@ -161,23 +161,23 @@
             // 
             // panel4
             // 
-            this.panel4.Controls.Add(this.bttnExit);
+            this.panel4.Controls.Add(this.btn_Exit);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel4.Location = new System.Drawing.Point(0, 0);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(1215, 29);
             this.panel4.TabIndex = 57;
             // 
-            // bttnExit
+            // btn_Exit
             // 
-            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
-            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
-            this.bttnExit.Location = new System.Drawing.Point(1179, 0);
-            this.bttnExit.Name = "bttnExit";
-            this.bttnExit.Size = new System.Drawing.Size(36, 29);
-            this.bttnExit.TabIndex = 16;
-            this.bttnExit.UseVisualStyleBackColor = true;
-            this.bttnExit.Click += new System.EventHandler(this.bttnExit_Click);
+            this.btn_Exit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btn_Exit.Image = ((System.Drawing.Image)(resources.GetObject("btn_Exit.Image")));
+            this.btn_Exit.Location = new System.Drawing.Point(1179, 0);
+            this.btn_Exit.Name = "btn_Exit";
+            this.btn_Exit.Size = new System.Drawing.Size(36, 29);
+            this.btn_Exit.TabIndex = 16;
+            this.btn_Exit.UseVisualStyleBackColor = true;
+            this.btn_Exit.Click += new System.EventHandler(this.btn_Exit_Click);
             // 
             // btn_AddService
             // 
@@ -273,7 +273,7 @@
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Button btn_AddService;
         private System.Windows.Forms.Panel panel4;
-        private System.Windows.Forms.Button bttnExit;
+        private System.Windows.Forms.Button btn_Exit;
         private System.Windows.Forms.Button btn_Delete;
         private System.Windows.Forms.Button btn_Update;
         private System.Windows.Forms.Label lbl_EmpTypes;

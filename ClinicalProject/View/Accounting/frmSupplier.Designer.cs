@@ -33,17 +33,17 @@
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel4 = new System.Windows.Forms.Panel();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
-            this.btn_Temizle = new System.Windows.Forms.Button();
+            this.btn_Clean = new System.Windows.Forms.Button();
             this.check_Deleted = new System.Windows.Forms.CheckBox();
             this.check_Active = new System.Windows.Forms.CheckBox();
             this.panel3 = new System.Windows.Forms.Panel();
             this.btn_SupplierAccounting = new System.Windows.Forms.Button();
-            this.btn_duzenle = new System.Windows.Forms.Button();
-            this.btn_Sil = new System.Windows.Forms.Button();
+            this.btn_Edit = new System.Windows.Forms.Button();
+            this.btn_Delete = new System.Windows.Forms.Button();
             this.label11 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel5 = new System.Windows.Forms.Panel();
-            this.bttnExit = new System.Windows.Forms.Button();
+            this.btn_Exit = new System.Windows.Forms.Button();
             this.txt_SupplierId = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
             this.txt_Phone = new System.Windows.Forms.TextBox();
@@ -51,7 +51,7 @@
             this.label5 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.cmb_District = new System.Windows.Forms.ComboBox();
-            this.btn_Kaydet = new System.Windows.Forms.Button();
+            this.btn_Save = new System.Windows.Forms.Button();
             this.cmb_City = new System.Windows.Forms.ComboBox();
             this.dtp_Date = new System.Windows.Forms.DateTimePicker();
             this.label3 = new System.Windows.Forms.Label();
@@ -92,7 +92,7 @@
             // panel4
             // 
             this.panel4.Controls.Add(this.btn_ExceldeAc);
-            this.panel4.Controls.Add(this.btn_Temizle);
+            this.panel4.Controls.Add(this.btn_Clean);
             this.panel4.Controls.Add(this.check_Deleted);
             this.panel4.Controls.Add(this.check_Active);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
@@ -113,17 +113,17 @@
             this.btn_ExceldeAc.UseVisualStyleBackColor = true;
             this.btn_ExceldeAc.Click += new System.EventHandler(this.btn_ExceldeAc_Click);
             // 
-            // btn_Temizle
+            // btn_Clean
             // 
-            this.btn_Temizle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Temizle.Location = new System.Drawing.Point(159, 39);
-            this.btn_Temizle.Margin = new System.Windows.Forms.Padding(4);
-            this.btn_Temizle.Name = "btn_Temizle";
-            this.btn_Temizle.Size = new System.Drawing.Size(130, 40);
-            this.btn_Temizle.TabIndex = 51;
-            this.btn_Temizle.Text = "Temizle";
-            this.btn_Temizle.UseVisualStyleBackColor = true;
-            this.btn_Temizle.Click += new System.EventHandler(this.btn_Temizle_Click);
+            this.btn_Clean.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Clean.Location = new System.Drawing.Point(159, 39);
+            this.btn_Clean.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_Clean.Name = "btn_Clean";
+            this.btn_Clean.Size = new System.Drawing.Size(130, 40);
+            this.btn_Clean.TabIndex = 51;
+            this.btn_Clean.Text = "Temizle";
+            this.btn_Clean.UseVisualStyleBackColor = true;
+            this.btn_Clean.Click += new System.EventHandler(this.btn_Clean_Click);
             // 
             // check_Deleted
             // 
@@ -152,8 +152,8 @@
             // panel3
             // 
             this.panel3.Controls.Add(this.btn_SupplierAccounting);
-            this.panel3.Controls.Add(this.btn_duzenle);
-            this.panel3.Controls.Add(this.btn_Sil);
+            this.panel3.Controls.Add(this.btn_Edit);
+            this.panel3.Controls.Add(this.btn_Delete);
             this.panel3.Controls.Add(this.label11);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel3.Location = new System.Drawing.Point(0, 565);
@@ -174,31 +174,31 @@
             this.btn_SupplierAccounting.UseVisualStyleBackColor = true;
             this.btn_SupplierAccounting.Click += new System.EventHandler(this.btn_SupplierAccounting_Click);
             // 
-            // btn_duzenle
+            // btn_Edit
             // 
-            this.btn_duzenle.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btn_duzenle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_duzenle.Location = new System.Drawing.Point(646, 0);
-            this.btn_duzenle.Margin = new System.Windows.Forms.Padding(4);
-            this.btn_duzenle.Name = "btn_duzenle";
-            this.btn_duzenle.Size = new System.Drawing.Size(133, 51);
-            this.btn_duzenle.TabIndex = 50;
-            this.btn_duzenle.Text = "Düzenle";
-            this.btn_duzenle.UseVisualStyleBackColor = true;
-            this.btn_duzenle.Click += new System.EventHandler(this.btn_duzenle_Click);
+            this.btn_Edit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btn_Edit.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Edit.Location = new System.Drawing.Point(646, 0);
+            this.btn_Edit.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_Edit.Name = "btn_Edit";
+            this.btn_Edit.Size = new System.Drawing.Size(133, 51);
+            this.btn_Edit.TabIndex = 50;
+            this.btn_Edit.Text = "Düzenle";
+            this.btn_Edit.UseVisualStyleBackColor = true;
+            this.btn_Edit.Click += new System.EventHandler(this.btn_Edit_Click);
             // 
-            // btn_Sil
+            // btn_Delete
             // 
-            this.btn_Sil.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btn_Sil.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Sil.Location = new System.Drawing.Point(779, 0);
-            this.btn_Sil.Margin = new System.Windows.Forms.Padding(4);
-            this.btn_Sil.Name = "btn_Sil";
-            this.btn_Sil.Size = new System.Drawing.Size(133, 51);
-            this.btn_Sil.TabIndex = 51;
-            this.btn_Sil.Text = "Sil";
-            this.btn_Sil.UseVisualStyleBackColor = true;
-            this.btn_Sil.Click += new System.EventHandler(this.btn_Sil_Click);
+            this.btn_Delete.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btn_Delete.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Delete.Location = new System.Drawing.Point(779, 0);
+            this.btn_Delete.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_Delete.Name = "btn_Delete";
+            this.btn_Delete.Size = new System.Drawing.Size(133, 51);
+            this.btn_Delete.TabIndex = 51;
+            this.btn_Delete.Text = "Sil";
+            this.btn_Delete.UseVisualStyleBackColor = true;
+            this.btn_Delete.Click += new System.EventHandler(this.btn_Delete_Click);
             // 
             // label11
             // 
@@ -220,7 +220,7 @@
             this.panel2.Controls.Add(this.label5);
             this.panel2.Controls.Add(this.label6);
             this.panel2.Controls.Add(this.cmb_District);
-            this.panel2.Controls.Add(this.btn_Kaydet);
+            this.panel2.Controls.Add(this.btn_Save);
             this.panel2.Controls.Add(this.cmb_City);
             this.panel2.Controls.Add(this.dtp_Date);
             this.panel2.Controls.Add(this.label3);
@@ -234,7 +234,7 @@
             // 
             // panel5
             // 
-            this.panel5.Controls.Add(this.bttnExit);
+            this.panel5.Controls.Add(this.btn_Exit);
             this.panel5.Controls.Add(this.txt_SupplierId);
             this.panel5.Controls.Add(this.label4);
             this.panel5.Dock = System.Windows.Forms.DockStyle.Top;
@@ -243,16 +243,16 @@
             this.panel5.Size = new System.Drawing.Size(417, 31);
             this.panel5.TabIndex = 90;
             // 
-            // bttnExit
+            // btn_Exit
             // 
-            this.bttnExit.Dock = System.Windows.Forms.DockStyle.Right;
-            this.bttnExit.Image = ((System.Drawing.Image)(resources.GetObject("bttnExit.Image")));
-            this.bttnExit.Location = new System.Drawing.Point(381, 0);
-            this.bttnExit.Name = "bttnExit";
-            this.bttnExit.Size = new System.Drawing.Size(36, 31);
-            this.bttnExit.TabIndex = 16;
-            this.bttnExit.UseVisualStyleBackColor = true;
-            this.bttnExit.Click += new System.EventHandler(this.bttnExit_Click);
+            this.btn_Exit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btn_Exit.Image = ((System.Drawing.Image)(resources.GetObject("btn_Exit.Image")));
+            this.btn_Exit.Location = new System.Drawing.Point(381, 0);
+            this.btn_Exit.Name = "btn_Exit";
+            this.btn_Exit.Size = new System.Drawing.Size(36, 31);
+            this.btn_Exit.TabIndex = 16;
+            this.btn_Exit.UseVisualStyleBackColor = true;
+            this.btn_Exit.Click += new System.EventHandler(this.btn_Exit_Click);
             // 
             // txt_SupplierId
             // 
@@ -335,18 +335,18 @@
             this.cmb_District.Size = new System.Drawing.Size(281, 29);
             this.cmb_District.TabIndex = 79;
             // 
-            // btn_Kaydet
+            // btn_Save
             // 
-            this.btn_Kaydet.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Kaydet.ForeColor = System.Drawing.Color.Black;
-            this.btn_Kaydet.Location = new System.Drawing.Point(89, 304);
-            this.btn_Kaydet.Margin = new System.Windows.Forms.Padding(5);
-            this.btn_Kaydet.Name = "btn_Kaydet";
-            this.btn_Kaydet.Size = new System.Drawing.Size(130, 40);
-            this.btn_Kaydet.TabIndex = 80;
-            this.btn_Kaydet.Text = "Kaydet";
-            this.btn_Kaydet.UseVisualStyleBackColor = true;
-            this.btn_Kaydet.Click += new System.EventHandler(this.btn_Kaydet_Click);
+            this.btn_Save.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Save.ForeColor = System.Drawing.Color.Black;
+            this.btn_Save.Location = new System.Drawing.Point(89, 304);
+            this.btn_Save.Margin = new System.Windows.Forms.Padding(5);
+            this.btn_Save.Name = "btn_Save";
+            this.btn_Save.Size = new System.Drawing.Size(130, 40);
+            this.btn_Save.TabIndex = 80;
+            this.btn_Save.Text = "Kaydet";
+            this.btn_Save.UseVisualStyleBackColor = true;
+            this.btn_Save.Click += new System.EventHandler(this.btn_Save_Click);
             // 
             // cmb_City
             // 
@@ -442,7 +442,7 @@
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.ComboBox cmb_District;
-        private System.Windows.Forms.Button btn_Kaydet;
+        private System.Windows.Forms.Button btn_Save;
         private System.Windows.Forms.ComboBox cmb_City;
         private System.Windows.Forms.TextBox txt_SupplierId;
         private System.Windows.Forms.Label label4;
@@ -451,10 +451,10 @@
         private System.Windows.Forms.TextBox txt_Name;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Button btn_SupplierAccounting;
-        private System.Windows.Forms.Button btn_duzenle;
-        private System.Windows.Forms.Button btn_Sil;
-        private System.Windows.Forms.Button btn_Temizle;
+        private System.Windows.Forms.Button btn_Edit;
+        private System.Windows.Forms.Button btn_Delete;
+        private System.Windows.Forms.Button btn_Clean;
         private System.Windows.Forms.Panel panel5;
-        private System.Windows.Forms.Button bttnExit;
+        private System.Windows.Forms.Button btn_Exit;
     }
 }

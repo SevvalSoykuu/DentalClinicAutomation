@@ -61,5 +61,18 @@ namespace ClinicalProject.View.Dashboard
         {
             this.Close();
         }
+
+        private void frmDefinitions_Load(object sender, EventArgs e)
+        {
+            this.KeyPreview = true;
+            this.KeyDown += FrmExitToKeyDown;
+        }
+        private void FrmExitToKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape)
+            {
+                btn_Exit.PerformClick();
+            }
+        }
     }
 }
