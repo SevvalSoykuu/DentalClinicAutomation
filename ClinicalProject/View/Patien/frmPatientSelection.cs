@@ -143,7 +143,6 @@ AND (@DateFilterActive =0 OR InsertDateTime BETWEEN @StartTime AND @EndTime)
             int PatientId = Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["PatienId"].Value) != null ? Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["PatienId"].Value) : 0;
             string ColumnName = dataGridView1.Columns[e.ColumnIndex].Name;
             SelectedPatiendId = PatientId;
-            
             this.DialogResult = DialogResult.OK;
             this.Close();
         }

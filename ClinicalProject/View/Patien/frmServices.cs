@@ -25,7 +25,7 @@ namespace ClinicalProject.View.Patien
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@" Select Sr.ServiceId As 'id'
+            SqlDataAdapter da = new SqlDataAdapter(@" Select Sr.ServiceId 
  ,St.TypeName As 'Hizmet Tipi'
  ,Sr.Description As 'Açıklama'
  ,Sr.Fee As 'Ücret'
@@ -44,9 +44,9 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
             dataGridView1.DataSource = dt;
             Connection.Close();
 
-            dataGridView1.Columns["id"].Width = 2;
-            dataGridView1.Columns["id"].MinimumWidth = 2;
-            dataGridView1.Columns["id"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridView1.Columns["ServiceId"].Width = 2;
+            dataGridView1.Columns["ServiceId"].MinimumWidth = 2;
+            dataGridView1.Columns["ServiceId"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
         }
         private void frmServices_Load(object sender, EventArgs e)
         {
@@ -164,7 +164,7 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
             {
                 MessageBox.Show("Lütfen önce listeden bir Hizmet seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information); return;
             }
-            int SecilenId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["id"].Value);
+            int SecilenId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["ServiceId"].Value);
             frmServiceEdit frmServiceEdit = new frmServiceEdit();
             frmServiceEdit.SecilenId = SecilenId;
             frmServiceEdit.ShowDialog();
@@ -175,7 +175,7 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
             {
                 MessageBox.Show("Lütfen silmek istediğiniz Hizmeti seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information); return;
             }
-            var idValue = dataGridView1.SelectedRows[0].Cells["id"].Value;
+            var idValue = dataGridView1.SelectedRows[0].Cells["ServiceId"].Value;
             if (idValue == null || idValue == DBNull.Value)
             {
                 MessageBox.Show("Geçerli bir kayıt seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -220,5 +220,7 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
         {
             GetList();
         }
+
+       
     }
 }

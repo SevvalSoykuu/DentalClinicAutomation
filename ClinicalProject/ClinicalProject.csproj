@@ -193,6 +193,12 @@
     <Compile Include="View\Employee\frmEmployeeAccounting.Designer.cs">
       <DependentUpon>frmEmployeeAccounting.cs</DependentUpon>
     </Compile>
+    <Compile Include="View\Patien\frmAppointmentsList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\Patien\frmAppointmentsList.Designer.cs">
+      <DependentUpon>frmAppointmentsList.cs</DependentUpon>
+    </Compile>
     <Compile Include="View\Patien\frmPatien.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -222,6 +228,12 @@
     </Compile>
     <Compile Include="View\Patien\frmPatientSelection.Designer.cs">
       <DependentUpon>frmPatientSelection.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\Patien\frmSelectService.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\Patien\frmSelectService.Designer.cs">
+      <DependentUpon>frmSelectService.cs</DependentUpon>
     </Compile>
     <Compile Include="View\Patien\frmServiceEdit.cs">
       <SubType>Form</SubType>
@@ -299,6 +311,9 @@
     <EmbeddedResource Include="View\Definition\frmEmployeeTypes.resx">
       <DependentUpon>frmEmployeeTypes.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="View\Patien\frmAppointmentsList.resx">
+      <DependentUpon>frmAppointmentsList.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="View\Patien\frmPatien.resx">
       <DependentUpon>frmPatien.cs</DependentUpon>
     </EmbeddedResource>
@@ -313,6 +328,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="View\Patien\frmPatientSelection.resx">
       <DependentUpon>frmPatientSelection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\Patien\frmSelectService.resx">
+      <DependentUpon>frmSelectService.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="View\Patien\frmServiceEdit.resx">
       <DependentUpon>frmServiceEdit.cs</DependentUpon>

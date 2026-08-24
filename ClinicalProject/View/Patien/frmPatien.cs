@@ -84,7 +84,7 @@ Order by PatienId desc ", Connection);
 
             komut.ExecuteNonQuery();
             Connection.Close();
-            MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show("Kayıt başarıyla Eklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void Clean()
         {

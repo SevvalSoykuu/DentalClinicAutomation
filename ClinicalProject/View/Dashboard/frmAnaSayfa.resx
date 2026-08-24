@@ -120,9 +120,6 @@
   <metadata name="menuStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
-  <metadata name="menuStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>17, 17</value>
-  </metadata>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="toolStripMenuItem1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -652,18 +649,17 @@
   </data>
   <data name="bttn_BackToHomePage.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAACmSURBVEhL7ZFBCsJAEAQHX+XNB/gpX+Q1R3P1S4IoDdvQdBhnE7O3FDRsZmpmYRNxsDP3liG8
-        IuLTgvNunGWxB72/mGTZU+o4sw5nE29ZcvVmq7EPt5uLPcPJBQE9dTFbQnm2+k16OCtw2SvJxF8XgGxu
-        gYtYhjykhzPr2VyKi/zO4l6Ji77Q416Ji8OfiAz7yWT4BRXdc92i0T1HcWtKfGBtDtbxBd/Aj9VesMw2
-        AAAAAElFTkSuQmCC
+        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAKZJREFUSEvt
+        kUEKwkAQBAdf5c0H+Clf5DVHc/VLgigN29B0GGcTs7cUNGxmamZhE3GwM/eWIbwi4tOC826cZbEHvb+Y
+        ZNlT6jizDmcTb1ly9WarsQ+3m4s9w8kFAT11MVtCebb6TXo4K3DZK8nEXxeAbG6Bi1iGPKSHM+vZXIqL
+        /M7iXomLvtDjXomLw5+IDPvJZPgFFd1z3aLRPUdxa0p8YG0O1vEF38CP1V6wzDYAAAAASUVORK5CYII=
 </value>
   </data>
   <data name="label1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAACMAAAAjCAYAAAAe2bNZAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAABQSURBVFhH7dPBDcAgCEZh91/GERylo7ze8dKobdC+L+HIDyGhFEn6M6DxjRZnd1ItI20NqMA1
-        WzF3yKrXjrlDUl1G2tqT1449r0m1jCSd7AaHnO94pBlbnAAAAABJRU5ErkJggg==
+        iVBORw0KGgoAAAANSUhEUgAAACMAAAAjCAYAAAAe2bNZAAAABGdBTUEAALGPC/xhBQAAAFBJREFUWEft
+        08ENwCAIRmH3X8YRHKWjvN7x0qht0L4v4cgPIaEUSfozoPGNFmd3Ui0jbQ2owDVbMXfIqteOuUNSXUba
+        2pPXjj2vSbWMJJ3sBoec73ikGVucAAAAAElFTkSuQmCC
 </value>
   </data>
   <data name="bttn_Tracking.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">

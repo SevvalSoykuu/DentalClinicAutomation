@@ -138,10 +138,6 @@ namespace ClinicalProject.View
             PanelContent.Controls.Add(pnlAnaSayfaIcerik1);
             pnlAnaSayfaIcerik1.Visible = true;
         }
-        private void frmAnaSayfa_Load(object sender, EventArgs e)
-        {
-
-        }
 
         private void bttn_BackToHomePage_Click(object sender, EventArgs e)
         {
@@ -154,6 +150,11 @@ namespace ClinicalProject.View
             }
             pnlAnaSayfaIcerik1.Visible = true;
             pnlAnaSayfaIcerik1.BringToFront();
+        }
+
+        private void randevuEkleToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormYukle(new frmPatienAppointment());
         }
     }
 }

@@ -51,6 +51,7 @@
             this.tamamlananTedavilerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tedaviNotlarıToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.randevuİşlemleriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.randevuEkleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.randevuListesiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.randevuTakvimiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.personelİşlemleriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -306,12 +307,20 @@
             // randevuİşlemleriToolStripMenuItem
             // 
             this.randevuİşlemleriToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.randevuEkleToolStripMenuItem,
             this.randevuListesiToolStripMenuItem,
             this.randevuTakvimiToolStripMenuItem});
             this.randevuİşlemleriToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("randevuİşlemleriToolStripMenuItem.Image")));
             this.randevuİşlemleriToolStripMenuItem.Name = "randevuİşlemleriToolStripMenuItem";
             this.randevuİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(190, 29);
             this.randevuİşlemleriToolStripMenuItem.Text = "Randevu İşlemleri ";
+            // 
+            // randevuEkleToolStripMenuItem
+            // 
+            this.randevuEkleToolStripMenuItem.Name = "randevuEkleToolStripMenuItem";
+            this.randevuEkleToolStripMenuItem.Size = new System.Drawing.Size(230, 30);
+            this.randevuEkleToolStripMenuItem.Text = "Randevu Oluştur";
+            this.randevuEkleToolStripMenuItem.Click += new System.EventHandler(this.randevuEkleToolStripMenuItem_Click);
             // 
             // randevuListesiToolStripMenuItem
             // 
@@ -924,7 +933,6 @@
             this.Name = "frmAnaSayfa";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
-            this.Load += new System.EventHandler(this.frmAnaSayfa_Load);
             this.pnlContent2.ResumeLayout(false);
             this.pnlContent2.PerformLayout();
             this.menuStrip1.ResumeLayout(false);
@@ -1035,5 +1043,6 @@
         private System.Windows.Forms.ToolStripMenuItem stokEkleToolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem stokDüzenleToolStripMenuItem1;
         private System.Windows.Forms.Button bttn_BackToHomePage;
+        private System.Windows.Forms.ToolStripMenuItem randevuEkleToolStripMenuItem;
     }
 }
