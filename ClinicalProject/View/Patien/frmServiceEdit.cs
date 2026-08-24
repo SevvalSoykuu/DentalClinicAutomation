@@ -79,7 +79,7 @@ Order By St.TypeName asc", Connection);
             komut.Parameters.AddWithValue("@Fee", nupd_FeePrice.Value);
             komut.Parameters.AddWithValue("@UpdateDateTime",DateTime.Now);
             komut.ExecuteNonQuery();
-
+            MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Connection.Close();
         }
         private void Insert()
@@ -92,15 +92,13 @@ Order By St.TypeName asc", Connection);
             komut.Parameters.AddWithValue("@Fee", nupd_FeePrice.Value);
             komut.ExecuteNonQuery();
             Connection.Close();
-            MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show("Kayıt başarıyla eklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
-
         private void Save()
         {
             if (SecilenId > 0)
             {
                 Update();
-                MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {

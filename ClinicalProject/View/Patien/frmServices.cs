@@ -35,7 +35,7 @@ namespace ClinicalProject.View.Patien
  LEFT JOIN ServiceTypes As St ON Sr.ServiceTypeId = St.ServiceTypeId
  Where Sr.Status =@Status
 AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
- Order By Sr.InsertDateTime", Connection);
+ Order By St.TypeName", Connection);
             da.SelectCommand.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 0 : 1);
             da.SelectCommand.Parameters.AddWithValue("@checkTypes", check_EmpTypes.Checked ? 0 : 1);
             da.SelectCommand.Parameters.AddWithValue("@ServiceTypeId",Convert.ToInt32(cmb_EmployeeTypes.SelectedValue));
@@ -51,7 +51,7 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
         private void frmServices_Load(object sender, EventArgs e)
         {
             GetList();
-            GetEmployeeTypes();
+            GetServiceTypes();
             this.KeyPreview = true;
             this.KeyDown += FrmExitToKeyDown;
         }
@@ -62,10 +62,10 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
                 btn_Exit.PerformClick();
             }
         }
-        private void GetEmployeeTypes()
+        private void GetServiceTypes()
         {
             Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@"SELECT TypeName,ServiceTypeId FROM ServiceTypes Order By TypeName",Connection);
+            SqlDataAdapter da = new SqlDataAdapter(@"SELECT TypeName,ServiceTypeId FROM ServiceTypes where Status=1 Order By TypeName",Connection);
             DataTable dt = new DataTable();
             da.Fill(dt);
             cmb_EmployeeTypes.DataSource = null;
