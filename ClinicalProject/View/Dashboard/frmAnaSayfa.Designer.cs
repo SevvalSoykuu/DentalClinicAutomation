@@ -327,6 +327,7 @@
             this.randevuListesiToolStripMenuItem.Name = "randevuListesiToolStripMenuItem";
             this.randevuListesiToolStripMenuItem.Size = new System.Drawing.Size(230, 30);
             this.randevuListesiToolStripMenuItem.Text = "Randevu Listesi";
+            this.randevuListesiToolStripMenuItem.Click += new System.EventHandler(this.randevuListesiToolStripMenuItem_Click);
             // 
             // randevuTakvimiToolStripMenuItem
             // 

@@ -63,7 +63,7 @@ namespace ClinicalProject.View.Patien
             }
 
             TimeSpan IslemSaat;
-            if (string.IsNullOrWhiteSpace(cmb_startHour.Text) || !TimeSpan.TryParse(cmb_startHour.Text, out IslemSaat))
+            if (string.IsNullOrWhiteSpace(cmb_AppointmentHour.Text) || !TimeSpan.TryParse(cmb_AppointmentHour.Text, out IslemSaat))
             {
                 MessageBox.Show("Lütfen geçerli bir randevu saati seçiniz.");
                 return;
@@ -97,8 +97,9 @@ namespace ClinicalProject.View.Patien
             txt_PatienSurname.Text = "";
             txt_PhoneNumber.Text = "";
             dtp_AppointmentTime.Value = DateTime.Now;
-            cmb_Employee.SelectedIndex = 0;
-            cmb_DurationMinutes.SelectedIndex = 0;
+            cmb_Employee.SelectedIndex = -1;
+            cmb_DurationMinutes.SelectedIndex = -1;
+            cmb_AppointmentHour.SelectedIndex = -1;
         }
         private void btn_PatienAppointmentInsert_Click(object sender, EventArgs e)
         {
@@ -116,12 +117,13 @@ namespace ClinicalProject.View.Patien
                 Connection.Open();
             }
             DataTable dt = new DataTable();
-            SqlDataAdapter da = new SqlDataAdapter("Select Name, Surname,EmployeeId from Employees WHERE EmployeeId=1 order by EmployeeId", Connection);
+            SqlDataAdapter da = new SqlDataAdapter("Select (Name +' '+  Surname) AS EmployeeName,EmployeeId from Employees WHERE EmployeeTypeId=1 AND Status=1 order by EmployeeId", Connection);
             da.Fill(dt);
             cmb_Employee.DataSource = null;
             cmb_Employee.DataSource = dt.Copy();
-            cmb_Employee.DisplayMember = "Name" + " "+ "Surname";
+            cmb_Employee.DisplayMember = "EmployeeName";
             cmb_Employee.ValueMember = "EmployeeId";
+            cmb_Employee.SelectedIndex = -1;
             Connection.Close();
         }
     }

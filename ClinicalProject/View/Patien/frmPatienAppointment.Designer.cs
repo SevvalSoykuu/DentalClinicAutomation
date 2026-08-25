@@ -46,6 +46,7 @@
             this.label2 = new System.Windows.Forms.Label();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.panel4 = new System.Windows.Forms.Panel();
+            this.bttn_Exit = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.label12 = new System.Windows.Forms.Label();
@@ -59,9 +60,8 @@
             this.dtp_AppointmentTime = new System.Windows.Forms.DateTimePicker();
             this.label13 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
-            this.cmb_startHour = new System.Windows.Forms.ComboBox();
+            this.cmb_AppointmentHour = new System.Windows.Forms.ComboBox();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.bttn_Exit = new System.Windows.Forms.Button();
             this.groupBox2.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -246,6 +246,16 @@
             this.panel4.Size = new System.Drawing.Size(99, 31);
             this.panel4.TabIndex = 18;
             // 
+            // bttn_Exit
+            // 
+            this.bttn_Exit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.bttn_Exit.Image = ((System.Drawing.Image)(resources.GetObject("bttn_Exit.Image")));
+            this.bttn_Exit.Location = new System.Drawing.Point(63, 0);
+            this.bttn_Exit.Name = "bttn_Exit";
+            this.bttn_Exit.Size = new System.Drawing.Size(36, 31);
+            this.bttn_Exit.TabIndex = 16;
+            this.bttn_Exit.UseVisualStyleBackColor = true;
+            // 
             // panel1
             // 
             this.panel1.Controls.Add(this.panel4);
@@ -270,7 +280,7 @@
             this.groupBox1.Controls.Add(this.dtp_AppointmentTime);
             this.groupBox1.Controls.Add(this.label13);
             this.groupBox1.Controls.Add(this.label6);
-            this.groupBox1.Controls.Add(this.cmb_startHour);
+            this.groupBox1.Controls.Add(this.cmb_AppointmentHour);
             this.groupBox1.Controls.Add(this.txt_Adress);
             this.groupBox1.Controls.Add(this.label7);
             this.groupBox1.Controls.Add(this.txt_PatienId);
@@ -441,11 +451,11 @@
             this.label6.TabIndex = 18;
             this.label6.Text = "Randevu Saati";
             // 
-            // cmb_startHour
+            // cmb_AppointmentHour
             // 
-            this.cmb_startHour.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.cmb_startHour.FormattingEnabled = true;
-            this.cmb_startHour.Items.AddRange(new object[] {
+            this.cmb_AppointmentHour.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_AppointmentHour.FormattingEnabled = true;
+            this.cmb_AppointmentHour.Items.AddRange(new object[] {
             "09:00",
             "09:30",
             "10:00",
@@ -475,10 +485,10 @@
             "23:00",
             "23:30",
             "00:00"});
-            this.cmb_startHour.Location = new System.Drawing.Point(138, 164);
-            this.cmb_startHour.Name = "cmb_startHour";
-            this.cmb_startHour.Size = new System.Drawing.Size(117, 28);
-            this.cmb_startHour.TabIndex = 17;
+            this.cmb_AppointmentHour.Location = new System.Drawing.Point(138, 164);
+            this.cmb_AppointmentHour.Name = "cmb_AppointmentHour";
+            this.cmb_AppointmentHour.Size = new System.Drawing.Size(117, 28);
+            this.cmb_AppointmentHour.TabIndex = 17;
             // 
             // panel2
             // 
@@ -487,16 +497,6 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(800, 62);
             this.panel2.TabIndex = 7;
-            // 
-            // bttn_Exit
-            // 
-            this.bttn_Exit.Dock = System.Windows.Forms.DockStyle.Right;
-            this.bttn_Exit.Image = ((System.Drawing.Image)(resources.GetObject("bttn_Exit.Image")));
-            this.bttn_Exit.Location = new System.Drawing.Point(63, 0);
-            this.bttn_Exit.Name = "bttn_Exit";
-            this.bttn_Exit.Size = new System.Drawing.Size(36, 31);
-            this.bttn_Exit.TabIndex = 16;
-            this.bttn_Exit.UseVisualStyleBackColor = true;
             // 
             // frmPatienAppointment
             // 
@@ -542,7 +542,7 @@
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.ComboBox cmb_startHour;
+        private System.Windows.Forms.ComboBox cmb_AppointmentHour;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.ComboBox cmb_DurationMinutes;
         private System.Windows.Forms.DateTimePicker dtp_AppointmentTime;

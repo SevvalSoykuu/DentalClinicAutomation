@@ -156,5 +156,10 @@ namespace ClinicalProject.View
         {
             FormYukle(new frmPatienAppointment());
         }
+
+        private void randevuListesiToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormYukle(new frmAppointmentsList());
+        }
     }
 }

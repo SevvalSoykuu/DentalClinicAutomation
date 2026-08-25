@@ -31,12 +31,11 @@ namespace ClinicalProject.View.Patien
 ,Phone As 'Telefon'
 ,Adress As 'Adres'
   From Patien  
-  Where Status =@Status
+  Where Status =1
 AND (@name = '' OR Name Like @name)
 AND (@Surname='' OR Surname Like @Surname)
 AND (@DateFilterActive =0 OR InsertDateTime BETWEEN @StartTime AND @EndTime)
   Order By InsertDateTime desc", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 0 : 1);
             da.SelectCommand.Parameters.AddWithValue("@name", "%" +name + "%");
             da.SelectCommand.Parameters.AddWithValue("@Surname", "%" + surname + "%");
             da.SelectCommand.Parameters.AddWithValue("@DateFilterActive", check_DateFilter.Checked ? 1 : 0);
@@ -86,7 +85,6 @@ AND (@DateFilterActive =0 OR InsertDateTime BETWEEN @StartTime AND @EndTime)
             dtp_BeginTime.Value = DateTime.Now;
             dtp_EndTime.Value = DateTime.Now;
             check_DateFilter.Checked = false;
-            check_Deleted.Checked = false;
         }
        private void getFilterList()
         {
@@ -133,10 +131,7 @@ AND (@DateFilterActive =0 OR InsertDateTime BETWEEN @StartTime AND @EndTime)
         {
             this.Close();
         }
-        private void check_Deleted_CheckedChanged(object sender, EventArgs e)
-        {
-            getFilterList();
-        }
+
         private void dataGridView1_CellContentClick_1(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex <= 0 || e.ColumnIndex <= 0) return;
