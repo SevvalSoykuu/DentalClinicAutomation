@@ -1,4 +1,6 @@
-﻿using DocumentFormat.OpenXml.Wordprocessing;
+﻿using ClosedXML.Excel;
+using DocumentFormat.OpenXml.Spreadsheet;
+using DocumentFormat.OpenXml.Wordprocessing;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -20,7 +22,7 @@ namespace ClinicalProject.View.Patien
         }
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
 
-        private void GetFilterList(string Name, string Surname, DateTime StartDate, DateTime EndDate,bool DateFilterActive,bool DeletedFilterActive)
+        private void GetFilterList(string Name, string Surname, DateTime StartDate, DateTime EndDate,bool DateFilterActive,bool DeletedFilterActive,bool checkInsertDate,DateTime BeginInsertTime,DateTime EndInsertTime)
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
             SqlDataAdapter da = new SqlDataAdapter(@"Select 
@@ -28,7 +30,7 @@ namespace ClinicalProject.View.Patien
   ,Pt.PatienId
   ,Pt.Name + ' ' + Pt.Surname As 'Hasta Adı'
   ,AP.Description As 'Açıklama'
-  ,Ep.Name AS 'Doktor'
+  ,Ep.Name + ' ' + Ep.Surname AS 'Doktor'
   ,AP.AppointmentDate AS 'Randevu Tarihi'
   ,AP.StartTime AS 'Randevu Saati'
   ,AP.DurationMinutes AS 'İşlem Süresi'
@@ -41,6 +43,7 @@ namespace ClinicalProject.View.Patien
   AND (@DateFilterActive =0  OR AP.AppointmentDate  Between @StartDate and @EndDate)
   AND (@name like '' OR Pt.Name like @name)
   AND (@surname like '' OR Pt.Surname like @surname)
+AND(@checkInsertTime =0 OR  AP.InsertDateTime BETWEEN @BeginInsertTime AND @EndInsertTime)
   ORDER BY AP.InsertDateTime ", Connection);
             da.SelectCommand.Parameters.AddWithValue("@Status", DeletedFilterActive ? 0 : 1);
             da.SelectCommand.Parameters.AddWithValue("@DateFilterActive", DateFilterActive ? 1 : 0);
@@ -48,6 +51,9 @@ namespace ClinicalProject.View.Patien
             da.SelectCommand.Parameters.AddWithValue("@EndDate", EndDate);
             da.SelectCommand.Parameters.AddWithValue("@name", Name);
             da.SelectCommand.Parameters.AddWithValue("@surname", Surname);
+            da.SelectCommand.Parameters.AddWithValue("@BeginInsertTime",BeginInsertTime);
+            da.SelectCommand.Parameters.AddWithValue("@EndInsertTime",EndInsertTime);
+            da.SelectCommand.Parameters.AddWithValue("@checkInsertTime", checkInsertDate);
             DataTable dt = new DataTable();
             da.Fill(dt);
             dataGridView1.DataSource = dt;
@@ -80,9 +86,11 @@ namespace ClinicalProject.View.Patien
         {
             DateTime StartTime = DateTime.Today;
             DateTime EndTime= DateTime.Today.AddDays(1).AddSeconds(-1);
+            DateTime StartInsertTime = DateTime.Today;
+            DateTime EndInsertTime = DateTime.Today.AddDays(1).AddSeconds(-1);
             string name = txt_SearchName.Text;
             string surname = txt_SearchSurname.Text;
-            GetFilterList(name, surname, StartTime, EndTime,true,false);
+            GetFilterList(name, surname, StartTime, EndTime,false,false,true, StartInsertTime, EndInsertTime);
             
             this.KeyPreview = true;
             this.KeyDown += frmExitToKeyDown;
@@ -100,7 +108,9 @@ namespace ClinicalProject.View.Patien
             DateTime EndTime = dtp_EndTime.Value.AddDays(1).AddSeconds(-1);
             string name= txt_SearchName.Text;
             string surname= txt_SearchSurname.Text;
-            GetFilterList(name, surname, StartTime, EndTime, check_DateFilter.Checked, check_Deleted.Checked);
+            DateTime StartInsertTime = DateTime.Today;
+            DateTime EndInsertTime = DateTime.Today.AddDays(1).AddSeconds(-1);
+            GetFilterList(name, surname, StartTime, EndTime, check_DateFilter.Checked, check_Deleted.Checked,check_InsertDate.Checked, StartInsertTime, EndInsertTime);
         }
 
         private void check_DateFilter_CheckedChanged(object sender, EventArgs e)
@@ -109,11 +119,15 @@ namespace ClinicalProject.View.Patien
             {
                 dtp_BeginTime.Visible = true;
                 dtp_EndTime.Visible = true;
+                check_InsertDate.Checked = false;
+                lbl_DateTime.Visible = true;
             }
             else
             {
                 dtp_BeginTime.Visible = false;
                 dtp_EndTime.Visible = false;
+                check_InsertDate.Checked = true;
+                lbl_DateTime.Visible = false;
             }
            
         }
@@ -169,6 +183,73 @@ namespace ClinicalProject.View.Patien
             }
             else
                 btn_Delete.Visible = true;
+        }
+
+        private void check_InsertDate_CheckedChanged(object sender, EventArgs e)
+        {
+            if (check_InsertDate.Checked)
+            {
+                dtp_StartInsertTime.Visible = true;
+                dtp_EndInsertTime.Visible = true;
+                lbl_InsertDate.Visible = true;
+                check_DateFilter.Checked = false;
+            }
+            else
+            {
+                dtp_StartInsertTime.Visible = false;
+                dtp_EndInsertTime.Visible = false;
+                lbl_InsertDate.Visible = false;
+                check_DateFilter.Checked = true;
+            }
+        }
+
+        private void btn_ExceldeAc_Click(object sender, EventArgs e)
+        {
+            if(dataGridView1.Rows.Count==0)
+            {
+                MessageBox.Show("Excele aktarılacak veri bulunamadı!","Uyarı",MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                return;
+            }
+            using (var workBook=new XLWorkbook())
+            {
+                var WorkSheet = workBook.Worksheets.Add("Appointments");
+                for (int colmn=0;colmn<dataGridView1.Columns.Count;colmn++)
+                {
+                    WorkSheet.Cell(1, colmn + 1).Value = dataGridView1.Columns[colmn].HeaderText;
+                    WorkSheet.Cell(1, colmn + 1).Style.Font.Bold = true;
+                }
+                for (int row=0;row<dataGridView1.Rows.Count;row++)
+                {
+                    if (dataGridView1.Rows[row].IsNewRow) continue;
+                    for(int colmn=0; colmn<dataGridView1.Columns.Count; colmn++)
+                    {
+                        var cellValue = dataGridView1.Rows[row].Cells[colmn].Value;
+                        WorkSheet.Cell(row + 2, colmn + 1).Value = cellValue?.ToString();
+                    }
+                }
+                WorkSheet.Columns().AdjustToContents();
+                SaveFileDialog savedialog = new SaveFileDialog();
+                savedialog.Filter = "Excel Dosyası|*.xlcx";
+                savedialog.Filter = "Excel Dosyası|*.xlcx";
+                savedialog.FileName = $"PatienAppointments_{DateTime.Now:yyyMMdd.HHmm}.xlsx";
+                if (savedialog.ShowDialog() == DialogResult.OK)
+                {
+                    try
+                    {
+                        workBook.SaveAs(savedialog.FileName);
+                        MessageBox.Show("Excel dosyası oluşturuldu.");
+                        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                        {
+                            FileName = savedialog.FileName,
+                            UseShellExecute = true
+                        });
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Dosya kaydedilemedi: " + ex.Message);
+                    }
+                }
+            }
         }
     }
 }

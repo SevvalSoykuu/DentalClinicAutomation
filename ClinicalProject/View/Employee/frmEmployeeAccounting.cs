@@ -29,7 +29,7 @@ namespace ClinicalProject.View.Employee
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand("SELECT Name, Surname FROM Employees WHERE EmployeeId = @EmployeeId ",Connection);
+            SqlCommand komut = new SqlCommand("SELECT Name, Surname FROM Employees WHERE EmployeeId = @EmployeeId ", Connection);
             komut.Parameters.AddWithValue("@EmployeeId", EmployeeId);
             using (SqlDataReader reader = komut.ExecuteReader())
             {
@@ -46,7 +46,7 @@ namespace ClinicalProject.View.Employee
                 Connection.Open();
 
             DataTable dt = new DataTable();
-            SqlDataAdapter da = new SqlDataAdapter("Select PaymentTypeId , PaymentName from EmployeePaymentTypes order by PaymentTypeId",Connection);
+            SqlDataAdapter da = new SqlDataAdapter("Select PaymentTypeId , PaymentName from EmployeePaymentTypes order by PaymentTypeId", Connection);
             da.Fill(dt);
             cmb_PaymentType.DataSource = null;
             cmb_PaymentType.DataSource = dt;
@@ -56,7 +56,7 @@ namespace ClinicalProject.View.Employee
 
             Connection.Close();
         }
-        private void ShowData()
+        private void GetList(bool checkDate, DateTime BeginTime, DateTime EndTime)
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -80,10 +80,10 @@ namespace ClinicalProject.View.Employee
         Order By EP.PaymentDate Desc", Connection);
 
             da.SelectCommand.Parameters.AddWithValue("@EmployeeId", EmployeeId);
-            da.SelectCommand.Parameters.AddWithValue("@DateFiltreAktif", check_DateFilter.Checked ? 1 : 0);
-            da.SelectCommand.Parameters.AddWithValue("@BaslangicTarihi", dtp_BeginTime.Value);
-            da.SelectCommand.Parameters.AddWithValue("@BitisTarihi", dtp_EndTime.Value);
-           
+            da.SelectCommand.Parameters.AddWithValue("@DateFiltreAktif", checkDate);
+            da.SelectCommand.Parameters.AddWithValue("@BaslangicTarihi", BeginTime);
+            da.SelectCommand.Parameters.AddWithValue("@BitisTarihi", EndTime);
+
             DataTable dt = new DataTable();
             da.Fill(dt);
             Connection.Close();
@@ -106,10 +106,10 @@ namespace ClinicalProject.View.Employee
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand(@"Insert into EmployeePayments(EmployeeId,PaymentTypeId,Description,Amount,PaymentDate) VALUES  (@EmployeeId,@PaymentTypeId,@Description,@Amount,@PaymentDate)",Connection);
-            komut.Parameters.AddWithValue("@EmployeeId",EmployeeId);
+            SqlCommand komut = new SqlCommand(@"Insert into EmployeePayments(EmployeeId,PaymentTypeId,Description,Amount,PaymentDate) VALUES  (@EmployeeId,@PaymentTypeId,@Description,@Amount,@PaymentDate)", Connection);
+            komut.Parameters.AddWithValue("@EmployeeId", EmployeeId);
             komut.Parameters.AddWithValue("@PaymentTypeId", cmb_PaymentType.SelectedValue);
-            komut.Parameters.AddWithValue("@Amount",nupd_Tutar.Value);
+            komut.Parameters.AddWithValue("@Amount", nupd_Tutar.Value);
             komut.Parameters.AddWithValue("@Description", txt_Description.Text);
             komut.Parameters.AddWithValue("@PaymentDate", dtp_PaymentDate.Value);
 
@@ -123,7 +123,7 @@ namespace ClinicalProject.View.Employee
                 Connection.Open();
 
             SqlCommand komut = new SqlCommand(@"Update EmployeePayments set Status =0 where EmployeePaymentId = @EmployeePaymentId", Connection);
-            komut.Parameters.AddWithValue("@EmployeePaymentId",id);
+            komut.Parameters.AddWithValue("@EmployeePaymentId", id);
             komut.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Silme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -132,7 +132,7 @@ namespace ClinicalProject.View.Employee
         {
             LoadEmployeeInfo();
             LoadPaymentTypes();
-            ShowData();
+            GetFilterList();
             this.KeyPreview = true;
             this.KeyDown += FrmExitToKeyDown;
         }
@@ -184,7 +184,7 @@ namespace ClinicalProject.View.Employee
 
 
                 SaveFileDialog saveDialog = new SaveFileDialog();
-                saveDialog.Filter = "Excel Dosyası|*.xlsx"; 
+                saveDialog.Filter = "Excel Dosyası|*.xlsx";
                 saveDialog.FileName = $"EmployeeAccointing_{DateTime.Now:yyyyMMdd_HHmm}.xlsx";
 
 
@@ -245,7 +245,14 @@ namespace ClinicalProject.View.Employee
         }
         private void btn_List_Click(object sender, EventArgs e)
         {
-            ShowData();
+            GetFilterList();
+        }
+        private void GetFilterList()
+        {
+            bool checkDate = check_DateFilter.Checked;
+            DateTime BeginTime = dtp_BeginTime.Value;
+            DateTime EndTime = dtp_EndTime.Value.AddDays(1).AddSeconds(-1);
+            GetList(checkDate, BeginTime, EndTime);
         }
         private void btn_Clean_Click(object sender, EventArgs e)
         {
@@ -328,7 +335,7 @@ namespace ClinicalProject.View.Employee
             if (secim == DialogResult.Yes)
             {
                 Delete(paymentId);
-                ShowData();
+                GetFilterList();
                 Clean();
             }
             else

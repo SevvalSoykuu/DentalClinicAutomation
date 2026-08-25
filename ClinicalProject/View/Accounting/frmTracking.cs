@@ -97,8 +97,6 @@ namespace ClinicalProject.View
             //dataGridView1.Columns["Saat Sayısı"].FillWeight = 60;
             dataGridView1.Columns["Tutar"].FillWeight = 70;
 
-            dataGridView1.Columns["Başlama Saati"].Visible = false;
-            dataGridView1.Columns["Bitiş Saati"].Visible = false;
             dataGridView1.Columns["ToplamDakika"].Visible = false;
             dataGridView1.Columns["Güncelleme Tarihi"].DisplayIndex = dataGridView1.Columns.Count - 1;
         }

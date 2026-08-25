@@ -18,7 +18,7 @@ namespace ClinicalProject.View.Accounting
             InitializeComponent();
         }
         SqlConnection Connection = new SqlConnection("Data Source=SEVVALL\\MSSQLSERVER2;Initial Catalog=Hastane;Integrated Security=True");
-        private void VerileriGoster()
+        private void GetList(bool checkDeleted)
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -29,7 +29,7 @@ namespace ClinicalProject.View.Accounting
     from StockType
 	WHERE Status = @Status
 	Order By InsertDateTime ", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 0 : 1);
+            da.SelectCommand.Parameters.AddWithValue("@Status", checkDeleted);
             DataTable dt = new DataTable();
             da.Fill(dt);
             dataGridView1.DataSource = dt;
@@ -81,9 +81,8 @@ namespace ClinicalProject.View.Accounting
             else
             {
                 Update();
-                
             }
-            VerileriGoster();
+            GetList(check_Deleted.Checked);
             Temizle();
         }
         private void Update()
@@ -158,7 +157,7 @@ namespace ClinicalProject.View.Accounting
 
         private void frmStockType_Load(object sender, EventArgs e)
         {
-            VerileriGoster();
+          GetList(check_Deleted.Checked);
         }
     }
 }

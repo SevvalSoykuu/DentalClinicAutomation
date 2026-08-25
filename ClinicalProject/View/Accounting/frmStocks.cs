@@ -20,7 +20,7 @@ namespace ClinicalProject.View.Accounting
         }
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
 
-        private void ShowData()
+        private void GetList(string stockName,bool checkDeleted)
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -40,10 +40,12 @@ namespace ClinicalProject.View.Accounting
            from Stock AS STC
            LEFT JOIN StockType AS ST ON  STC.StockTypeId = ST.StockTypeId
            where STC.Status =@Status
+           AND (@StockName = '' OR STC.StockName LIKE @StockName)
            Order By STC.StockId DESC
            ", Connection);
 
-            da.SelectCommand.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 0 : 1);
+            da.SelectCommand.Parameters.AddWithValue("@Status", checkDeleted);
+            da.SelectCommand.Parameters.AddWithValue("@StockName",stockName);
             DataTable dt = new DataTable();
             da.Fill(dt);
             Connection.Close();
@@ -68,7 +70,7 @@ namespace ClinicalProject.View.Accounting
         }
         private void frmStocks_Load(object sender, EventArgs e)
         {
-            ShowData();
+            GetList(txt_StockNameSearch.Text, check_Deleted.Checked);
             this.KeyPreview = true;
             this.KeyDown += FrmExitToKeyDown;
         }
@@ -133,45 +135,7 @@ namespace ClinicalProject.View.Accounting
                 }
             }
         }
-        private void SearchStock(String StockName)
-        {
-            if (Connection.State == ConnectionState.Closed)
-                Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@"Select STC.StockId AS 'StockId'
- ,ST.TypeName As 'Çeşit'
- ,STC.StockName AS 'Stok Adı'
- ,STC.Count AS 'Miktar'
- ,STC.Unit AS 'Birim'
- ,STC.Description AS 'Açıklama'
- ,STC.PurchasePrice AS 'Alış Fiyatı'
- ,STC.ProductCode AS 'Ürün Kodu'
- ,STC.Status AS 'Aktiflik'
- ,STC.MinimumStockCount AS 'Minimum Stok Miktarı'
- from Stock AS STC
- LEFT JOIN StockType AS ST ON  STC.StockTypeId = ST.StockTypeId
- where STC.Status=@Status
-AND (@StockName = '' OR STC.StockName LIKE @StockName)
-Order By STC.StockId DESC", Connection);
-
-            da.SelectCommand.Parameters.AddWithValue("@StockName", "%" + StockName + "%");
-
-            da.SelectCommand.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 1 : 0);
-           
-
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-            Connection.Close();
-            int toplamKayit = dt.Rows.Count;
-            DataRow toplamSatir = dt.NewRow();
-            toplamSatir["Çeşit"] = $"Kayıt Sayısı: {toplamKayit}";
-            dt.Rows.Add(toplamSatir);
-            dataGridView1.AutoGenerateColumns = true;
-            dataGridView1.DataSource = dt;
-            dataGridView1.AllowUserToAddRows = false;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            Connection.Close();
-
-        }
+       
         private void Delete(int StockId)
         {
             Connection.Open();
@@ -209,11 +173,11 @@ Order By STC.StockId DESC", Connection);
         }
         private void btn_Search_Click(object sender, EventArgs e)
         {
-            SearchStock(txt_StockNameSearch.Text);
+            GetList(txt_StockNameSearch.Text, check_Deleted.Checked);
         }
         private void check_Deleted_CheckedChanged(object sender, EventArgs e)
         {
-            ShowData();
+            GetList(txt_StockNameSearch.Text, check_Deleted.Checked);
         }
         private void bttn_Delete_Click(object sender, EventArgs e)
         {
@@ -243,7 +207,7 @@ Order By STC.StockId DESC", Connection);
             if (secim == DialogResult.Yes)
             {
                 Delete(id);
-                ShowData();
+                GetList(txt_StockNameSearch.Text, check_Deleted.Checked);
             }
             else
             {
@@ -252,7 +216,7 @@ Order By STC.StockId DESC", Connection);
         }
         private void bttn_Update_Click(object sender, EventArgs e)
         {
-            ShowData();
+            GetList(txt_StockNameSearch.Text, check_Deleted.Checked);
         }
         private void btn_Exit_Click(object sender, EventArgs e)
         {
@@ -274,7 +238,7 @@ Order By STC.StockId DESC", Connection);
         }
         private void btn_List_Click(object sender, EventArgs e)
         {
-            ShowData();
+            GetList(txt_StockNameSearch.Text, check_Deleted.Checked);
         }
     }
 }

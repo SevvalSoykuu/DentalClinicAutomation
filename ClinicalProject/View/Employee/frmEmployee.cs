@@ -25,7 +25,7 @@ namespace ClinicalProject.View
         }
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
 
-        private void GetFilterList(string Name, string surname,DateTime BaslangicTarihi,DateTime BitisTarihi)
+        private void GetFilterList(string Name, string surname,DateTime BaslangicTarihi,DateTime BitisTarihi,bool checkDate,bool checkEmpType)
         {
             if (Connection.State == ConnectionState.Closed)
             {
@@ -58,11 +58,12 @@ Order By EmployeeId asc", Connection);
 
             da.SelectCommand.Parameters.AddWithValue("@name", "%" + Name + "%");
             da.SelectCommand.Parameters.AddWithValue("@surname", "%" + surname + "%");
-            da.SelectCommand.Parameters.AddWithValue("@DateFiltreAktif", check_DateFilter.Checked ? 1 : 0);
-            da.SelectCommand.Parameters.AddWithValue("@EmployeeTypeFilterAktif", check_EmployeeType.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@DateFiltreAktif", checkDate);
+            da.SelectCommand.Parameters.AddWithValue("@EmployeeTypeFilterAktif", checkEmpType);
             da.SelectCommand.Parameters.AddWithValue("@BaslangicTarihi", BaslangicTarihi);
             da.SelectCommand.Parameters.AddWithValue("@BitisTarihi", BitisTarihi);
             da.SelectCommand.Parameters.AddWithValue("@EmployeeTypeId", cmb_EmpType.SelectedValue);
+            
             da.Fill(dt);
             Connection.Close();
             int toplamKayit = dt.Rows.Count;
@@ -317,12 +318,14 @@ Order By EmployeeId asc", Connection);
             string Surname = txt_SearchSurname.Text;
             DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
             DateTime BitisTarihi = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
+            bool checkDate = check_DateFilter.Checked;
+            bool checkEmpType = check_EmployeeType.Checked;
             if (BaslangicTarihi > BitisTarihi)
             {
                 MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
                 return;
             }
-            GetFilterList(Name, Surname, BaslangicTarihi, BitisTarihi);
+            GetFilterList(Name, Surname, BaslangicTarihi, BitisTarihi, checkDate, checkEmpType);
         }
         private void btn_Exit_Click(object sender, EventArgs e)
         {
@@ -331,6 +334,7 @@ Order By EmployeeId asc", Connection);
         private void btn_List_Click(object sender, EventArgs e)
         {
             GetFilterList();
+           
         }
         private void btn_Clean_Click(object sender, EventArgs e)
         {

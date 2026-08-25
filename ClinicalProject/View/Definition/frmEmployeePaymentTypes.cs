@@ -19,7 +19,7 @@ namespace ClinicalProject.View.Employee
         }
 
         SqlConnection Connection = new SqlConnection("Data Source=SEVVALL\\MSSQLSERVER2;Initial Catalog=Hastane;Integrated Security=True");
-        private void VerileriGoster()
+        private void GetList(bool checkDeleted)
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -31,7 +31,7 @@ namespace ClinicalProject.View.Employee
 where status = @Status  
  Order By InsertDateTime", Connection);
 
-            da.SelectCommand.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 0 : 1);
+            da.SelectCommand.Parameters.AddWithValue("@Status", checkDeleted);
             DataTable dt = new DataTable();
             da.Fill(dt);
             dataGridView1.DataSource = dt;
@@ -68,14 +68,14 @@ where status = @Status
 
         private void frmEmployeePaymentTypes_Load(object sender, EventArgs e)
         {
-            VerileriGoster();
+            GetList(check_Deleted.Checked);
         }
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
 
-            int id = Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["id"].Value) != null ? Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["id"].Value) : 0;
+            int id = Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["id"].Value) == null ? 0 : Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["id"].Value);
             string ColumnName = dataGridView1.Columns[e.ColumnIndex].Name;
             if (ColumnName == "colSil")
                 SilveyaGeriYukle(id);
@@ -103,7 +103,7 @@ where status = @Status
             komut.Parameters.AddWithValue("@Id", id);
             komut.ExecuteNonQuery();
             Connection.Close();
-            VerileriGoster();
+            GetList(check_Deleted.Checked);
         }
         private void Temizle()
         {
@@ -112,7 +112,7 @@ where status = @Status
         }
         private void m_checkDeleted_CheckedChanged(object sender, EventArgs e)
         {
-            VerileriGoster();
+            GetList(check_Deleted.Checked);
         }
 
         private void btn_Kaydet_Click(object sender, EventArgs e)
@@ -130,7 +130,7 @@ where status = @Status
             {
                 Update();
             }
-            VerileriGoster();
+            GetList(check_Deleted.Checked);
             Temizle();
         }
         private void Update()

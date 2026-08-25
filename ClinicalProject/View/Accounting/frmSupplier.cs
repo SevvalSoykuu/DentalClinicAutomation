@@ -21,7 +21,7 @@ namespace ClinicalProject.View.Accounting
             InitializeComponent();
         }
         SqlConnection Connection = new SqlConnection("Data Source=SEVVALL\\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
-        private void ShowData()
+        private void GetList(bool checkDeleted)
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -36,13 +36,10 @@ namespace ClinicalProject.View.Accounting
  from Supplier As Sp
  LEFT JOIN City As ct ON  Sp.CityId = ct.CityId
  LEFT JOIN Districts As dt ON Sp.DistrictId = dt.DistrictId
- WHERE (@CheckDeleted = 1 AND Sp.Status = 0)
-OR (@CheckActive = 1 AND Sp.Status = 1)
-OR (@CheckDeleted = 0 AND @CheckActive = 0 AND Sp.Status=1)
+ WHERE Sp.Status=@Status
 order by SupplierId DESC", Connection);
 
-            da.SelectCommand.Parameters.AddWithValue("@CheckDeleted", check_Deleted.Checked ? 1 : 0);
-            da.SelectCommand.Parameters.AddWithValue("@CheckActive", check_Active.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@Status", !checkDeleted);
 
             DataTable dt = new DataTable();
             da.Fill(dt);
@@ -91,7 +88,7 @@ order by SupplierId DESC", Connection);
         private void frmSupplier_Load(object sender, EventArgs e)
         {
             CitySelect();
-            ShowData();
+            GetList(check_Deleted.Checked);
             this.KeyPreview = true;
             this.KeyDown += FrmExitToKeyDown;
         }
@@ -220,21 +217,9 @@ order by SupplierId DESC", Connection);
 
             frmSupplierAccounting.ShowDialog();
         }
-        private void check_Active_CheckedChanged(object sender, EventArgs e)
-        {
-            if (check_Active.Checked)
-            {
-                check_Deleted.Checked = false;
-            }
-            ShowData();
-        }
         private void check_Deleted_CheckedChanged(object sender, EventArgs e)
         {
-            if (check_Deleted.Checked)
-            {
-                check_Active.Checked = false;
-            }
-            ShowData();
+            GetList(check_Deleted.Checked);
         }
         private void btn_Exit_Click(object sender, EventArgs e)
         {
@@ -312,7 +297,7 @@ order by SupplierId DESC", Connection);
             }
             Clean();
             Connection.Close();
-            ShowData();
+            GetList(check_Deleted.Checked);
         }
 
         private void btn_Save_Click(object sender, EventArgs e)
@@ -364,7 +349,12 @@ order by SupplierId DESC", Connection);
                 MessageBox.Show("Firma başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             Clean();
-            ShowData();
+            GetList(check_Deleted.Checked);
+        }
+
+        private void btn_List_Click(object sender, EventArgs e)
+        {
+            GetList(check_Deleted.Checked);
         }
     }
 }

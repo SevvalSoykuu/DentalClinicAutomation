@@ -53,7 +53,7 @@ namespace ClinicalProject.View.Accounting
                 btn_Exit.PerformClick();
             }
         }
-        private void ShowData(DateTime BaslangicTarihi,DateTime BitisTarihi)
+        private void GetList(DateTime BaslangicTarihi,DateTime BitisTarihi,bool checkDate,bool checkPaid,bool checkUnPaid)
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -79,11 +79,11 @@ AND (
 AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @bitisTarihi)", Connection);
             DataTable dt = new DataTable();
             da.SelectCommand.Parameters.AddWithValue("@SupplierId", SupplierId);
-            da.SelectCommand.Parameters.AddWithValue("@checkDateFilter", check_DateFilter.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@checkDateFilter", checkDate);
             da.SelectCommand.Parameters.AddWithValue("@baslangicTarihi", BaslangicTarihi);
             da.SelectCommand.Parameters.AddWithValue("@bitisTarihi",BitisTarihi);
-            da.SelectCommand.Parameters.AddWithValue("@chck_Paid", check_Paid.Checked ? 1 : 0);
-            da.SelectCommand.Parameters.AddWithValue("@chck_Unpaid", check_Unpaid.Checked ? 1 : 0);
+            da.SelectCommand.Parameters.AddWithValue("@chck_Paid", checkPaid);
+            da.SelectCommand.Parameters.AddWithValue("@chck_Unpaid", checkUnPaid);
             da.Fill(dt);
 
             dataGridView1.DataSource = dt;
@@ -267,12 +267,15 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
         {
             DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
             DateTime BitisTarihi = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
+            bool checkDate = check_DateFilter.Checked;
+            bool checkPaid = check_Paid.Checked;
+            bool checkUnPaid = check_Unpaid.Checked;
             if (BaslangicTarihi > BitisTarihi)
             {
                 MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
                 return;
             }
-            ShowData(BaslangicTarihi, BitisTarihi);
+            GetList(BaslangicTarihi, BitisTarihi, checkDate, checkPaid, checkUnPaid);
         }
         private void btn_Exit_Click(object sender, EventArgs e)
         {

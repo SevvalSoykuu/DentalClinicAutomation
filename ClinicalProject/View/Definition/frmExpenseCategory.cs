@@ -19,7 +19,7 @@ namespace ClinicalProject.View.Accounting
         }
         SqlConnection Connection = new SqlConnection("Data Source=SEVVALL\\MSSQLSERVER2;Initial Catalog=Hastane;Integrated Security=True");
 
-        private void VerileriGoster()
+        private void GetList(bool checkDeleted)
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
@@ -30,7 +30,7 @@ namespace ClinicalProject.View.Accounting
   from ExpenseCategory
   WHERE Status =@Status
   Order By InsertDateTime", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 0 : 1);
+            da.SelectCommand.Parameters.AddWithValue("@Status", checkDeleted);
             DataTable dt = new DataTable();
             da.Fill(dt);
             dataGridView1.DataSource = dt;
@@ -43,7 +43,6 @@ namespace ClinicalProject.View.Accounting
             dataGridView1.Columns["colSil"].HeaderText = check_Deleted.Checked ? "Geri Yükle" : "Sil";  
             ((DataGridViewButtonColumn)dataGridView1.Columns["colSil"]).Text = check_Deleted.Checked ? "Geri Yükle" : "sil";  
         }
-
         private void GridKolonlarınıGetir()
         {
             if (dataGridView1.Columns.Contains("colGuncelle")) return;
@@ -52,30 +51,24 @@ namespace ClinicalProject.View.Accounting
             colGuncelle.HeaderText = "Güncelle";
             colGuncelle.Text = "Güncelle";
             colGuncelle.UseColumnTextForButtonValue = true;
-
             DataGridViewButtonColumn colSil = new DataGridViewButtonColumn();
             colSil.Name = "colSil";
             colSil.HeaderText = "Sil";
             colSil.Text = "Sil";
             colSil.UseColumnTextForButtonValue = true;
-
-
             dataGridView1.Columns.Add(colGuncelle);
             dataGridView1.Columns.Add(colSil);
             colGuncelle.DisplayIndex = 0;
             colSil.DisplayIndex = 1;
         }
-
         private void frmExpenseCategory_Load(object sender, EventArgs e)
         {
-            VerileriGoster();
+            GetList(check_Deleted.Checked);
         }
-
         private void btn_Temizle_Click(object sender, EventArgs e)
         {
           Temizle();
         }
-
         private void btn_Kaydet_Click(object sender, EventArgs e)
         {
             if(string.IsNullOrWhiteSpace(txt_Deger.Text)) 
@@ -83,7 +76,6 @@ namespace ClinicalProject.View.Accounting
                 MessageBox.Show("Kategori Adı boş olamaz.");
                 return;
             }
-
             if (string.IsNullOrWhiteSpace(txt_Id.Text))
             {
                 Kaydet();
@@ -92,7 +84,7 @@ namespace ClinicalProject.View.Accounting
             {
                 Update();
             }
-            VerileriGoster();
+            GetList(check_Deleted.Checked);
             Temizle();
         }
         private void Update()
@@ -112,7 +104,6 @@ namespace ClinicalProject.View.Accounting
             txt_Deger.Text = "";
             txt_Id.Text = "";
         }
-
         private void Kaydet()
         {
             if (Connection.State == ConnectionState.Closed)
@@ -122,9 +113,7 @@ namespace ClinicalProject.View.Accounting
             komut.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Kayıt başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
         }
-
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
@@ -135,13 +124,11 @@ namespace ClinicalProject.View.Accounting
             else if (columnName == "colGuncelle")
                 GuncelleyeHazirla(e.RowIndex, id);
         }
-
         private void GuncelleyeHazirla(int rowIndex, int id)
         {
            txt_Deger.Text = dataGridView1.Rows[rowIndex].Cells["Kategori Adı"].Value.ToString();
             txt_Id.Text = Convert.ToString(id);
         }
-
         private void SilVeyaGeriYukle(int id)
         {
             bool SilinenlerGosteriliyor = check_Deleted.Checked;
@@ -156,12 +143,11 @@ namespace ClinicalProject.View.Accounting
             komut.Parameters.AddWithValue("@Id", id);
             komut.ExecuteNonQuery();
             Connection.Close();
-            VerileriGoster();
+            GetList(check_Deleted.Checked);
         }
-
         private void m_checkDeleted_CheckedChanged(object sender, EventArgs e)
         {
-            VerileriGoster();
+            GetList(check_Deleted.Checked);
         }
     }
 }

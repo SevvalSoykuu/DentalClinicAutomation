@@ -21,7 +21,7 @@ namespace ClinicalProject.View
             InitializeComponent();
         }
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
-        private void ShowData(DateTime BaslangicTarihi, DateTime BitisTarihi)
+        private void ShowData(DateTime BaslangicTarihi, DateTime BitisTarihi,bool checkDateFilter)
         {
             if (Connection.State == ConnectionState.Closed)
             {
@@ -44,7 +44,7 @@ namespace ClinicalProject.View
             //       and ex.GiderTarihi >= @BaslangicTarihi and ex.GiderTarihi <= @BitisTarihi
             Da.SelectCommand.Parameters.AddWithValue("@BaslangicTarihi", BaslangicTarihi);
             Da.SelectCommand.Parameters.AddWithValue("@BitisTarihi", BitisTarihi);
-            Da.SelectCommand.Parameters.AddWithValue("@DateFilterAktif", check_DateFilter.Checked ? 1 : 0);
+            Da.SelectCommand.Parameters.AddWithValue("@DateFilterAktif", checkDateFilter);
 
             DataTable dt = new DataTable();
             Da.Fill(dt);
@@ -87,7 +87,7 @@ namespace ClinicalProject.View
                 MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
                 return;
             }
-            ShowData(BaslangicTarihi, BitisTarihi);
+            ShowData(BaslangicTarihi, BitisTarihi, check_DateFilter.Checked);
         }
         private void Clean()
         {

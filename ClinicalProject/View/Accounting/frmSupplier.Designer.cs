@@ -35,7 +35,6 @@
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
             this.btn_Clean = new System.Windows.Forms.Button();
             this.check_Deleted = new System.Windows.Forms.CheckBox();
-            this.check_Active = new System.Windows.Forms.CheckBox();
             this.panel3 = new System.Windows.Forms.Panel();
             this.btn_SupplierAccounting = new System.Windows.Forms.Button();
             this.btn_Edit = new System.Windows.Forms.Button();
@@ -57,6 +56,7 @@
             this.label3 = new System.Windows.Forms.Label();
             this.txt_Name = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
+            this.btn_List = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel4.SuspendLayout();
@@ -91,10 +91,10 @@
             // 
             // panel4
             // 
+            this.panel4.Controls.Add(this.btn_List);
             this.panel4.Controls.Add(this.btn_ExceldeAc);
             this.panel4.Controls.Add(this.btn_Clean);
             this.panel4.Controls.Add(this.check_Deleted);
-            this.panel4.Controls.Add(this.check_Active);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel4.Location = new System.Drawing.Point(0, 0);
             this.panel4.Name = "panel4";
@@ -105,7 +105,7 @@
             // 
             this.btn_ExceldeAc.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_ExceldeAc.ForeColor = System.Drawing.Color.Black;
-            this.btn_ExceldeAc.Location = new System.Drawing.Point(262, 39);
+            this.btn_ExceldeAc.Location = new System.Drawing.Point(420, 39);
             this.btn_ExceldeAc.Name = "btn_ExceldeAc";
             this.btn_ExceldeAc.Size = new System.Drawing.Size(130, 40);
             this.btn_ExceldeAc.TabIndex = 47;
@@ -116,7 +116,7 @@
             // btn_Clean
             // 
             this.btn_Clean.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Clean.Location = new System.Drawing.Point(125, 39);
+            this.btn_Clean.Location = new System.Drawing.Point(283, 39);
             this.btn_Clean.Margin = new System.Windows.Forms.Padding(4);
             this.btn_Clean.Name = "btn_Clean";
             this.btn_Clean.Size = new System.Drawing.Size(130, 40);
@@ -129,25 +129,13 @@
             // 
             this.check_Deleted.AutoSize = true;
             this.check_Deleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.check_Deleted.Location = new System.Drawing.Point(27, 55);
+            this.check_Deleted.Location = new System.Drawing.Point(29, 39);
             this.check_Deleted.Name = "check_Deleted";
             this.check_Deleted.Size = new System.Drawing.Size(89, 22);
             this.check_Deleted.TabIndex = 45;
             this.check_Deleted.Text = "Silinenler";
             this.check_Deleted.UseVisualStyleBackColor = true;
             this.check_Deleted.CheckedChanged += new System.EventHandler(this.check_Deleted_CheckedChanged);
-            // 
-            // check_Active
-            // 
-            this.check_Active.AutoSize = true;
-            this.check_Active.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.check_Active.Location = new System.Drawing.Point(27, 25);
-            this.check_Active.Name = "check_Active";
-            this.check_Active.Size = new System.Drawing.Size(58, 22);
-            this.check_Active.TabIndex = 44;
-            this.check_Active.Text = "Aktif";
-            this.check_Active.UseVisualStyleBackColor = true;
-            this.check_Active.CheckedChanged += new System.EventHandler(this.check_Active_CheckedChanged);
             // 
             // panel3
             // 
@@ -403,6 +391,18 @@
             this.label2.TabIndex = 81;
             this.label2.Text = "Firma Adı";
             // 
+            // btn_List
+            // 
+            this.btn_List.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_List.ForeColor = System.Drawing.Color.Black;
+            this.btn_List.Location = new System.Drawing.Point(146, 39);
+            this.btn_List.Name = "btn_List";
+            this.btn_List.Size = new System.Drawing.Size(130, 40);
+            this.btn_List.TabIndex = 52;
+            this.btn_List.Text = "Listele";
+            this.btn_List.UseVisualStyleBackColor = true;
+            this.btn_List.Click += new System.EventHandler(this.btn_List_Click);
+            // 
             // frmSupplier
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -434,7 +434,6 @@
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.CheckBox check_Deleted;
-        private System.Windows.Forms.CheckBox check_Active;
         private System.Windows.Forms.Button btn_ExceldeAc;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.TextBox txt_Phone;
@@ -456,5 +455,6 @@
         private System.Windows.Forms.Button btn_Clean;
         private System.Windows.Forms.Panel panel5;
         private System.Windows.Forms.Button btn_Exit;
+        private System.Windows.Forms.Button btn_List;
     }
 }

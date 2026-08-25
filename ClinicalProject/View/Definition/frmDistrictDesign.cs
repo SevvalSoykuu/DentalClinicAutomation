@@ -21,14 +21,14 @@ namespace ClinicalProject.View.Definition
         public string CityName { get; set; }
         private void frmDistrictDesign_Load(object sender, EventArgs e)
         {
-            VerileriGoster();
+            GetList(check_Deleted.Checked);
         }
         SqlConnection Connection = new SqlConnection("Data Source=SEVVALL\\MSSQLSERVER2;Initial Catalog=Hastane;Integrated Security=True");
-        private void VerileriGoster()
+        private void GetList(bool checkDeleted)
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@"Select DistrictId As 'id'
+            SqlDataAdapter da = new SqlDataAdapter(@"Select DistrictId 
 	 ,DistrictName As 'İlçe Adı'
 	 ,InsertDateTime As 'Kayıt Tarihi'
 	 ,UpdateDateTime As 'Güncelleme Tarihi'
@@ -37,14 +37,14 @@ namespace ClinicalProject.View.Definition
      AND CityId = @CityId
 	 ORDER BY DistrictId", Connection);
             DataTable dt = new DataTable();
-            da.SelectCommand.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 0 : 1);
+            da.SelectCommand.Parameters.AddWithValue("@Status", checkDeleted);
             da.SelectCommand.Parameters.AddWithValue("@CityId",CityId);
             da.Fill(dt);
 
             Connection.Close();
-            dataGridView1.Columns["id"].Width = 2;
-            dataGridView1.Columns["id"].MinimumWidth = 2;   
-            dataGridView1.Columns["id"].AutoSizeMode= DataGridViewAutoSizeColumnMode.NotSet;
+            dataGridView1.Columns["DistrictId"].Width = 2;
+            dataGridView1.Columns["DistrictId"].MinimumWidth = 2;   
+            dataGridView1.Columns["DistrictId"].AutoSizeMode= DataGridViewAutoSizeColumnMode.NotSet;
             GridButonlariniEkle();
             dataGridView1.Columns["colSil"].HeaderText = check_Deleted.Checked ? "Geri Yükle" : "Sil";
             ((DataGridViewButtonColumn)dataGridView1.Columns["colSil"]).Text = check_Deleted.Checked ? "Geri Yükle" : "sil";
@@ -95,7 +95,7 @@ namespace ClinicalProject.View.Definition
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
-            int id = dataGridView1.Rows[e.RowIndex].Cells["id"].Value != null ? Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["id"].Value) : 0;
+            int id = dataGridView1.Rows[e.RowIndex].Cells["DistrictId"].Value != null ? Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["DistrictId"].Value) : 0;
             string columnName = dataGridView1.Columns[e.ColumnIndex].Name;
             if (columnName == "colSil")
                 SilVeyaGeriYukle(id);
@@ -139,7 +139,7 @@ namespace ClinicalProject.View.Definition
             {
                 Update();
             }
-            VerileriGoster();
+            GetList(check_Deleted.Checked);
             Temizle();
         }
         private void Temizle()
@@ -153,7 +153,7 @@ namespace ClinicalProject.View.Definition
         }
         private void m_checkDeleted_CheckedChanged(object sender, EventArgs e)
         {
-            VerileriGoster();
+            GetList(check_Deleted.Checked); 
         }
     }
 }
