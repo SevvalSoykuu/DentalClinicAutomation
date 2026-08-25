@@ -1,5 +1,6 @@
 ﻿using ClosedXML.Excel;
 using DocumentFormat.OpenXml.Drawing.Diagrams;
+using DocumentFormat.OpenXml.Wordprocessing;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -205,8 +206,15 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
         }
         private void btn_Update_Click(object sender, EventArgs e)
         {
+            Clean();
             GetList();
         }
+
+        private void Clean()
+        {
+            cmb_EmployeeTypes.SelectedIndex = -1;
+        }
+
         private void check_EmpTypes_CheckedChanged(object sender, EventArgs e)
         {
             if (!check_EmpTypes.Checked) { cmb_EmployeeTypes.Visible = false; lbl_EmpTypes.Visible = false; }

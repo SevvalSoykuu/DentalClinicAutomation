@@ -144,7 +144,7 @@
             this.lbl_InsertDate.AutoSize = true;
             this.lbl_InsertDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.lbl_InsertDate.ForeColor = System.Drawing.Color.Black;
-            this.lbl_InsertDate.Location = new System.Drawing.Point(720, 58);
+            this.lbl_InsertDate.Location = new System.Drawing.Point(713, 58);
             this.lbl_InsertDate.Name = "lbl_InsertDate";
             this.lbl_InsertDate.Size = new System.Drawing.Size(93, 20);
             this.lbl_InsertDate.TabIndex = 61;

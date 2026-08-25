@@ -44,7 +44,7 @@ namespace ClinicalProject.View.Accounting
            Order By STC.StockId DESC
            ", Connection);
 
-            da.SelectCommand.Parameters.AddWithValue("@Status", checkDeleted);
+            da.SelectCommand.Parameters.AddWithValue("@Status", !checkDeleted);
             da.SelectCommand.Parameters.AddWithValue("@StockName",stockName);
             DataTable dt = new DataTable();
             da.Fill(dt);
@@ -216,8 +216,16 @@ namespace ClinicalProject.View.Accounting
         }
         private void bttn_Update_Click(object sender, EventArgs e)
         {
+            Clean();
             GetList(txt_StockNameSearch.Text, check_Deleted.Checked);
         }
+
+        private void Clean()
+        {
+            txt_StockNameSearch.Text = "";
+            txt_StockNameSearch.Focus();
+        }
+
         private void btn_Exit_Click(object sender, EventArgs e)
         {
             this.Close();

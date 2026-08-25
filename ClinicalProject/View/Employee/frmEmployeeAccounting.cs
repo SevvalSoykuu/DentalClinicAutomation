@@ -275,7 +275,7 @@ namespace ClinicalProject.View.Employee
             {
                 Insert();
             }
-            ShowData();
+            GetFilterList();
             Clean();
         }
         private void btn_Edit_Click(object sender, EventArgs e)
