@@ -21,7 +21,8 @@ namespace ClinicalProject.View.Patien
             InitializeComponent();
         }
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
-
+        public int SelectedPatienAppointmentId { get; set; }
+        public int SelectedPatienId { get; set; }
         private void GetFilterList(string Name, string Surname, DateTime StartDate, DateTime EndDate,bool DateFilterActive,bool DeletedFilterActive,bool checkInsertDate,DateTime BeginInsertTime,DateTime EndInsertTime)
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
@@ -67,19 +68,37 @@ AND(@checkInsertTime =0 OR  AP.InsertDateTime BETWEEN @BeginInsertTime AND @EndI
 
         private void btn_EditPatienAppointment_Click(object sender, EventArgs e)
         {
+           if(dataGridView1.SelectedCells.Count <= 0)
+            {
+                MessageBox.Show("Lütfen bir kayıt seçiniz!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information); return;
+            }
+
+            frmPatienAppointment frmPatienAppointment = new frmPatienAppointment();
+            SelectedPatienAppointmentId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["PatienAppointmentId"].Value);
+            SelectedPatienId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["PatienId"].Value);
+            frmPatienAppointment.SelectedPatienAppointmentId = SelectedPatienAppointmentId;
+            frmPatienAppointment.SelectedPatienIdUpdate = SelectedPatienId;
+            if(frmPatienAppointment.ShowDialog() == DialogResult.OK)
+            {
+                Clean();
+                FilterList();
+                MessageBox.Show("Güncelleme işlemi Sonlandı.");return;
+            }
         }
 
         private void btn_Exit_Click(object sender, EventArgs e)
         {
             this.Close();
         }
-
-        private void btn_Clean_Click(object sender, EventArgs e)
+        private void Clean()
         {
             txt_SearchName.Text = "";
             txt_SearchSurname.Text = ""; check_DateFilter.Checked = false;
             check_Deleted.Checked = false;
-
+        }
+        private void btn_Clean_Click(object sender, EventArgs e)
+        {
+            Clean();
         }
 
         private void frmAppointmentsList_Load(object sender, EventArgs e)
@@ -250,6 +269,11 @@ AND(@checkInsertTime =0 OR  AP.InsertDateTime BETWEEN @BeginInsertTime AND @EndI
                     }
                 }
             }
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+           
         }
     }
 }

@@ -500,8 +500,8 @@ Order By EmployeeId asc", Connection);
             int SelectedEmployeeId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["EmployeeId"].Value);
             frmEmployeeAccounting frmEmployeeAccounting = new frmEmployeeAccounting();
             frmEmployeeAccounting.EmployeeId = SelectedEmployeeId;
-
             frmEmployeeAccounting.ShowDialog();
+           
         }
     }
 }

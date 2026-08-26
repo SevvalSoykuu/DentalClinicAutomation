@@ -170,12 +170,14 @@
             // 
             // btn_PatienAppointmentCancel
             // 
+            this.btn_PatienAppointmentCancel.Enabled = false;
             this.btn_PatienAppointmentCancel.Location = new System.Drawing.Point(6, 114);
             this.btn_PatienAppointmentCancel.Name = "btn_PatienAppointmentCancel";
             this.btn_PatienAppointmentCancel.Size = new System.Drawing.Size(123, 23);
             this.btn_PatienAppointmentCancel.TabIndex = 8;
             this.btn_PatienAppointmentCancel.Text = "Randevu İptal";
             this.btn_PatienAppointmentCancel.UseVisualStyleBackColor = true;
+            this.btn_PatienAppointmentCancel.Click += new System.EventHandler(this.btn_PatienAppointmentCancel_Click);
             // 
             // txt_Adress
             // 
@@ -352,7 +354,7 @@
             // 
             // txt_Description
             // 
-            this.txt_Description.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_Description.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txt_Description.ForeColor = System.Drawing.Color.Black;
             this.txt_Description.Location = new System.Drawing.Point(137, 294);
             this.txt_Description.Multiline = true;
@@ -506,6 +508,7 @@
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panel2);
             this.Name = "frmPatienAppointment";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Hasta Randevu Kayıt";
             this.Load += new System.EventHandler(this.frmPatienAppointment_Load);
             this.groupBox2.ResumeLayout(false);
