@@ -27,7 +27,8 @@ namespace ClinicalProject.View.Patien
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
             SqlDataAdapter da = new SqlDataAdapter(@"Select 
-  AP.PatienAppointmentId 
+   AP.PatienAppointmentId 
+  ,AP.PatienFileId
   ,Pt.PatienId
   ,Pt.Name + ' ' + Pt.Surname As 'Hasta Adı'
   ,AP.Description As 'Açıklama'
@@ -68,7 +69,7 @@ AND(@checkInsertTime =0 OR  AP.InsertDateTime BETWEEN @BeginInsertTime AND @EndI
 
         private void btn_EditPatienAppointment_Click(object sender, EventArgs e)
         {
-           if(dataGridView1.SelectedCells.Count <= 0)
+           if(dataGridView1.SelectedRows.Count <= 0)
             {
                 MessageBox.Show("Lütfen bir kayıt seçiniz!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information); return;
             }
@@ -95,6 +96,8 @@ AND(@checkInsertTime =0 OR  AP.InsertDateTime BETWEEN @BeginInsertTime AND @EndI
             txt_SearchName.Text = "";
             txt_SearchSurname.Text = ""; check_DateFilter.Checked = false;
             check_Deleted.Checked = false;
+            check_DateFilter.Checked = false;
+            check_InsertDate.Checked = false;   
         }
         private void btn_Clean_Click(object sender, EventArgs e)
         {
@@ -274,6 +277,12 @@ AND(@checkInsertTime =0 OR  AP.InsertDateTime BETWEEN @BeginInsertTime AND @EndI
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
            
+        }
+
+        private void btn_AddAppointment_Click(object sender, EventArgs e)
+        {
+            frmPatienAppointment frmPatienAppointment = new frmPatienAppointment();
+            frmPatienAppointment.ShowDialog();
         }
     }
 }

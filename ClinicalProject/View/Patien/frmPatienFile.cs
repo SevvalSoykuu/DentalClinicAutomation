@@ -50,7 +50,8 @@ namespace ClinicalProject.View.Patien
         }
         private void frmPatienFile_Load(object sender, EventArgs e)
         {
-            if (PatienFileId != 0 && PatienId !=0) {
+            if (PatienFileId != 0 && PatienId != 0)
+            {
                 SelectedPatienId = PatienId;
                 txt_PatienId.Text = PatienId.ToString();
                 txt_PatienFileId.Text = PatienFileId.ToString();
@@ -58,6 +59,15 @@ namespace ClinicalProject.View.Patien
                 btn_PatienSearch.Enabled = false;
                 GetPatienInfo(PatienId);
             }
+            else if (PatienFileId == 0 && PatienId != 0)
+            {
+                SelectedPatienId = PatienId;
+                txt_PatienId.Text = PatienId.ToString();
+                btn_PatienFileInsert.Enabled = true;
+                btn_PatienSearch.Enabled = false;
+                GetPatienInfo(PatienId);
+            }
+
             this.KeyPreview = true;
             this.KeyDown += frmExitToKeyDown;
         }
@@ -83,6 +93,7 @@ namespace ClinicalProject.View.Patien
             Connection.Close();
             MessageBox.Show("Hasta Dosyası Başarı ile oluşturuldu");
             txt_PatienFileId.Text = yeniId.ToString();
+            PatienFileId = yeniId;
         }
         private void Clean()
         {
@@ -152,6 +163,7 @@ namespace ClinicalProject.View.Patien
                 GetPatienInfo(SelectedPatienId);
                 btn_PatienFileInsert.Enabled = true; 
                 btn_PatienFileCancel.Enabled = false;
+                PatienId=SelectedPatienId;
             }
         }
         private void btn_Clean_Click(object sender, EventArgs e)

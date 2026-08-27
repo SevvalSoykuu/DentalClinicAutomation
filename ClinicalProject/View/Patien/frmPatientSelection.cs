@@ -134,9 +134,11 @@ AND (@DateFilterActive =0 OR InsertDateTime BETWEEN @StartTime AND @EndTime)
 
         private void dataGridView1_CellContentClick_1(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex <= 0 || e.ColumnIndex <= 0) return;
-            int PatientId = Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["PatienId"].Value) != null ? Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["PatienId"].Value) : 0;
+            if (e.RowIndex == 0 || e.ColumnIndex == 0) return;
+            int PatientId = Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["PatienId"].Value);
+         
             string ColumnName = dataGridView1.Columns[e.ColumnIndex].Name;
+            if (ColumnName != "colSelect") return;
             SelectedPatiendId = PatientId;
             this.DialogResult = DialogResult.OK;
             this.Close();

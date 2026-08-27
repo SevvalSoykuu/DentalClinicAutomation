@@ -21,6 +21,7 @@ namespace ClinicalProject.View.Patien
         public int SelectedPatienAppointmentId { get; set; }
         public int SelectedPatienIdUpdate { get; set; }
         private int SelectedPatienId { get; set; }
+        private int SelectedPatienFileId { get; set; }
         private void btn_PatienSearch_Click(object sender, EventArgs e)
         {
             frmPatientSelection frmPatientSelection = new frmPatientSelection();
@@ -29,6 +30,16 @@ namespace ClinicalProject.View.Patien
                 SelectedPatienId = frmPatientSelection.SelectedPatiendId;
                 txt_PatienId.Text = SelectedPatienId.ToString();
                 GetPatienInfo(SelectedPatienId);
+                ////////
+                int bulunanPatienFileId = FindPatienFileId(SelectedPatienId);
+
+                frmPatienFile frmPatienFile = new frmPatienFile();
+                frmPatienFile.PatienId = SelectedPatienId;
+                frmPatienFile.PatienFileId = bulunanPatienFileId;
+                frmPatienFile.ShowDialog();
+
+                SelectedPatienFileId = frmPatienFile.PatienFileId;
+
             }
         }
 
@@ -77,13 +88,14 @@ namespace ClinicalProject.View.Patien
                 return;
             }
             if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlCommand komut = new SqlCommand("Insert Appointments(PatienId,EmployeeId,Description,AppointmentDate,StartTime,DurationMinutes) values (@PatienId,@EmployeeId,@Description,@AppointmentDate,@StartTime,@DurationMinutes)", Connection);
+            SqlCommand komut = new SqlCommand("Insert Appointments(PatienId,PatienFileId,EmployeeId,Description,AppointmentDate,StartTime,DurationMinutes) values (@PatienId,@PatienFileId,@EmployeeId,@Description,@AppointmentDate,@StartTime,@DurationMinutes)", Connection);
             komut.Parameters.AddWithValue("@PatienId", SelectedPatienId);
             komut.Parameters.AddWithValue("@EmployeeId", cmb_Employee.SelectedValue);
             komut.Parameters.AddWithValue("@Description", txt_Description.Text);
             komut.Parameters.AddWithValue("@AppointmentDate", dtp_AppointmentTime.Value.ToString("yyyy-MM-dd"));
             komut.Parameters.AddWithValue("@StartTime", IslemSaat);
             komut.Parameters.AddWithValue("@DurationMinutes", Sure);
+            komut.Parameters.AddWithValue("@PatienFileId", SelectedPatienFileId);
             komut.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Kayıt başarıyla Eklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -122,13 +134,14 @@ namespace ClinicalProject.View.Patien
         private void Update()
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlCommand komut = new SqlCommand("UPDATE Appointments SET PatienId=@PatienId ,EmployeeId=@EmployeeId, Description=@Description ,DurationMinutes=@DurationMinutes ,AppointmentDate=@AppointmentDate ,StartTime=@StartTime , UpdateDateTime=@UpdateDateTime WHERE PatienAppointmentId=@PatienAppointmentId", Connection);
+            SqlCommand komut = new SqlCommand("UPDATE Appointments SET PatienId=@PatienId ,PatienFileId=@PatienFileId,EmployeeId=@EmployeeId, Description=@Description ,DurationMinutes=@DurationMinutes ,AppointmentDate=@AppointmentDate ,StartTime=@StartTime , UpdateDateTime=@UpdateDateTime WHERE PatienAppointmentId=@PatienAppointmentId", Connection);
             komut.Parameters.AddWithValue("@PatienAppointmentId", SelectedPatienAppointmentId);
             komut.Parameters.AddWithValue("@PatienId", Convert.ToInt32(txt_PatienId.Text));
             komut.Parameters.AddWithValue("@EmployeeId", cmb_Employee.SelectedValue);
             komut.Parameters.AddWithValue("@Description", txt_Description.Text);
             komut.Parameters.AddWithValue("@AppointmentDate", dtp_AppointmentTime.Value.ToString("yyyy-MM-dd"));
             komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
+            komut.Parameters.AddWithValue("@PatienFileId", SelectedPatienFileId);
             TimeSpan IslemSaat;
             if (string.IsNullOrWhiteSpace(cmb_AppointmentHour.Text) || !TimeSpan.TryParse(cmb_AppointmentHour.Text, out IslemSaat))
             {
@@ -151,20 +164,18 @@ namespace ClinicalProject.View.Patien
         {
             if (SelectedPatienAppointmentId != 0 && SelectedPatienIdUpdate != 0)
             {
-                
                 txt_PatienAppointmentId.Text = SelectedPatienAppointmentId.ToString();
                 txt_PatienId.Text = SelectedPatienIdUpdate.ToString();
                 GetPatienInfo();
+                GetEmployees();
                 GetAppointmentInfo(SelectedPatienAppointmentId);
             }
-
-            GetEmployees();
         }
 
         private void GetAppointmentInfo(int selectedPatienAppointmentId)
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@"Select StartTime,Description,EmployeeId,DurationMinutes,AppointmentDate From Appointments Where PatienAppointmentId=@PatienAppointmentId", Connection);
+            SqlDataAdapter da = new SqlDataAdapter(@"Select StartTime,Description,EmployeeId,DurationMinutes,AppointmentDate,PatienFileId From Appointments Where PatienAppointmentId=@PatienAppointmentId", Connection);
             da.SelectCommand.Parameters.AddWithValue("@PatienAppointmentId", selectedPatienAppointmentId);
             DataTable dt = new DataTable();
             da.Fill(dt);
@@ -190,6 +201,7 @@ namespace ClinicalProject.View.Patien
                 TimeSpan startTime = dtValue.TimeOfDay;
                 string saatStr = startTime.ToString(@"hh\:mm");
                 cmb_AppointmentHour.SelectedItem = saatStr;
+                SelectedPatienFileId = satir["PatienFileId"] == DBNull.Value ? 0 : Convert.ToInt32(satir["PatienFileId"]); // 
             }
             Connection.Close();
         }
@@ -258,5 +270,25 @@ namespace ClinicalProject.View.Patien
             komut.ExecuteNonQuery();
             Connection.Close();
         }
+
+
+        private int FindPatienFileId(int PatienId)
+        {
+            int result = 0;
+            if(Connection.State==ConnectionState.Closed) Connection.Open();
+            SqlCommand komut = new SqlCommand("SELECT PatienFileId FROM PatienFile WHERE PatienId = @PatienId AND Status = 1", Connection);
+            komut.Parameters.AddWithValue("@PatienId",PatienId);
+            object obj=komut.ExecuteScalar();  //ExecuteScalar() kullandık çünkü tek bir değer (tek kolon, tek satır) çekiyoruz
+            if (obj != null)
+            {
+                result = Convert.ToInt32(obj);
+            }
+            Connection.Close();
+            return result; ;
+
+          
+        }
+
+
     }
 }

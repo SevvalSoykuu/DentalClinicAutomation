@@ -34,6 +34,7 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.btn_Delete = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.btn_AddAppointment = new System.Windows.Forms.Button();
             this.lbl_InsertDate = new System.Windows.Forms.Label();
             this.check_InsertDate = new System.Windows.Forms.CheckBox();
             this.dtp_StartInsertTime = new System.Windows.Forms.DateTimePicker();
@@ -115,6 +116,7 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.btn_AddAppointment);
             this.groupBox1.Controls.Add(this.lbl_InsertDate);
             this.groupBox1.Controls.Add(this.check_InsertDate);
             this.groupBox1.Controls.Add(this.dtp_StartInsertTime);
@@ -134,10 +136,23 @@
             this.groupBox1.Dock = System.Windows.Forms.DockStyle.Left;
             this.groupBox1.Location = new System.Drawing.Point(0, 0);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(1195, 152);
+            this.groupBox1.Size = new System.Drawing.Size(1189, 152);
             this.groupBox1.TabIndex = 6;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Listeleme";
+            // 
+            // btn_AddAppointment
+            // 
+            this.btn_AddAppointment.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_AddAppointment.ForeColor = System.Drawing.Color.Black;
+            this.btn_AddAppointment.Location = new System.Drawing.Point(527, 94);
+            this.btn_AddAppointment.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_AddAppointment.Name = "btn_AddAppointment";
+            this.btn_AddAppointment.Size = new System.Drawing.Size(147, 38);
+            this.btn_AddAppointment.TabIndex = 62;
+            this.btn_AddAppointment.Text = "Randevu Ekle";
+            this.btn_AddAppointment.UseVisualStyleBackColor = true;
+            this.btn_AddAppointment.Click += new System.EventHandler(this.btn_AddAppointment_Click);
             // 
             // lbl_InsertDate
             // 
@@ -324,16 +339,16 @@
             // 
             this.panel4.Controls.Add(this.btn_Exit);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel4.Location = new System.Drawing.Point(1195, 0);
+            this.panel4.Location = new System.Drawing.Point(1189, 0);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(172, 31);
+            this.panel4.Size = new System.Drawing.Size(178, 31);
             this.panel4.TabIndex = 18;
             // 
             // btn_Exit
             // 
             this.btn_Exit.Dock = System.Windows.Forms.DockStyle.Right;
             this.btn_Exit.Image = ((System.Drawing.Image)(resources.GetObject("btn_Exit.Image")));
-            this.btn_Exit.Location = new System.Drawing.Point(136, 0);
+            this.btn_Exit.Location = new System.Drawing.Point(142, 0);
             this.btn_Exit.Name = "btn_Exit";
             this.btn_Exit.Size = new System.Drawing.Size(36, 31);
             this.btn_Exit.TabIndex = 16;
@@ -423,5 +438,6 @@
         private System.Windows.Forms.CheckBox check_InsertDate;
         private System.Windows.Forms.DateTimePicker dtp_StartInsertTime;
         private System.Windows.Forms.DateTimePicker dtp_EndInsertTime;
+        private System.Windows.Forms.Button btn_AddAppointment;
     }
 }

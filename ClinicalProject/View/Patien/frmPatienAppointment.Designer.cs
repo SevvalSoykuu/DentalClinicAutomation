@@ -234,7 +234,7 @@
             this.groupBox2.Dock = System.Windows.Forms.DockStyle.Left;
             this.groupBox2.Location = new System.Drawing.Point(560, 0);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(141, 388);
+            this.groupBox2.Size = new System.Drawing.Size(141, 451);
             this.groupBox2.TabIndex = 7;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Randevu İşlemleri";
@@ -245,14 +245,14 @@
             this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel4.Location = new System.Drawing.Point(701, 0);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(99, 31);
+            this.panel4.Size = new System.Drawing.Size(142, 31);
             this.panel4.TabIndex = 18;
             // 
             // bttn_Exit
             // 
             this.bttn_Exit.Dock = System.Windows.Forms.DockStyle.Right;
             this.bttn_Exit.Image = ((System.Drawing.Image)(resources.GetObject("bttn_Exit.Image")));
-            this.bttn_Exit.Location = new System.Drawing.Point(63, 0);
+            this.bttn_Exit.Location = new System.Drawing.Point(106, 0);
             this.bttn_Exit.Name = "bttn_Exit";
             this.bttn_Exit.Size = new System.Drawing.Size(36, 31);
             this.bttn_Exit.TabIndex = 16;
@@ -266,7 +266,7 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(800, 388);
+            this.panel1.Size = new System.Drawing.Size(843, 451);
             this.panel1.TabIndex = 6;
             // 
             // groupBox1
@@ -297,7 +297,7 @@
             this.groupBox1.Dock = System.Windows.Forms.DockStyle.Left;
             this.groupBox1.Location = new System.Drawing.Point(0, 0);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(560, 388);
+            this.groupBox1.Size = new System.Drawing.Size(560, 451);
             this.groupBox1.TabIndex = 6;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Hasta Bilgileri";
@@ -495,18 +495,19 @@
             // panel2
             // 
             this.panel2.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel2.Location = new System.Drawing.Point(0, 388);
+            this.panel2.Location = new System.Drawing.Point(0, 451);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(800, 62);
+            this.panel2.Size = new System.Drawing.Size(843, 62);
             this.panel2.TabIndex = 7;
             // 
             // frmPatienAppointment
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(843, 513);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panel2);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "frmPatienAppointment";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Hasta Randevu Kayıt";
