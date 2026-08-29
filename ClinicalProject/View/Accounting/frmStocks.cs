@@ -135,7 +135,6 @@ namespace ClinicalProject.View.Accounting
                 }
             }
         }
-       
         private void Delete(int StockId)
         {
             Connection.Open();
@@ -219,13 +218,11 @@ namespace ClinicalProject.View.Accounting
             Clean();
             GetList(txt_StockNameSearch.Text, check_Deleted.Checked);
         }
-
         private void Clean()
         {
             txt_StockNameSearch.Text = "";
             txt_StockNameSearch.Focus();
         }
-
         private void btn_Exit_Click(object sender, EventArgs e)
         {
             this.Close();

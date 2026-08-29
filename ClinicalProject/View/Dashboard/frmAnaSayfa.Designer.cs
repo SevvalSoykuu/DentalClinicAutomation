@@ -115,6 +115,7 @@
             this.label1 = new System.Windows.Forms.Label();
             this.bttn_Tracking = new System.Windows.Forms.Button();
             this.PanelContent = new System.Windows.Forms.Panel();
+            this.stokListesiStoredProcedureToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pnlContent2.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.pnlAnaSayfaIcerik1.SuspendLayout();
@@ -467,7 +468,8 @@
             this.stokEkleToolStripMenuItem1,
             this.stokDüzenleToolStripMenuItem1,
             this.kritikStoklarToolStripMenuItem,
-            this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem});
+            this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem,
+            this.stokListesiStoredProcedureToolStripMenuItem});
             this.stokYönetimiToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("stokYönetimiToolStripMenuItem.Image")));
             this.stokYönetimiToolStripMenuItem.Name = "stokYönetimiToolStripMenuItem";
             this.stokYönetimiToolStripMenuItem.Size = new System.Drawing.Size(159, 29);
@@ -920,6 +922,13 @@
             this.PanelContent.Size = new System.Drawing.Size(1267, 630);
             this.PanelContent.TabIndex = 2;
             // 
+            // stokListesiStoredProcedureToolStripMenuItem
+            // 
+            this.stokListesiStoredProcedureToolStripMenuItem.Name = "stokListesiStoredProcedureToolStripMenuItem";
+            this.stokListesiStoredProcedureToolStripMenuItem.Size = new System.Drawing.Size(341, 30);
+            this.stokListesiStoredProcedureToolStripMenuItem.Text = "Stok Listesi Stored Procedure";
+            this.stokListesiStoredProcedureToolStripMenuItem.Click += new System.EventHandler(this.stokListesiStoredProcedureToolStripMenuItem_Click);
+            // 
             // frmAnaSayfa
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -1045,5 +1054,6 @@
         private System.Windows.Forms.ToolStripMenuItem stokDüzenleToolStripMenuItem1;
         private System.Windows.Forms.Button bttn_BackToHomePage;
         private System.Windows.Forms.ToolStripMenuItem randevuEkleToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem stokListesiStoredProcedureToolStripMenuItem;
     }
 }
