@@ -34,6 +34,7 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.btn_Delete = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.btn_CreateFile = new System.Windows.Forms.Button();
             this.btn_AddAppointment = new System.Windows.Forms.Button();
             this.lbl_InsertDate = new System.Windows.Forms.Label();
             this.check_InsertDate = new System.Windows.Forms.CheckBox();
@@ -116,6 +117,7 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.btn_CreateFile);
             this.groupBox1.Controls.Add(this.btn_AddAppointment);
             this.groupBox1.Controls.Add(this.lbl_InsertDate);
             this.groupBox1.Controls.Add(this.check_InsertDate);
@@ -140,6 +142,20 @@
             this.groupBox1.TabIndex = 6;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Listeleme";
+            // 
+            // btn_CreateFile
+            // 
+            this.btn_CreateFile.BackColor = System.Drawing.Color.White;
+            this.btn_CreateFile.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_CreateFile.ForeColor = System.Drawing.Color.Black;
+            this.btn_CreateFile.Location = new System.Drawing.Point(682, 94);
+            this.btn_CreateFile.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_CreateFile.Name = "btn_CreateFile";
+            this.btn_CreateFile.Size = new System.Drawing.Size(147, 38);
+            this.btn_CreateFile.TabIndex = 63;
+            this.btn_CreateFile.Text = "Dosya Oluştur";
+            this.btn_CreateFile.UseVisualStyleBackColor = false;
+            this.btn_CreateFile.Click += new System.EventHandler(this.btn_CreateFile_Click);
             // 
             // btn_AddAppointment
             // 
@@ -366,7 +382,6 @@
             this.dataGridView1.RowTemplate.Height = 24;
             this.dataGridView1.Size = new System.Drawing.Size(1367, 550);
             this.dataGridView1.TabIndex = 0;
-            this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
             // panel1
             // 
@@ -439,5 +454,6 @@
         private System.Windows.Forms.DateTimePicker dtp_StartInsertTime;
         private System.Windows.Forms.DateTimePicker dtp_EndInsertTime;
         private System.Windows.Forms.Button btn_AddAppointment;
+        private System.Windows.Forms.Button btn_CreateFile;
     }
 }

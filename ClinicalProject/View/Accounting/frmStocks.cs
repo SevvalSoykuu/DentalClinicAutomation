@@ -52,7 +52,8 @@ namespace ClinicalProject.View.Accounting
             try
             {
                 dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-                dataGridView1.Columns["StockId"].HeaderText = "Stok No";
+                dataGridView1.Columns["StockId"].Visible = false;
+                dataGridView1.Columns["Status"].Visible = false;
                 dataGridView1.Columns["ProductCode"].HeaderText = "Stok Kodu";
                 dataGridView1.Columns["TotalPurchasePrice"].HeaderText = "Toplam Alış Fiyatı";
                 dataGridView1.Columns["StockName"].HeaderText = "Stok Adı";
@@ -150,7 +151,7 @@ namespace ClinicalProject.View.Accounting
         }
         private void Delete(int StockId)
         {
-            SqlCommand cmd = new SqlCommand("sp_StockDelete", Connection);
+            SqlCommand cmd = new SqlCommand("del_Stock", Connection);
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@StockId", StockId);
             cmd.Parameters.AddWithValue("@Status", false);
@@ -230,11 +231,6 @@ namespace ClinicalProject.View.Accounting
             {
                 MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-        }
-        private void Clean()
-        {
-            txt_StockNameSearch.Text = "";
-            txt_StockNameSearch.Focus();
         }
         private void btn_Exit_Click(object sender, EventArgs e)
         {

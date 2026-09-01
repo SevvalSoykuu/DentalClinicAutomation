@@ -41,14 +41,16 @@
             this.btn_Edit = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel3 = new System.Windows.Forms.Panel();
-            this.bttn_Delete = new System.Windows.Forms.Button();
+            this.btn_Delete = new System.Windows.Forms.Button();
             this.label11 = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.panel5 = new System.Windows.Forms.Panel();
             this.panel1.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.panel5.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -61,7 +63,6 @@
             this.panel1.Controls.Add(this.txt_StockNameSearch);
             this.panel1.Controls.Add(this.check_Deleted);
             this.panel1.Controls.Add(this.btn_ExceldeAc);
-            this.panel1.Controls.Add(this.btn_Edit);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
@@ -71,7 +72,7 @@
             // btn_Search
             // 
             this.btn_Search.Image = global::ClinicalProject.Properties.Resources.search_25dp_000000_FILL0_wght400_GRAD0_opsz241;
-            this.btn_Search.Location = new System.Drawing.Point(861, 42);
+            this.btn_Search.Location = new System.Drawing.Point(743, 42);
             this.btn_Search.Name = "btn_Search";
             this.btn_Search.Size = new System.Drawing.Size(42, 30);
             this.btn_Search.TabIndex = 49;
@@ -102,7 +103,7 @@
             // 
             this.btn_List.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_List.ForeColor = System.Drawing.Color.Black;
-            this.btn_List.Location = new System.Drawing.Point(285, 32);
+            this.btn_List.Location = new System.Drawing.Point(144, 35);
             this.btn_List.Name = "btn_List";
             this.btn_List.Size = new System.Drawing.Size(130, 40);
             this.btn_List.TabIndex = 47;
@@ -114,7 +115,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label1.Location = new System.Drawing.Point(582, 47);
+            this.label1.Location = new System.Drawing.Point(464, 48);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(63, 18);
             this.label1.TabIndex = 45;
@@ -123,7 +124,7 @@
             // txt_StockNameSearch
             // 
             this.txt_StockNameSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_StockNameSearch.Location = new System.Drawing.Point(651, 42);
+            this.txt_StockNameSearch.Location = new System.Drawing.Point(533, 43);
             this.txt_StockNameSearch.Name = "txt_StockNameSearch";
             this.txt_StockNameSearch.Size = new System.Drawing.Size(204, 27);
             this.txt_StockNameSearch.TabIndex = 1;
@@ -144,7 +145,7 @@
             // 
             this.btn_ExceldeAc.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_ExceldeAc.ForeColor = System.Drawing.Color.Black;
-            this.btn_ExceldeAc.Location = new System.Drawing.Point(420, 32);
+            this.btn_ExceldeAc.Location = new System.Drawing.Point(280, 35);
             this.btn_ExceldeAc.Name = "btn_ExceldeAc";
             this.btn_ExceldeAc.Size = new System.Drawing.Size(130, 40);
             this.btn_ExceldeAc.TabIndex = 42;
@@ -154,11 +155,12 @@
             // 
             // btn_Edit
             // 
+            this.btn_Edit.Dock = System.Windows.Forms.DockStyle.Right;
             this.btn_Edit.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_Edit.ForeColor = System.Drawing.Color.Black;
-            this.btn_Edit.Location = new System.Drawing.Point(149, 32);
+            this.btn_Edit.Location = new System.Drawing.Point(140, 0);
             this.btn_Edit.Name = "btn_Edit";
-            this.btn_Edit.Size = new System.Drawing.Size(130, 40);
+            this.btn_Edit.Size = new System.Drawing.Size(133, 59);
             this.btn_Edit.TabIndex = 40;
             this.btn_Edit.Text = "Düzenle";
             this.btn_Edit.UseVisualStyleBackColor = true;
@@ -177,7 +179,7 @@
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.panel3.Controls.Add(this.bttn_Delete);
+            this.panel3.Controls.Add(this.panel5);
             this.panel3.Controls.Add(this.label11);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel3.Location = new System.Drawing.Point(0, 474);
@@ -185,26 +187,28 @@
             this.panel3.Size = new System.Drawing.Size(1220, 82);
             this.panel3.TabIndex = 1;
             // 
-            // bttn_Delete
+            // btn_Delete
             // 
-            this.bttn_Delete.Dock = System.Windows.Forms.DockStyle.Right;
-            this.bttn_Delete.Image = global::ClinicalProject.Properties.Resources.delete_30dp_000000_FILL0_wght400_GRAD0_opsz24;
-            this.bttn_Delete.Location = new System.Drawing.Point(1151, 0);
-            this.bttn_Delete.Name = "bttn_Delete";
-            this.bttn_Delete.Size = new System.Drawing.Size(69, 54);
-            this.bttn_Delete.TabIndex = 55;
-            this.bttn_Delete.UseVisualStyleBackColor = true;
-            this.bttn_Delete.Click += new System.EventHandler(this.bttn_Delete_Click);
+            this.btn_Delete.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btn_Delete.Image = global::ClinicalProject.Properties.Resources.delete_30dp_000000_FILL0_wght400_GRAD0_opsz24;
+            this.btn_Delete.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_Delete.Location = new System.Drawing.Point(273, 0);
+            this.btn_Delete.Name = "btn_Delete";
+            this.btn_Delete.Size = new System.Drawing.Size(127, 59);
+            this.btn_Delete.TabIndex = 55;
+            this.btn_Delete.Text = "Sil";
+            this.btn_Delete.UseVisualStyleBackColor = true;
+            this.btn_Delete.Click += new System.EventHandler(this.bttn_Delete_Click);
             // 
             // label11
             // 
             this.label11.AutoSize = true;
             this.label11.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label11.ForeColor = System.Drawing.Color.Black;
-            this.label11.Location = new System.Drawing.Point(0, 54);
+            this.label11.Location = new System.Drawing.Point(0, 59);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(113, 28);
+            this.label11.Size = new System.Drawing.Size(96, 23);
             this.label11.TabIndex = 48;
             this.label11.Text = "Stok Ekranı";
             // 
@@ -220,6 +224,16 @@
             this.dataGridView1.Size = new System.Drawing.Size(1220, 556);
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView1_CellFormatting);
+            // 
+            // panel5
+            // 
+            this.panel5.Controls.Add(this.btn_Edit);
+            this.panel5.Controls.Add(this.btn_Delete);
+            this.panel5.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panel5.Location = new System.Drawing.Point(820, 0);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(400, 59);
+            this.panel5.TabIndex = 56;
             // 
             // frmStocks
             // 
@@ -239,6 +253,7 @@
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.panel5.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -259,6 +274,7 @@
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Button btn_Exit;
         private System.Windows.Forms.Button btn_Search;
-        private System.Windows.Forms.Button bttn_Delete;
+        private System.Windows.Forms.Button btn_Delete;
+        private System.Windows.Forms.Panel panel5;
     }
 }

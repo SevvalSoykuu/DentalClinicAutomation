@@ -66,7 +66,6 @@ AND(@checkInsertTime =0 OR  AP.InsertDateTime BETWEEN @BeginInsertTime AND @EndI
         {
             FilterList();
         }
-
         private void btn_EditPatienAppointment_Click(object sender, EventArgs e)
         {
            if(dataGridView1.SelectedRows.Count <= 0)
@@ -103,7 +102,6 @@ AND(@checkInsertTime =0 OR  AP.InsertDateTime BETWEEN @BeginInsertTime AND @EndI
         {
             Clean();
         }
-
         private void frmAppointmentsList_Load(object sender, EventArgs e)
         {
             DateTime StartTime = DateTime.Today;
@@ -133,7 +131,6 @@ AND(@checkInsertTime =0 OR  AP.InsertDateTime BETWEEN @BeginInsertTime AND @EndI
             DateTime EndInsertTime = DateTime.Today.AddDays(1).AddSeconds(-1);
             GetFilterList(name, surname, StartTime, EndTime, check_DateFilter.Checked, check_Deleted.Checked,check_InsertDate.Checked, StartInsertTime, EndInsertTime);
         }
-
         private void check_DateFilter_CheckedChanged(object sender, EventArgs e)
         {
             if (check_DateFilter.Checked)
@@ -150,9 +147,7 @@ AND(@checkInsertTime =0 OR  AP.InsertDateTime BETWEEN @BeginInsertTime AND @EndI
                 check_InsertDate.Checked = true;
                 lbl_DateTime.Visible = false;
             }
-           
         }
-
         private void btn_Delete_Click(object sender, EventArgs e)
         {
             if(dataGridView1.SelectedRows.Count<=0)
@@ -272,16 +267,34 @@ AND(@checkInsertTime =0 OR  AP.InsertDateTime BETWEEN @BeginInsertTime AND @EndI
                 }
             }
         }
-
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-           
-        }
-
         private void btn_AddAppointment_Click(object sender, EventArgs e)
         {
             frmPatienAppointment frmPatienAppointment = new frmPatienAppointment();
             frmPatienAppointment.ShowDialog();
+           
+        }
+
+        private void btn_CreateFile_Click(object sender, EventArgs e)
+        {
+            frmPatienFile frmPatienFile = new frmPatienFile();
+            SelectedPatienId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["PatienId"].Value);
+            frmPatienFile.PatienId = SelectedPatienId;
+            frmPatienFile.PatienId = SelectedPatienId;
+            if (frmPatienFile.ShowDialog() == DialogResult.OK && frmPatienFile.PatienFileId != 0)
+            {
+                UpdateAppointmentFileId(SelectedPatienAppointmentId,frmPatienFile.PatienFileId);
+                FilterList();
+            }
+        }
+
+        private void UpdateAppointmentFileId(int selectedPatienAppointmentId, int patienFileId)
+        {
+            if (Connection.State == ConnectionState.Closed) Connection.Open();
+            SqlCommand cmd = new SqlCommand("UPDATE Appointments SET PatienFileId =@PatienFileId WHERE PatienAppointmentId =@PatienAppointmentId",Connection);
+            cmd.Parameters.AddWithValue("@PatienFileId", patienFileId);
+            cmd.Parameters.AddWithValue("@PatienAppointmentId", selectedPatienAppointmentId);
+            cmd.ExecuteNonQuery();
+            Connection.Close();
         }
     }
 }
