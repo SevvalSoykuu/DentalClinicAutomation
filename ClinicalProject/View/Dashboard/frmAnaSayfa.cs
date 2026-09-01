@@ -162,9 +162,6 @@ namespace ClinicalProject.View
             FormYukle(new frmAppointmentsList());
         }
 
-        private void stokListesiStoredProcedureToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            FormYukle(new frmStocks_StoredProcedure());
-        }
+
     }
 }

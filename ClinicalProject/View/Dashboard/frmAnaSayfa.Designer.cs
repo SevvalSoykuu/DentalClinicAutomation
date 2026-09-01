@@ -77,7 +77,6 @@
             this.stokDüzenleToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.kritikStoklarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.stokListesiStoredProcedureToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.klinikYönetimiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.klinikBilgileriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.odalarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -468,8 +467,7 @@
             this.stokEkleToolStripMenuItem1,
             this.stokDüzenleToolStripMenuItem1,
             this.kritikStoklarToolStripMenuItem,
-            this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem,
-            this.stokListesiStoredProcedureToolStripMenuItem});
+            this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem});
             this.stokYönetimiToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("stokYönetimiToolStripMenuItem.Image")));
             this.stokYönetimiToolStripMenuItem.Name = "stokYönetimiToolStripMenuItem";
             this.stokYönetimiToolStripMenuItem.Size = new System.Drawing.Size(159, 29);
@@ -506,13 +504,6 @@
             this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem.Name = "sonKullanmaTarihiYaklaşanlarToolStripMenuItem";
             this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem.Size = new System.Drawing.Size(341, 30);
             this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem.Text = "Son Kullanma Tarihi Yaklaşanlar";
-            // 
-            // stokListesiStoredProcedureToolStripMenuItem
-            // 
-            this.stokListesiStoredProcedureToolStripMenuItem.Name = "stokListesiStoredProcedureToolStripMenuItem";
-            this.stokListesiStoredProcedureToolStripMenuItem.Size = new System.Drawing.Size(341, 30);
-            this.stokListesiStoredProcedureToolStripMenuItem.Text = "Stok Listesi Stored Procedure";
-            this.stokListesiStoredProcedureToolStripMenuItem.Click += new System.EventHandler(this.stokListesiStoredProcedureToolStripMenuItem_Click);
             // 
             // klinikYönetimiToolStripMenuItem
             // 
@@ -1054,6 +1045,5 @@
         private System.Windows.Forms.ToolStripMenuItem stokDüzenleToolStripMenuItem1;
         private System.Windows.Forms.Button bttn_BackToHomePage;
         private System.Windows.Forms.ToolStripMenuItem randevuEkleToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem stokListesiStoredProcedureToolStripMenuItem;
     }
 }

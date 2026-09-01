@@ -62,6 +62,7 @@
             this.label6 = new System.Windows.Forms.Label();
             this.cmb_AppointmentHour = new System.Windows.Forms.ComboBox();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.btn_Update = new System.Windows.Forms.Button();
             this.groupBox2.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -165,15 +166,15 @@
             this.txt_PatienAppointmentId.Location = new System.Drawing.Point(6, 54);
             this.txt_PatienAppointmentId.Name = "txt_PatienAppointmentId";
             this.txt_PatienAppointmentId.ReadOnly = true;
-            this.txt_PatienAppointmentId.Size = new System.Drawing.Size(123, 27);
+            this.txt_PatienAppointmentId.Size = new System.Drawing.Size(154, 27);
             this.txt_PatienAppointmentId.TabIndex = 9;
             // 
             // btn_PatienAppointmentCancel
             // 
             this.btn_PatienAppointmentCancel.Enabled = false;
-            this.btn_PatienAppointmentCancel.Location = new System.Drawing.Point(6, 114);
+            this.btn_PatienAppointmentCancel.Location = new System.Drawing.Point(6, 115);
             this.btn_PatienAppointmentCancel.Name = "btn_PatienAppointmentCancel";
-            this.btn_PatienAppointmentCancel.Size = new System.Drawing.Size(123, 23);
+            this.btn_PatienAppointmentCancel.Size = new System.Drawing.Size(154, 23);
             this.btn_PatienAppointmentCancel.TabIndex = 8;
             this.btn_PatienAppointmentCancel.Text = "Randevu İptal";
             this.btn_PatienAppointmentCancel.UseVisualStyleBackColor = true;
@@ -208,7 +209,7 @@
             // 
             this.btn_PatienAppointmentInsert.Location = new System.Drawing.Point(6, 85);
             this.btn_PatienAppointmentInsert.Name = "btn_PatienAppointmentInsert";
-            this.btn_PatienAppointmentInsert.Size = new System.Drawing.Size(123, 23);
+            this.btn_PatienAppointmentInsert.Size = new System.Drawing.Size(154, 23);
             this.btn_PatienAppointmentInsert.TabIndex = 7;
             this.btn_PatienAppointmentInsert.Text = "Randevu Kayıt";
             this.btn_PatienAppointmentInsert.UseVisualStyleBackColor = true;
@@ -227,6 +228,7 @@
             // 
             // groupBox2
             // 
+            this.groupBox2.Controls.Add(this.btn_Update);
             this.groupBox2.Controls.Add(this.label4);
             this.groupBox2.Controls.Add(this.txt_PatienAppointmentId);
             this.groupBox2.Controls.Add(this.btn_PatienAppointmentCancel);
@@ -234,7 +236,7 @@
             this.groupBox2.Dock = System.Windows.Forms.DockStyle.Left;
             this.groupBox2.Location = new System.Drawing.Point(560, 0);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(141, 451);
+            this.groupBox2.Size = new System.Drawing.Size(166, 451);
             this.groupBox2.TabIndex = 7;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Randevu İşlemleri";
@@ -243,16 +245,16 @@
             // 
             this.panel4.Controls.Add(this.bttn_Exit);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel4.Location = new System.Drawing.Point(701, 0);
+            this.panel4.Location = new System.Drawing.Point(726, 0);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(142, 31);
+            this.panel4.Size = new System.Drawing.Size(117, 31);
             this.panel4.TabIndex = 18;
             // 
             // bttn_Exit
             // 
             this.bttn_Exit.Dock = System.Windows.Forms.DockStyle.Right;
             this.bttn_Exit.Image = ((System.Drawing.Image)(resources.GetObject("bttn_Exit.Image")));
-            this.bttn_Exit.Location = new System.Drawing.Point(106, 0);
+            this.bttn_Exit.Location = new System.Drawing.Point(81, 0);
             this.bttn_Exit.Name = "bttn_Exit";
             this.bttn_Exit.Size = new System.Drawing.Size(36, 31);
             this.bttn_Exit.TabIndex = 16;
@@ -470,6 +472,16 @@
             this.panel2.Size = new System.Drawing.Size(843, 62);
             this.panel2.TabIndex = 7;
             // 
+            // btn_Update
+            // 
+            this.btn_Update.Location = new System.Drawing.Point(6, 146);
+            this.btn_Update.Name = "btn_Update";
+            this.btn_Update.Size = new System.Drawing.Size(154, 23);
+            this.btn_Update.TabIndex = 11;
+            this.btn_Update.Text = "Randevu Düzenle";
+            this.btn_Update.UseVisualStyleBackColor = true;
+            this.btn_Update.Click += new System.EventHandler(this.btn_Update_Click);
+            // 
             // frmPatienAppointment
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -527,5 +539,6 @@
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.ComboBox cmb_Employee;
+        private System.Windows.Forms.Button btn_Update;
     }
 }

@@ -32,6 +32,7 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel4 = new System.Windows.Forms.Panel();
+            this.btn_List = new System.Windows.Forms.Button();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
             this.btn_Clean = new System.Windows.Forms.Button();
             this.check_Deleted = new System.Windows.Forms.CheckBox();
@@ -56,7 +57,6 @@
             this.label3 = new System.Windows.Forms.Label();
             this.txt_Name = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
-            this.btn_List = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel4.SuspendLayout();
@@ -100,6 +100,18 @@
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(912, 103);
             this.panel4.TabIndex = 2;
+            // 
+            // btn_List
+            // 
+            this.btn_List.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_List.ForeColor = System.Drawing.Color.Black;
+            this.btn_List.Location = new System.Drawing.Point(146, 39);
+            this.btn_List.Name = "btn_List";
+            this.btn_List.Size = new System.Drawing.Size(130, 40);
+            this.btn_List.TabIndex = 52;
+            this.btn_List.Text = "Listele";
+            this.btn_List.UseVisualStyleBackColor = true;
+            this.btn_List.Click += new System.EventHandler(this.btn_List_Click);
             // 
             // btn_ExceldeAc
             // 
@@ -390,18 +402,6 @@
             this.label2.Size = new System.Drawing.Size(68, 18);
             this.label2.TabIndex = 81;
             this.label2.Text = "Firma Adı";
-            // 
-            // btn_List
-            // 
-            this.btn_List.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_List.ForeColor = System.Drawing.Color.Black;
-            this.btn_List.Location = new System.Drawing.Point(146, 39);
-            this.btn_List.Name = "btn_List";
-            this.btn_List.Size = new System.Drawing.Size(130, 40);
-            this.btn_List.TabIndex = 52;
-            this.btn_List.Text = "Listele";
-            this.btn_List.UseVisualStyleBackColor = true;
-            this.btn_List.Click += new System.EventHandler(this.btn_List_Click);
             // 
             // frmSupplier
             // 

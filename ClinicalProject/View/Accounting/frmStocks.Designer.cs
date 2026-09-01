@@ -42,7 +42,6 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel3 = new System.Windows.Forms.Panel();
             this.bttn_Delete = new System.Windows.Forms.Button();
-            this.bttn_Update = new System.Windows.Forms.Button();
             this.label11 = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel1.SuspendLayout();
@@ -179,7 +178,6 @@
             // 
             this.panel3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
             this.panel3.Controls.Add(this.bttn_Delete);
-            this.panel3.Controls.Add(this.bttn_Update);
             this.panel3.Controls.Add(this.label11);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel3.Location = new System.Drawing.Point(0, 474);
@@ -191,23 +189,12 @@
             // 
             this.bttn_Delete.Dock = System.Windows.Forms.DockStyle.Right;
             this.bttn_Delete.Image = global::ClinicalProject.Properties.Resources.delete_30dp_000000_FILL0_wght400_GRAD0_opsz24;
-            this.bttn_Delete.Location = new System.Drawing.Point(1082, 0);
+            this.bttn_Delete.Location = new System.Drawing.Point(1151, 0);
             this.bttn_Delete.Name = "bttn_Delete";
             this.bttn_Delete.Size = new System.Drawing.Size(69, 54);
             this.bttn_Delete.TabIndex = 55;
             this.bttn_Delete.UseVisualStyleBackColor = true;
             this.bttn_Delete.Click += new System.EventHandler(this.bttn_Delete_Click);
-            // 
-            // bttn_Update
-            // 
-            this.bttn_Update.Dock = System.Windows.Forms.DockStyle.Right;
-            this.bttn_Update.Image = ((System.Drawing.Image)(resources.GetObject("bttn_Update.Image")));
-            this.bttn_Update.Location = new System.Drawing.Point(1151, 0);
-            this.bttn_Update.Name = "bttn_Update";
-            this.bttn_Update.Size = new System.Drawing.Size(69, 54);
-            this.bttn_Update.TabIndex = 54;
-            this.bttn_Update.UseVisualStyleBackColor = true;
-            this.bttn_Update.Click += new System.EventHandler(this.bttn_Update_Click);
             // 
             // label11
             // 
@@ -273,6 +260,5 @@
         private System.Windows.Forms.Button btn_Exit;
         private System.Windows.Forms.Button btn_Search;
         private System.Windows.Forms.Button bttn_Delete;
-        private System.Windows.Forms.Button bttn_Update;
     }
 }

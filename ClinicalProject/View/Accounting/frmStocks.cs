@@ -22,57 +22,70 @@ namespace ClinicalProject.View.Accounting
 
         private void GetList(string stockName,bool checkDeleted)
         {
+            SqlCommand cmd = new SqlCommand("sel_StockListByColumn", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@Status", !checkDeleted);
+            cmd.Parameters.AddWithValue("@StockName", stockName);
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            DataTable dt = new DataTable();
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-
-            SqlDataAdapter da = new SqlDataAdapter(@" Select STC.StockId AS 'StockId'
-           ,STC.ProductCode AS 'Ürün Kodu'
-           ,STC.StockName AS 'Stok Adı'
-           ,ST.TypeName As 'Çeşit'
-           ,STC.Count AS 'Miktar'
-           ,STC.Unit AS 'Birim'
-           ,STC.PurchasePrice AS 'Alış Fiyatı'
-           ,(STC.Count * STC.PurchasePrice)  As 'Toplam Alış Fiyatı'
-           ,STC.Description AS 'Açıklama'
-           ,STC.MinimumStockCount AS 'Minimum Stok Miktarı'
-           ,STC.InsertDateTime AS 'Kayıt Tarihi'
-           ,STC.UpdateDateTime AS 'Güncelleme Tarihi'
-           from Stock AS STC
-           LEFT JOIN StockType AS ST ON  STC.StockTypeId = ST.StockTypeId
-           where STC.Status =@Status
-           AND (@StockName = '' OR STC.StockName LIKE @StockName)
-           Order By STC.StockId DESC
-           ", Connection);
-
-            da.SelectCommand.Parameters.AddWithValue("@Status", !checkDeleted);
-            da.SelectCommand.Parameters.AddWithValue("@StockName",stockName);
-            DataTable dt = new DataTable();
             da.Fill(dt);
             Connection.Close();
+            dataGridView1.DataSource = dt;
             Decimal toplamAlisFiyati = 0;
             int toplamKayit = dt.Rows.Count;
-            foreach (DataRow Row in dt.Rows)
-            {
-                if (Row["Toplam Alış Fiyatı"]!= DBNull.Value)
-                {
-                    toplamAlisFiyati += Convert.ToDecimal(Row["Toplam Alış Fiyatı"]);
-                }
-            }
+
             DataRow toplamSatir = dt.NewRow();
-            toplamSatir["Çeşit"] = $"Kayıt Sayısı: {toplamKayit}";
-            toplamSatir["Toplam Alış Fiyatı"] = toplamAlisFiyati;
+            toplamSatir["StockType"] = $"Kayıt Sayısı: {toplamKayit}";
+            toplamSatir["TotalPurchasePrice"] = toplamAlisFiyati;
             dt.Rows.Add(toplamSatir);
+
             dataGridView1.AutoGenerateColumns = true;
-            dataGridView1.DataSource = dt;
+
             dataGridView1.AllowUserToAddRows = false;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.Columns["StockId"].Visible = false;
         }
         private void frmStocks_Load(object sender, EventArgs e)
         {
             GetList(txt_StockNameSearch.Text, check_Deleted.Checked);
+            try
+            {
+                dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+                dataGridView1.Columns["StockId"].HeaderText = "Stok No";
+                dataGridView1.Columns["ProductCode"].HeaderText = "Stok Kodu";
+                dataGridView1.Columns["TotalPurchasePrice"].HeaderText = "Toplam Alış Fiyatı";
+                dataGridView1.Columns["StockName"].HeaderText = "Stok Adı";
+                dataGridView1.Columns["StockType"].HeaderText = "Stok Çeşidi";
+                dataGridView1.Columns["Count"].HeaderText = "Miktar";
+                dataGridView1.Columns["Unit"].HeaderText = "Birim";
+                dataGridView1.Columns["MinimumStockCount"].HeaderText = "Minimum Stok Miktarı";
+                dataGridView1.Columns["Description"].HeaderText = "Açıklama";
+                dataGridView1.Columns["PurchasePrice"].HeaderText = "Alış Fiyatı";
+                dataGridView1.Columns["InsertDateTime"].HeaderText = "Kayıt Tarihi";
+                dataGridView1.Columns["UpdateDateTime"].HeaderText = "Güncelleme Tarihi";
+            }
+            catch
+            {
+            }
+            //datagridcolumnayarla();
+            dataGridView1.ReadOnly = true;
+
+            // dataGridView1.Columns["StockId"].Visible = false;
+
             this.KeyPreview = true;
             this.KeyDown += FrmExitToKeyDown;
+        }
+        public void datagridcolumnayarla()
+        {
+            if (dataGridView1.CurrentRow != null && dataGridView1.CurrentRow.Cells[2].Value.ToString().Trim() != "")
+            {
+                dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader; // boyut ayarlama
+            }
+            else
+            {
+                dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None; // boyut ayarlama
+            }
         }
         private void FrmExitToKeyDown(object sender, KeyEventArgs e)
         {
@@ -137,11 +150,16 @@ namespace ClinicalProject.View.Accounting
         }
         private void Delete(int StockId)
         {
-            Connection.Open();
-            SqlCommand komut = new SqlCommand("Update Stock Set Status =0 where StockId =@StockId", Connection);
-            komut.Parameters.AddWithValue("@StockId", StockId);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("sp_StockDelete", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@StockId", StockId);
+            cmd.Parameters.AddWithValue("@Status", false);
+
+            if (Connection.State == ConnectionState.Closed)
+                Connection.Open();
+            cmd.ExecuteNonQuery();
             Connection.Close();
+
             MessageBox.Show("Silme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void dataGridView1_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -150,13 +168,13 @@ namespace ClinicalProject.View.Accounting
 
             DataGridViewRow row = dataGridView1.Rows[e.RowIndex];
 
-            if (row.Cells["Miktar"].Value == null || row.Cells["Minimum Stok Miktarı"].Value == null)
+            if (row.Cells["Count"].Value == null || row.Cells["MinimumStockCount"].Value == null)
                 return;
 
-            if (row.Cells["Miktar"].Value != DBNull.Value && row.Cells["Minimum Stok Miktarı"].Value != DBNull.Value)
+            if (row.Cells["Count"].Value != DBNull.Value && row.Cells["MinimumStockCount"].Value != DBNull.Value)
             {
-                decimal stokMiktari = Convert.ToDecimal(row.Cells["Miktar"].Value);
-                decimal minimumStok = Convert.ToDecimal(row.Cells["Minimum Stok Miktarı"].Value);
+                decimal stokMiktari = Convert.ToDecimal(row.Cells["Count"].Value);
+                decimal minimumStok = Convert.ToDecimal(row.Cells["MinimumStockCount"].Value);
 
                 if (stokMiktari < minimumStok)
                 {
@@ -212,11 +230,6 @@ namespace ClinicalProject.View.Accounting
             {
                 MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-        }
-        private void bttn_Update_Click(object sender, EventArgs e)
-        {
-            Clean();
-            GetList(txt_StockNameSearch.Text, check_Deleted.Checked);
         }
         private void Clean()
         {

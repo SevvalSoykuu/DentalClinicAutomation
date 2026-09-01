@@ -21,7 +21,7 @@ namespace ClinicalProject.View
             InitializeComponent();
         }
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
-        private void ShowData(DateTime BaslangicTarihi, DateTime BitisTarihi,bool checkDateFilter)
+        private void GetList(DateTime BaslangicTarihi, DateTime BitisTarihi,bool checkDateFilter)
         {
             if (Connection.State == ConnectionState.Closed)
             {
@@ -87,7 +87,7 @@ namespace ClinicalProject.View
                 MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
                 return;
             }
-            ShowData(BaslangicTarihi, BitisTarihi, check_DateFilter.Checked);
+            GetList(BaslangicTarihi, BitisTarihi, check_DateFilter.Checked);
         }
         private void Clean()
         {

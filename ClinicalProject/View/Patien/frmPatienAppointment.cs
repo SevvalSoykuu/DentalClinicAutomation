@@ -30,18 +30,6 @@ namespace ClinicalProject.View.Patien
                 SelectedPatienId = frmPatientSelection.SelectedPatienId;
                 txt_PatienId.Text = SelectedPatienId.ToString();
                 GetPatienInfo(SelectedPatienId);
-                // Seçilen hastanın zaten var olan bir dosyası var mı diye kontrol ediyorum
-                // Dosya varsa PatienFileId dolu döner, yoksa 0 döner.
-             /*   int bulunanPatienFileId = FindPatienFileId(SelectedPatienId);*/ //bu metodda dosya aradık ve result sonucunu döndürdüm int ile eğer result =0 ise dosya yok değilse vardır demek 
-
-                //frmPatienFile frmPatienFile = new frmPatienFile();
-                //frmPatienFile.PatienId = SelectedPatienId;
-                //frmPatienFile.PatienFileId = bulunanPatienFileId;
-                //frmPatienFile.ShowDialog();
-                // frmPatienFile kapanınca (yeni oluşturulmuş ya da zaten var olan) PatienFileId'yi geri okuyoruz,
-                // randevu kaydında foreign key olarak kullanılacak.
-                //SelectedPatienFileId = frmPatienFile.PatienFileId;
-
             }
         }
         private void GetPatienInfo(int selectedPatienId)
@@ -117,20 +105,12 @@ namespace ClinicalProject.View.Patien
         }
         private void btn_PatienAppointmentInsert_Click(object sender, EventArgs e)
         {
-            if (!string.IsNullOrWhiteSpace(txt_PatienAppointmentId.Text))
-            {
-                btn_PatienAppointmentCancel.Enabled = true;
-                Update();
-                Clean();
-                this.DialogResult = DialogResult.OK;
-                this.Close();
-            }
-            else
+
+            if (string.IsNullOrWhiteSpace(txt_PatienAppointmentId.Text))
             {
                 Insert();
                 Clean();
             }
-            
         }
         private void Update()
         {
@@ -142,7 +122,15 @@ namespace ClinicalProject.View.Patien
             komut.Parameters.AddWithValue("@Description", txt_Description.Text);
             komut.Parameters.AddWithValue("@AppointmentDate", dtp_AppointmentTime.Value.ToString("yyyy-MM-dd"));
             komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
-            komut.Parameters.AddWithValue("@PatienFileId", SelectedPatienFileId);
+            if (SelectedPatienFileId == 0)
+            {
+                komut.Parameters.AddWithValue("@PatienFileId",DBNull.Value);
+            }
+            else
+            {
+                komut.Parameters.AddWithValue("@PatienFileId", SelectedPatienFileId);
+            }
+
             TimeSpan IslemSaat;
             if (string.IsNullOrWhiteSpace(cmb_AppointmentHour.Text) || !TimeSpan.TryParse(cmb_AppointmentHour.Text, out IslemSaat))
             {
@@ -166,6 +154,8 @@ namespace ClinicalProject.View.Patien
             GetEmployees();
             if (SelectedPatienAppointmentId != 0 && SelectedPatienIdUpdate != 0)
             {
+                btn_Update.Enabled = true;
+                btn_PatienAppointmentInsert.Enabled = false;
                 txt_PatienAppointmentId.Text = SelectedPatienAppointmentId.ToString();
                 txt_PatienId.Text = SelectedPatienIdUpdate.ToString();
                 GetPatienInfo();
@@ -173,6 +163,7 @@ namespace ClinicalProject.View.Patien
             }
             else
             {
+                btn_Update.Enabled = false;
                 btn_PatienAppointmentCancel.Enabled = false;
             }
         }
@@ -206,7 +197,7 @@ namespace ClinicalProject.View.Patien
                 TimeSpan startTime = dtValue.TimeOfDay;
                 string saatStr = startTime.ToString(@"hh\:mm");
                 cmb_AppointmentHour.SelectedItem = saatStr;
-                SelectedPatienFileId = satir["PatienFileId"] == DBNull.Value ? 0 : Convert.ToInt32(satir["PatienFileId"]); // 
+                SelectedPatienFileId = satir["PatienFileId"] == DBNull.Value ? 0 : Convert.ToInt32(satir["PatienFileId"]); 
             }
             Connection.Close();
         }
@@ -293,6 +284,17 @@ namespace ClinicalProject.View.Patien
             return result; ;
         }
 
+        private void btn_Update_Click(object sender, EventArgs e)
+        {
 
+            if (!string.IsNullOrWhiteSpace(txt_PatienAppointmentId.Text))
+            {
+                btn_PatienAppointmentCancel.Enabled = true;
+                Update();
+                Clean();
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+            }
+        }
     }
 }
