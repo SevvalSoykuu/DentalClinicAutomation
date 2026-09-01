@@ -76,6 +76,7 @@
             this.check_Deleted.TabIndex = 47;
             this.check_Deleted.Text = "Silinenler";
             this.check_Deleted.UseVisualStyleBackColor = true;
+            this.check_Deleted.CheckedChanged += new System.EventHandler(this.check_Deleted_CheckedChanged);
             // 
             // btn_Temizle
             // 

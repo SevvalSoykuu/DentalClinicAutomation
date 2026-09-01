@@ -77,6 +77,7 @@
             this.stokDüzenleToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.kritikStoklarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.stokListesiStoredProcedureToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.klinikYönetimiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.klinikBilgileriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.odalarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -115,7 +116,6 @@
             this.label1 = new System.Windows.Forms.Label();
             this.bttn_Tracking = new System.Windows.Forms.Button();
             this.PanelContent = new System.Windows.Forms.Panel();
-            this.stokListesiStoredProcedureToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pnlContent2.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.pnlAnaSayfaIcerik1.SuspendLayout();
@@ -506,6 +506,13 @@
             this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem.Name = "sonKullanmaTarihiYaklaşanlarToolStripMenuItem";
             this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem.Size = new System.Drawing.Size(341, 30);
             this.sonKullanmaTarihiYaklaşanlarToolStripMenuItem.Text = "Son Kullanma Tarihi Yaklaşanlar";
+            // 
+            // stokListesiStoredProcedureToolStripMenuItem
+            // 
+            this.stokListesiStoredProcedureToolStripMenuItem.Name = "stokListesiStoredProcedureToolStripMenuItem";
+            this.stokListesiStoredProcedureToolStripMenuItem.Size = new System.Drawing.Size(341, 30);
+            this.stokListesiStoredProcedureToolStripMenuItem.Text = "Stok Listesi Stored Procedure";
+            this.stokListesiStoredProcedureToolStripMenuItem.Click += new System.EventHandler(this.stokListesiStoredProcedureToolStripMenuItem_Click);
             // 
             // klinikYönetimiToolStripMenuItem
             // 
@@ -921,13 +928,6 @@
             this.PanelContent.Name = "PanelContent";
             this.PanelContent.Size = new System.Drawing.Size(1267, 630);
             this.PanelContent.TabIndex = 2;
-            // 
-            // stokListesiStoredProcedureToolStripMenuItem
-            // 
-            this.stokListesiStoredProcedureToolStripMenuItem.Name = "stokListesiStoredProcedureToolStripMenuItem";
-            this.stokListesiStoredProcedureToolStripMenuItem.Size = new System.Drawing.Size(341, 30);
-            this.stokListesiStoredProcedureToolStripMenuItem.Text = "Stok Listesi Stored Procedure";
-            this.stokListesiStoredProcedureToolStripMenuItem.Click += new System.EventHandler(this.stokListesiStoredProcedureToolStripMenuItem_Click);
             // 
             // frmAnaSayfa
             // 

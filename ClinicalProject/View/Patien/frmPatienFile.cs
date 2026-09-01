@@ -50,7 +50,7 @@ namespace ClinicalProject.View.Patien
         }
         private void frmPatienFile_Load(object sender, EventArgs e)
         {
-            if (PatienFileId != 0 && PatienId != 0)
+            if (PatienFileId != 0 && PatienId != 0) // Burada hasta doyası da hasta da var ise
             {
                 SelectedPatienId = PatienId;
                 txt_PatienId.Text = PatienId.ToString();
@@ -59,7 +59,7 @@ namespace ClinicalProject.View.Patien
                 btn_PatienSearch.Enabled = false;
                 GetPatienInfo(PatienId);
             }
-            else if (PatienFileId == 0 && PatienId != 0)
+            else if (PatienFileId == 0 && PatienId != 0) // Burada Hasta dosyası yok ama hasta var ise
             {
                 SelectedPatienId = PatienId;
                 txt_PatienId.Text = PatienId.ToString();
@@ -86,7 +86,7 @@ namespace ClinicalProject.View.Patien
             SqlCommand komut = new SqlCommand(@"
         Insert Into PatienFile (PatienId) 
         Values (@PatienId);
-        SELECT CAST(SCOPE_IDENTITY() AS int);", Connection);
+        SELECT CAST(SCOPE_IDENTITY() AS int);", Connection);  //
 
             komut.Parameters.AddWithValue("@PatienId", SelectedPatienId);
             int yeniId = Convert.ToInt32(komut.ExecuteScalar());
@@ -158,7 +158,7 @@ namespace ClinicalProject.View.Patien
             frmPatientSelection frmPatientSelection = new frmPatientSelection();
             if (frmPatientSelection.ShowDialog() == DialogResult.OK)
             {
-                SelectedPatienId = frmPatientSelection.SelectedPatiendId;
+                SelectedPatienId = frmPatientSelection.SelectedPatienId;
                 txt_PatienId.Text = SelectedPatienId.ToString();
                 GetPatienInfo(SelectedPatienId);
                 btn_PatienFileInsert.Enabled = true; 

@@ -20,7 +20,7 @@ namespace ClinicalProject.View.Patien
         }
 
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
-        public int SelectedPatiendId { get; set; }
+        public int SelectedPatienId { get; set; }
         private void GetPatienInfo(string name,string surname,DateTime BaslangicTarihi ,DateTime BitisTarihi)
         {
             if (Connection.State == ConnectionState.Closed)
@@ -134,12 +134,12 @@ AND (@DateFilterActive =0 OR InsertDateTime BETWEEN @StartTime AND @EndTime)
 
         private void dataGridView1_CellContentClick_1(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex == 0 || e.ColumnIndex == 0) return;
+            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
             int PatientId = Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["PatienId"].Value);
          
             string ColumnName = dataGridView1.Columns[e.ColumnIndex].Name;
             if (ColumnName != "colSelect") return;
-            SelectedPatiendId = PatientId;
+            SelectedPatienId = PatientId;
             this.DialogResult = DialogResult.OK;
             this.Close();
         }

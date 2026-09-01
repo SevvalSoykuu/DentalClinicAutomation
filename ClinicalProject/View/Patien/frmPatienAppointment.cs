@@ -27,22 +27,23 @@ namespace ClinicalProject.View.Patien
             frmPatientSelection frmPatientSelection = new frmPatientSelection();
             if (frmPatientSelection.ShowDialog() == DialogResult.OK)
             {
-                SelectedPatienId = frmPatientSelection.SelectedPatiendId;
+                SelectedPatienId = frmPatientSelection.SelectedPatienId;
                 txt_PatienId.Text = SelectedPatienId.ToString();
                 GetPatienInfo(SelectedPatienId);
-                ////////
-                int bulunanPatienFileId = FindPatienFileId(SelectedPatienId);
+                // Seçilen hastanın zaten var olan bir dosyası var mı diye kontrol ediyorum
+                // Dosya varsa PatienFileId dolu döner, yoksa 0 döner.
+             /*   int bulunanPatienFileId = FindPatienFileId(SelectedPatienId);*/ //bu metodda dosya aradık ve result sonucunu döndürdüm int ile eğer result =0 ise dosya yok değilse vardır demek 
 
-                frmPatienFile frmPatienFile = new frmPatienFile();
-                frmPatienFile.PatienId = SelectedPatienId;
-                frmPatienFile.PatienFileId = bulunanPatienFileId;
-                frmPatienFile.ShowDialog();
-
-                SelectedPatienFileId = frmPatienFile.PatienFileId;
+                //frmPatienFile frmPatienFile = new frmPatienFile();
+                //frmPatienFile.PatienId = SelectedPatienId;
+                //frmPatienFile.PatienFileId = bulunanPatienFileId;
+                //frmPatienFile.ShowDialog();
+                // frmPatienFile kapanınca (yeni oluşturulmuş ya da zaten var olan) PatienFileId'yi geri okuyoruz,
+                // randevu kaydında foreign key olarak kullanılacak.
+                //SelectedPatienFileId = frmPatienFile.PatienFileId;
 
             }
         }
-
         private void GetPatienInfo(int selectedPatienId)
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
@@ -88,14 +89,14 @@ namespace ClinicalProject.View.Patien
                 return;
             }
             if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlCommand komut = new SqlCommand("Insert Appointments(PatienId,PatienFileId,EmployeeId,Description,AppointmentDate,StartTime,DurationMinutes) values (@PatienId,@PatienFileId,@EmployeeId,@Description,@AppointmentDate,@StartTime,@DurationMinutes)", Connection);
+            SqlCommand komut = new SqlCommand("Insert Appointments(PatienId,EmployeeId,Description,AppointmentDate,StartTime,DurationMinutes) values (@PatienId,@EmployeeId,@Description,@AppointmentDate,@StartTime,@DurationMinutes)", Connection);
             komut.Parameters.AddWithValue("@PatienId", SelectedPatienId);
             komut.Parameters.AddWithValue("@EmployeeId", cmb_Employee.SelectedValue);
             komut.Parameters.AddWithValue("@Description", txt_Description.Text);
             komut.Parameters.AddWithValue("@AppointmentDate", dtp_AppointmentTime.Value.ToString("yyyy-MM-dd"));
             komut.Parameters.AddWithValue("@StartTime", IslemSaat);
             komut.Parameters.AddWithValue("@DurationMinutes", Sure);
-            komut.Parameters.AddWithValue("@PatienFileId", SelectedPatienFileId);
+            //komut.Parameters.AddWithValue("@PatienFileId", SelectedPatienFileId);
             komut.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Kayıt başarıyla Eklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -162,13 +163,17 @@ namespace ClinicalProject.View.Patien
         }
         private void frmPatienAppointment_Load(object sender, EventArgs e)
         {
+            GetEmployees();
             if (SelectedPatienAppointmentId != 0 && SelectedPatienIdUpdate != 0)
             {
                 txt_PatienAppointmentId.Text = SelectedPatienAppointmentId.ToString();
                 txt_PatienId.Text = SelectedPatienIdUpdate.ToString();
                 GetPatienInfo();
-                GetEmployees();
                 GetAppointmentInfo(SelectedPatienAppointmentId);
+            }
+            else
+            {
+                btn_PatienAppointmentCancel.Enabled = false;
             }
         }
 
@@ -274,6 +279,7 @@ namespace ClinicalProject.View.Patien
 
         private int FindPatienFileId(int PatienId)
         {
+            //burda hastanın dosyası var mı diye kontrol ediyorum 
             int result = 0;
             if(Connection.State==ConnectionState.Closed) Connection.Open();
             SqlCommand komut = new SqlCommand("SELECT PatienFileId FROM PatienFile WHERE PatienId = @PatienId AND Status = 1", Connection);
@@ -285,8 +291,6 @@ namespace ClinicalProject.View.Patien
             }
             Connection.Close();
             return result; ;
-
-          
         }
 
 

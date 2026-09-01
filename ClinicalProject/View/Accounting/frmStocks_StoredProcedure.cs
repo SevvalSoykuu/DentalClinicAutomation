@@ -22,7 +22,7 @@ namespace ClinicalProject.View.Accounting
 
         private void GetList(string stockName, bool checkDeleted)
         {
-            SqlCommand cmd = new SqlCommand("sp_StockListt",Connection);
+            SqlCommand cmd = new SqlCommand("sp_StockList",Connection);
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@Status", !checkDeleted);
             cmd.Parameters.AddWithValue("@StockName",stockName);
@@ -35,22 +35,17 @@ namespace ClinicalProject.View.Accounting
             dataGridView1.DataSource = dt;
             Decimal toplamAlisFiyati = 0;
             int toplamKayit = dt.Rows.Count;
-            foreach (DataRow Row in dt.Rows)
-            {
-                if (Row["Toplam Alış Fiyatı"] != DBNull.Value)
-                {
-                    toplamAlisFiyati += Convert.ToDecimal(Row["Toplam Alış Fiyatı"]);
-                }
-            }
+
             DataRow toplamSatir = dt.NewRow();
-            toplamSatir["Stok Tipi"] = $"Kayıt Sayısı: {toplamKayit}";
-            toplamSatir["Toplam Alış Fiyatı"] = toplamAlisFiyati;
+            toplamSatir["Stok tipi"] = $"Kayıt Sayısı: {toplamKayit}";
+            toplamSatir["TotalPurchasePrice"] = toplamAlisFiyati;
             dt.Rows.Add(toplamSatir);
+           
             dataGridView1.AutoGenerateColumns = true;
 
             dataGridView1.AllowUserToAddRows = false;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.Columns["StockId"].Visible = false;
+            
         }
         private void Clean()
         {
@@ -87,9 +82,39 @@ namespace ClinicalProject.View.Accounting
         }
         private void frmStocks_StoredProcedure_Load(object sender, EventArgs e)
         {
+           
             GetList(txt_StockNameSearch.Text, check_Deleted.Checked);
+            try
+            {
+                dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+                dataGridView1.Columns["StockId"].HeaderText = "Stok No";
+                dataGridView1.Columns["ProductCode"].HeaderText = "Stok Kodu";
+                dataGridView1.Columns["TotalPurchasePrice"].HeaderText = "Toplam Alış Fiyatı";
+
+            }
+            catch
+            {
+
+            }
+            //datagridcolumnayarla();
+            dataGridView1.ReadOnly = true;
+
+           // dataGridView1.Columns["StockId"].Visible = false;
+         
+
             this.KeyPreview = true;
             this.KeyDown += FrmExitToKeyDown;
+        }
+        public void datagridcolumnayarla()
+        {
+            if (dataGridView1.CurrentRow != null && dataGridView1.CurrentRow.Cells[2].Value.ToString().Trim() != "")
+            {
+                dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader; // boyut ayarlama
+            }
+            else
+            {
+                dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None; // boyut ayarlama
+            }
         }
         private void btn_Search_Click(object sender, EventArgs e)
         {

@@ -112,8 +112,7 @@ AND(@checkInsertTime =0 OR  AP.InsertDateTime BETWEEN @BeginInsertTime AND @EndI
             DateTime EndInsertTime = DateTime.Today.AddDays(1).AddSeconds(-1);
             string name = txt_SearchName.Text;
             string surname = txt_SearchSurname.Text;
-            GetFilterList(name, surname, StartTime, EndTime,false,false,true, StartInsertTime, EndInsertTime);
-            
+            GetFilterList(name, surname, StartTime, EndTime, false, false, true, StartInsertTime, EndInsertTime);
             this.KeyPreview = true;
             this.KeyDown += frmExitToKeyDown;
         }

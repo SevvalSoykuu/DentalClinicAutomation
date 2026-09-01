@@ -157,7 +157,12 @@ namespace ClinicalProject.View.Accounting
 
         private void frmStockType_Load(object sender, EventArgs e)
         {
-          GetList(check_Deleted.Checked);
+          GetList(!check_Deleted.Checked);
+        }
+
+        private void check_Deleted_CheckedChanged(object sender, EventArgs e)
+        {
+            GetList(!check_Deleted.Checked);
         }
     }
 }

@@ -84,15 +84,15 @@ namespace ClinicalProject.View
 
         private void toolStripMenuItem1_Click(object sender, EventArgs e)
         {
-            if (aktifForm != null)
-            {
-                PanelContent.Controls.Remove(aktifForm);
-                aktifForm.Close();
-                aktifForm.Dispose();
-                aktifForm = null;
-            }
-            pnlAnaSayfaIcerik1.Visible = true;
-            pnlAnaSayfaIcerik1.BringToFront();
+            //if (aktifForm != null)
+            //{
+            //    PanelContent.Controls.Remove(aktifForm);
+            //    aktifForm.Close();
+            //    aktifForm.Dispose();
+            //    aktifForm = null;
+            //}
+            //pnlAnaSayfaIcerik1.Visible = true;
+            //pnlAnaSayfaIcerik1.BringToFront();
         }
 
         private void stokGirişToolStripMenuItem_Click(object sender, EventArgs e)
