@@ -25,42 +25,25 @@ namespace ClinicalProject.View.Patien
         public int SelectedPatienId { get; set; }
         private void GetFilterList(string Name, string Surname, DateTime StartDate, DateTime EndDate,bool DateFilterActive,bool DeletedFilterActive,bool checkInsertDate,DateTime BeginInsertTime,DateTime EndInsertTime)
         {
-            if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@"Select 
-   AP.PatienAppointmentId 
-  ,AP.PatienFileId
-  ,Pt.PatienId
-  ,Pt.Name + ' ' + Pt.Surname As 'Hasta Adı'
-  ,AP.Description As 'Açıklama'
-  ,Ep.Name + ' ' + Ep.Surname AS 'Doktor'
-  ,AP.AppointmentDate AS 'Randevu Tarihi'
-  ,AP.StartTime AS 'Randevu Saati'
-  ,AP.DurationMinutes AS 'İşlem Süresi'
-  ,AP.InsertDateTime AS 'Kayıt Tarihi'
-  ,AP.UpdateDateTime AS 'Güncelleme Tarihi'
-  from Appointments As AP 
-  LEFT JOIN Patien AS Pt ON AP.PatienId=Pt.PatienId
-  LEFT JOIN Employees AS Ep ON AP.EmployeeId=Ep.EmployeeId
-  WHERE AP.Status = @Status
-  AND (@DateFilterActive =0  OR AP.AppointmentDate  Between @StartDate and @EndDate)
-  AND (@name like '' OR Pt.Name like @name)
-  AND (@surname like '' OR Pt.Surname like @surname)
-AND(@checkInsertTime =0 OR  AP.InsertDateTime BETWEEN @BeginInsertTime AND @EndInsertTime)
-  ORDER BY AP.InsertDateTime ", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@Status", DeletedFilterActive ? 0 : 1);
-            da.SelectCommand.Parameters.AddWithValue("@DateFilterActive", DateFilterActive ? 1 : 0);
-            da.SelectCommand.Parameters.AddWithValue("@StartDate", StartDate);
-            da.SelectCommand.Parameters.AddWithValue("@EndDate", EndDate);
-            da.SelectCommand.Parameters.AddWithValue("@name", Name);
-            da.SelectCommand.Parameters.AddWithValue("@surname", Surname);
-            da.SelectCommand.Parameters.AddWithValue("@BeginInsertTime",BeginInsertTime);
-            da.SelectCommand.Parameters.AddWithValue("@EndInsertTime",EndInsertTime);
-            da.SelectCommand.Parameters.AddWithValue("@checkInsertTime", checkInsertDate);
+            SqlCommand cmd = new SqlCommand("sel_AppointmentsByColumn",Connection);
+            cmd.CommandType=CommandType.StoredProcedure;    
+            cmd.Parameters.AddWithValue("@Status", DeletedFilterActive ? 0 : 1);
+            cmd.Parameters.AddWithValue("@DateFilterActive", DateFilterActive ? 1 : 0);
+            cmd.Parameters.AddWithValue("@StartDateTime", StartDate);
+            cmd.Parameters.AddWithValue("@EndDateTime", EndDate);
+            cmd.Parameters.AddWithValue("@name", Name);
+            cmd.Parameters.AddWithValue("@surname", Surname);
+            cmd.Parameters.AddWithValue("@StartInsertTime",BeginInsertTime);
+            cmd.Parameters.AddWithValue("@EndInsertTime",EndInsertTime);
+            cmd.Parameters.AddWithValue("@InsertTimeFilter", checkInsertDate);
+            if(Connection.State==ConnectionState.Closed) Connection.Open();
+
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
             DataTable dt = new DataTable();
             da.Fill(dt);
-            dataGridView1.DataSource = dt;
-
             Connection.Close();
+            dataGridView1.DataSource = dt;
+            
         }
         private void btn_List_Click(object sender, EventArgs e)
         {
@@ -104,6 +87,7 @@ AND(@checkInsertTime =0 OR  AP.InsertDateTime BETWEEN @BeginInsertTime AND @EndI
         }
         private void frmAppointmentsList_Load(object sender, EventArgs e)
         {
+
             DateTime StartTime = DateTime.Today;
             DateTime EndTime= DateTime.Today.AddDays(1).AddSeconds(-1);
             DateTime StartInsertTime = DateTime.Today;
@@ -111,9 +95,26 @@ AND(@checkInsertTime =0 OR  AP.InsertDateTime BETWEEN @BeginInsertTime AND @EndI
             string name = txt_SearchName.Text;
             string surname = txt_SearchSurname.Text;
             GetFilterList(name, surname, StartTime, EndTime, false, false, true, StartInsertTime, EndInsertTime);
+            NameTheColumns();
             this.KeyPreview = true;
             this.KeyDown += frmExitToKeyDown;
         }
+        private void NameTheColumns()
+        {
+            dataGridView1.Columns["PatienAppointmentId"].Visible = false;
+            dataGridView1.Columns["PatienFileId"].HeaderText = "Dosya Numarası";
+            dataGridView1.Columns["PatienId"].Visible = false;
+            dataGridView1.Columns["PatienName"].HeaderText= "Hasta Adı";
+            dataGridView1.Columns["Description"].HeaderText= "Açıklama";
+            dataGridView1.Columns["DoctorName"].HeaderText= "Görevli Doktor";
+            dataGridView1.Columns["AppointmentDate"].HeaderText= "Randevu Tarihi";
+            dataGridView1.Columns["StartTime"].HeaderText= "Randevu Saati";
+            dataGridView1.Columns["EndTime"].HeaderText= "Randevu Bitiş Saati";
+            dataGridView1.Columns["ProcessTime"].HeaderText= "İşlem Süresi";
+            dataGridView1.Columns["InsertDateTime"].HeaderText= "Kayıt Tarihi";
+            dataGridView1.Columns["UpdateDateTime"].HeaderText= "Güncelleme Tarihi";
+        }
+
         private void frmExitToKeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Escape)
@@ -181,7 +182,6 @@ AND(@checkInsertTime =0 OR  AP.InsertDateTime BETWEEN @BeginInsertTime AND @EndI
                 MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
-
         private void Deleted(int id)
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
@@ -276,9 +276,13 @@ AND(@checkInsertTime =0 OR  AP.InsertDateTime BETWEEN @BeginInsertTime AND @EndI
 
         private void btn_CreateFile_Click(object sender, EventArgs e)
         {
+            if (dataGridView1.SelectedRows.Count <= 0)
+            {
+                MessageBox.Show("Lütfen bir randevu seçiniz!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             frmPatienFile frmPatienFile = new frmPatienFile();
             SelectedPatienId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["PatienId"].Value);
-            frmPatienFile.PatienId = SelectedPatienId;
             frmPatienFile.PatienId = SelectedPatienId;
             if (frmPatienFile.ShowDialog() == DialogResult.OK && frmPatienFile.PatienFileId != 0)
             {

@@ -41,16 +41,16 @@
             this.btn_Edit = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.panel5 = new System.Windows.Forms.Panel();
             this.btn_Delete = new System.Windows.Forms.Button();
             this.label11 = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.panel5 = new System.Windows.Forms.Panel();
             this.panel1.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -187,6 +187,16 @@
             this.panel3.Size = new System.Drawing.Size(1220, 82);
             this.panel3.TabIndex = 1;
             // 
+            // panel5
+            // 
+            this.panel5.Controls.Add(this.btn_Edit);
+            this.panel5.Controls.Add(this.btn_Delete);
+            this.panel5.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panel5.Location = new System.Drawing.Point(820, 0);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(400, 59);
+            this.panel5.TabIndex = 56;
+            // 
             // btn_Delete
             // 
             this.btn_Delete.Dock = System.Windows.Forms.DockStyle.Right;
@@ -225,16 +235,6 @@
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView1_CellFormatting);
             // 
-            // panel5
-            // 
-            this.panel5.Controls.Add(this.btn_Edit);
-            this.panel5.Controls.Add(this.btn_Delete);
-            this.panel5.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel5.Location = new System.Drawing.Point(820, 0);
-            this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(400, 59);
-            this.panel5.TabIndex = 56;
-            // 
             // frmStocks
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -252,8 +252,8 @@
             this.panel2.ResumeLayout(false);
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel5.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);
 
         }

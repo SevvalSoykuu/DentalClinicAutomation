@@ -45,6 +45,7 @@
             this.btn_PatienAppointmentInsert = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.btn_Update = new System.Windows.Forms.Button();
             this.panel4 = new System.Windows.Forms.Panel();
             this.bttn_Exit = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
@@ -54,15 +55,13 @@
             this.txt_Description = new System.Windows.Forms.TextBox();
             this.label10 = new System.Windows.Forms.Label();
             this.checkBox1 = new System.Windows.Forms.CheckBox();
-            this.label9 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
-            this.cmb_DurationMinutes = new System.Windows.Forms.ComboBox();
+            this.cmb_AppointmentEndHour = new System.Windows.Forms.ComboBox();
             this.dtp_AppointmentTime = new System.Windows.Forms.DateTimePicker();
             this.label13 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
-            this.cmb_AppointmentHour = new System.Windows.Forms.ComboBox();
+            this.cmb_AppointmentStartHour = new System.Windows.Forms.ComboBox();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.btn_Update = new System.Windows.Forms.Button();
             this.groupBox2.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -241,6 +240,16 @@
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Randevu İşlemleri";
             // 
+            // btn_Update
+            // 
+            this.btn_Update.Location = new System.Drawing.Point(6, 146);
+            this.btn_Update.Name = "btn_Update";
+            this.btn_Update.Size = new System.Drawing.Size(154, 23);
+            this.btn_Update.TabIndex = 11;
+            this.btn_Update.Text = "Randevu Düzenle";
+            this.btn_Update.UseVisualStyleBackColor = true;
+            this.btn_Update.Click += new System.EventHandler(this.btn_Update_Click);
+            // 
             // panel4
             // 
             this.panel4.Controls.Add(this.bttn_Exit);
@@ -278,13 +287,12 @@
             this.groupBox1.Controls.Add(this.txt_Description);
             this.groupBox1.Controls.Add(this.label10);
             this.groupBox1.Controls.Add(this.checkBox1);
-            this.groupBox1.Controls.Add(this.label9);
             this.groupBox1.Controls.Add(this.label8);
-            this.groupBox1.Controls.Add(this.cmb_DurationMinutes);
+            this.groupBox1.Controls.Add(this.cmb_AppointmentEndHour);
             this.groupBox1.Controls.Add(this.dtp_AppointmentTime);
             this.groupBox1.Controls.Add(this.label13);
             this.groupBox1.Controls.Add(this.label6);
-            this.groupBox1.Controls.Add(this.cmb_AppointmentHour);
+            this.groupBox1.Controls.Add(this.cmb_AppointmentStartHour);
             this.groupBox1.Controls.Add(this.txt_Adress);
             this.groupBox1.Controls.Add(this.label7);
             this.groupBox1.Controls.Add(this.txt_PatienId);
@@ -355,17 +363,6 @@
             this.checkBox1.Text = "Cerrahi işlem gerekli mi ?";
             this.checkBox1.UseVisualStyleBackColor = true;
             // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label9.ForeColor = System.Drawing.Color.Black;
-            this.label9.Location = new System.Drawing.Point(262, 200);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(38, 18);
-            this.label9.TabIndex = 45;
-            this.label9.Text = "Saat";
-            // 
             // label8
             // 
             this.label8.AutoSize = true;
@@ -377,22 +374,44 @@
             this.label8.TabIndex = 44;
             this.label8.Text = "İşlem Saati";
             // 
-            // cmb_DurationMinutes
+            // cmb_AppointmentEndHour
             // 
-            this.cmb_DurationMinutes.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.cmb_DurationMinutes.FormattingEnabled = true;
-            this.cmb_DurationMinutes.Items.AddRange(new object[] {
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6",
-            "7"});
-            this.cmb_DurationMinutes.Location = new System.Drawing.Point(138, 195);
-            this.cmb_DurationMinutes.Name = "cmb_DurationMinutes";
-            this.cmb_DurationMinutes.Size = new System.Drawing.Size(117, 28);
-            this.cmb_DurationMinutes.TabIndex = 43;
+            this.cmb_AppointmentEndHour.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_AppointmentEndHour.FormattingEnabled = true;
+            this.cmb_AppointmentEndHour.Items.AddRange(new object[] {
+            "09:00",
+            "09:30",
+            "10:00",
+            "10:30",
+            "11:00",
+            "11:30",
+            "12:00",
+            "13:00",
+            "13:30",
+            "14:00",
+            "14:30",
+            "15:00",
+            "15:30",
+            "16:00",
+            "16:30",
+            "17:00",
+            "17:30",
+            "18:00",
+            "18:30",
+            "19:00",
+            "20:00",
+            "20:30",
+            "21:00",
+            "21:30",
+            "22:00",
+            "22:30",
+            "23:00",
+            "23:30",
+            "00:00"});
+            this.cmb_AppointmentEndHour.Location = new System.Drawing.Point(138, 195);
+            this.cmb_AppointmentEndHour.Name = "cmb_AppointmentEndHour";
+            this.cmb_AppointmentEndHour.Size = new System.Drawing.Size(117, 28);
+            this.cmb_AppointmentEndHour.TabIndex = 43;
             // 
             // dtp_AppointmentTime
             // 
@@ -425,11 +444,11 @@
             this.label6.TabIndex = 18;
             this.label6.Text = "Randevu Saati";
             // 
-            // cmb_AppointmentHour
+            // cmb_AppointmentStartHour
             // 
-            this.cmb_AppointmentHour.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.cmb_AppointmentHour.FormattingEnabled = true;
-            this.cmb_AppointmentHour.Items.AddRange(new object[] {
+            this.cmb_AppointmentStartHour.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_AppointmentStartHour.FormattingEnabled = true;
+            this.cmb_AppointmentStartHour.Items.AddRange(new object[] {
             "09:00",
             "09:30",
             "10:00",
@@ -459,10 +478,10 @@
             "23:00",
             "23:30",
             "00:00"});
-            this.cmb_AppointmentHour.Location = new System.Drawing.Point(138, 164);
-            this.cmb_AppointmentHour.Name = "cmb_AppointmentHour";
-            this.cmb_AppointmentHour.Size = new System.Drawing.Size(117, 28);
-            this.cmb_AppointmentHour.TabIndex = 17;
+            this.cmb_AppointmentStartHour.Location = new System.Drawing.Point(138, 164);
+            this.cmb_AppointmentStartHour.Name = "cmb_AppointmentStartHour";
+            this.cmb_AppointmentStartHour.Size = new System.Drawing.Size(117, 28);
+            this.cmb_AppointmentStartHour.TabIndex = 17;
             // 
             // panel2
             // 
@@ -471,16 +490,6 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(843, 62);
             this.panel2.TabIndex = 7;
-            // 
-            // btn_Update
-            // 
-            this.btn_Update.Location = new System.Drawing.Point(6, 146);
-            this.btn_Update.Name = "btn_Update";
-            this.btn_Update.Size = new System.Drawing.Size(154, 23);
-            this.btn_Update.TabIndex = 11;
-            this.btn_Update.Text = "Randevu Düzenle";
-            this.btn_Update.UseVisualStyleBackColor = true;
-            this.btn_Update.Click += new System.EventHandler(this.btn_Update_Click);
             // 
             // frmPatienAppointment
             // 
@@ -528,13 +537,12 @@
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.ComboBox cmb_AppointmentHour;
+        private System.Windows.Forms.ComboBox cmb_AppointmentStartHour;
         private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.ComboBox cmb_DurationMinutes;
+        private System.Windows.Forms.ComboBox cmb_AppointmentEndHour;
         private System.Windows.Forms.DateTimePicker dtp_AppointmentTime;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.CheckBox checkBox1;
-        private System.Windows.Forms.Label label9;
         private System.Windows.Forms.TextBox txt_Description;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label12;

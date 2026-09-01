@@ -63,27 +63,33 @@ namespace ClinicalProject.View.Patien
                 return;
             }
 
-            TimeSpan IslemSaat;
-            if (string.IsNullOrWhiteSpace(cmb_AppointmentHour.Text) || !TimeSpan.TryParse(cmb_AppointmentHour.Text, out IslemSaat))
+            TimeSpan StartTime;
+            if (string.IsNullOrWhiteSpace(cmb_AppointmentStartHour.Text) || !TimeSpan.TryParse(cmb_AppointmentStartHour.Text, out StartTime))
             {
                 MessageBox.Show("Lütfen geçerli bir randevu saati seçiniz.");
                 return;
             }
 
-            int Sure;
-            if (string.IsNullOrWhiteSpace(cmb_DurationMinutes.Text) || !int.TryParse(cmb_DurationMinutes.Text, out Sure))
+            TimeSpan EndTime;
+            if (string.IsNullOrWhiteSpace(cmb_AppointmentEndHour.Text) || !TimeSpan.TryParse(cmb_AppointmentEndHour.Text, out EndTime))
             {
                 MessageBox.Show("Lütfen geçerli bir işlem süresi seçiniz.");
                 return;
             }
+            if (StartTime > EndTime)
+            {
+                MessageBox.Show("Randevu bitiş saati, başlangıç saatinden önce olamaz.");
+                return;
+
+            }
             if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlCommand komut = new SqlCommand("Insert Appointments(PatienId,EmployeeId,Description,AppointmentDate,StartTime,DurationMinutes) values (@PatienId,@EmployeeId,@Description,@AppointmentDate,@StartTime,@DurationMinutes)", Connection);
+            SqlCommand komut = new SqlCommand("Insert Appointments(PatienId,EmployeeId,Description,AppointmentDate,StartTime,EndTime) values (@PatienId,@EmployeeId,@Description,@AppointmentDate,@StartTime,@EndTime)", Connection);
             komut.Parameters.AddWithValue("@PatienId", SelectedPatienId);
             komut.Parameters.AddWithValue("@EmployeeId", cmb_Employee.SelectedValue);
             komut.Parameters.AddWithValue("@Description", txt_Description.Text);
             komut.Parameters.AddWithValue("@AppointmentDate", dtp_AppointmentTime.Value.ToString("yyyy-MM-dd"));
-            komut.Parameters.AddWithValue("@StartTime", IslemSaat);
-            komut.Parameters.AddWithValue("@DurationMinutes", Sure);
+            komut.Parameters.AddWithValue("@StartTime", StartTime);
+            komut.Parameters.AddWithValue("@EndTime", EndTime);
             //komut.Parameters.AddWithValue("@PatienFileId", SelectedPatienFileId);
             komut.ExecuteNonQuery();
             Connection.Close();
@@ -100,8 +106,8 @@ namespace ClinicalProject.View.Patien
             txt_PhoneNumber.Text = "";
             dtp_AppointmentTime.Value = DateTime.Now;
             cmb_Employee.SelectedIndex = -1;
-            cmb_DurationMinutes.SelectedIndex = -1;
-            cmb_AppointmentHour.SelectedIndex = -1;
+            cmb_AppointmentEndHour.SelectedIndex = -1;
+            cmb_AppointmentStartHour.SelectedIndex = -1;
         }
         private void btn_PatienAppointmentInsert_Click(object sender, EventArgs e)
         {
@@ -115,7 +121,7 @@ namespace ClinicalProject.View.Patien
         private void Update()
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlCommand komut = new SqlCommand("UPDATE Appointments SET PatienId=@PatienId ,PatienFileId=@PatienFileId,EmployeeId=@EmployeeId, Description=@Description ,DurationMinutes=@DurationMinutes ,AppointmentDate=@AppointmentDate ,StartTime=@StartTime , UpdateDateTime=@UpdateDateTime WHERE PatienAppointmentId=@PatienAppointmentId", Connection);
+            SqlCommand komut = new SqlCommand("UPDATE Appointments SET PatienId=@PatienId ,PatienFileId=@PatienFileId,EmployeeId=@EmployeeId, Description=@Description ,EndTime=@EndTime ,AppointmentDate=@AppointmentDate ,StartTime=@StartTime , UpdateDateTime=@UpdateDateTime WHERE PatienAppointmentId=@PatienAppointmentId", Connection);
             komut.Parameters.AddWithValue("@PatienAppointmentId", SelectedPatienAppointmentId);
             komut.Parameters.AddWithValue("@PatienId", Convert.ToInt32(txt_PatienId.Text));
             komut.Parameters.AddWithValue("@EmployeeId", cmb_Employee.SelectedValue);
@@ -131,20 +137,25 @@ namespace ClinicalProject.View.Patien
                 komut.Parameters.AddWithValue("@PatienFileId", SelectedPatienFileId);
             }
 
-            TimeSpan IslemSaat;
-            if (string.IsNullOrWhiteSpace(cmb_AppointmentHour.Text) || !TimeSpan.TryParse(cmb_AppointmentHour.Text, out IslemSaat))
+            TimeSpan StartTime;
+            if (string.IsNullOrWhiteSpace(cmb_AppointmentStartHour.Text) || !TimeSpan.TryParse(cmb_AppointmentStartHour.Text, out StartTime))
             {
                 MessageBox.Show("Lütfen geçerli bir randevu saati seçiniz.");
                 return;
             }
-            int Sure;
-            if (string.IsNullOrWhiteSpace(cmb_DurationMinutes.Text) || !int.TryParse(cmb_DurationMinutes.Text, out Sure))
+            TimeSpan EndTime;
+            if (string.IsNullOrWhiteSpace(cmb_AppointmentEndHour.Text) || !TimeSpan.TryParse(cmb_AppointmentEndHour.Text, out EndTime))
             {
-                MessageBox.Show("Lütfen geçerli bir işlem süresi seçiniz.");
+                MessageBox.Show("Lütfen geçerli bir randevu bitiş saati seçiniz.");
                 return;
             }
-            komut.Parameters.AddWithValue("@StartTime", IslemSaat);
-            komut.Parameters.AddWithValue("@DurationMinutes", Sure);
+            if (StartTime > EndTime)
+            {
+                MessageBox.Show("Randevu bitiş saati, başlangıç saatinden önce olamaz.");
+                return;
+            }
+            komut.Parameters.AddWithValue("@StartTime", StartTime);
+            komut.Parameters.AddWithValue("@EndTime", EndTime);
             komut.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Güncelleme işlemi başarıyla tamamlandı.","Uyarı",MessageBoxButtons.OK,MessageBoxIcon.Information);
@@ -167,11 +178,11 @@ namespace ClinicalProject.View.Patien
                 btn_PatienAppointmentCancel.Enabled = false;
             }
         }
-
+    //Anlamadım bu metodu
         private void GetAppointmentInfo(int selectedPatienAppointmentId)
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@"Select StartTime,Description,EmployeeId,DurationMinutes,AppointmentDate,PatienFileId From Appointments Where PatienAppointmentId=@PatienAppointmentId", Connection);
+            SqlDataAdapter da = new SqlDataAdapter(@"Select StartTime,Description,EmployeeId,EndTime,AppointmentDate,PatienFileId From Appointments Where PatienAppointmentId=@PatienAppointmentId", Connection);
             da.SelectCommand.Parameters.AddWithValue("@PatienAppointmentId", selectedPatienAppointmentId);
             DataTable dt = new DataTable();
             da.Fill(dt);
@@ -179,24 +190,34 @@ namespace ClinicalProject.View.Patien
             {
                 DataRow satir = dt.Rows[0];
                 txt_Description.Text = satir["Description"] == DBNull.Value ? "" : satir["Description"].ToString();
-                //cmb_AppointmentHour.ValueMember = satir["StartTime"].ToString();
-                cmb_DurationMinutes.Text = satir["DurationMinutes"].ToString();
+  
                 cmb_Employee.SelectedValue = satir["EmployeeId"].ToString();
                 dtp_AppointmentTime.Value = Convert.ToDateTime(satir["AppointmentDate"]);
-                DateTime dtValue;
-
-                if (satir["StartTime"] == DBNull.Value)
+                TimeSpan dtStartValue;
+                TimeSpan dtEndValue;
+                if (satir["EndTime"] == DBNull.Value)
                 {
-                    dtValue = DateTime.MinValue;
+                    dtEndValue = TimeSpan.Zero;
                 }
                 else
                 {
-                    dtValue = (DateTime)satir["StartTime"];
+                    dtEndValue = (TimeSpan)satir["EndTime"];
+                }
+                if (satir["StartTime"] == DBNull.Value)
+                {
+                    dtStartValue = TimeSpan.Zero;
+                }
+                else
+                {
+                    dtStartValue = (TimeSpan)satir["StartTime"];
                 }
 
-                TimeSpan startTime = dtValue.TimeOfDay;
-                string saatStr = startTime.ToString(@"hh\:mm");
-                cmb_AppointmentHour.SelectedItem = saatStr;
+                string startStr = dtStartValue.ToString(@"hh\:mm");
+                string endStr = dtEndValue.ToString(@"hh\:mm");
+
+                cmb_AppointmentStartHour.SelectedItem = startStr;
+                cmb_AppointmentEndHour.SelectedItem = endStr;
+
                 SelectedPatienFileId = satir["PatienFileId"] == DBNull.Value ? 0 : Convert.ToInt32(satir["PatienFileId"]); 
             }
             Connection.Close();

@@ -33,6 +33,7 @@ namespace ClinicalProject.View.Accounting
             da.Fill(dt);
             Connection.Close();
             dataGridView1.DataSource = dt;
+
             Decimal toplamAlisFiyati = 0;
             int toplamKayit = dt.Rows.Count;
 
