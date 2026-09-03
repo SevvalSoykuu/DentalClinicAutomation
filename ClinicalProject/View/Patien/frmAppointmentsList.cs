@@ -43,8 +43,10 @@ namespace ClinicalProject.View.Patien
             da.Fill(dt);
             Connection.Close();
             dataGridView1.DataSource = dt;
-            
         }
+
+       
+
         private void btn_List_Click(object sender, EventArgs e)
         {
             FilterList();
@@ -108,6 +110,7 @@ namespace ClinicalProject.View.Patien
             dataGridView1.Columns["Description"].HeaderText= "Açıklama";
             dataGridView1.Columns["DoctorName"].HeaderText= "Görevli Doktor";
             dataGridView1.Columns["AppointmentDate"].HeaderText= "Randevu Tarihi";
+            dataGridView1.Columns["IsSurgeryRequired"].HeaderText= "Cerrahi işlem gerekli mi";
             dataGridView1.Columns["StartTime"].HeaderText= "Randevu Saati";
             dataGridView1.Columns["EndTime"].HeaderText= "Randevu Bitiş Saati";
             dataGridView1.Columns["ProcessTime"].HeaderText= "İşlem Süresi";
@@ -185,10 +188,12 @@ namespace ClinicalProject.View.Patien
         private void Deleted(int id)
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlCommand komut = new SqlCommand(@"UPDATE Appointments SET Status =0  Where PatienAppointmentId=@PatienAppointmentId", Connection);
-            komut.Parameters.AddWithValue("@PatienAppointmentId",id);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("del_Appointments", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@PatienAppointmentId",id);
+            cmd.ExecuteNonQuery();
             Connection.Close();
+            MessageBox.Show("Randevu başarı ile silindi.");
         }
 
         private void check_Deleted_CheckedChanged(object sender, EventArgs e)
@@ -305,6 +310,34 @@ namespace ClinicalProject.View.Patien
             cmd.Parameters.AddWithValue("@PatienAppointmentId", selectedPatienAppointmentId);
             cmd.ExecuteNonQuery();
             Connection.Close();
+        }
+
+        private void dataGridView1_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex< 0) return;
+            DataGridViewRow row = dataGridView1.Rows[e.RowIndex];
+            if (row.Cells["PatienAppointmentId"].Value == DBNull.Value)
+                return;
+
+            if (row.Cells["PatienFileId"].Value == null || row.Cells["PatienFileId"].Value == DBNull.Value)
+            {
+                row.DefaultCellStyle.BackColor = System.Drawing.Color.LightCoral;
+            }
+
+            else if (row.Cells["AppointmentDate"].Value != DBNull.Value && row.Cells["AppointmentDate"].Value != null)
+            {
+                DateTime appointmentDate = Convert.ToDateTime(row.Cells["AppointmentDate"].Value);
+                if (appointmentDate < DateTime.Now)
+                {
+                    row.DefaultCellStyle.BackColor = System.Drawing.Color.LightBlue;
+                }
+                else
+                {
+                    row.DefaultCellStyle.BackColor = System.Drawing.Color.GreenYellow;
+                }
+            }
+           
+
         }
     }
 }

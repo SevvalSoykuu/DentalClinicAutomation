@@ -312,6 +312,7 @@ namespace ClinicalProject.View.Patien
             {
                 btn_PatienAppointmentCancel.Enabled = true;
                 Update();
+                MessageBox.Show("Güncelleme işlemi başarıyla tamamlandı.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 Clean();
                 this.DialogResult = DialogResult.OK;
                 this.Close();
