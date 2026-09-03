@@ -55,6 +55,8 @@
             this.check_DateFilter = new System.Windows.Forms.CheckBox();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
             this.panel5 = new System.Windows.Forms.Panel();
+            this.dtp_PaymentDate = new System.Windows.Forms.DateTimePicker();
+            this.label2 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_Tutar)).BeginInit();
@@ -67,6 +69,8 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.panel1.Controls.Add(this.label2);
+            this.panel1.Controls.Add(this.dtp_PaymentDate);
             this.panel1.Controls.Add(this.panel2);
             this.panel1.Controls.Add(this.nupd_Tutar);
             this.panel1.Controls.Add(this.label5);
@@ -186,7 +190,7 @@
             // 
             this.btn_Save.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_Save.ForeColor = System.Drawing.Color.Black;
-            this.btn_Save.Location = new System.Drawing.Point(0, 519);
+            this.btn_Save.Location = new System.Drawing.Point(0, 549);
             this.btn_Save.Name = "btn_Save";
             this.btn_Save.Size = new System.Drawing.Size(130, 40);
             this.btn_Save.TabIndex = 24;
@@ -199,7 +203,7 @@
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label4.ForeColor = System.Drawing.Color.Black;
-            this.label4.Location = new System.Drawing.Point(1, 423);
+            this.label4.Location = new System.Drawing.Point(6, 423);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(114, 18);
             this.label4.TabIndex = 40;
@@ -373,6 +377,25 @@
             this.panel5.Size = new System.Drawing.Size(875, 471);
             this.panel5.TabIndex = 4;
             // 
+            // dtp_PaymentDate
+            // 
+            this.dtp_PaymentDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.dtp_PaymentDate.Location = new System.Drawing.Point(131, 495);
+            this.dtp_PaymentDate.Name = "dtp_PaymentDate";
+            this.dtp_PaymentDate.Size = new System.Drawing.Size(158, 24);
+            this.dtp_PaymentDate.TabIndex = 43;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label2.ForeColor = System.Drawing.Color.Black;
+            this.label2.Location = new System.Drawing.Point(25, 500);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(97, 18);
+            this.label2.TabIndex = 44;
+            this.label2.Text = "Ödeme Tarihi";
+            // 
             // frmExpenses
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -431,5 +454,7 @@
         private System.Windows.Forms.NumericUpDown nupd_Tutar;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Button btn_Exit;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.DateTimePicker dtp_PaymentDate;
     }
 }

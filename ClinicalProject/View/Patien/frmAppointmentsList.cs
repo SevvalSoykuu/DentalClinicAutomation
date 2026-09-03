@@ -329,11 +329,11 @@ namespace ClinicalProject.View.Patien
                 DateTime appointmentDate = Convert.ToDateTime(row.Cells["AppointmentDate"].Value);
                 if (appointmentDate < DateTime.Now)
                 {
-                    row.DefaultCellStyle.BackColor = System.Drawing.Color.LightBlue;
+                    row.DefaultCellStyle.BackColor = System.Drawing.Color.LightGreen;
                 }
                 else
                 {
-                    row.DefaultCellStyle.BackColor = System.Drawing.Color.GreenYellow;
+                    row.DefaultCellStyle.BackColor = System.Drawing.Color.Yellow;
                 }
             }
            

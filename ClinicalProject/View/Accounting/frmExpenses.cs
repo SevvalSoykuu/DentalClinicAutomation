@@ -27,25 +27,12 @@ namespace ClinicalProject.View
             {
                 Connection.Open();
             }
-            SqlDataAdapter Da = new SqlDataAdapter(@"Select ex.ExpenseId As 'id',
-       ct.CategoryName As 'Kategori Adı',
-       ex.Amount As 'Tutar',
-       ex.Descriptionn As 'Açıklama',
-       ex.GiderTarihi As 'Tarih'
-,ex.InsertDateTime As 'Kayıt Tarihi'
-,ex.UpdateDateTime As 'Güncelleme Tarihi'
-       from Expenses As ex 
-       left Join ExpenseCategory as ct ON ex.ExpenseCategoryId = ct.ExpenseCategoryId
-       where ex.Status =1
-       And(@DateFilterAktif =0 OR ex.InsertDateTime Between @BaslangicTarihi AND @BitisTarihi)
-
-       Order By ex.ExpenseId desc
-       ", Connection);
-            //       and ex.GiderTarihi >= @BaslangicTarihi and ex.GiderTarihi <= @BitisTarihi
-            Da.SelectCommand.Parameters.AddWithValue("@BaslangicTarihi", BaslangicTarihi);
-            Da.SelectCommand.Parameters.AddWithValue("@BitisTarihi", BitisTarihi);
-            Da.SelectCommand.Parameters.AddWithValue("@DateFilterAktif", checkDateFilter);
-
+            SqlCommand cmd = new SqlCommand("sel_ExpensesByColumn",Connection);
+            SqlDataAdapter Da = new SqlDataAdapter(cmd);
+            cmd.CommandType=CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@StartTime", BaslangicTarihi);
+            cmd.Parameters.AddWithValue("@EndTime", BitisTarihi);
+            cmd.Parameters.AddWithValue("@DateTimeFilter", checkDateFilter);
             DataTable dt = new DataTable();
             Da.Fill(dt);
             dataGridView1.DataSource = dt;
@@ -53,30 +40,12 @@ namespace ClinicalProject.View
 
             int toplamKayit = dt.Rows.Count;
             DataRow toplamSatir = dt.NewRow();
-            toplamSatir["Kategori Adı"] = $"Kayıt Sayısı: {toplamKayit}";
+            toplamSatir["CategoryName"] = $"Kayıt Sayısı: {toplamKayit}";
             dt.Rows.Add(toplamSatir);
-
-            dataGridView1.AutoGenerateColumns = true;
             dataGridView1.DataSource = dt;
+            dataGridView1.AutoGenerateColumns = true;
+            
             dataGridView1.AllowUserToAddRows = false;
-
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.Columns["id"].Visible = false;
-
-            if (dataGridView1.Columns["id"] != null)
-                dataGridView1.Columns["id"].FillWeight = 40;
-
-            if (dataGridView1.Columns["Kategori Adı"] != null)
-                dataGridView1.Columns["Kategori Adı"].FillWeight = 100;
-
-            if (dataGridView1.Columns["Tutar"] != null)
-                dataGridView1.Columns["Tutar"].FillWeight = 80;
-
-            if (dataGridView1.Columns["Açıklama"] != null)
-                dataGridView1.Columns["Açıklama"].FillWeight = 180;
-
-            if (dataGridView1.Columns["Tarih"] != null)
-                dataGridView1.Columns["Tarih"].FillWeight = 100;
         }
         private void GetFilterList()
         {
@@ -88,6 +57,7 @@ namespace ClinicalProject.View
                 return;
             }
             GetList(BaslangicTarihi, BitisTarihi, check_DateFilter.Checked);
+            GetColumns();
         }
         private void Clean()
         {
@@ -101,14 +71,13 @@ namespace ClinicalProject.View
         }
         private void GetCategory()
         {
-            if (Connection.State == ConnectionState.Closed)
-            {
-                Connection.Open();
-            }
-            SqlDataAdapter Da = new SqlDataAdapter("Select ExpenseCategoryId,CategoryName from ExpenseCategory", Connection);
+            if (Connection.State == ConnectionState.Closed) Connection.Open();
+            
+            SqlCommand cmd = new SqlCommand("sel_ExpenseCategoryByColumn",Connection);
+            SqlDataAdapter Da = new SqlDataAdapter(cmd);
+            cmd.CommandType = CommandType.StoredProcedure;
             DataTable dt = new DataTable();
             Da.Fill(dt);
-
             cmb_Category.DataSource = null;
             cmb_Category.DataSource = dt;
             cmb_Category.DisplayMember = "CategoryName";
@@ -121,6 +90,16 @@ namespace ClinicalProject.View
             GetCategory();
             this.KeyPreview = true;
             this.KeyDown += FrmExitToKeyDown;
+        }
+        private void GetColumns()
+        {
+            dataGridView1.Columns["ExpenseId"].Visible = false;
+            dataGridView1.Columns["CategoryName"].HeaderText = "Gider Tipi";
+            dataGridView1.Columns["Descriptionn"].HeaderText = "Açıklama";
+            dataGridView1.Columns["Amount"].HeaderText = "Tutar";
+            dataGridView1.Columns["PaymentDate"].HeaderText = "Gider Tarihi";
+            dataGridView1.Columns["InsertDateTime"].HeaderText = "Oluşturulma Tarihi";
+            dataGridView1.Columns["UpdateDateTime"].HeaderText = "Güncelleme Tarihi";
         }
         private void FrmExitToKeyDown(object sender, KeyEventArgs e)
         {
@@ -146,25 +125,21 @@ namespace ClinicalProject.View
                 MessageBox.Show("Lütfen geçerli bir tutar girin.");
                 return;
             }
-
-            if (Connection.State == ConnectionState.Closed)
-            {
-                Connection.Open();
-            }
+            if (Connection.State == ConnectionState.Closed)  Connection.Open();
+          
             int kategoriId = Convert.ToInt32(cmb_Category.SelectedValue);
             decimal tutar = nupd_Tutar.Value;
 
-
-            SqlCommand komut = new SqlCommand(@"Insert into Expenses (ExpenseCategoryId,Amount,Descriptionn) values (@ExpenseCategoryId , @Amount, @Description)", Connection);
-
-            komut.Parameters.AddWithValue("@ExpenseCategoryId", kategoriId);
-            komut.Parameters.AddWithValue("@Amount", tutar);
-            komut.Parameters.AddWithValue("@Description", txt_Description.Text.Trim());
-            komut.ExecuteNonQuery();
-            if (Connection.State == ConnectionState.Open)
-            {
-                Connection.Close();
-            }
+            SqlCommand cmd = new SqlCommand("insert_Expenses", Connection);
+            SqlDataAdapter da= new SqlDataAdapter(cmd);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@ExpenseCategoryId", kategoriId);
+            cmd.Parameters.AddWithValue("@PaymentDate", Convert.ToDateTime(dtp_PaymentDate.Value));
+            cmd.Parameters.AddWithValue("@Amount", tutar);
+            cmd.Parameters.AddWithValue("@Description", txt_Description.Text.Trim());
+            cmd.ExecuteNonQuery();
+            if (Connection.State == ConnectionState.Open)  Connection.Close();
+            
             MessageBox.Show("Kayıt başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Clean();
         }
@@ -182,19 +157,19 @@ namespace ClinicalProject.View
         }
         public void Update()
         {
-            if (Connection.State == ConnectionState.Closed)
-            {
-                Connection.Open();
-            }
+            if (Connection.State == ConnectionState.Closed) Connection.Open();
+            
+            SqlCommand cmd = new SqlCommand("upd_Expenses", Connection);
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            cmd.CommandType= CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@ExpenseCategoryId", Convert.ToInt32(cmb_Category.SelectedValue));
+            cmd.Parameters.AddWithValue("@Description", txt_Description.Text.Trim());
+            cmd.Parameters.AddWithValue("@Amount", nupd_Tutar.Value);
+            cmd.Parameters.AddWithValue("@PaymentDate", Convert.ToDateTime(dtp_PaymentDate.Value));
+            cmd.Parameters.AddWithValue("@ExpenseId", Convert.ToInt32(txt_ExpenseId.Text));
+            cmd.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
 
-            SqlCommand komut = new SqlCommand(@"Update Expenses Set ExpenseCategoryId=@ExpenseCategoryId, Descriptionn=@Description, Amount=@Amount,UpdateDateTime=@UpdateDateTime where ExpenseId=@Id", Connection);
-            komut.Parameters.AddWithValue("@ExpenseCategoryId", Convert.ToInt32(cmb_Category.SelectedValue));
-            komut.Parameters.AddWithValue("@Description", txt_Description.Text.Trim());
-            komut.Parameters.AddWithValue("@Amount", nupd_Tutar.Value);
-            komut.Parameters.AddWithValue("@Id", Convert.ToInt32(txt_ExpenseId.Text));
-            komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
-
-            komut.ExecuteNonQuery();
+            cmd.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
@@ -285,17 +260,17 @@ namespace ClinicalProject.View
                 MessageBox.Show("Lütfen geçerli bir personel seçin.");
                 return;
             }
-            if (dataGridView1.SelectedRows[0].Cells["Kategori Adı"].Value == DBNull.Value)
+            if (dataGridView1.SelectedRows[0].Cells["CategoryName"].Value == DBNull.Value)
             {
                 MessageBox.Show("Lütfen geçerli bir personel seçin.");
                 return;
             }
             if (dataGridView1.SelectedRows.Count > 0)
             {
-                int secilenExpenseId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["Id"].Value);
+                int secilenExpenseId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["ExpenseId"].Value);
                 DataTable dt = new DataTable();
-                SqlDataAdapter daExpense = new SqlDataAdapter("Select * from Expenses where ExpenseId = @Id", Connection);
-                daExpense.SelectCommand.Parameters.AddWithValue("@Id", secilenExpenseId);
+                SqlDataAdapter daExpense = new SqlDataAdapter("Select * from Expenses where ExpenseId = @ExpenseId", Connection);
+                daExpense.SelectCommand.Parameters.AddWithValue("@ExpenseId", secilenExpenseId);
                 daExpense.Fill(dt);
                 if (dt.Rows.Count > 0)
                 {
@@ -313,19 +288,19 @@ namespace ClinicalProject.View
         }
         private void btn_Delete_Click(object sender, EventArgs e)
         {
-            if (dataGridView1.SelectedRows[0].Cells["Kategori Adı"].Value == DBNull.Value)
+            if (dataGridView1.SelectedRows[0].Cells["CategoryName"].Value == DBNull.Value)
             {
-                MessageBox.Show("Lütfen geçerli bir personel seçin.");
+                MessageBox.Show("Lütfen geçerli bir Gider seçin.");
                 return;
             }
 
             if (dataGridView1.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Lütfen önce listeden silmek istediğiniz kolonu seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Lütfen önce listeden silmek istediğiniz veriyi seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             int id;
-            id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["Id"].Value);
+            id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["ExpenseId"].Value);
             if (id == 0)
             {
                 MessageBox.Show("Lütfen önce listeden silmek istediğiniz gideri seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
