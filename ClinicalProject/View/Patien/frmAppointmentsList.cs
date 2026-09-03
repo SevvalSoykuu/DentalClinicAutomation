@@ -128,8 +128,8 @@ namespace ClinicalProject.View.Patien
             DateTime EndTime = dtp_EndTime.Value.AddDays(1).AddSeconds(-1);
             string name= txt_SearchName.Text;
             string surname= txt_SearchSurname.Text;
-            DateTime StartInsertTime = DateTime.Today;
-            DateTime EndInsertTime = DateTime.Today.AddDays(1).AddSeconds(-1);
+            DateTime StartInsertTime = dtp_StartInsertTime.Value;
+            DateTime EndInsertTime = dtp_EndInsertTime.Value.AddDays(1).AddSeconds(-1);
             GetFilterList(name, surname, StartTime, EndTime, check_DateFilter.Checked, check_Deleted.Checked,check_InsertDate.Checked, StartInsertTime, EndInsertTime);
         }
         private void check_DateFilter_CheckedChanged(object sender, EventArgs e)
@@ -281,20 +281,26 @@ namespace ClinicalProject.View.Patien
                 MessageBox.Show("Lütfen bir randevu seçiniz!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+            if (dataGridView1.SelectedRows[0].Cells["PatienFileId"].Value != DBNull.Value)
+            {
+                MessageBox.Show("Seçmiş Olduğunuz hastanın zaten bir dosyası var!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             frmPatienFile frmPatienFile = new frmPatienFile();
             SelectedPatienId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["PatienId"].Value);
+            int SelectedPatienAppointmentId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["PatienAppointmentId"].Value);
             frmPatienFile.PatienId = SelectedPatienId;
+            frmPatienFile.SelectedPatienAppointmentId = SelectedPatienAppointmentId;
             if (frmPatienFile.ShowDialog() == DialogResult.OK && frmPatienFile.PatienFileId != 0)
             {
                 UpdateAppointmentFileId(SelectedPatienAppointmentId,frmPatienFile.PatienFileId);
                 FilterList();
             }
         }
-
         private void UpdateAppointmentFileId(int selectedPatienAppointmentId, int patienFileId)
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlCommand cmd = new SqlCommand("UPDATE Appointments SET PatienFileId =@PatienFileId WHERE PatienAppointmentId =@PatienAppointmentId",Connection);
+            SqlCommand cmd = new SqlCommand("UPDATE Appointments SET PatienFileId =@PatienFileId WHERE PatienAppointmentId =@PatienAppointmentId", Connection);
             cmd.Parameters.AddWithValue("@PatienFileId", patienFileId);
             cmd.Parameters.AddWithValue("@PatienAppointmentId", selectedPatienAppointmentId);
             cmd.ExecuteNonQuery();

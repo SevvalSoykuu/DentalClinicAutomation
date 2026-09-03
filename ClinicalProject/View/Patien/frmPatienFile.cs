@@ -22,6 +22,7 @@ namespace ClinicalProject.View.Patien
         public int SelectedPatienId;  //Hasta bul için 
         public int PatienId { get; set; }  // Listeden seçtiğimiz hasta
         public int PatienFileId { get; set; }  // listeden seçtiğimiz hastanın dosya idsi
+       public int SelectedPatienAppointmentId { get; set; } // Randevu tablosundan gelen randevu idsi
 
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
 
@@ -89,7 +90,12 @@ namespace ClinicalProject.View.Patien
         SELECT CAST(SCOPE_IDENTITY() AS int);", Connection);  //
 
             komut.Parameters.AddWithValue("@PatienId", SelectedPatienId);
-            int yeniId = Convert.ToInt32(komut.ExecuteScalar());
+            int yeniId = Convert.ToInt32(komut.ExecuteScalar());  // Yeni oluşturduğumuz dosya numarası burda alıyoruz ki randevu tablosuna da ekleyelim
+
+            SqlCommand UpdateKomut=new SqlCommand("UPDATE Appointments SET PatienFileId=@PatienFileId WHERE PatienAppointmentId =@PatienAppointmentId", Connection);
+            UpdateKomut.Parameters.AddWithValue("@PatienFileId", yeniId);
+            UpdateKomut.Parameters.AddWithValue("@PatienAppointmentId", SelectedPatienAppointmentId);
+            UpdateKomut.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Hasta Dosyası Başarı ile oluşturuldu");
             txt_PatienFileId.Text = yeniId.ToString();
