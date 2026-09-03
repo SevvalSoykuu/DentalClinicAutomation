@@ -30,6 +30,8 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmExpenses));
             this.panel1 = new System.Windows.Forms.Panel();
+            this.label2 = new System.Windows.Forms.Label();
+            this.dtp_PaymentDate = new System.Windows.Forms.DateTimePicker();
             this.panel2 = new System.Windows.Forms.Panel();
             this.btn_Exit = new System.Windows.Forms.Button();
             this.txt_ExpenseId = new System.Windows.Forms.TextBox();
@@ -55,8 +57,6 @@
             this.check_DateFilter = new System.Windows.Forms.CheckBox();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
             this.panel5 = new System.Windows.Forms.Panel();
-            this.dtp_PaymentDate = new System.Windows.Forms.DateTimePicker();
-            this.label2 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nupd_Tutar)).BeginInit();
@@ -85,6 +85,25 @@
             this.panel1.Size = new System.Drawing.Size(440, 663);
             this.panel1.TabIndex = 0;
             // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label2.ForeColor = System.Drawing.Color.Black;
+            this.label2.Location = new System.Drawing.Point(25, 500);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(97, 18);
+            this.label2.TabIndex = 44;
+            this.label2.Text = "Ödeme Tarihi";
+            // 
+            // dtp_PaymentDate
+            // 
+            this.dtp_PaymentDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.dtp_PaymentDate.Location = new System.Drawing.Point(131, 495);
+            this.dtp_PaymentDate.Name = "dtp_PaymentDate";
+            this.dtp_PaymentDate.Size = new System.Drawing.Size(158, 24);
+            this.dtp_PaymentDate.TabIndex = 4;
+            // 
             // panel2
             // 
             this.panel2.Controls.Add(this.btn_Exit);
@@ -111,7 +130,7 @@
             // 
             this.txt_ExpenseId.Enabled = false;
             this.txt_ExpenseId.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_ExpenseId.Location = new System.Drawing.Point(66, 2);
+            this.txt_ExpenseId.Location = new System.Drawing.Point(72, 2);
             this.txt_ExpenseId.Margin = new System.Windows.Forms.Padding(4);
             this.txt_ExpenseId.Name = "txt_ExpenseId";
             this.txt_ExpenseId.Size = new System.Drawing.Size(74, 26);
@@ -376,25 +395,6 @@
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(875, 471);
             this.panel5.TabIndex = 4;
-            // 
-            // dtp_PaymentDate
-            // 
-            this.dtp_PaymentDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.dtp_PaymentDate.Location = new System.Drawing.Point(131, 495);
-            this.dtp_PaymentDate.Name = "dtp_PaymentDate";
-            this.dtp_PaymentDate.Size = new System.Drawing.Size(158, 24);
-            this.dtp_PaymentDate.TabIndex = 43;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.Location = new System.Drawing.Point(25, 500);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(97, 18);
-            this.label2.TabIndex = 44;
-            this.label2.Text = "Ödeme Tarihi";
             // 
             // frmExpenses
             // 

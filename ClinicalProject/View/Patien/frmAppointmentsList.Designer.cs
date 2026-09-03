@@ -291,7 +291,7 @@
             this.btn_List.Margin = new System.Windows.Forms.Padding(4);
             this.btn_List.Name = "btn_List";
             this.btn_List.Size = new System.Drawing.Size(147, 38);
-            this.btn_List.TabIndex = 44;
+            this.btn_List.TabIndex = 3;
             this.btn_List.Text = "Listele";
             this.btn_List.UseVisualStyleBackColor = true;
             this.btn_List.Click += new System.EventHandler(this.btn_List_Click);
@@ -316,7 +316,7 @@
             this.txt_SearchName.Margin = new System.Windows.Forms.Padding(4);
             this.txt_SearchName.Name = "txt_SearchName";
             this.txt_SearchName.Size = new System.Drawing.Size(179, 28);
-            this.txt_SearchName.TabIndex = 48;
+            this.txt_SearchName.TabIndex = 1;
             // 
             // label8
             // 
@@ -337,7 +337,7 @@
             this.txt_SearchSurname.Margin = new System.Windows.Forms.Padding(4);
             this.txt_SearchSurname.Name = "txt_SearchSurname";
             this.txt_SearchSurname.Size = new System.Drawing.Size(179, 28);
-            this.txt_SearchSurname.TabIndex = 49;
+            this.txt_SearchSurname.TabIndex = 2;
             // 
             // label9
             // 

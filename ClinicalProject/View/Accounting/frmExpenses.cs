@@ -136,7 +136,7 @@ namespace ClinicalProject.View
             cmd.Parameters.AddWithValue("@ExpenseCategoryId", kategoriId);
             cmd.Parameters.AddWithValue("@PaymentDate", Convert.ToDateTime(dtp_PaymentDate.Value));
             cmd.Parameters.AddWithValue("@Amount", tutar);
-            cmd.Parameters.AddWithValue("@Description", txt_Description.Text.Trim());
+            cmd.Parameters.AddWithValue("@Descriptionn", txt_Description.Text.Trim());
             cmd.ExecuteNonQuery();
             if (Connection.State == ConnectionState.Open)  Connection.Close();
             
@@ -163,7 +163,7 @@ namespace ClinicalProject.View
             SqlDataAdapter da = new SqlDataAdapter(cmd);
             cmd.CommandType= CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@ExpenseCategoryId", Convert.ToInt32(cmb_Category.SelectedValue));
-            cmd.Parameters.AddWithValue("@Description", txt_Description.Text.Trim());
+            cmd.Parameters.AddWithValue("@Descriptionn", txt_Description.Text.Trim());
             cmd.Parameters.AddWithValue("@Amount", nupd_Tutar.Value);
             cmd.Parameters.AddWithValue("@PaymentDate", Convert.ToDateTime(dtp_PaymentDate.Value));
             cmd.Parameters.AddWithValue("@ExpenseId", Convert.ToInt32(txt_ExpenseId.Text));

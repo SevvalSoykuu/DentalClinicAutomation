@@ -25,28 +25,15 @@ namespace ClinicalProject.View.Accounting
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-
-            SqlDataAdapter da = new SqlDataAdapter(@"Select Sp.SupplierId As 'SupplierId'
- ,Sp.Name As 'Firma Adı' 
- ,ct.CityName AS 'Şehir'
- ,dt.DistrictName AS 'İlçe'
-,Sp.Phone AS 'Telefon'
-,Sp.InsertDateTime AS 'Kayıt Tarihi'    
-,Sp.UpdateDateTime AS 'Güncelleme Tarihi'
- from Supplier As Sp
- LEFT JOIN City As ct ON  Sp.CityId = ct.CityId
- LEFT JOIN Districts As dt ON Sp.DistrictId = dt.DistrictId
- WHERE Sp.Status=@Status
-order by SupplierId DESC", Connection);
-
+            SqlCommand cmd = new SqlCommand("sel_SupplierByColumn",Connection);
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            cmd.CommandType = CommandType.StoredProcedure;
             da.SelectCommand.Parameters.AddWithValue("@Status", !checkDeleted);
 
             DataTable dt = new DataTable();
             da.Fill(dt);
             dataGridView1.DataSource = dt;
             Connection.Close();
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.Columns["SupplierId"].Visible = false;
         }
         private void Insert()
         {
@@ -87,11 +74,25 @@ order by SupplierId DESC", Connection);
         }
         private void frmSupplier_Load(object sender, EventArgs e)
         {
+            
             CitySelect();
             GetList(check_Deleted.Checked);
+            GetColumns();
             this.KeyPreview = true;
             this.KeyDown += FrmExitToKeyDown;
         }
+
+        private void GetColumns()
+        {
+            dataGridView1.Columns["SupplierId"].Visible = false;
+            dataGridView1.Columns["Name"].HeaderText = "Firma Adı";
+            dataGridView1.Columns["Phone"].HeaderText = "Telefon";
+            dataGridView1.Columns["CityName"].HeaderText = "Şehir";
+            dataGridView1.Columns["DistrictName"].HeaderText = "İlçe";
+            dataGridView1.Columns["InsertDateTime"].HeaderText = "Kayıt Tarihi";
+            dataGridView1.Columns["UpdateDateTime"].HeaderText = "Güncellenme Tarihi";
+        }
+
         private void FrmExitToKeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Escape)
@@ -220,6 +221,7 @@ order by SupplierId DESC", Connection);
         private void check_Deleted_CheckedChanged(object sender, EventArgs e)
         {
             GetList(check_Deleted.Checked);
+            GetColumns();
         }
         private void btn_Exit_Click(object sender, EventArgs e)
         {
@@ -298,6 +300,7 @@ order by SupplierId DESC", Connection);
             Clean();
             Connection.Close();
             GetList(check_Deleted.Checked);
+            GetColumns();
         }
 
         private void btn_Save_Click(object sender, EventArgs e)
@@ -350,11 +353,13 @@ order by SupplierId DESC", Connection);
             }
             Clean();
             GetList(check_Deleted.Checked);
+            GetColumns();
         }
 
         private void btn_List_Click(object sender, EventArgs e)
         {
             GetList(check_Deleted.Checked);
+            GetColumns();
         }
     }
 }
