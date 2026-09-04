@@ -1,5 +1,6 @@
 ﻿using ClinicalProject.View.Accounting;
 using ClosedXML.Excel;
+using DevExpress.XtraEditors.TextEditController.Win32;
 using DocumentFormat.OpenXml.Office2010.Excel;
 using System;
 using System.Collections.Generic;
@@ -60,59 +61,36 @@ namespace ClinicalProject.View.Employee
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-
-            SqlDataAdapter da = new SqlDataAdapter(@"
-        Select emp.Name As 'Personel Adı'
-        ,emp.Surname As 'Personel Soyadı'
-        ,ept.PaymentName As 'Ödeme Türü'
-        ,EP.Description As 'Açıklama'
-        ,EP.Amount As 'Tutar'
-        ,EP.PaymentDate As 'Ödeme Tarihi'
-        ,EP.EmployeePaymentId As 'Id'
-        ,EP.InsertDateTime As 'Kayıt Tarihi'
-        ,EP.UpdateDateTime As 'Güncelleme Tarihi'
-        From EmployeePayments As EP
-        Left Join Employees As emp On EP.EmployeeId = emp.EmployeeId
-        Left Join EmployeePaymentTypes As ept On EP.PaymentTypeId = ept.PaymentTypeId
-        Where EP.EmployeeId = @EmployeeId
-        AND EP.Status=1
-        AND (@DateFiltreAktif = 0 OR EP.InsertDateTime BETWEEN @BaslangicTarihi AND @BitisTarihi)
-        Order By EP.PaymentDate Desc", Connection);
-
-            da.SelectCommand.Parameters.AddWithValue("@EmployeeId", EmployeeId);
-            da.SelectCommand.Parameters.AddWithValue("@DateFiltreAktif", checkDate);
-            da.SelectCommand.Parameters.AddWithValue("@BaslangicTarihi", BeginTime);
-            da.SelectCommand.Parameters.AddWithValue("@BitisTarihi", EndTime);
-
+            SqlCommand cmd = new SqlCommand("sel_EmployeeAccountingByColumn", Connection);
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@EmployeeId", EmployeeId);
+            cmd.Parameters.AddWithValue("@DateFiltreAktif", checkDate);
+            cmd.Parameters.AddWithValue("@BeginDate", BeginTime);
+            cmd.Parameters.AddWithValue("@EndDate", EndTime);
             DataTable dt = new DataTable();
             da.Fill(dt);
             Connection.Close();
-            //dataGridView1.Columns["Id"].Visible = false;
             int toplamKayit = dt.Rows.Count;
-            decimal toplamTutarDegeri = dt.Rows.Count > 0 ? Convert.ToDecimal(dt.Compute("SUM(Tutar)", string.Empty)) : 0;
+            decimal toplamTutarDegeri = dt.Rows.Count > 0 ? Convert.ToDecimal(dt.Compute("SUM(Amount)", string.Empty)) : 0;
             DataRow toplamSatir = dt.NewRow();
-            toplamSatir["Personel Adı"] = $"Kayıt Sayısı: {toplamKayit}";
+            toplamSatir["EmployeeName"] = $"Kayıt Sayısı: {toplamKayit}";
             dt.Rows.Add(toplamSatir);
             DataRow toplamTutarSatiri = dt.NewRow();
-            toplamTutarSatiri["Açıklama"] = $"{toplamTutarDegeri:C2}";
+            toplamTutarSatiri["Description"] = $"{toplamTutarDegeri:C2}";
             dt.Rows.Add(toplamTutarSatiri);
-
-            dataGridView1.AutoGenerateColumns = true;
             dataGridView1.DataSource = dt;
-            dataGridView1.AllowUserToAddRows = false;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
         private void Insert()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand(@"Insert into EmployeePayments(EmployeeId,PaymentTypeId,Description,Amount,PaymentDate) VALUES  (@EmployeeId,@PaymentTypeId,@Description,@Amount,@PaymentDate)", Connection);
+            SqlCommand komut = new SqlCommand(@"Insert into EmployeeAccounting(EmployeeId,PaymentTypeId,Description,Amount,PaymentDate) VALUES  (@EmployeeId,@PaymentTypeId,@Description,@Amount,@PaymentDate)", Connection);
             komut.Parameters.AddWithValue("@EmployeeId", EmployeeId);
             komut.Parameters.AddWithValue("@PaymentTypeId", cmb_PaymentType.SelectedValue);
             komut.Parameters.AddWithValue("@Amount", nupd_Tutar.Value);
             komut.Parameters.AddWithValue("@Description", txt_Description.Text);
             komut.Parameters.AddWithValue("@PaymentDate", dtp_PaymentDate.Value);
-
             komut.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Kayıt başarıyla eklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -121,10 +99,10 @@ namespace ClinicalProject.View.Employee
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-
-            SqlCommand komut = new SqlCommand(@"Update EmployeePayments set Status =0 where EmployeePaymentId = @EmployeePaymentId", Connection);
-            komut.Parameters.AddWithValue("@EmployeePaymentId", id);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("del_EmployeeAccounting", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@EmployeePaymentId", id);
+            cmd.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Silme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
@@ -213,7 +191,7 @@ namespace ClinicalProject.View.Employee
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
 
-            SqlCommand komut = new SqlCommand(@"Update EmployeePayments Set EmployeeId=@EmployeeId, PaymentTypeId=@PaymentTypeId ,Description=@Description,Amount=@Amount, PaymentDate=@PaymentDate,UpdateDateTime=@UpdateDateTime Where EmployeePaymentId=@EmployeePaymentId ", Connection);
+            SqlCommand komut = new SqlCommand(@"Update EmployeeAccounting Set EmployeeId=@EmployeeId, PaymentTypeId=@PaymentTypeId ,Description=@Description,Amount=@Amount, PaymentDate=@PaymentDate,UpdateDateTime=@UpdateDateTime Where EmployeePaymentId=@EmployeePaymentId ", Connection);
 
             komut.Parameters.AddWithValue("@EmployeeId", EmployeeId);
             komut.Parameters.AddWithValue("@PaymentTypeId", cmb_PaymentType.SelectedValue);
@@ -253,7 +231,20 @@ namespace ClinicalProject.View.Employee
             DateTime BeginTime = dtp_BeginTime.Value;
             DateTime EndTime = dtp_EndTime.Value.AddDays(1).AddSeconds(-1);
             GetList(checkDate, BeginTime, EndTime);
+            GetColumn();
         }
+        private void GetColumn()
+        {
+            dataGridView1.Columns["EmployeePaymentId"].Visible = false;
+            dataGridView1.Columns["EmployeeName"].HeaderText = "Çalışan Adı";
+            dataGridView1.Columns["PaymentName"].HeaderText = "Ödeme Tipi";
+            dataGridView1.Columns["Amount"].HeaderText = "Tutar";
+            dataGridView1.Columns["Description"].HeaderText = "Açıklama";
+            dataGridView1.Columns["PaymentDate"].HeaderText = "Ödeme Tarihi";
+            dataGridView1.Columns["InsertDateTime"].HeaderText = "Kayıt Tarihi";
+            dataGridView1.Columns["UpdateDateTime"].HeaderText = "Güncelleme Tarihi";
+        }
+
         private void btn_Clean_Click(object sender, EventArgs e)
         {
             Clean();
@@ -282,10 +273,11 @@ namespace ClinicalProject.View.Employee
         {
             if (dataGridView1.SelectedRows.Count > 0)
             {
-                int secilenId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["Id"].Value);
-
-                SqlDataAdapter da = new SqlDataAdapter("Select * from EmployeePayments where EmployeePaymentId=@Id", Connection);
-                da.SelectCommand.Parameters.AddWithValue("@Id", secilenId);
+                int secilenId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["EmployeePaymentId"].Value);
+                SqlCommand cmd = new SqlCommand("sel_EmployeeAccountingById", Connection);
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@EmployeePaymentId", secilenId);
                 DataTable dt = new DataTable();
                 da.Fill(dt);
                 if (dt.Rows.Count > 0)
@@ -302,7 +294,7 @@ namespace ClinicalProject.View.Employee
         }
         private void btn_Delete_Click(object sender, EventArgs e)
         {
-            if (dataGridView1.SelectedRows[0].Cells["Personel Adı"].Value == DBNull.Value)
+            if (dataGridView1.SelectedRows[0].Cells["EmployeeName"].Value == DBNull.Value)
             {
                 MessageBox.Show("Lütfen geçerli bir personel seçin.");
                 return;

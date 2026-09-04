@@ -70,16 +70,16 @@
             this.label13 = new System.Windows.Forms.Label();
             this.bttn_ExceldeAc = new System.Windows.Forms.Button();
             this.panel4 = new System.Windows.Forms.Panel();
+            this.panel6 = new System.Windows.Forms.Panel();
             this.label11 = new System.Windows.Forms.Label();
             this.panel5 = new System.Windows.Forms.Panel();
-            this.panel6 = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
-            this.panel5.SuspendLayout();
             this.panel6.SuspendLayout();
+            this.panel5.SuspendLayout();
             this.SuspendLayout();
             // 
             // btn_Delete
@@ -575,6 +575,17 @@
             this.panel4.Size = new System.Drawing.Size(875, 89);
             this.panel4.TabIndex = 57;
             // 
+            // panel6
+            // 
+            this.panel6.Controls.Add(this.btn_Edit);
+            this.panel6.Controls.Add(this.btn_frmEmployeeAccounting);
+            this.panel6.Controls.Add(this.btn_Delete);
+            this.panel6.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panel6.Location = new System.Drawing.Point(365, 0);
+            this.panel6.Name = "panel6";
+            this.panel6.Size = new System.Drawing.Size(510, 61);
+            this.panel6.TabIndex = 41;
+            // 
             // label11
             // 
             this.label11.AutoSize = true;
@@ -595,17 +606,6 @@
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(875, 445);
             this.panel5.TabIndex = 58;
-            // 
-            // panel6
-            // 
-            this.panel6.Controls.Add(this.btn_Edit);
-            this.panel6.Controls.Add(this.btn_frmEmployeeAccounting);
-            this.panel6.Controls.Add(this.btn_Delete);
-            this.panel6.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel6.Location = new System.Drawing.Point(365, 0);
-            this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(510, 61);
-            this.panel6.TabIndex = 41;
             // 
             // frmEmployee
             // 
@@ -631,8 +631,8 @@
             this.panel3.PerformLayout();
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
-            this.panel5.ResumeLayout(false);
             this.panel6.ResumeLayout(false);
+            this.panel5.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
