@@ -47,6 +47,7 @@
             this.dtp_BeginTime = new System.Windows.Forms.DateTimePicker();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel5 = new System.Windows.Forms.Panel();
+            this.txt_SupplierId = new System.Windows.Forms.TextBox();
             this.btn_Exit = new System.Windows.Forms.Button();
             this.txt_SupplierAccountingId = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
@@ -61,7 +62,6 @@
             this.label3 = new System.Windows.Forms.Label();
             this.btn_Save = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
-            this.txt_SupplierId = new System.Windows.Forms.TextBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel4.SuspendLayout();
@@ -298,6 +298,17 @@
             this.panel5.Size = new System.Drawing.Size(440, 31);
             this.panel5.TabIndex = 88;
             // 
+            // txt_SupplierId
+            // 
+            this.txt_SupplierId.Enabled = false;
+            this.txt_SupplierId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_SupplierId.Location = new System.Drawing.Point(104, 3);
+            this.txt_SupplierId.Margin = new System.Windows.Forms.Padding(5);
+            this.txt_SupplierId.Name = "txt_SupplierId";
+            this.txt_SupplierId.Size = new System.Drawing.Size(37, 28);
+            this.txt_SupplierId.TabIndex = 88;
+            this.txt_SupplierId.Text = "0";
+            // 
             // btn_Exit
             // 
             this.btn_Exit.Dock = System.Windows.Forms.DockStyle.Right;
@@ -454,17 +465,6 @@
             this.label4.Size = new System.Drawing.Size(74, 18);
             this.label4.TabIndex = 67;
             this.label4.Text = "Ürün Türü";
-            // 
-            // txt_SupplierId
-            // 
-            this.txt_SupplierId.Enabled = false;
-            this.txt_SupplierId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_SupplierId.Location = new System.Drawing.Point(104, 3);
-            this.txt_SupplierId.Margin = new System.Windows.Forms.Padding(5);
-            this.txt_SupplierId.Name = "txt_SupplierId";
-            this.txt_SupplierId.Size = new System.Drawing.Size(37, 28);
-            this.txt_SupplierId.TabIndex = 88;
-            this.txt_SupplierId.Text = "0";
             // 
             // frmSupplierAccounting
             // 

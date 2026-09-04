@@ -31,69 +31,41 @@ namespace ClinicalProject.View
             {
                 Connection.Open();
             }
-            SqlDataAdapter da = new SqlDataAdapter(@"Select 
- Emp.EmployeeId As 'EmployeeId'
-,Emp.Name As 'İsim'
-,Emp.Surname As 'Soyisim'
-,Emp.Phone As 'Telefon Numarası'
-,Emp.BirthDay As 'Doğum Tarihi'
-,Emp.Adress As 'Adres'
-,ct.CityName As 'Şehir'
-,dt.DistrictName As 'İlçe'
-,ET.TypeName As 'Personel Tipi'
-,Emp.InsertDateTime As 'Kayıt Tarihi'   
-,Emp.UpdateDateTime As 'Güncelleme Tarihi'
-From Employees As Emp
-Left Join City As ct On Emp.CityId= ct.CityId
-Left join Districts As dt On Emp.DistrictId =dt.DistrictId
-Left JOIN EmployeeTypes As ET On Emp.EmployeeTypeId = ET.EmployeeTypeId
-where Emp.Status =1
-AND (@name = '' OR Emp.Name LIKE @name)
-AND (@surname = '' OR Emp.Surname LIKE @surname)
-AND(@DateFiltreAktif = 0 OR emp.InsertDateTime BETWEEN @BaslangicTarihi AND @BitisTarihi)
-AND(@EmployeeTypeFilterAktif=0 OR ET.EmployeeTypeId = @EmployeeTypeId)
-Order By EmployeeId asc", Connection);
-
+            SqlCommand cmd = new SqlCommand("sel_EmployeesByColumn", Connection);
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            cmd.CommandType=CommandType.StoredProcedure;
             DataTable dt = new DataTable();
-
-            da.SelectCommand.Parameters.AddWithValue("@name", "%" + Name + "%");
-            da.SelectCommand.Parameters.AddWithValue("@surname", "%" + surname + "%");
-            da.SelectCommand.Parameters.AddWithValue("@DateFiltreAktif", checkDate);
-            da.SelectCommand.Parameters.AddWithValue("@EmployeeTypeFilterAktif", checkEmpType);
-            da.SelectCommand.Parameters.AddWithValue("@BaslangicTarihi", BaslangicTarihi);
-            da.SelectCommand.Parameters.AddWithValue("@BitisTarihi", BitisTarihi);
-            da.SelectCommand.Parameters.AddWithValue("@EmployeeTypeId", cmb_EmpType.SelectedValue);
+            cmd.Parameters.AddWithValue("@Name", "%" + Name + "%");
+            cmd.Parameters.AddWithValue("@Surname", "%" + surname + "%");
+            cmd.Parameters.AddWithValue("@checkDate", checkDate);
+            cmd.Parameters.AddWithValue("@checkEmpType", checkEmpType);
+            cmd.Parameters.AddWithValue("@BeginTime", BaslangicTarihi);
+            cmd.Parameters.AddWithValue("@EndTime", BitisTarihi);
+            cmd.Parameters.AddWithValue("@EmployeeTypeId", cmb_EmpType.SelectedValue);
             
             da.Fill(dt);
             Connection.Close();
             int toplamKayit = dt.Rows.Count;
             DataRow toplamSatir = dt.NewRow();
-            toplamSatir["İsim"] = $"Kayıt Sayısı: {toplamKayit}";
+            toplamSatir["Name"] = $"Kayıt Sayısı: {toplamKayit}";
             dt.Rows.Add(toplamSatir);
-
-            dataGridView1.AutoGenerateColumns = true;
             dataGridView1.DataSource = dt;
-            dataGridView1.AllowUserToAddRows = false;
-
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.Columns["EmployeeId"].Visible = false;
         }
         void Insert()
         {
-            if (Connection.State == ConnectionState.Closed)
-            {
-                Connection.Open();
-            }
-            SqlCommand komut = new SqlCommand("Insert into Employees (Name,Surname,BirthDay,Phone,Adress,CityId,DistrictId,EmployeeTypeId) Values (@Name,@Surname,@BirthDay,@Phone,@Adress,@CityId,@DistrictId,@EmployeeTypeId)", Connection);
-            komut.Parameters.AddWithValue("@Name", txt_Name.Text);
-            komut.Parameters.AddWithValue("@Surname", txt_Surname.Text);
-            komut.Parameters.AddWithValue("@BirthDay", dtp_BirthDay.Value.ToString("yyyy-MM-dd"));
-            komut.Parameters.AddWithValue("@Phone", txt_Phone.Text);
-            komut.Parameters.AddWithValue("@Adress", txt_Adres.Text);
-            komut.Parameters.AddWithValue("@CityId", cmb_City.SelectedValue);
-            komut.Parameters.AddWithValue("@DistrictId", cmb_District.SelectedValue);
-            komut.Parameters.AddWithValue("@EmployeeTypeId", cmb_EmployeeType.SelectedValue);
-            komut.ExecuteNonQuery();
+            if (Connection.State == ConnectionState.Closed)   Connection.Open();
+
+            SqlCommand cmd = new SqlCommand("insert_Employees", Connection);
+            cmd.CommandType= CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@Name", txt_Name.Text);
+            cmd.Parameters.AddWithValue("@Surname", txt_Surname.Text);
+            cmd.Parameters.AddWithValue("@BirthDay", dtp_BirthDay.Value.ToString("yyyy-MM-dd"));
+            cmd.Parameters.AddWithValue("@Phone", txt_Phone.Text);
+            cmd.Parameters.AddWithValue("@Adress", txt_Adres.Text);
+            cmd.Parameters.AddWithValue("@CityId", cmb_City.SelectedValue);
+            cmd.Parameters.AddWithValue("@DistrictId", cmb_District.SelectedValue);
+            cmd.Parameters.AddWithValue("@EmployeeTypeId", cmb_EmployeeType.SelectedValue);
+            cmd.ExecuteNonQuery();
 
             Connection.Close();
             MessageBox.Show("Kayıt başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -123,9 +95,10 @@ Order By EmployeeId asc", Connection);
             {
                 Connection.Open();
             }
-            SqlCommand komut = new SqlCommand("Update Employees Set Status =0  where EmployeeId = @EmployeeId", Connection);
-            komut.Parameters.AddWithValue("@EmployeeId", EmployeeId);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("del_Employees", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@EmployeeId", EmployeeId);
+            cmd.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Silme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
@@ -136,9 +109,10 @@ Order By EmployeeId asc", Connection);
                 Connection.Open();
             }
             DataTable dt = new DataTable();
-            SqlCommand komut = new SqlCommand("Select DistrictId,DistrictName from Districts where CityId =@CityId", Connection);
-            komut.Parameters.AddWithValue("@CityId", CityId);
-            SqlDataAdapter da = new SqlDataAdapter(komut);
+            SqlCommand cmd = new SqlCommand("sel_DistrictsByColumn", Connection);
+            cmd.CommandType=CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@CityId", CityId);
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
             da.Fill(dt);
 
             cmb_District.DataSource = dt;
@@ -149,39 +123,37 @@ Order By EmployeeId asc", Connection);
         }
         private void CitySelect()
         {
-            if (Connection.State == ConnectionState.Closed)
-            {
-                Connection.Open();
-            }
+            if (Connection.State == ConnectionState.Closed)  Connection.Open();
+ 
             DataTable dt = new DataTable();
-            SqlDataAdapter da = new SqlDataAdapter("SELECT CityId, CityName FROM City ORDER BY CityName", Connection);
+            SqlCommand cmd = new SqlCommand("sel_CityByColumn",Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
             da.Fill(dt);
             cmb_City.DataSource = null;
             cmb_City.DataSource = dt;        // 1. önce DataSource
             cmb_City.DisplayMember = "CityName";  // 2. sonra DisplayMember
             cmb_City.ValueMember = "CityId";  // 3. en son ValueMember
-
             cmb_City.SelectedIndex = -1;
             Connection.Close();
         }
         public void Update()
         {
             if (Connection.State == ConnectionState.Closed)
-            {
                 Connection.Open();
-            }
-            SqlCommand komut = new SqlCommand("UPDATE Employees SET Name=@Name, Surname=@Surname, Phone=@Phone, BirthDay=@BirthDay,Adress=@Adress,CityId=@CityId,DistrictId=@DistrictId ,EmployeeTypeId=@EmployeeTypeId,UpdateDateTime = @UpdateDateTime WHERE EmployeeId = @id ", Connection);
-            komut.Parameters.AddWithValue("@Name", txt_Name.Text);
-            komut.Parameters.AddWithValue("@Surname", txt_Surname.Text);
-            komut.Parameters.AddWithValue("@Phone", txt_Phone.Text);
-            komut.Parameters.AddWithValue("@BirthDay", dtp_BirthDay.Value.ToString("yyyy-MM-dd"));
-            komut.Parameters.AddWithValue("@Adress", txt_Adres.Text);
-            komut.Parameters.AddWithValue("@CityId", cmb_City.SelectedValue);
-            komut.Parameters.AddWithValue("@DistrictId", cmb_District.SelectedValue);
-            komut.Parameters.AddWithValue("@EmployeeTypeId", cmb_EmployeeType.SelectedValue);
-            komut.Parameters.AddWithValue("@id", Convert.ToInt32(txtCustomerId.Text));
-            komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("upt_Employees", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@Name", txt_Name.Text);
+            cmd.Parameters.AddWithValue("@Surname", txt_Surname.Text);
+            cmd.Parameters.AddWithValue("@Phone", txt_Phone.Text);
+            cmd.Parameters.AddWithValue("@BirthDay", dtp_BirthDay.Value.ToString("yyyy-MM-dd"));
+            cmd.Parameters.AddWithValue("@Adress", txt_Adres.Text);
+            cmd.Parameters.AddWithValue("@CityId", cmb_City.SelectedValue);
+            cmd.Parameters.AddWithValue("@DistrictId", cmb_District.SelectedValue);
+            cmd.Parameters.AddWithValue("@EmployeeTypeId", cmb_EmployeeType.SelectedValue);
+            cmd.Parameters.AddWithValue("@EmployeeId", Convert.ToInt32(txtCustomerId.Text));
+            cmd.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
+            cmd.ExecuteNonQuery();
             Connection.Close();
             GetFilterList();
             MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -326,7 +298,23 @@ Order By EmployeeId asc", Connection);
                 return;
             }
             GetFilterList(Name, Surname, BaslangicTarihi, BitisTarihi, checkDate, checkEmpType);
+            GetColumns();
         }
+
+        private void GetColumns()
+        {
+            dataGridView1.Columns["EmployeeId"].Visible = false;
+            dataGridView1.Columns["Name"].HeaderText = "İsim";
+            dataGridView1.Columns["Surname"].HeaderText = "Soyisim";
+            dataGridView1.Columns["Phone"].HeaderText = "Telefon";
+            dataGridView1.Columns["Adress"].HeaderText = "Adres";
+            dataGridView1.Columns["TypeName"].HeaderText = "Çalışan Tipi";
+            dataGridView1.Columns["CityName"].HeaderText = "Şehir";
+            dataGridView1.Columns["DistrictName"].HeaderText = "İlçe";
+            dataGridView1.Columns["InsertDateTime"].HeaderText = "Kayıt Tarihi";
+            dataGridView1.Columns["UpdateDateTime"].HeaderText = "Güncelleme Tarihi";
+        }
+
         private void btn_Exit_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -401,7 +389,7 @@ Order By EmployeeId asc", Connection);
                 MessageBox.Show("Lütfen listeden bir kayıt seçin.");
                 return;
             }
-            if (dataGridView1.SelectedRows[0].Cells["İsim"].Value == DBNull.Value)
+            if (dataGridView1.SelectedRows[0].Cells["Name"].Value == DBNull.Value)
             {
                 MessageBox.Show("Lütfen geçerli bir personel seçin.");
                 return;
@@ -429,6 +417,7 @@ Order By EmployeeId asc", Connection);
                 try
                 {
                     Delete(id);
+                    GetFilterList();
                 }
                 catch (Exception ex)
                 {
@@ -449,7 +438,7 @@ Order By EmployeeId asc", Connection);
                 MessageBox.Show("Lütfen listeden bir kayıt seçin.");
                 return;
             }
-            if (dataGridView1.SelectedRows[0].Cells["İsim"].Value == DBNull.Value)
+            if (dataGridView1.SelectedRows[0].Cells["Name"].Value == DBNull.Value)
             {
                 MessageBox.Show("Lütfen geçerli bir personel seçin.");
                 return;
@@ -460,15 +449,14 @@ Order By EmployeeId asc", Connection);
                 int secilenEmployeeId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["EmployeeId"].Value);
 
                 DataTable dtEmployee = new DataTable();
-                SqlDataAdapter da = new SqlDataAdapter("Select * from Employees where EmployeeId = @id", Connection);
-                da.SelectCommand.Parameters.AddWithValue("@id", secilenEmployeeId);
-
+                SqlCommand cmd = new SqlCommand("sel_EmployeeById", Connection);
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@EmployeeId", secilenEmployeeId);
                 da.Fill(dtEmployee);
-
                 if (dtEmployee.Rows.Count > 0)
                 {
                     DataRow satir = dtEmployee.Rows[0];
-
                     txtCustomerId.Text = satir["EmployeeId"].ToString();
                     txt_Name.Text = satir["Name"].ToString();
                     txt_Surname.Text = satir["Surname"].ToString();
@@ -480,7 +468,6 @@ Order By EmployeeId asc", Connection);
                     {
                         cmb_City.SelectedValue = satir["CityId"];
                     }
-                    // İlçe atamasını yapıyoruz
                     if (satir["DistrictId"] != DBNull.Value)
                     {
                         cmb_District.SelectedValue = satir["DistrictId"];

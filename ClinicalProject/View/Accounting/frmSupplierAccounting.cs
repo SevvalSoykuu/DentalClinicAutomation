@@ -40,7 +40,7 @@ namespace ClinicalProject.View.Accounting
         }
         private void frmSupplierAccounting_Load(object sender, EventArgs e)
         {
-            txt_SupplierId.Text=SupplierId.ToString();
+            txt_SupplierId.Text = SupplierId.ToString();
             LoadSupplierInfo();
             LoadPaymentTypes();
             GetFilterList();
@@ -54,11 +54,11 @@ namespace ClinicalProject.View.Accounting
                 btn_Exit.PerformClick();
             }
         }
-        private void GetList(DateTime BaslangicTarihi,DateTime BitisTarihi,bool checkDate,bool checkPaid,bool checkUnPaid)
+        private void GetList(DateTime BaslangicTarihi, DateTime BitisTarihi, bool checkDate, bool checkPaid, bool checkUnPaid)
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand cmd = new SqlCommand("sel_SupplierAccountingByColumn",Connection);
+            SqlCommand cmd = new SqlCommand("sel_SupplierAccountingByColumn", Connection);
             SqlDataAdapter da = new SqlDataAdapter(cmd);
             cmd.CommandType = CommandType.StoredProcedure;
 
@@ -66,7 +66,7 @@ namespace ClinicalProject.View.Accounting
             cmd.Parameters.AddWithValue("@SupplierId", SupplierId);
             cmd.Parameters.AddWithValue("@checkDateFilter", checkDate);
             cmd.Parameters.AddWithValue("@StartTime", BaslangicTarihi);
-            cmd.Parameters.AddWithValue("@EndTime",BitisTarihi);
+            cmd.Parameters.AddWithValue("@EndTime", BitisTarihi);
             cmd.Parameters.AddWithValue("@chck_Paid", checkPaid);
             cmd.Parameters.AddWithValue("@chck_Unpaid", checkUnPaid);
             da.Fill(dt);
@@ -94,7 +94,7 @@ namespace ClinicalProject.View.Accounting
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
             SqlCommand cmd = new SqlCommand("insert_SupplierAccounting", Connection);
-            cmd.CommandType=CommandType.StoredProcedure;
+            cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@ExpenseCategoryId", cmb_ProductType.SelectedValue);
             cmd.Parameters.AddWithValue("@Amount", nupd_Tutar.Value);
             cmd.Parameters.AddWithValue("@Description", txt_Description.Text);
@@ -109,7 +109,7 @@ namespace ClinicalProject.View.Accounting
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
             SqlCommand cmd = new SqlCommand("upt_SupplierAccounting", Connection);
-            cmd.CommandType=CommandType.StoredProcedure;
+            cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@ExpenseCategoryId", cmb_ProductType.SelectedValue);
             cmd.Parameters.AddWithValue("@SupplierAccountingId", Convert.ToInt32(txt_SupplierAccountingId.Text));
             cmd.Parameters.AddWithValue("@Amount", nupd_Tutar.Value);
@@ -122,14 +122,15 @@ namespace ClinicalProject.View.Accounting
         }
         private void Clean()
         {
+            check_IsPaid.Checked = false;
+            check_Unpaid.Checked = false;
+            check_DateFilter.Checked = false;   
             txt_SupplierAccountingId.Text = "";
             txt_Description.Text = "";
             cmb_ProductType.SelectedIndex = -1;
             nupd_Tutar.Value = 0;
-            check_IsPaid.Checked = false;
             dtp_PaymentDate.Value = DateTime.Now;
-            check_IsPaid.Checked = false;
-            check_Unpaid.Checked = false;
+            
         }
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {
@@ -190,10 +191,10 @@ namespace ClinicalProject.View.Accounting
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-
-            SqlCommand komut = new SqlCommand(@"UPDATE SupplierAccounting SET Status = 0 Where SupplierAccountingId=@SupplierAccountingId ", Connection);
-            komut.Parameters.AddWithValue("@SupplierAccountingId",id);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("del_SupplierAccounting", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@SupplierAccountingId", id);
+            cmd.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Silme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
@@ -201,11 +202,10 @@ namespace ClinicalProject.View.Accounting
         {
             if (check_Paid.Checked)
             {
-                check_Unpaid.Checked = false;
-            }
-            else
-            {
-                check_Unpaid.Checked = true;
+                if (check_Unpaid.Checked)
+                {
+                    check_Unpaid.Checked = false;
+                }  
             }
             GetFilterList();
         }
@@ -213,11 +213,10 @@ namespace ClinicalProject.View.Accounting
         {
             if (check_Unpaid.Checked)
             {
-                check_Paid.Checked = false;
-            }
-            else
-            {
-                check_Paid.Checked = true;
+                if (check_Paid.Checked)
+                {
+                    check_Paid.Checked = false;
+                }
             }
             GetFilterList();
         }
@@ -260,21 +259,18 @@ namespace ClinicalProject.View.Accounting
             GetList(BaslangicTarihi, BitisTarihi, checkDate, checkPaid, checkUnPaid);
             GetColumns();
         }
-
         private void GetColumns()
         {
             dataGridView1.Columns["SupplierAccountingId"].Visible = false;
             dataGridView1.Columns["Name"].HeaderText = "Tedarikçi Adı";
             dataGridView1.Columns["CategoryName"].HeaderText = "Gider Kategorisi";
-            dataGridView1.Columns["Amount"].HeaderText= "Tutar";
-            dataGridView1.Columns["Description"].HeaderText="Açıklama";
+            dataGridView1.Columns["Amount"].HeaderText = "Tutar";
+            dataGridView1.Columns["Description"].HeaderText = "Açıklama";
             dataGridView1.Columns["PaymentDate"].HeaderText = "Ödeme Tarihi";
             dataGridView1.Columns["IsPaid"].Visible = false;
             dataGridView1.Columns["InsertDateTime"].HeaderText = "Kayıt Tarihi";
-            dataGridView1.Columns["UpdateDateTime"].HeaderText="Güncelleme Tarihi";
-
+            dataGridView1.Columns["UpdateDateTime"].HeaderText = "Güncelleme Tarihi";
         }
-
         private void btn_Exit_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -288,17 +284,27 @@ namespace ClinicalProject.View.Accounting
             Clean();
         }
         private void btn_Save_Click(object sender, EventArgs e)
-        {
-            if (Convert.ToInt32(txt_SupplierAccountingId.Text) > 0)
-            {
-                Update();
-                MessageBox.Show("Güncelleme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            else
-            {
+        {   
+                if (Convert.ToInt32(txt_SupplierAccountingId.Text) > 0)
+                {
+                    if (string.IsNullOrWhiteSpace(txt_SupplierAccountingId.Text))
+                    {
+                        MessageBox.Show("Lütfen düzenleme yapmak istediğiniz kaydı seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                    Update();
+                    MessageBox.Show("Güncelleme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                if (string.IsNullOrWhiteSpace(txt_Description.Text) || string.IsNullOrWhiteSpace(cmb_ProductType.Text) || string.IsNullOrWhiteSpace(dtp_PaymentDate.Text))
+                {
+                    MessageBox.Show("Lütfen bilgileri eksizksiz giriniz.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
                 Insert();
-                MessageBox.Show("Kayıt işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
+                    MessageBox.Show("Kayıt işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
             GetFilterList();
             Clean();
         }

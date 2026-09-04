@@ -72,22 +72,24 @@
             this.panel4 = new System.Windows.Forms.Panel();
             this.label11 = new System.Windows.Forms.Label();
             this.panel5 = new System.Windows.Forms.Panel();
+            this.panel6 = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel5.SuspendLayout();
+            this.panel6.SuspendLayout();
             this.SuspendLayout();
             // 
             // btn_Delete
             // 
             this.btn_Delete.Dock = System.Windows.Forms.DockStyle.Right;
             this.btn_Delete.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Delete.Location = new System.Drawing.Point(742, 0);
+            this.btn_Delete.Location = new System.Drawing.Point(341, 0);
             this.btn_Delete.Margin = new System.Windows.Forms.Padding(4);
             this.btn_Delete.Name = "btn_Delete";
-            this.btn_Delete.Size = new System.Drawing.Size(133, 63);
+            this.btn_Delete.Size = new System.Drawing.Size(169, 61);
             this.btn_Delete.TabIndex = 38;
             this.btn_Delete.Text = "Sil";
             this.btn_Delete.UseVisualStyleBackColor = true;
@@ -97,10 +99,10 @@
             // 
             this.btn_Edit.Dock = System.Windows.Forms.DockStyle.Right;
             this.btn_Edit.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Edit.Location = new System.Drawing.Point(609, 0);
+            this.btn_Edit.Location = new System.Drawing.Point(3, 0);
             this.btn_Edit.Margin = new System.Windows.Forms.Padding(4);
             this.btn_Edit.Name = "btn_Edit";
-            this.btn_Edit.Size = new System.Drawing.Size(133, 63);
+            this.btn_Edit.Size = new System.Drawing.Size(169, 61);
             this.btn_Edit.TabIndex = 37;
             this.btn_Edit.Text = "Düzenle";
             this.btn_Edit.UseVisualStyleBackColor = true;
@@ -195,7 +197,7 @@
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(875, 471);
+            this.dataGridView1.Size = new System.Drawing.Size(875, 445);
             this.dataGridView1.TabIndex = 1;
             // 
             // panel1
@@ -290,7 +292,7 @@
             this.cmb_EmployeeType.Location = new System.Drawing.Point(115, 409);
             this.cmb_EmployeeType.Name = "cmb_EmployeeType";
             this.cmb_EmployeeType.Size = new System.Drawing.Size(281, 28);
-            this.cmb_EmployeeType.TabIndex = 70;
+            this.cmb_EmployeeType.TabIndex = 8;
             // 
             // txt_Phone
             // 
@@ -453,10 +455,10 @@
             // 
             this.btn_frmEmployeeAccounting.Dock = System.Windows.Forms.DockStyle.Right;
             this.btn_frmEmployeeAccounting.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_frmEmployeeAccounting.Location = new System.Drawing.Point(440, 0);
+            this.btn_frmEmployeeAccounting.Location = new System.Drawing.Point(172, 0);
             this.btn_frmEmployeeAccounting.Margin = new System.Windows.Forms.Padding(4);
             this.btn_frmEmployeeAccounting.Name = "btn_frmEmployeeAccounting";
-            this.btn_frmEmployeeAccounting.Size = new System.Drawing.Size(169, 35);
+            this.btn_frmEmployeeAccounting.Size = new System.Drawing.Size(169, 61);
             this.btn_frmEmployeeAccounting.TabIndex = 40;
             this.btn_frmEmployeeAccounting.Text = "Personel Muahsebe";
             this.btn_frmEmployeeAccounting.UseVisualStyleBackColor = true;
@@ -565,14 +567,12 @@
             // panel4
             // 
             this.panel4.BackColor = System.Drawing.Color.Silver;
-            this.panel4.Controls.Add(this.btn_frmEmployeeAccounting);
+            this.panel4.Controls.Add(this.panel6);
             this.panel4.Controls.Add(this.label11);
-            this.panel4.Controls.Add(this.btn_Edit);
-            this.panel4.Controls.Add(this.btn_Delete);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel4.Location = new System.Drawing.Point(0, 600);
+            this.panel4.Location = new System.Drawing.Point(0, 574);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(875, 63);
+            this.panel4.Size = new System.Drawing.Size(875, 89);
             this.panel4.TabIndex = 57;
             // 
             // label11
@@ -581,7 +581,7 @@
             this.label11.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label11.ForeColor = System.Drawing.Color.Black;
-            this.label11.Location = new System.Drawing.Point(0, 35);
+            this.label11.Location = new System.Drawing.Point(0, 61);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(140, 28);
             this.label11.TabIndex = 39;
@@ -593,8 +593,19 @@
             this.panel5.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel5.Location = new System.Drawing.Point(0, 129);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(875, 471);
+            this.panel5.Size = new System.Drawing.Size(875, 445);
             this.panel5.TabIndex = 58;
+            // 
+            // panel6
+            // 
+            this.panel6.Controls.Add(this.btn_Edit);
+            this.panel6.Controls.Add(this.btn_frmEmployeeAccounting);
+            this.panel6.Controls.Add(this.btn_Delete);
+            this.panel6.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panel6.Location = new System.Drawing.Point(365, 0);
+            this.panel6.Name = "panel6";
+            this.panel6.Size = new System.Drawing.Size(510, 61);
+            this.panel6.TabIndex = 41;
             // 
             // frmEmployee
             // 
@@ -621,6 +632,7 @@
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
             this.panel5.ResumeLayout(false);
+            this.panel6.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -673,5 +685,6 @@
         private System.Windows.Forms.ComboBox cmb_EmpType;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Button btn_Exit;
+        private System.Windows.Forms.Panel panel6;
     }
 }
