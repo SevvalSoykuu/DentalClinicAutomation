@@ -159,7 +159,7 @@ namespace ClinicalProject.View
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
             
-            SqlCommand cmd = new SqlCommand("upd_Expenses", Connection);
+            SqlCommand cmd = new SqlCommand("upt_Expenses", Connection);
             SqlDataAdapter da = new SqlDataAdapter(cmd);
             cmd.CommandType= CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@ExpenseCategoryId", Convert.ToInt32(cmb_Category.SelectedValue));

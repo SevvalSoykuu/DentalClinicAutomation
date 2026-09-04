@@ -61,6 +61,7 @@
             this.label3 = new System.Windows.Forms.Label();
             this.btn_Save = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
+            this.txt_SupplierId = new System.Windows.Forms.TextBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel4.SuspendLayout();
@@ -287,6 +288,7 @@
             // 
             // panel5
             // 
+            this.panel5.Controls.Add(this.txt_SupplierId);
             this.panel5.Controls.Add(this.btn_Exit);
             this.panel5.Controls.Add(this.txt_SupplierAccountingId);
             this.panel5.Controls.Add(this.label2);
@@ -453,6 +455,17 @@
             this.label4.TabIndex = 67;
             this.label4.Text = "Ürün Türü";
             // 
+            // txt_SupplierId
+            // 
+            this.txt_SupplierId.Enabled = false;
+            this.txt_SupplierId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_SupplierId.Location = new System.Drawing.Point(104, 3);
+            this.txt_SupplierId.Margin = new System.Windows.Forms.Padding(5);
+            this.txt_SupplierId.Name = "txt_SupplierId";
+            this.txt_SupplierId.Size = new System.Drawing.Size(37, 28);
+            this.txt_SupplierId.TabIndex = 88;
+            this.txt_SupplierId.Text = "0";
+            // 
             // frmSupplierAccounting
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -512,5 +525,6 @@
         private System.Windows.Forms.CheckBox check_Paid;
         private System.Windows.Forms.Panel panel5;
         private System.Windows.Forms.Button btn_Exit;
+        private System.Windows.Forms.TextBox txt_SupplierId;
     }
 }

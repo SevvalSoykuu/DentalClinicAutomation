@@ -39,26 +39,28 @@ namespace ClinicalProject.View.Accounting
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand(@"Insert into Supplier(Name , CityId , DistrictId,Phone) Values (@Name , @CityId , @DistrictId,@Phone)", Connection);
-            komut.Parameters.AddWithValue("@Name", txt_Name.Text);
-            komut.Parameters.AddWithValue("@CityId", cmb_City.SelectedValue);
-            komut.Parameters.AddWithValue("@DistrictId", cmb_District.SelectedValue);
-            komut.Parameters.AddWithValue("@Phone", txt_Phone.Text);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("insert_Supplier", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@Name", txt_Name.Text);
+            cmd.Parameters.AddWithValue("@CityId", cmb_City.SelectedValue);
+            cmd.Parameters.AddWithValue("@DistrictId", cmb_District.SelectedValue);
+            cmd.Parameters.AddWithValue("@Phone", txt_Phone.Text);
+            cmd.ExecuteNonQuery();
             Connection.Close();
         }
         private void Update()
         {
-            if (Connection.State == ConnectionState.Closed)
-                Connection.Open();
-            SqlCommand komut = new SqlCommand(@"Update Supplier Set Name=@Name , CityId=@CityId , DistrictId=@DistrictId, Phone=@Phone,UpdateDateTime=@UpdateDateTime Where SupplierId=@SupplierId", Connection);
-            komut.Parameters.AddWithValue("@SupplierId", txt_SupplierId.Text);
-            komut.Parameters.AddWithValue("@Name", txt_Name.Text);
-            komut.Parameters.AddWithValue("@CityId", cmb_City.SelectedValue);
-            komut.Parameters.AddWithValue("@DistrictId", cmb_District.SelectedValue);
-            komut.Parameters.AddWithValue("@Phone", txt_Phone.Text);
-            komut.Parameters.AddWithValue("@UpdateDateTime",DateTime.Now);
-            komut.ExecuteNonQuery();
+            if (Connection.State == ConnectionState.Closed) Connection.Open();
+
+            SqlCommand cmd = new SqlCommand("upt_Supplier", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@SupplierId", txt_SupplierId.Text);
+            cmd.Parameters.AddWithValue("@Name", txt_Name.Text);
+            cmd.Parameters.AddWithValue("@CityId", cmb_City.SelectedValue);
+            cmd.Parameters.AddWithValue("@DistrictId", cmb_District.SelectedValue);
+            cmd.Parameters.AddWithValue("@Phone", txt_Phone.Text);
+            cmd.Parameters.AddWithValue("@UpdateDateTime",DateTime.Now);
+            cmd.ExecuteNonQuery();
             Connection.Close();
         }
         private void Delete(int SupplierId)
@@ -104,7 +106,9 @@ namespace ClinicalProject.View.Accounting
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter("Select CityId,CityName from City Order By CityName ", Connection);
+            SqlCommand cmd = new SqlCommand("sel_CityByColumn",Connection);
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            cmd.CommandType=CommandType.StoredProcedure;
             DataTable dt = new DataTable();
             da.Fill(dt);
 
@@ -118,12 +122,14 @@ namespace ClinicalProject.View.Accounting
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            DataTable dt = new DataTable();
-            SqlCommand komut = new SqlCommand(@"SELECT DistrictId, DistrictName FROM Districts WHERE CityId=@CityId", Connection);
-            komut.Parameters.AddWithValue("@CityId", CityId);
-            SqlDataAdapter da = new SqlDataAdapter(komut);
-            da.Fill(dt);
+           
+            SqlCommand cmd = new SqlCommand("sel_DistrictsByColumn", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            cmd.Parameters.AddWithValue("@CityId", CityId);
 
+            DataTable dt = new DataTable();
+            da.Fill(dt);
             cmb_District.DataSource = dt;
             cmb_District.DisplayMember = "DistrictName";
             cmb_District.ValueMember = "DistrictId";
@@ -269,6 +275,16 @@ namespace ClinicalProject.View.Accounting
 
         private void btn_Delete_Click(object sender, EventArgs e)
         {
+            if (dataGridView1.SelectedRows[0].Cells["SupplierId"].Value ==DBNull.Value)
+            {
+                MessageBox.Show("Lütfen önce listeden silmek istediğiniz firmayı seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Lütfen önce listeden silmek istediğiniz firmayı seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
             int id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierId"].Value);
             if (id == 0)
             {
@@ -324,7 +340,7 @@ namespace ClinicalProject.View.Accounting
                 return;
             }
 
-            if (txt_Phone.Text.Length < 10 || txt_Phone.Text.Length > 12)
+            if (txt_Phone.Text.Length < 9 || txt_Phone.Text.Length > 13)
             {
                 MessageBox.Show("Lütfen geçerli bir telefon numarası giriniz!");
                 return;

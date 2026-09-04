@@ -26,9 +26,10 @@ namespace ClinicalProject.View.Accounting
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand("SELECT Name FROM Supplier WHERE SupplierId = @SupplierId ", Connection);
-            komut.Parameters.AddWithValue("@SupplierId", SupplierId);
-            using (SqlDataReader reader = komut.ExecuteReader())
+            SqlCommand cmd = new SqlCommand("sel_SupplierByColumn", Connection);
+            cmd.Parameters.AddWithValue("@SupplierId", SupplierId);
+            cmd.CommandType = CommandType.StoredProcedure;
+            using (SqlDataReader reader = cmd.ExecuteReader())
             {
                 if (reader.Read())
                 {
@@ -36,10 +37,10 @@ namespace ClinicalProject.View.Accounting
                 }
             }
             Connection.Close();
-
         }
         private void frmSupplierAccounting_Load(object sender, EventArgs e)
         {
+            txt_SupplierId.Text=SupplierId.ToString();
             LoadSupplierInfo();
             LoadPaymentTypes();
             GetFilterList();
@@ -57,51 +58,29 @@ namespace ClinicalProject.View.Accounting
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@"SELECT SA.SupplierAccountingId
-,sp.Name As 'Firma Adı'
-,Ec.CategoryName As 'Kategori'
-,SA.Amount As 'Tutar'   
-,SA.Description As 'Açıklama'
-,SA.PaymentDate As 'Alış Tarihi'
-,SA.IsPaid As 'Ödendi Mi?'
-,SA.InsertDateTime As 'Kayıt Tarihi'
-,SA.UpdateDateTime As 'Güncelleme Tarihi'
-FROM SupplierAccounting As SA
-Left join Supplier As sp On SA.SupplierId=sp.SupplierId
-left join ExpenseCategory As Ec On SA.ExpenseCategoryId=Ec.ExpenseCategoryId 
-WHERE SA.SupplierId=@SupplierId
-AND SA.Status=1
-AND (
-    (@chck_Paid = 1 AND SA.IsPaid = 1)
-    OR (@chck_Unpaid = 1 AND SA.IsPaid = 0)
-    OR (@chck_Paid = 0 AND @chck_Unpaid = 0)
-)
-AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @bitisTarihi)", Connection);
+            SqlCommand cmd = new SqlCommand("sel_SupplierAccountingByColumn",Connection);
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            cmd.CommandType = CommandType.StoredProcedure;
+
             DataTable dt = new DataTable();
-            da.SelectCommand.Parameters.AddWithValue("@SupplierId", SupplierId);
-            da.SelectCommand.Parameters.AddWithValue("@checkDateFilter", checkDate);
-            da.SelectCommand.Parameters.AddWithValue("@baslangicTarihi", BaslangicTarihi);
-            da.SelectCommand.Parameters.AddWithValue("@bitisTarihi",BitisTarihi);
-            da.SelectCommand.Parameters.AddWithValue("@chck_Paid", checkPaid);
-            da.SelectCommand.Parameters.AddWithValue("@chck_Unpaid", checkUnPaid);
+            cmd.Parameters.AddWithValue("@SupplierId", SupplierId);
+            cmd.Parameters.AddWithValue("@checkDateFilter", checkDate);
+            cmd.Parameters.AddWithValue("@StartTime", BaslangicTarihi);
+            cmd.Parameters.AddWithValue("@EndTime",BitisTarihi);
+            cmd.Parameters.AddWithValue("@chck_Paid", checkPaid);
+            cmd.Parameters.AddWithValue("@chck_Unpaid", checkUnPaid);
             da.Fill(dt);
 
             dataGridView1.DataSource = dt;
             Connection.Close();
-
-            dataGridView1.Columns["SupplierAccountingId"].Visible = false;
-            dataGridView1.Columns["Ödendi Mi?"].Visible = false;
-
-            dataGridView1.AutoGenerateColumns = true;
-            dataGridView1.DataSource = dt;
-            dataGridView1.AllowUserToAddRows = false;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
         private void LoadPaymentTypes()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter("Select ExpenseCategoryId , CategoryName from ExpenseCategory Order By ExpenseCategoryId Desc", Connection);
+            SqlCommand cmd = new SqlCommand("sel_ExpenseCategoryByColumn", Connection);
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            cmd.CommandType = CommandType.StoredProcedure;
             DataTable dt = new DataTable();
             da.Fill(dt);
             cmb_ProductType.DataSource = null;
@@ -113,31 +92,32 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
         }
         private void Insert()
         {
-            if (Connection.State == ConnectionState.Closed)
-                Connection.Open();
-            SqlCommand komut = new SqlCommand(@" Insert into SupplierAccounting(ExpenseCategoryId,SupplierId,Amount,Description,PaymentDate,IsPaid ) Values(@ExpenseCategoryId,@SupplierId,@Amount,@Description,@PaymentDate,@IsPaid )", Connection);
-            komut.Parameters.AddWithValue("@ExpenseCategoryId", cmb_ProductType.SelectedValue);
-            komut.Parameters.AddWithValue("@Amount", nupd_Tutar.Value);
-            komut.Parameters.AddWithValue("@Description", txt_Description.Text);
-            komut.Parameters.AddWithValue("@PaymentDate", dtp_PaymentDate.Value);
-            komut.Parameters.AddWithValue("@IsPaid", check_IsPaid.Checked);
-            komut.Parameters.AddWithValue("@SupplierId", SupplierId);
-            komut.ExecuteNonQuery();
+            if (Connection.State == ConnectionState.Closed) Connection.Open();
+            SqlCommand cmd = new SqlCommand("insert_SupplierAccounting", Connection);
+            cmd.CommandType=CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@ExpenseCategoryId", cmb_ProductType.SelectedValue);
+            cmd.Parameters.AddWithValue("@Amount", nupd_Tutar.Value);
+            cmd.Parameters.AddWithValue("@Description", txt_Description.Text);
+            cmd.Parameters.AddWithValue("@PaymentDate", dtp_PaymentDate.Value);
+            cmd.Parameters.AddWithValue("@IsPaid", check_IsPaid.Checked);
+            cmd.Parameters.AddWithValue("@SupplierId", SupplierId);
+            cmd.ExecuteNonQuery();
             Connection.Close();
         }
         private void Update()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand(@" Update SupplierAccounting Set ExpenseCategoryId=@ExpenseCategoryId ,Amount=@Amount, Description = @Description, PaymentDate=@PaymentDate,IsPaid=@IsPaid,UpdateDateTime=@UpdateDateTime WHERE SupplierAccountingId =@SupplierAccountingId", Connection);
-            komut.Parameters.AddWithValue("@ExpenseCategoryId", cmb_ProductType.SelectedValue);
-            komut.Parameters.AddWithValue("@SupplierAccountingId", Convert.ToInt32(txt_SupplierAccountingId.Text));
-            komut.Parameters.AddWithValue("@Amount", nupd_Tutar.Value);
-            komut.Parameters.AddWithValue("@Description", txt_Description.Text);
-            komut.Parameters.AddWithValue("@PaymentDate", dtp_PaymentDate.Value);
-            komut.Parameters.AddWithValue("@IsPaid", check_IsPaid.Checked);
-            komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("upt_SupplierAccounting", Connection);
+            cmd.CommandType=CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@ExpenseCategoryId", cmb_ProductType.SelectedValue);
+            cmd.Parameters.AddWithValue("@SupplierAccountingId", Convert.ToInt32(txt_SupplierAccountingId.Text));
+            cmd.Parameters.AddWithValue("@Amount", nupd_Tutar.Value);
+            cmd.Parameters.AddWithValue("@Description", txt_Description.Text);
+            cmd.Parameters.AddWithValue("@PaymentDate", dtp_PaymentDate.Value);
+            cmd.Parameters.AddWithValue("@IsPaid", check_IsPaid.Checked);
+            cmd.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
+            cmd.ExecuteNonQuery();
             Connection.Close();
         }
         private void Clean()
@@ -148,6 +128,8 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
             nupd_Tutar.Value = 0;
             check_IsPaid.Checked = false;
             dtp_PaymentDate.Value = DateTime.Now;
+            check_IsPaid.Checked = false;
+            check_Unpaid.Checked = false;
         }
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {
@@ -276,7 +258,23 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
                 return;
             }
             GetList(BaslangicTarihi, BitisTarihi, checkDate, checkPaid, checkUnPaid);
+            GetColumns();
         }
+
+        private void GetColumns()
+        {
+            dataGridView1.Columns["SupplierAccountingId"].Visible = false;
+            dataGridView1.Columns["Name"].HeaderText = "Tedarikçi Adı";
+            dataGridView1.Columns["CategoryName"].HeaderText = "Gider Kategorisi";
+            dataGridView1.Columns["Amount"].HeaderText= "Tutar";
+            dataGridView1.Columns["Description"].HeaderText="Açıklama";
+            dataGridView1.Columns["PaymentDate"].HeaderText = "Ödeme Tarihi";
+            dataGridView1.Columns["IsPaid"].Visible = false;
+            dataGridView1.Columns["InsertDateTime"].HeaderText = "Kayıt Tarihi";
+            dataGridView1.Columns["UpdateDateTime"].HeaderText="Güncelleme Tarihi";
+
+        }
+
         private void btn_Exit_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -287,7 +285,7 @@ AND(@checkDateFilter = 0 OR SA.InsertDateTime BETWEEN @baslangicTarihi AND @biti
         }
         private void btn_Clean_Click(object sender, EventArgs e)
         {
-
+            Clean();
         }
         private void btn_Save_Click(object sender, EventArgs e)
         {
