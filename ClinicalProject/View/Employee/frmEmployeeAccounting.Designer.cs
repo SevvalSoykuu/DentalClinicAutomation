@@ -332,7 +332,7 @@
             this.dtp_PaymentDate.Location = new System.Drawing.Point(119, 400);
             this.dtp_PaymentDate.Name = "dtp_PaymentDate";
             this.dtp_PaymentDate.Size = new System.Drawing.Size(158, 26);
-            this.dtp_PaymentDate.TabIndex = 59;
+            this.dtp_PaymentDate.TabIndex = 3;
             // 
             // lblEmployeeName
             // 
@@ -377,7 +377,7 @@
             this.cmb_PaymentType.Location = new System.Drawing.Point(119, 324);
             this.cmb_PaymentType.Name = "cmb_PaymentType";
             this.cmb_PaymentType.Size = new System.Drawing.Size(158, 26);
-            this.cmb_PaymentType.TabIndex = 43;
+            this.cmb_PaymentType.TabIndex = 2;
             // 
             // txt_Description
             // 
@@ -387,7 +387,7 @@
             this.txt_Description.Multiline = true;
             this.txt_Description.Name = "txt_Description";
             this.txt_Description.Size = new System.Drawing.Size(440, 189);
-            this.txt_Description.TabIndex = 42;
+            this.txt_Description.TabIndex = 1;
             // 
             // label3
             // 
