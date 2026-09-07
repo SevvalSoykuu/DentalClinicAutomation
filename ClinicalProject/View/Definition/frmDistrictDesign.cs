@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DevExpress.Utils;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -21,34 +22,43 @@ namespace ClinicalProject.View.Definition
         public string CityName { get; set; }
         private void frmDistrictDesign_Load(object sender, EventArgs e)
         {
-            GetList(check_Deleted.Checked);
+            GetFilterList();
         }
         SqlConnection Connection = new SqlConnection("Data Source=SEVVALL\\MSSQLSERVER2;Initial Catalog=Hastane;Integrated Security=True");
         private void GetList(bool checkDeleted)
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@"Select DistrictId 
-	 ,DistrictName As 'İlçe Adı'
-	 ,InsertDateTime As 'Kayıt Tarihi'
-	 ,UpdateDateTime As 'Güncelleme Tarihi'
-	 from Districts
-	 where Status = @Status
-     AND CityId = @CityId
-	 ORDER BY DistrictId", Connection);
+            SqlCommand cmd = new SqlCommand("sel_DistrictsByColumn", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
             DataTable dt = new DataTable();
-            da.SelectCommand.Parameters.AddWithValue("@Status", checkDeleted);
-            da.SelectCommand.Parameters.AddWithValue("@CityId",CityId);
+            cmd.Parameters.AddWithValue("@Status", checkDeleted);
+            cmd.Parameters.AddWithValue("@CityId",CityId);
             da.Fill(dt);
-
+            dataGridView1.DataSource = dt;
             Connection.Close();
-            dataGridView1.Columns["DistrictId"].Width = 2;
-            dataGridView1.Columns["DistrictId"].MinimumWidth = 2;   
-            dataGridView1.Columns["DistrictId"].AutoSizeMode= DataGridViewAutoSizeColumnMode.NotSet;
+        }
+        private void GetFilterList()
+        {
+            GetList(!check_Deleted.Checked);
             GridButonlariniEkle();
+            GetColumns();
             dataGridView1.Columns["colSil"].HeaderText = check_Deleted.Checked ? "Geri Yükle" : "Sil";
             ((DataGridViewButtonColumn)dataGridView1.Columns["colSil"]).Text = check_Deleted.Checked ? "Geri Yükle" : "sil";
+            
         }
+
+        private void GetColumns()
+        {
+            dataGridView1.Columns["DistrictId"].Visible = false;
+            dataGridView1.Columns["Status"].Visible = false;
+            dataGridView1.Columns["CityId"].Visible = false;
+            dataGridView1.Columns["InsertDateTime"].HeaderText = "Kayıt Tarihi";
+            dataGridView1.Columns["DistrictName"].HeaderText = "İlçe Adı";
+            dataGridView1.Columns["UpdateDateTime"].HeaderText = "Güncelleme Tarihi";
+        }
+
         private void GridButonlariniEkle()
         {
             if (dataGridView1.Columns.Contains("colGuncelle")) return;
@@ -74,21 +84,24 @@ namespace ClinicalProject.View.Definition
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand(@"Update Districts Set DistrictName=@DistrictName, UpdateDateTime=@UpdateDateTime Where DistrictId=@DistrictId", Connection);
-            komut.Parameters.AddWithValue("@DistrictName", txt_Deger.Text);
-            komut.Parameters.AddWithValue("@DistrictId", txt_Id.Text);
-            komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("upt_Districts", Connection);
+            cmd.CommandType=CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@DistrictName", txt_Deger.Text);
+            cmd.Parameters.AddWithValue("@DistrictId", Convert.ToInt32(txt_Id.Text));
+            cmd.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
+            cmd.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
-        private void Kaydet()
+        private void Insert()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand(@"Insert into Districts (DistrictName) Values (@DistrictName)", Connection);
-            komut.Parameters.AddWithValue("@DistrictName", txt_Deger.Text);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("insert_Districts", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@DistrictName", txt_Deger.Text);
+            cmd.Parameters.AddWithValue("@CityId", CityId);
+            cmd.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Kayıt başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
@@ -104,7 +117,7 @@ namespace ClinicalProject.View.Definition
         }
         private void GuncellemeyeHazirla(int id, int rowIndex)
         {
-            txt_Deger.Text = dataGridView1.Rows[rowIndex].Cells["Şehir Adı"].Value.ToString();
+            txt_Deger.Text = dataGridView1.Rows[rowIndex].Cells["DistrictName"].Value.ToString();
             txt_Id.Text=id.ToString();
         }
         private void SilVeyaGeriYukle(int id)
@@ -116,15 +129,20 @@ namespace ClinicalProject.View.Definition
                 return;
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-
-            SqlCommand komut = new SqlCommand(@"UPDATE Districts Set Status = @Status Where DistrictId=@DistrictId", Connection);
-            komut.Parameters.AddWithValue("@Status", YeniStatus);
-            komut.Parameters.AddWithValue("@DistrictId",id);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("del_Districts", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@Status", YeniStatus);
+            cmd.Parameters.AddWithValue("@DistrictId",id);
+            cmd.ExecuteNonQuery();
             Connection.Close();
 
         }
         private void btn_Kaydet_Click(object sender, EventArgs e)
+        {
+            Save();
+        }
+
+        private void Save()
         {
             if (string.IsNullOrWhiteSpace(txt_Deger.Text))
             {
@@ -133,27 +151,28 @@ namespace ClinicalProject.View.Definition
             }
             if (string.IsNullOrWhiteSpace(txt_Id.Text))
             {
-                Kaydet();
+                Insert();
             }
             else
             {
                 Update();
             }
-            GetList(check_Deleted.Checked);
-            Temizle();
+            GetFilterList();
+            Clean();
         }
-        private void Temizle()
+
+        private void Clean()
         {
             txt_Id.Text = "";
             txt_Deger.Text = "";
         }
         private void btn_Temizle_Click(object sender, EventArgs e)
         {
-            Temizle();
+            Clean();
         }
         private void m_checkDeleted_CheckedChanged(object sender, EventArgs e)
         {
-            GetList(check_Deleted.Checked); 
+            GetFilterList();
         }
     }
 }

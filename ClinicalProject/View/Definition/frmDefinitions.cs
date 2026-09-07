@@ -74,5 +74,11 @@ namespace ClinicalProject.View.Dashboard
                 btn_Exit.PerformClick();
             }
         }
+
+        private void btn_CityDistrctTypesDesign_Click(object sender, EventArgs e)
+        {
+            frmCityDesign frm = new frmCityDesign();
+            frm.ShowDialog();
+        }
     }
 }

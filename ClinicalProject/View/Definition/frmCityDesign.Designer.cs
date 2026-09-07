@@ -135,7 +135,6 @@
             this.label1.Size = new System.Drawing.Size(18, 16);
             this.label1.TabIndex = 60;
             this.label1.Text = "Id";
-            this.label1.Visible = false;
             // 
             // lbl_Baslik
             // 
@@ -153,7 +152,6 @@
             this.txt_Id.Name = "txt_Id";
             this.txt_Id.Size = new System.Drawing.Size(51, 22);
             this.txt_Id.TabIndex = 59;
-            this.txt_Id.Visible = false;
             // 
             // txt_Deger
             // 

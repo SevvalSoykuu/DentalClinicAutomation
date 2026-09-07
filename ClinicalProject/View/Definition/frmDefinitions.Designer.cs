@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmDefinitions));
             this.panel1 = new System.Windows.Forms.Panel();
+            this.btn_CityDistrctTypesDesign = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.btn_Exit = new System.Windows.Forms.Button();
             this.btn_frmServiceListDesign = new System.Windows.Forms.Button();
@@ -44,6 +45,7 @@
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.btn_CityDistrctTypesDesign);
             this.panel1.Controls.Add(this.panel2);
             this.panel1.Controls.Add(this.btn_frmServiceListDesign);
             this.panel1.Controls.Add(this.btn_ServiceTypesDesign);
@@ -56,6 +58,17 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1096, 607);
             this.panel1.TabIndex = 0;
+            // 
+            // btn_CityDistrctTypesDesign
+            // 
+            this.btn_CityDistrctTypesDesign.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_CityDistrctTypesDesign.Location = new System.Drawing.Point(479, 198);
+            this.btn_CityDistrctTypesDesign.Name = "btn_CityDistrctTypesDesign";
+            this.btn_CityDistrctTypesDesign.Size = new System.Drawing.Size(348, 58);
+            this.btn_CityDistrctTypesDesign.TabIndex = 74;
+            this.btn_CityDistrctTypesDesign.Text = "Şehir ve İlçe Bilgilerini Düzenle";
+            this.btn_CityDistrctTypesDesign.UseVisualStyleBackColor = true;
+            this.btn_CityDistrctTypesDesign.Click += new System.EventHandler(this.btn_CityDistrctTypesDesign_Click);
             // 
             // panel2
             // 
@@ -169,5 +182,6 @@
         private System.Windows.Forms.Button btn_frmServiceListDesign;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Button btn_Exit;
+        private System.Windows.Forms.Button btn_CityDistrctTypesDesign;
     }
 }
