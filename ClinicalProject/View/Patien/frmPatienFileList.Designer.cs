@@ -270,7 +270,7 @@
             this.txt_SearchName.Margin = new System.Windows.Forms.Padding(4);
             this.txt_SearchName.Name = "txt_SearchName";
             this.txt_SearchName.Size = new System.Drawing.Size(179, 26);
-            this.txt_SearchName.TabIndex = 48;
+            this.txt_SearchName.TabIndex = 1;
             // 
             // label8
             // 
@@ -291,7 +291,7 @@
             this.txt_SearchSurname.Margin = new System.Windows.Forms.Padding(4);
             this.txt_SearchSurname.Name = "txt_SearchSurname";
             this.txt_SearchSurname.Size = new System.Drawing.Size(179, 26);
-            this.txt_SearchSurname.TabIndex = 49;
+            this.txt_SearchSurname.TabIndex = 2;
             // 
             // label9
             // 

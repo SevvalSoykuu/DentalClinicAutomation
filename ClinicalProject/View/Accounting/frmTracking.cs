@@ -22,29 +22,21 @@ namespace ClinicalProject.View
 
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
 
-        private void VerileriGoster(DateTime StartTime, DateTime EndTime)
+        private void VerileriGoster(bool checkDateFilter,DateTime StartTime, DateTime EndTime)
         {
             if (Connection.State == ConnectionState.Closed)
             {
                 Connection.Open();
             }
-            SqlDataAdapter Da = new SqlDataAdapter(@"SELECT DT.DailyTrackingId AS 'Id',
-       DT.Description AS 'Açıklama',
-       DT.InsertDateTime AS 'Kayıt Tarihi',
-       DT.StartDateTime AS 'Başlama Saati',
-       DT.EndDateTime AS 'Bitiş Saati',
-       DATEDIFF(MINUTE, DT.StartDateTime, DT.EndDateTime) AS 'ToplamDakika',
-       CAST(DATEDIFF(MINUTE, DT.StartDateTime, DT.EndDateTime) / 60.0 * 35 AS DECIMAL(10,2)) AS 'Tutar',
-       DT.UpdateDateTime AS 'Güncelleme Tarihi'
-       FROM DailyTracking AS DT
-       WHERE DT.Status = 1
-        AND (@checkDateFilter = 0 OR (DT.EndDateTime <= @EndTime AND DT.StartDateTime >= @StartTime))
-    
-       ORDER BY DT.InsertDateTime DESC
-       ", Connection);
-            Da.SelectCommand.Parameters.AddWithValue("@checkDateFilter", check_DateFilter.Checked ? 1 : 0);
-            Da.SelectCommand.Parameters.AddWithValue("@StartTime", new DateTime(StartTime.Year, StartTime.Month, StartTime.Day, 00, 00, 00));
-            Da.SelectCommand.Parameters.AddWithValue("@EndTime", new DateTime(EndTime.Year, EndTime.Month, EndTime.Day, 23, 59, 59));
+            SqlCommand cmd = new SqlCommand("sel_DailyTrackingByColumn",Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            SqlDataAdapter Da = new SqlDataAdapter(cmd);
+            cmd.Parameters.AddWithValue("@checkDateFilter", checkDateFilter );
+            cmd.Parameters.AddWithValue("@StartDate", new DateTime(StartTime.Year, StartTime.Month, StartTime.Day, 00, 00, 00));
+            cmd.Parameters.AddWithValue("@EndDate", new DateTime(EndTime.Year, EndTime.Month, EndTime.Day, 23, 59, 59));
+            //Da.SelectCommand.Parameters.AddWithValue("@checkDateFilter", check_DateFilter.Checked ? 1 : 0);
+            //Da.SelectCommand.Parameters.AddWithValue("@StartTime", new DateTime(StartTime.Year, StartTime.Month, StartTime.Day, 00, 00, 00));
+            //Da.SelectCommand.Parameters.AddWithValue("@EndTime", new DateTime(EndTime.Year, EndTime.Month, EndTime.Day, 23, 59, 59));
 
             DataTable dt = new DataTable();
             Da.Fill(dt);
@@ -52,15 +44,14 @@ namespace ClinicalProject.View
             Connection.Close();
 
             dt.Columns.Add("Çalışma Süresi", typeof(string));
-            //dt.Columns.Add("Saat Sayısı", typeof(decimal));
             foreach (DataRow row in dt.Rows)
             {
-                if (row["ToplamDakika"] == DBNull.Value)
+                if (row["TotalMinutes"] == DBNull.Value)
                 {
                     row["Çalışma Süresi"] = "";
                     continue;
                 }
-                int dakika = Convert.ToInt32(row["ToplamDakika"]);
+                int dakika = Convert.ToInt32(row["TotalMinutes"]);
                 TimeSpan sure = TimeSpan.FromMinutes(dakika);
                 row["Çalışma Süresi"] = $"{(int)sure.TotalHours} saat{sure.Minutes} dk";
             }
@@ -69,36 +60,23 @@ namespace ClinicalProject.View
             decimal toplamTutar = 0;
             foreach (DataRow row in dt.Rows)
             {
-                if (row["ToplamDakika"] != DBNull.Value)
-                    toplamDakika += Convert.ToInt32(row["ToplamDakika"]);
+                if (row["TotalMinutes"] != DBNull.Value)
+                    toplamDakika += Convert.ToInt32(row["TotalMinutes"]);
 
-                if (row["Tutar"] != DBNull.Value)
-                    toplamTutar += Convert.ToDecimal(row["Tutar"]);
+                if (row["Amount"] != DBNull.Value)
+                    toplamTutar += Convert.ToDecimal(row["Amount"]);
             }
             TimeSpan toplamSure = TimeSpan.FromMinutes(toplamDakika);
             string toplamSureText = $"{(int)toplamSure.TotalHours} sa {toplamSure.Minutes} dk";
 
             int toplamKayit = dt.Rows.Count;
             DataRow toplamSatir = dt.NewRow();
-            toplamSatir["Açıklama"] = $"Kayıt Sayısı: {toplamKayit}";
+            toplamSatir["Description"] = $"Kayıt Sayısı: {toplamKayit}";
             toplamSatir["Çalışma Süresi"] = toplamSureText;
-            toplamSatir["Tutar"] = toplamTutar;
+            toplamSatir["Amount"] = toplamTutar;
             dt.Rows.Add(toplamSatir);
 
-
-            dataGridView1.AutoGenerateColumns = true;
             dataGridView1.DataSource = dt;
-            dataGridView1.AllowUserToAddRows = false;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.Columns["Id"].FillWeight = 40;
-            dataGridView1.Columns["Açıklama"].FillWeight = 150;
-            dataGridView1.Columns["Kayıt Tarihi"].FillWeight = 90;
-            dataGridView1.Columns["Çalışma Süresi"].FillWeight = 90;
-            //dataGridView1.Columns["Saat Sayısı"].FillWeight = 60;
-            dataGridView1.Columns["Tutar"].FillWeight = 70;
-
-            dataGridView1.Columns["ToplamDakika"].Visible = false;
-            dataGridView1.Columns["Güncelleme Tarihi"].DisplayIndex = dataGridView1.Columns.Count - 1;
         }
 
         private void Clean()
@@ -217,9 +195,6 @@ namespace ClinicalProject.View
         }
         private void frmTracking_Load(object sender, EventArgs e)
         {
-            //DateTime BaslangicTarihi = DateTime.Today;
-            //DateTime BitisTarihi = DateTime.Today.AddDays(1).AddSeconds(-1);
-            //VerileriGoster(BaslangicTarihi, BitisTarihi);
             GetFilterList();
             this.KeyPreview = true;
             this.KeyDown += FrmExitToKeyDown;
@@ -233,6 +208,7 @@ namespace ClinicalProject.View
         }
         private void GetFilterList()
         {
+            bool checkDateFilter = check_DateFilter.Checked;
             DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
             DateTime BitisTarihi = dtp_EndTime.Value.Date;
             if (BaslangicTarihi > BitisTarihi)
@@ -240,8 +216,22 @@ namespace ClinicalProject.View
                 MessageBox.Show("Başlangıç tarihi bitiş tarihinden büyük olamaz!");
                 return;
             }
-            VerileriGoster(BaslangicTarihi, BitisTarihi);
+            VerileriGoster(checkDateFilter,BaslangicTarihi, BitisTarihi);
+            GetColumns();
         }
+
+        private void GetColumns()
+        {
+           dataGridView1.Columns["DailyTrackingId"].Visible = false;
+           dataGridView1.Columns["Description"].HeaderText = "Açıklama";
+           dataGridView1.Columns["InsertDateTime"].HeaderText = "Kayıt Tarihi";
+           dataGridView1.Columns["UpdateDateTime"].HeaderText = "Güncelleme Tarihi";
+           dataGridView1.Columns["StartDateTime"].HeaderText = "Başlangıç Saati";
+           dataGridView1.Columns["EndDateTime"].HeaderText = "Bitiş Saaati";
+           dataGridView1.Columns["TotalMinutes"].HeaderText = "Toplam Süre";
+           dataGridView1.Columns["Amount"].HeaderText = "Tutar";
+        }
+
         private void check_DateFilter_CheckedChanged(object sender, EventArgs e)
         {
             if (check_DateFilter.Checked == true)
@@ -269,7 +259,7 @@ namespace ClinicalProject.View
         }
         private void btn_Delete_Click(object sender, EventArgs e)
         {
-            if (dataGridView1.SelectedRows[0].Cells["Açıklama"].Value == DBNull.Value)
+            if (dataGridView1.SelectedRows[0].Cells["Description"].Value == DBNull.Value)
             {
                 MessageBox.Show("Lütfen geçerli bir kayıt seçin.");
                 return;
@@ -281,7 +271,7 @@ namespace ClinicalProject.View
                 return;
             }
             int id;
-            id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["Id"].Value);
+            id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["DailyTrackingId"].Value);
             if (id == 0)
             {
                 MessageBox.Show("Lütfen önce listeden silmek istediğiniz kolonu seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);

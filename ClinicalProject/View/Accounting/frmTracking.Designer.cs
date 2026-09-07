@@ -368,11 +368,11 @@
             // 
             this.label11.AutoSize = true;
             this.label11.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label11.ForeColor = System.Drawing.Color.Black;
-            this.label11.Location = new System.Drawing.Point(0, 35);
+            this.label11.Location = new System.Drawing.Point(0, 40);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(167, 28);
+            this.label11.Size = new System.Drawing.Size(140, 23);
             this.label11.TabIndex = 19;
             this.label11.Text = "Günlük Takip Jira";
             // 

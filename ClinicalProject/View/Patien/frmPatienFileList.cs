@@ -22,33 +22,21 @@ namespace ClinicalProject.View.Patien
         }
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
 
-        private void GetFilterList(string Name, string surname, DateTime BaslangicTarihi, DateTime BitisTarihi)
+        private void GetFilterList(string Name, string Surname, DateTime StartDate, DateTime EndDate)
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@" Select
- PF.PatienFileId
-  ,Pt.PatienId
-  ,Pt.Name + Pt.Surname As 'Hasta Adı'
-  ,PF.InsertDateTime As 'Kayıt Tarihi'
-  ,PF.UpdateDateTime As 'Güncelleme Tarihi' 
-  From PatienFile As PF 
-  LEFT JOIN Patien AS Pt ON PF.PatienId = Pt.PatienId 
-  Where PF.Status =@Status
-AND (@name = '' OR Pt.Name Like @name)
-AND (@Surname='' OR Pt.Surname Like @Surname)
-AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
-  Order By PF.InsertDateTime", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 0 : 1);
-            da.SelectCommand.Parameters.AddWithValue("@name", "%" + Name + "%");
-            da.SelectCommand.Parameters.AddWithValue("@Surname", "%" + surname + "%");
-            da.SelectCommand.Parameters.AddWithValue("@DateFilterActive", check_DateFilter.Checked ? 1 : 0);
-            da.SelectCommand.Parameters.AddWithValue("@StartTime", BaslangicTarihi);
-            da.SelectCommand.Parameters.AddWithValue("@EndTime", BitisTarihi);
+            SqlCommand cmd = new SqlCommand("sel_PatienFileByColumn",Connection);
+            cmd.CommandType=CommandType.StoredProcedure;
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            cmd.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 0 : 1);
+            cmd.Parameters.AddWithValue("@Name", "%" + Name + "%");
+            cmd.Parameters.AddWithValue("@Surname", "%" + Surname + "%");
+            cmd.Parameters.AddWithValue("@DateFilterActive", check_DateFilter.Checked ? 1 : 0);
+            cmd.Parameters.AddWithValue("@StartDate", StartDate);
+            cmd.Parameters.AddWithValue("@EndDate", EndDate);
             DataTable dt = new DataTable();
             da.Fill(dt);
-            dataGridView1.AutoGenerateColumns = true;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.DataSource = dt;
             Connection.Close();
         }
@@ -59,10 +47,22 @@ AND (@DateFilterActive =0 OR PF.InsertDateTime BETWEEN @StartTime AND @EndTime)
             string name = txt_SearchName.Text;
             string surname = txt_SearchSurname.Text;
             GetFilterList(name, surname, BaslangicTarihi, BitisTarihi);
+            GetColumns();
             btn_Exit.Visible = false;
             this.KeyPreview = true;
             this.KeyDown += frmExitToKeyDown;
         }
+
+        private void GetColumns()
+        {
+            dataGridView1.Columns["PatienFileId"].HeaderText ="Dosya Numarası";
+            dataGridView1.Columns["PatienId"].Visible = false;
+            dataGridView1.Columns["PatienName"].HeaderText = "Hasta Adı";
+            dataGridView1.Columns["InsertDateTime"].HeaderText = "Kayıt Tarihi";
+            dataGridView1.Columns["UpdateDateTime"].HeaderText = "Güncelleme Tarihi";
+
+        }
+
         private void frmExitToKeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Escape)

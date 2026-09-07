@@ -1,4 +1,5 @@
 ﻿using ClosedXML.Excel;
+using DevExpress.XtraEditors.Controls;
 using DocumentFormat.OpenXml.Drawing.Diagrams;
 using DocumentFormat.OpenXml.Wordprocessing;
 using System;
@@ -22,36 +23,43 @@ namespace ClinicalProject.View.Patien
         }
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
 
-        private void GetList()
+        private void GetList(bool checkDeleted, bool checkTypes,int selectedTypeId)
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@" Select Sr.ServiceId 
- ,St.TypeName As 'Hizmet Tipi'
- ,Sr.Description As 'Açıklama'
- ,Sr.Fee As 'Ücret'
- ,Sr.InsertDateTime As 'Kayıt Tarihi'
- ,Sr.UpdateDateTime As 'Güncelleme Tarihi'
- from Services AS Sr 
- LEFT JOIN ServiceTypes As St ON Sr.ServiceTypeId = St.ServiceTypeId
- Where Sr.Status =@Status
-AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
- Order By St.TypeName", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 0 : 1);
-            da.SelectCommand.Parameters.AddWithValue("@checkTypes", check_EmpTypes.Checked ? 0 : 1);
-            da.SelectCommand.Parameters.AddWithValue("@ServiceTypeId",Convert.ToInt32(cmb_EmployeeTypes.SelectedValue));
+            SqlCommand cmd=new SqlCommand("sel_ServicesByColumn", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            cmd.Parameters.AddWithValue("@checkDeleted", checkDeleted);
+            cmd.Parameters.AddWithValue("@checkServiceType", checkTypes);
+            cmd.Parameters.AddWithValue("@ServiceTypeId", selectedTypeId);
             DataTable dt = new DataTable();
             da.Fill(dt);
             dataGridView1.DataSource = dt;
             Connection.Close();
-
-            dataGridView1.Columns["ServiceId"].Width = 2;
-            dataGridView1.Columns["ServiceId"].MinimumWidth = 2;
-            dataGridView1.Columns["ServiceId"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
         }
+        private void GetFilterList()
+        {
+            bool checkDeleted = check_Deleted.Checked;
+            bool checkTypes = check_EmpTypes.Checked;
+            int selectedTypeId = Convert.ToInt32(cmb_EmployeeTypes.SelectedValue);
+            GetList(checkDeleted, checkTypes, selectedTypeId);
+            GetColumns();
+        }
+
+        private void GetColumns()
+        {
+            dataGridView1.Columns["ServiceId"].Visible = false;
+            dataGridView1.Columns["TypeName"].HeaderText = "Hizmet Tipi";
+            dataGridView1.Columns["Description"].HeaderText = "Açıklama";
+            dataGridView1.Columns["Fee"].HeaderText = "Fiyat";
+            dataGridView1.Columns["UpdateDateTime"].HeaderText="Güncelleme Tarihi";
+            dataGridView1.Columns["InsertDateTime"].HeaderText="Kayıt Tarihi";
+        }
+
         private void frmServices_Load(object sender, EventArgs e)
         {
-            GetList();
+            GetFilterList();
             GetServiceTypes();
             this.KeyPreview = true;
             this.KeyDown += FrmExitToKeyDown;
@@ -99,7 +107,7 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
                 btn_Delete.Visible = true;
                 btn_Duzenle.Visible = true;
             }
-            GetList();
+            GetFilterList();
         }
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {
@@ -197,19 +205,13 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
             if (secim == DialogResult.Yes)
             {
                 Delete(id);
-                GetList();
+                GetFilterList();
             }
             else
             {
                 MessageBox.Show("Silme işlemi kullanıcı tarafından iptal edildi.", "İptal", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
-        private void btn_Update_Click(object sender, EventArgs e)
-        {
-            Clean();
-            GetList();
-        }
-
         private void Clean()
         {
             cmb_EmployeeTypes.SelectedIndex = -1;
@@ -226,7 +228,7 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
         }
         private void btn_List_Click(object sender, EventArgs e)
         {
-            GetList();
+            GetFilterList();
         }
 
        
