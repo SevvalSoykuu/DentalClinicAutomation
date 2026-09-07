@@ -30,9 +30,10 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmServices));
             this.panel2 = new System.Windows.Forms.Panel();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.btn_Duzenle = new System.Windows.Forms.Button();
             this.btn_Delete = new System.Windows.Forms.Button();
             this.label11 = new System.Windows.Forms.Label();
-            this.btn_Duzenle = new System.Windows.Forms.Button();
             this.panel3 = new System.Windows.Forms.Panel();
             this.check_EmpTypes = new System.Windows.Forms.CheckBox();
             this.lbl_EmpTypes = new System.Windows.Forms.Label();
@@ -44,12 +45,11 @@
             this.check_Deleted = new System.Windows.Forms.CheckBox();
             this.btn_ExceldeAc = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.panel1 = new System.Windows.Forms.Panel();
             this.panel2.SuspendLayout();
+            this.panel1.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel2
@@ -61,6 +61,29 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(1215, 86);
             this.panel2.TabIndex = 1;
+            // 
+            // panel1
+            // 
+            this.panel1.Controls.Add(this.btn_Duzenle);
+            this.panel1.Controls.Add(this.btn_Delete);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panel1.Location = new System.Drawing.Point(910, 0);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(305, 63);
+            this.panel1.TabIndex = 54;
+            // 
+            // btn_Duzenle
+            // 
+            this.btn_Duzenle.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btn_Duzenle.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Duzenle.ForeColor = System.Drawing.Color.Black;
+            this.btn_Duzenle.Location = new System.Drawing.Point(10, 0);
+            this.btn_Duzenle.Name = "btn_Duzenle";
+            this.btn_Duzenle.Size = new System.Drawing.Size(147, 63);
+            this.btn_Duzenle.TabIndex = 49;
+            this.btn_Duzenle.Text = "Düzenle";
+            this.btn_Duzenle.UseVisualStyleBackColor = true;
+            this.btn_Duzenle.Click += new System.EventHandler(this.btn_Duzenle_Click);
             // 
             // btn_Delete
             // 
@@ -86,19 +109,6 @@
             this.label11.Size = new System.Drawing.Size(172, 23);
             this.label11.TabIndex = 51;
             this.label11.Text = "Hizmet Listesi Ekranı ";
-            // 
-            // btn_Duzenle
-            // 
-            this.btn_Duzenle.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btn_Duzenle.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Duzenle.ForeColor = System.Drawing.Color.Black;
-            this.btn_Duzenle.Location = new System.Drawing.Point(10, 0);
-            this.btn_Duzenle.Name = "btn_Duzenle";
-            this.btn_Duzenle.Size = new System.Drawing.Size(147, 63);
-            this.btn_Duzenle.TabIndex = 49;
-            this.btn_Duzenle.Text = "Düzenle";
-            this.btn_Duzenle.UseVisualStyleBackColor = true;
-            this.btn_Duzenle.Click += new System.EventHandler(this.btn_Duzenle_Click);
             // 
             // panel3
             // 
@@ -229,16 +239,6 @@
             this.dataGridView1.Size = new System.Drawing.Size(1215, 507);
             this.dataGridView1.TabIndex = 3;
             // 
-            // panel1
-            // 
-            this.panel1.Controls.Add(this.btn_Duzenle);
-            this.panel1.Controls.Add(this.btn_Delete);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel1.Location = new System.Drawing.Point(910, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(305, 63);
-            this.panel1.TabIndex = 54;
-            // 
             // frmServices
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -254,11 +254,11 @@
             this.Load += new System.EventHandler(this.frmServices_Load);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            this.panel1.ResumeLayout(false);
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
             this.panel4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
-            this.panel1.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }

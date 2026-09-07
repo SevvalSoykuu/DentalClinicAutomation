@@ -319,15 +319,17 @@ namespace ClinicalProject.View.Accounting
             {
                 int SecilenId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierAccountingId"].Value);
                 txt_SupplierAccountingId.Text = Convert.ToString(SecilenId);
-                SqlDataAdapter da = new SqlDataAdapter(@"Select * from SupplierAccounting where SupplierAccountingId=@SupplierAccountingId", Connection);
+                SqlCommand cmd = new SqlCommand("sel_SupplierAccountingById", Connection);
+                cmd.CommandType = CommandType.StoredProcedure;
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
                 DataTable dt = new DataTable();
-                da.SelectCommand.Parameters.AddWithValue("@SupplierAccountingId", SecilenId);
+                cmd.Parameters.AddWithValue("@SupplierAccountingId", SecilenId);
                 da.Fill(dt);
                 if (dt.Rows.Count > 0)
                 {
                     DataRow satir = dt.Rows[0];
                     txt_Description.Text = satir["Description"].ToString();
-                    cmb_ProductType.SelectedValue = Convert.ToInt32(satir["ExpenseCategoryId"]);
+                    cmb_ProductType.SelectedValue = Convert.ToInt32(satir["SupplierAccountingId"]);
                     nupd_Tutar.Value = Convert.ToDecimal(satir["Amount"]);
                     check_IsPaid.Checked = Convert.ToBoolean(satir["IsPaid"]);
                     if (check_IsPaid.Checked)

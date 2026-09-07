@@ -1,4 +1,5 @@
-﻿using DevExpress.Utils;
+﻿using DevExpress.Data.Async;
+using DevExpress.Utils;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -25,27 +26,16 @@ namespace ClinicalProject.View.Patien
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@" Select
-  PatienId 
-,Name + ' ' + Surname As'Hasta Adı'
-,Phone As 'Telefon'
-,Adress As 'Adres'
-  From Patien  
-  Where Status =1
-AND (@name = '' OR Name Like @name)
-AND (@Surname='' OR Surname Like @Surname)
-AND (@DateFilterActive =0 OR InsertDateTime BETWEEN @StartTime AND @EndTime)
-  Order By InsertDateTime desc", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@name", "%" +name + "%");
-            da.SelectCommand.Parameters.AddWithValue("@Surname", "%" + surname + "%");
-            da.SelectCommand.Parameters.AddWithValue("@DateFilterActive", check_DateFilter.Checked ? 1 : 0);
-            da.SelectCommand.Parameters.AddWithValue("@StartTime", BaslangicTarihi);
-            da.SelectCommand.Parameters.AddWithValue("@EndTime", BitisTarihi);
+            SqlCommand cmd = new SqlCommand("sel_PatienByColumn", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            cmd.Parameters.AddWithValue("@Name", "%" +name + "%");
+            cmd.Parameters.AddWithValue("@Surname", "%" + surname + "%");
+            cmd.Parameters.AddWithValue("@DateFiltreActive", check_DateFilter.Checked ? 1 : 0);
+            cmd.Parameters.AddWithValue("@BeginDate", BaslangicTarihi);
+            cmd.Parameters.AddWithValue("@EndDate", BitisTarihi);
             DataTable dt = new DataTable();
             da.Fill(dt);
-            dataGridView1.AutoGenerateColumns = true;
-
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.DataSource = dt;
             Connection.Close();
             CreatingSelectionColumns();
@@ -98,7 +88,23 @@ AND (@DateFilterActive =0 OR InsertDateTime BETWEEN @StartTime AND @EndTime)
                 return;
             }
             GetPatienInfo(name,surname,BaslangicTarihi,BitisTarihi);
+            GetColumns();
         }
+
+        private void GetColumns()
+        {
+            dataGridView1.Columns["PatienId"].Visible = false;
+            dataGridView1.Columns["Name"].HeaderText = "İsim";
+            dataGridView1.Columns["Surname"].HeaderText = "Soyisim";
+            dataGridView1.Columns["BirthDay"].HeaderText = "Doğum Tarihi";
+            dataGridView1.Columns["Phone"].HeaderText = "Telefon";
+            dataGridView1.Columns["Adress"].HeaderText = "Adres";
+            dataGridView1.Columns["CityName"].HeaderText = "Şehir";
+            dataGridView1.Columns["DistrictName"].HeaderText = "İlçe";
+            dataGridView1.Columns["InsertDateTime"].HeaderText = "Kayıt Tarihi";
+            dataGridView1.Columns["UpdateDateTime"].HeaderText = "Güncelleme Tarihi";
+        }
+
         private void btn_List_Click_1(object sender, EventArgs e)
         {
             getFilterList();

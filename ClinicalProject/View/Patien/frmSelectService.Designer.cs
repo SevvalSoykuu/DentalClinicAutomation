@@ -70,11 +70,11 @@
             // 
             this.label11.AutoSize = true;
             this.label11.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label11.ForeColor = System.Drawing.Color.Black;
-            this.label11.Location = new System.Drawing.Point(0, 50);
+            this.label11.Location = new System.Drawing.Point(0, 55);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(209, 28);
+            this.label11.Size = new System.Drawing.Size(176, 23);
             this.label11.TabIndex = 51;
             this.label11.Text = "Hizmet Seçimi Ekranı ";
             // 
@@ -142,6 +142,7 @@
             this.btn_Exit.Size = new System.Drawing.Size(36, 29);
             this.btn_Exit.TabIndex = 16;
             this.btn_Exit.UseVisualStyleBackColor = true;
+            this.btn_Exit.Click += new System.EventHandler(this.btn_Exit_Click);
             // 
             // btn_List
             // 

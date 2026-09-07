@@ -121,13 +121,13 @@
             // 
             // txt_Description
             // 
-            this.txt_Description.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_Description.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txt_Description.ForeColor = System.Drawing.Color.Black;
             this.txt_Description.Location = new System.Drawing.Point(0, 129);
             this.txt_Description.Multiline = true;
             this.txt_Description.Name = "txt_Description";
             this.txt_Description.Size = new System.Drawing.Size(438, 281);
-            this.txt_Description.TabIndex = 11;
+            this.txt_Description.TabIndex = 1;
             // 
             // btn_Save
             // 
@@ -238,7 +238,7 @@
             this.btn_Delete.ForeColor = System.Drawing.Color.Black;
             this.btn_Delete.Location = new System.Drawing.Point(761, 0);
             this.btn_Delete.Name = "btn_Delete";
-            this.btn_Delete.Size = new System.Drawing.Size(114, 63);
+            this.btn_Delete.Size = new System.Drawing.Size(114, 57);
             this.btn_Delete.TabIndex = 13;
             this.btn_Delete.Text = "Sil";
             this.btn_Delete.UseVisualStyleBackColor = true;
@@ -283,7 +283,7 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.Location = new System.Drawing.Point(42, 44);
+            this.label1.Location = new System.Drawing.Point(62, 44);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(80, 18);
             this.label1.TabIndex = 2;
@@ -308,7 +308,7 @@
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(875, 471);
+            this.dataGridView1.Size = new System.Drawing.Size(875, 477);
             this.dataGridView1.TabIndex = 0;
             // 
             // panel3
@@ -359,9 +359,9 @@
             this.panel4.Controls.Add(this.label11);
             this.panel4.Controls.Add(this.btn_Delete);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel4.Location = new System.Drawing.Point(0, 600);
+            this.panel4.Location = new System.Drawing.Point(0, 606);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(875, 63);
+            this.panel4.Size = new System.Drawing.Size(875, 57);
             this.panel4.TabIndex = 3;
             // 
             // label11
@@ -370,11 +370,11 @@
             this.label11.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label11.ForeColor = System.Drawing.Color.Black;
-            this.label11.Location = new System.Drawing.Point(0, 40);
+            this.label11.Location = new System.Drawing.Point(0, 34);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(140, 23);
+            this.label11.Size = new System.Drawing.Size(161, 23);
             this.label11.TabIndex = 19;
-            this.label11.Text = "Günlük Takip Jira";
+            this.label11.Text = "Günlük Takip Ekranı";
             // 
             // panel5
             // 
@@ -382,7 +382,7 @@
             this.panel5.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel5.Location = new System.Drawing.Point(0, 129);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(875, 471);
+            this.panel5.Size = new System.Drawing.Size(875, 477);
             this.panel5.TabIndex = 4;
             // 
             // frmTracking

@@ -250,10 +250,11 @@ namespace ClinicalProject.View.Accounting
             {
                 int SecilenSupplierId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["SupplierId"].Value);
                 DataTable dt = new DataTable();
-                SqlDataAdapter da = new SqlDataAdapter("Select * from Supplier where SupplierId = @SupplierId", Connection);
-                da.SelectCommand.Parameters.AddWithValue("@SupplierId", SecilenSupplierId);
+                SqlCommand cmd = new SqlCommand("sel_SupplierById", Connection);
+                cmd.CommandType = CommandType.StoredProcedure;
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
+                cmd.Parameters.AddWithValue("@SupplierId", SecilenSupplierId);
                 da.Fill(dt);
-
                 if (dt.Rows.Count > 0)
                 {
                     DataRow satir = dt.Rows[0];

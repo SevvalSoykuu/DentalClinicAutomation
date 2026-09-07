@@ -119,29 +119,24 @@ namespace ClinicalProject.View
             }
 
             if (Connection.State == ConnectionState.Closed)
-            {
                 Connection.Open();
-            }
-            SqlCommand komut = new SqlCommand(@"
-            Insert into DailyTracking (StartDateTime, EndDateTime, Description)
-            values (@StartDateTime, @EndDateTime, @Description)", Connection);
-
-            komut.Parameters.AddWithValue("@StartDateTime", Baslangic);
-            komut.Parameters.AddWithValue("@EndDateTime", Bitis);
-            komut.Parameters.AddWithValue("@Description", txt_Description.Text.Trim());
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("insert_DailyTracking", Connection);
+            cmd.CommandType=CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@StartDateTime", Baslangic);
+            cmd.Parameters.AddWithValue("@EndDateTime", Bitis);
+            cmd.Parameters.AddWithValue("@Description", txt_Description.Text.Trim());
+            cmd.ExecuteNonQuery();
             MessageBox.Show("Kayıt başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Clean();
         }
         private void Sil(int DailyTrackingId)
         {
             if (Connection.State == ConnectionState.Closed)
-            {
                 Connection.Open();
-            }
-            SqlCommand komut = new SqlCommand(@"Update DailyTracking set Status =0 Where DailyTrackingId = @DailyTrackingId", Connection);
-            komut.Parameters.AddWithValue("@DailyTrackingId", DailyTrackingId);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("del_DailyTracking", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@DailyTrackingId", DailyTrackingId);
+            cmd.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Silme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }

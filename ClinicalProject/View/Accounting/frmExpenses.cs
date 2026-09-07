@@ -95,7 +95,7 @@ namespace ClinicalProject.View
         {
             dataGridView1.Columns["ExpenseId"].Visible = false;
             dataGridView1.Columns["CategoryName"].HeaderText = "Gider Tipi";
-            dataGridView1.Columns["Descriptionn"].HeaderText = "Açıklama";
+            dataGridView1.Columns["Description"].HeaderText = "Açıklama";
             dataGridView1.Columns["Amount"].HeaderText = "Tutar";
             dataGridView1.Columns["PaymentDate"].HeaderText = "Gider Tarihi";
             dataGridView1.Columns["InsertDateTime"].HeaderText = "Oluşturulma Tarihi";
@@ -136,7 +136,7 @@ namespace ClinicalProject.View
             cmd.Parameters.AddWithValue("@ExpenseCategoryId", kategoriId);
             cmd.Parameters.AddWithValue("@PaymentDate", Convert.ToDateTime(dtp_PaymentDate.Value));
             cmd.Parameters.AddWithValue("@Amount", tutar);
-            cmd.Parameters.AddWithValue("@Descriptionn", txt_Description.Text.Trim());
+            cmd.Parameters.AddWithValue("@Description", txt_Description.Text.Trim());
             cmd.ExecuteNonQuery();
             if (Connection.State == ConnectionState.Open)  Connection.Close();
             
@@ -163,7 +163,7 @@ namespace ClinicalProject.View
             SqlDataAdapter da = new SqlDataAdapter(cmd);
             cmd.CommandType= CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@ExpenseCategoryId", Convert.ToInt32(cmb_Category.SelectedValue));
-            cmd.Parameters.AddWithValue("@Descriptionn", txt_Description.Text.Trim());
+            cmd.Parameters.AddWithValue("@Description", txt_Description.Text.Trim());
             cmd.Parameters.AddWithValue("@Amount", nupd_Tutar.Value);
             cmd.Parameters.AddWithValue("@PaymentDate", Convert.ToDateTime(dtp_PaymentDate.Value));
             cmd.Parameters.AddWithValue("@ExpenseId", Convert.ToInt32(txt_ExpenseId.Text));
@@ -269,14 +269,16 @@ namespace ClinicalProject.View
             {
                 int secilenExpenseId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["ExpenseId"].Value);
                 DataTable dt = new DataTable();
-                SqlDataAdapter daExpense = new SqlDataAdapter("Select * from Expenses where ExpenseId = @ExpenseId", Connection);
-                daExpense.SelectCommand.Parameters.AddWithValue("@ExpenseId", secilenExpenseId);
-                daExpense.Fill(dt);
+                SqlCommand cmd = new SqlCommand("sel_ExpensesById",Connection);
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@ExpenseId", secilenExpenseId);
+                da.Fill(dt);
                 if (dt.Rows.Count > 0)
                 {
                     DataRow satir = dt.Rows[0];
                     txt_ExpenseId.Text = satir["ExpenseId"].ToString();
-                    txt_Description.Text = satir["Descriptionn"].ToString();
+                    txt_Description.Text = satir["Description"].ToString();
                     nupd_Tutar.Value = Convert.ToDecimal(satir["Amount"]);
                     //cmb_Category.SelectedValue = Convert.ToInt32(satir["CategoryId"]);
                     if (satir["ExpenseCategoryId"] != DBNull.Value)
@@ -284,6 +286,7 @@ namespace ClinicalProject.View
                         cmb_Category.SelectedValue = Convert.ToInt32(satir["ExpenseCategoryId"]);
                     }
                 }
+                MessageBox.Show("Stok bilgileri düzenleme için yüklendi. Lütfen gerekli değişiklikleri yapın ve kaydedin.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
         private void btn_Delete_Click(object sender, EventArgs e)

@@ -19,38 +19,27 @@ namespace ClinicalProject.View.Patien
         }
         public int SelectedServiceId { get; set; }
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
-        private void GetList()
+        private void GetList( bool checkEmpTypes, int selectedTypeId)
         {
-            if (Connection.State == ConnectionState.Closed)
-                Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@" Select Sr.ServiceId 
- ,St.TypeName As 'Hizmet Tipi'
- ,Sr.Description As 'Açıklama'
- ,Sr.Fee As 'Ücret'
- ,Sr.InsertDateTime As 'Kayıt Tarihi'
- ,Sr.UpdateDateTime As 'Güncelleme Tarihi'
- from Services AS Sr 
- LEFT JOIN ServiceTypes As St ON Sr.ServiceTypeId = St.ServiceTypeId
- Where Sr.Status =1
-AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
- Order By St.TypeName", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@checkTypes", check_EmpTypes.Checked ? 0 : 1);
-            da.SelectCommand.Parameters.AddWithValue("@ServiceTypeId", Convert.ToInt32(cmb_EmployeeTypes.SelectedValue));
+            if (Connection.State == ConnectionState.Closed) Connection.Open();
+
+            SqlCommand cmd = new SqlCommand("sel_ServicesByColumn", Connection);
+            cmd.CommandType= CommandType.StoredProcedure;
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            cmd.Parameters.AddWithValue("@checkTypes", checkEmpTypes);
+            cmd.Parameters.AddWithValue("@ServiceTypeId", selectedTypeId);
+            cmd.Parameters.AddWithValue("@checkDeleted", 1);
             DataTable dt = new DataTable();
             da.Fill(dt);
             dataGridView1.DataSource = dt;
             Connection.Close();
-
-            dataGridView1.Columns["ServiceId"].Width = 2;
-            dataGridView1.Columns["ServiceId"].MinimumWidth = 2;
-            dataGridView1.Columns["ServiceId"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
             CreatingSelectionColumns();
             dataGridView1.Columns["colSelect"].HeaderText = "Seç";
             ((DataGridViewButtonColumn)dataGridView1.Columns["colSelect"]).Text = "Seç";
         }
         private void frmSelectService_Load(object sender, EventArgs e)
         {
-            GetList();
+            GetFilterList();
             this.KeyPreview = true;
             this.KeyDown += FrmExitToKeyDown;
         }
@@ -63,7 +52,7 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
         }
         private void btn_List_Click(object sender, EventArgs e)
         {
-            GetList();
+            GetFilterList();
         }
         private void CreatingSelectionColumns()
         {
@@ -80,6 +69,18 @@ AND(@checkTypes=1 OR  St.ServiceTypeId = @ServiceTypeId)
         {
             if (!check_EmpTypes.Checked) { cmb_EmployeeTypes.Visible = false; lbl_EmpTypes.Visible = false; }
             else { cmb_EmployeeTypes.Visible = true; lbl_EmpTypes.Visible = true; }
+        }
+
+        private void btn_Exit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void GetFilterList()
+        {
+            bool checkTypes = check_EmpTypes.Checked;
+            int selectedTypeId = Convert.ToInt32(cmb_EmployeeTypes.SelectedValue);
+            GetList( checkTypes, selectedTypeId);
         }
     }
 }
