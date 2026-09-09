@@ -73,7 +73,7 @@ namespace ClinicalProject.View
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
             
-            SqlCommand cmd = new SqlCommand("sel_ExpenseCategoryByColumn",Connection);
+            SqlCommand cmd = new SqlCommand("sel_ExpenseCategoryById",Connection);
             SqlDataAdapter Da = new SqlDataAdapter(cmd);
             cmd.CommandType = CommandType.StoredProcedure;
             DataTable dt = new DataTable();

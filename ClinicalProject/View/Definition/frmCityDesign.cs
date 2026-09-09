@@ -114,14 +114,9 @@ namespace ClinicalProject.View.Definition
                 return;
             }
             Update();
-            GetFilterList();
-            Temizle();
+            Clean();
         }
-        private void Temizle()
-        {
-            txt_Id.Text = "";
-            txt_Deger.Text = "";
-        }
+      
         private void GuncelleyeHazırla(int rowIndex, int id)
         {
             txt_Deger.Text = dataGridView1.Rows[rowIndex].Cells["CityName"].Value.ToString();
@@ -154,5 +149,18 @@ namespace ClinicalProject.View.Definition
             frmDistrictDesign.ShowDialog();
         }
 
+
+        private void Clean()
+        {
+            txt_Deger.Text = "";
+            check_Deleted.Checked = false;
+            txt_Id.Text = "";
+            GetFilterList();
+        }
+
+        private void btn_Clean_Click(object sender, EventArgs e)
+        {
+            Clean();
+        }
     }
 }

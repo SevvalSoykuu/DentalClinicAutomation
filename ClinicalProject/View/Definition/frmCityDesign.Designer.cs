@@ -32,7 +32,7 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel3 = new System.Windows.Forms.Panel();
             this.check_Deleted = new System.Windows.Forms.CheckBox();
-            this.btn_Temizle = new System.Windows.Forms.Button();
+            this.btn_Clean = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.bttn_IlceleriDuzenle = new System.Windows.Forms.Button();
             this.btn_Duzenle = new System.Windows.Forms.Button();
@@ -50,7 +50,7 @@
             // panel1
             // 
             this.panel1.Controls.Add(this.panel3);
-            this.panel1.Controls.Add(this.btn_Temizle);
+            this.panel1.Controls.Add(this.btn_Clean);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Right;
             this.panel1.Location = new System.Drawing.Point(551, 0);
             this.panel1.Name = "panel1";
@@ -69,25 +69,26 @@
             // check_Deleted
             // 
             this.check_Deleted.AutoSize = true;
-            this.check_Deleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.check_Deleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.check_Deleted.Location = new System.Drawing.Point(0, 4);
             this.check_Deleted.Name = "check_Deleted";
-            this.check_Deleted.Size = new System.Drawing.Size(100, 24);
+            this.check_Deleted.Size = new System.Drawing.Size(89, 22);
             this.check_Deleted.TabIndex = 49;
             this.check_Deleted.Text = "Silinenler";
             this.check_Deleted.UseVisualStyleBackColor = true;
             this.check_Deleted.CheckedChanged += new System.EventHandler(this.m_checkDeleted_CheckedChanged);
             // 
-            // btn_Temizle
+            // btn_Clean
             // 
-            this.btn_Temizle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_Temizle.ForeColor = System.Drawing.Color.Black;
-            this.btn_Temizle.Location = new System.Drawing.Point(11, 384);
-            this.btn_Temizle.Name = "btn_Temizle";
-            this.btn_Temizle.Size = new System.Drawing.Size(130, 40);
-            this.btn_Temizle.TabIndex = 50;
-            this.btn_Temizle.Text = "Temizle";
-            this.btn_Temizle.UseVisualStyleBackColor = true;
+            this.btn_Clean.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Clean.ForeColor = System.Drawing.Color.Black;
+            this.btn_Clean.Location = new System.Drawing.Point(15, 388);
+            this.btn_Clean.Name = "btn_Clean";
+            this.btn_Clean.Size = new System.Drawing.Size(122, 28);
+            this.btn_Clean.TabIndex = 50;
+            this.btn_Clean.Text = "Temizle";
+            this.btn_Clean.UseVisualStyleBackColor = true;
+            this.btn_Clean.Click += new System.EventHandler(this.btn_Clean_Click);
             // 
             // panel2
             // 
@@ -98,18 +99,18 @@
             this.panel2.Controls.Add(this.txt_Id);
             this.panel2.Controls.Add(this.txt_Deger);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel2.Location = new System.Drawing.Point(0, 339);
+            this.panel2.Location = new System.Drawing.Point(0, 345);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(551, 100);
+            this.panel2.Size = new System.Drawing.Size(551, 94);
             this.panel2.TabIndex = 1;
             // 
             // bttn_IlceleriDuzenle
             // 
-            this.bttn_IlceleriDuzenle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.bttn_IlceleriDuzenle.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.bttn_IlceleriDuzenle.ForeColor = System.Drawing.Color.Black;
-            this.bttn_IlceleriDuzenle.Location = new System.Drawing.Point(198, 45);
+            this.bttn_IlceleriDuzenle.Location = new System.Drawing.Point(215, 43);
             this.bttn_IlceleriDuzenle.Name = "bttn_IlceleriDuzenle";
-            this.bttn_IlceleriDuzenle.Size = new System.Drawing.Size(148, 40);
+            this.bttn_IlceleriDuzenle.Size = new System.Drawing.Size(135, 26);
             this.bttn_IlceleriDuzenle.TabIndex = 61;
             this.bttn_IlceleriDuzenle.Text = "İlçeleri Düzenle";
             this.bttn_IlceleriDuzenle.UseVisualStyleBackColor = true;
@@ -117,11 +118,11 @@
             // 
             // btn_Duzenle
             // 
-            this.btn_Duzenle.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Duzenle.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_Duzenle.ForeColor = System.Drawing.Color.Black;
-            this.btn_Duzenle.Location = new System.Drawing.Point(62, 45);
+            this.btn_Duzenle.Location = new System.Drawing.Point(79, 43);
             this.btn_Duzenle.Name = "btn_Duzenle";
-            this.btn_Duzenle.Size = new System.Drawing.Size(130, 40);
+            this.btn_Duzenle.Size = new System.Drawing.Size(130, 26);
             this.btn_Duzenle.TabIndex = 57;
             this.btn_Duzenle.Text = "Düzenle";
             this.btn_Duzenle.UseVisualStyleBackColor = true;
@@ -139,12 +140,12 @@
             // lbl_Baslik
             // 
             this.lbl_Baslik.AutoSize = true;
-            this.lbl_Baslik.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lbl_Baslik.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.lbl_Baslik.Location = new System.Drawing.Point(8, 10);
             this.lbl_Baslik.Name = "lbl_Baslik";
-            this.lbl_Baslik.Size = new System.Drawing.Size(48, 20);
+            this.lbl_Baslik.Size = new System.Drawing.Size(66, 18);
             this.lbl_Baslik.TabIndex = 58;
-            this.lbl_Baslik.Text = "Şehir";
+            this.lbl_Baslik.Text = "Şehir Adı";
             // 
             // txt_Id
             // 
@@ -156,7 +157,7 @@
             // txt_Deger
             // 
             this.txt_Deger.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_Deger.Location = new System.Drawing.Point(62, 7);
+            this.txt_Deger.Location = new System.Drawing.Point(79, 6);
             this.txt_Deger.Name = "txt_Deger";
             this.txt_Deger.Size = new System.Drawing.Size(232, 27);
             this.txt_Deger.TabIndex = 56;
@@ -170,7 +171,7 @@
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(551, 339);
+            this.dataGridView1.Size = new System.Drawing.Size(551, 345);
             this.dataGridView1.TabIndex = 2;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
@@ -207,7 +208,7 @@
         private System.Windows.Forms.TextBox txt_Id;
         private System.Windows.Forms.TextBox txt_Deger;
         private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.Button btn_Temizle;
+        private System.Windows.Forms.Button btn_Clean;
         private System.Windows.Forms.CheckBox check_Deleted;
         private System.Windows.Forms.Panel panel3;
     }

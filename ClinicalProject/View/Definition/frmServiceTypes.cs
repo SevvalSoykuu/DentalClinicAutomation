@@ -22,97 +22,99 @@ namespace ClinicalProject.View.Definition
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@"  Select ServiceTypeId As 'id'  
- ,TypeName As 'Hizmet Türü'
- ,InsertDateTime as 'Kayıt Tarihi'
- ,UpdateDateTime As 'Güncelleme Tarihi'
- from ServiceTypes
-where status = @Status  
- Order By InsertDateTime", Connection);
-
-            da.SelectCommand.Parameters.AddWithValue("@Status", checkDeleted);
+            SqlCommand cmd=new SqlCommand("sel_ServiceTypesByColumn", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;  
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            cmd.Parameters.AddWithValue("@Status", checkDeleted);
             DataTable dt = new DataTable();
             da.Fill(dt);
             dataGridView1.DataSource = dt;
-            dataGridView1.Columns["id"].Width = 2;
-            dataGridView1.Columns["id"].MinimumWidth = 2;
-            dataGridView1.Columns["id"].AutoSizeMode = DataGridViewAutoSizeColumnMode.NotSet;
-
             Connection.Close();
-            GridButonlariniGoster();
-            dataGridView1.Columns["colSil"].HeaderText = check_Deleted.Checked ? "Geri Yükle" : "Sil";
-            ((DataGridViewButtonColumn)dataGridView1.Columns["colSil"]).Text = check_Deleted.Checked ? "Geri Yükle" : "sil";
         }
         private void GridButonlariniGoster()
         {
-            if (dataGridView1.Columns.Contains("colGuncelle")) return;
-            DataGridViewButtonColumn colGuncelle = new DataGridViewButtonColumn();
-            colGuncelle.Name = "colGuncelle";
-            colGuncelle.HeaderText = "Güncelle";
-            colGuncelle.Text = "Güncelle";
-            colGuncelle.UseColumnTextForButtonValue = true;
+            if (dataGridView1.Columns.Contains("colUpdate")) return;
+            DataGridViewButtonColumn colUpdate = new DataGridViewButtonColumn();
+            colUpdate.Name = "colUpdate";
+            colUpdate.HeaderText = "Güncelle";
+            colUpdate.Text = "Güncelle";
+            colUpdate.UseColumnTextForButtonValue = true;
 
-            DataGridViewButtonColumn colSil = new DataGridViewButtonColumn();
-            colSil.Name = "colSil";
-            colSil.HeaderText = "Sil";
-            colSil.Text = "Sil";
-            colSil.UseColumnTextForButtonValue = true;
+            DataGridViewButtonColumn colDelete = new DataGridViewButtonColumn();
+            colDelete.Name = "colDelete";
+            colDelete.HeaderText = "Sil";
+            colDelete.Text = "Sil";
+            colDelete.UseColumnTextForButtonValue = true;
 
-            dataGridView1.Columns.Add(colGuncelle);
-            dataGridView1.Columns.Add(colSil);
-            colGuncelle.DisplayIndex = 0;
-            colSil.DisplayIndex = 1;
+            dataGridView1.Columns.Add(colUpdate);
+            dataGridView1.Columns.Add(colDelete);
+            colUpdate.DisplayIndex = 0;
+            colDelete.DisplayIndex = 1;
+            colUpdate.Width = 50;
+            colDelete.Width = 50;
         }
         private void frmServiceTypes_Load(object sender, EventArgs e)
         {
-            GetList(check_Deleted.Checked);
+            GetFilterList();
         }
-
+        private void GetFilterList()
+        {
+            GetList(!check_Deleted.Checked);
+            GridButonlariniGoster();
+            dataGridView1.Columns["colDelete"].HeaderText = check_Deleted.Checked ? "Geri Yükle" : "Sil";
+            ((DataGridViewButtonColumn)dataGridView1.Columns["colDelete"]).Text = check_Deleted.Checked ? "Geri Yükle" : "sil";
+            GetColumns();
+        }
+        private void GetColumns()
+        {
+            dataGridView1.Columns["ServiceTypeId"].Visible = false;
+            dataGridView1.Columns["TypeName"].HeaderText = "Hizmet Tipi";
+            dataGridView1.Columns["InsertDateTime"].HeaderText = "Kayıt Tarihi";
+            dataGridView1.Columns["UpdateDateTime"].HeaderText = "Güncelleme Tarihi";
+        }
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
 
-            int id = Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["id"].Value) != null ? Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["id"].Value) : 0;
+            int id = Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["ServiceTypeId"].Value) != null ? Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["ServiceTypeId"].Value) : 0;
             string ColumnName = dataGridView1.Columns[e.ColumnIndex].Name;
-            if (ColumnName == "colSil")
+            if (ColumnName == "colDelete")
                 SilveyaGeriYukle(id);
-            else if (ColumnName == "colGuncelle")
+            else if (ColumnName == "colUpdate")
                 GuncelleyeHazırla(e.RowIndex, id);
         }
         private void GuncelleyeHazırla(int rowIndex, int id)
         {
-            txt_Deger.Text = dataGridView1.Rows[rowIndex].Cells["Hizmet Türü"].Value.ToString();
+            txt_Deger.Text = dataGridView1.Rows[rowIndex].Cells["TypeName"].Value.ToString();
             txt_Id.Text = id.ToString();
         }
 
         private void SilveyaGeriYukle(int id)
         {
             bool silinenlerGosteriliyor = check_Deleted.Checked;
-            int yenistatus = silinenlerGosteriliyor ? 1 : 0;
+            int newstatus = silinenlerGosteriliyor ? 1 : 0;
             string mesaj = silinenlerGosteriliyor ? "Geri yüklemek istediğinize emin misiniz?" : "Silmek istediğinize emin misiniz?";
             if (MessageBox.Show(mesaj, "Onay", MessageBoxButtons.YesNo) != DialogResult.Yes)
                 return;
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand("UPDATE ServiceTypes SET Status=@Status WHERE ServiceTypeId=@Id", Connection);
-            komut.Parameters.AddWithValue("@Status", yenistatus);
-            komut.Parameters.AddWithValue("@Id", id);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("del_ServiceTypes", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@Status", newstatus);
+            cmd.Parameters.AddWithValue("@ServiceTypeId", id);
+            cmd.ExecuteNonQuery();
             Connection.Close();
-            GetList(check_Deleted.Checked);
+            Clean();
         }
-        private void Temizle()
-        {
-            txt_Id.Text = "";
-            txt_Deger.Text = "";
-        }
-
         private void m_checkDeleted_CheckedChanged(object sender, EventArgs e)
         {
-            GetList(check_Deleted.Checked);
+           GetFilterList();
         }
-
         private void btn_Kaydet_Click(object sender, EventArgs e)
+        {
+            Save();  
+        }
+        private void Save()
         {
             if (string.IsNullOrWhiteSpace(txt_Deger.Text))
             {
@@ -121,24 +123,22 @@ where status = @Status
             }
             if (string.IsNullOrWhiteSpace(txt_Id.Text))
             {
-                Kaydet();
+                Insert();
             }
             else
             {
                 Update();
-               
             }
-            GetList(check_Deleted.Checked);
-            Temizle();
+            Clean();
         }
-
-        private void Kaydet()
+        private void Insert()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand("INSERT INTO ServiceTypes (TypeName) VALUES (@TypeName)", Connection);
-            komut.Parameters.AddWithValue("@TypeName", txt_Deger.Text);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("insert_ServiceTypes", Connection);
+            cmd.CommandType= CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@TypeName", txt_Deger.Text);
+            cmd.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Kayıt başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
@@ -146,13 +146,25 @@ where status = @Status
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand("UPDATE ServiceTypes SET TypeName=@TypeName, UpdateDateTime=@UpdateDateTime WHERE ServiceTypeId=@Id", Connection);
-            komut.Parameters.AddWithValue("@TypeName", txt_Deger.Text);
-            komut.Parameters.AddWithValue("@Id", Convert.ToInt32(txt_Id.Text));
-            komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("upt_ServiceTypes", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@TypeName", txt_Deger.Text);
+            cmd.Parameters.AddWithValue("@ServiceTypeId", Convert.ToInt32(txt_Id.Text));
+            cmd.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
+            cmd.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        private void Clean()
+        {
+            txt_Deger.Text = "";
+            txt_Id.Text = "";
+            check_Deleted.Checked = false;
+            GetFilterList();
+        }
+        private void btn_Clean_Click(object sender, EventArgs e)
+        {
+            Clean();
         }
     }
 }

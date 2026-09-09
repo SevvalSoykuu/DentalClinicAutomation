@@ -22,6 +22,7 @@ namespace ClinicalProject.View.Definition
         public string CityName { get; set; }
         private void frmDistrictDesign_Load(object sender, EventArgs e)
         {
+            lbl_City.Text = CityName + " İlçeleri";
             GetFilterList();
         }
         SqlConnection Connection = new SqlConnection("Data Source=SEVVALL\\MSSQLSERVER2;Initial Catalog=Hastane;Integrated Security=True");
@@ -48,7 +49,6 @@ namespace ClinicalProject.View.Definition
             ((DataGridViewButtonColumn)dataGridView1.Columns["colSil"]).Text = check_Deleted.Checked ? "Geri Yükle" : "sil";
             
         }
-
         private void GetColumns()
         {
             dataGridView1.Columns["DistrictId"].Visible = false;
@@ -135,13 +135,21 @@ namespace ClinicalProject.View.Definition
             cmd.Parameters.AddWithValue("@DistrictId",id);
             cmd.ExecuteNonQuery();
             Connection.Close();
-
+            Clean();
+            if (YeniStatus == 0)
+            {
+                MessageBox.Show("Kayıt başarıyla Silindi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                MessageBox.Show("Kayıt başarıyla geri yüklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            
         }
         private void btn_Kaydet_Click(object sender, EventArgs e)
         {
             Save();
         }
-
         private void Save()
         {
             if (string.IsNullOrWhiteSpace(txt_Deger.Text))
@@ -157,22 +165,22 @@ namespace ClinicalProject.View.Definition
             {
                 Update();
             }
-            GetFilterList();
             Clean();
         }
-
         private void Clean()
         {
             txt_Id.Text = "";
             txt_Deger.Text = "";
-        }
-        private void btn_Temizle_Click(object sender, EventArgs e)
-        {
-            Clean();
+            check_Deleted.Checked = false;
+            GetFilterList();
         }
         private void m_checkDeleted_CheckedChanged(object sender, EventArgs e)
         {
             GetFilterList();
+        }
+        private void btn_Clean_Click(object sender, EventArgs e)
+        {
+            Clean();
         }
     }
 }
