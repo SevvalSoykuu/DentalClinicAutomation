@@ -60,6 +60,7 @@ namespace ClinicalProject.View.Employee
         private void frmEmployeePaymentTypes_Load(object sender, EventArgs e)
         {
             GetFilterList();
+            dataGridView1.AllowUserToAddRows = false;
         }
 
         private void GetFilterList()

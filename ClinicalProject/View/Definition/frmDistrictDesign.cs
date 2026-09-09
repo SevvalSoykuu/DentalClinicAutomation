@@ -24,6 +24,7 @@ namespace ClinicalProject.View.Definition
         {
             lbl_City.Text = CityName + " İlçeleri";
             GetFilterList();
+            dataGridView1.AllowUserToAddRows = false;
         }
         SqlConnection Connection = new SqlConnection("Data Source=SEVVALL\\MSSQLSERVER2;Initial Catalog=Hastane;Integrated Security=True");
         private void GetList(bool checkDeleted)

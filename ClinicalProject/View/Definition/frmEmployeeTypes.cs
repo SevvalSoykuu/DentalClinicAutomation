@@ -35,6 +35,7 @@ namespace ClinicalProject.View.Employee
         private void frmEmployeeTypes_Load(object sender, EventArgs e)
         {
             GetFilterList();
+            dataGridView1.AllowUserToAddRows = false;
         }
         private void GetFilterList()
         {
@@ -55,7 +56,7 @@ namespace ClinicalProject.View.Employee
         {
             if (dataGridView1.Columns.Contains("colUpdate")) return;
 
-          DataGridViewButtonColumn colUpdate = new DataGridViewButtonColumn();
+            DataGridViewButtonColumn colUpdate = new DataGridViewButtonColumn();
             colUpdate.Name = "colUpdate";
             colUpdate.HeaderText = "Güncelle";
             colUpdate.Text = "Güncelle";
@@ -80,13 +81,13 @@ namespace ClinicalProject.View.Employee
         }
         private void SilVeyaGeriYukle(int id)
         {
-            bool ShowDeleted=check_Deleted.Checked;
+            bool ShowDeleted = check_Deleted.Checked;
             int newStatus = ShowDeleted ? 1 : 0;
-            
+
             string mesaj = ShowDeleted ? "Geri yüklemek istediğinize emin misiniz?" : "Silmek istediğinize emin misiniz?";
             if (MessageBox.Show(mesaj, "Onay", MessageBoxButtons.YesNo) != DialogResult.Yes)
                 return;
-            if(Connection.State == ConnectionState.Closed)
+            if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
             SqlCommand cmd = new SqlCommand("del_EmployeeTypes", Connection);
             cmd.CommandType = CommandType.StoredProcedure;
@@ -104,10 +105,10 @@ namespace ClinicalProject.View.Employee
             }
             Clean();
         }
-        private void GuncelleyeHazirla(int rowindex ,int id)
+        private void GuncelleyeHazirla(int rowindex, int id)
         {
             txt_Id.Text = Convert.ToString(id);
-            txt_Deger.Text= dataGridView1.Rows[rowindex].Cells["TypeName"].Value.ToString();
+            txt_Deger.Text = dataGridView1.Rows[rowindex].Cells["TypeName"].Value.ToString();
         }
         private void btn_Kaydet_Click(object sender, EventArgs e)
         {
@@ -132,24 +133,24 @@ namespace ClinicalProject.View.Employee
         }
         private void Update()
         {
-            if(Connection.State == ConnectionState.Closed)
+            if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
             SqlCommand cmd = new SqlCommand("upt_EmployeeTypes", Connection);
-            cmd.CommandType=CommandType.StoredProcedure;
+            cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@EmployeeTypeId", txt_Id.Text);
-            cmd.Parameters.AddWithValue("@TypeName",txt_Deger.Text);
-            cmd.Parameters.AddWithValue("@UpdateDateTime",DateTime.Now);
+            cmd.Parameters.AddWithValue("@TypeName", txt_Deger.Text);
+            cmd.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
             cmd.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void Insert()
         {
-            if(Connection.State == ConnectionState.Closed)
+            if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
             SqlCommand cmd = new SqlCommand("insert_EmployeeTypes", Connection);
             cmd.CommandType = CommandType.StoredProcedure;
-            cmd.Parameters.AddWithValue("@TypeName",txt_Deger.Text);
+            cmd.Parameters.AddWithValue("@TypeName", txt_Deger.Text);
             cmd.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Kayıt başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -157,14 +158,20 @@ namespace ClinicalProject.View.Employee
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
-            int id= dataGridView1.Rows[e.RowIndex].Cells["EmployeeTypeId"].Value != null ? Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["EmployeeTypeId"].Value) : 0;
+            if (dataGridView1.Rows[e.RowIndex].IsNewRow) return;
 
+            var id = dataGridView1.Rows[e.RowIndex].Cells["EmployeeTypeId"].Value
+               if (id == null && id == DBNull.Value)
+            {
+                MessageBox.Show("Bu satırda geçerli bir kayıt bulunamadı.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             string kolonAdi = dataGridView1.Columns[e.ColumnIndex].Name;
-
+            int idValue = Convert.ToInt32(id);
             if (kolonAdi == "colDelete")
-                SilVeyaGeriYukle(id);
+                SilVeyaGeriYukle(idValue);
             else if (kolonAdi == "colUpdate")
-                GuncelleyeHazirla(e.RowIndex,id); //buradak rowIndex, tıklanan satırın indexini temsil eder ve GuncelleyeHazirla metoduna iletilir.
+                GuncelleyeHazirla(e.RowIndex, idValue); //buradak rowIndex, tıklanan satırın indexini temsil eder ve GuncelleyeHazirla metoduna iletilir.
         }
         private void Clean()
         {

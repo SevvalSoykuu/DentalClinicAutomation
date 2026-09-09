@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DocumentFormat.OpenXml.Wordprocessing;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -22,52 +23,42 @@ namespace ClinicalProject.View.Accounting
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@" Select  StockTypeId As 'id'
-   ,TypeName AS 'Çeşit Adı'
-   ,InsertDateTime As 'Kayıt Tarihi'
-   ,UpdateDateTime As 'Güncelleme Tarihi'  
-    from StockType
-	WHERE Status = @Status
-	Order By InsertDateTime ", Connection);
+            SqlCommand cmd = new SqlCommand("sel_StockTypeByColumn",Connection);
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            cmd.CommandType = CommandType.StoredProcedure;
             da.SelectCommand.Parameters.AddWithValue("@Status", checkDeleted);
             DataTable dt = new DataTable();
             da.Fill(dt);
-            dataGridView1.DataSource = dt;
-            dataGridView1.Columns["id"].Width = 2;
-            dataGridView1.Columns["id"].MinimumWidth = 2;
-            dataGridView1.Columns["id"].AutoSizeMode = DataGridViewAutoSizeColumnMode.NotSet;
+            dataGridView1.DataSource = dt;        
             Connection.Close();
-            GridButonlariniEkle();
-            dataGridView1.Columns["colSil"].HeaderText = check_Deleted.Checked ? "Geri Yükle" : "Sil";
-            ((DataGridViewButtonColumn)dataGridView1.Columns["colSil"]).Text = check_Deleted.Checked ? "Geri Yükle" : "sil";
-
         }
-
         private void GridButonlariniEkle()
         {
+            if (dataGridView1.Columns.Contains("colUpdate")) return;
+            DataGridViewButtonColumn colUpdate = new DataGridViewButtonColumn();
+            colUpdate.Name = "colUpdate";
+            colUpdate.HeaderText = "Güncelle";
+            colUpdate.Text = "Güncelle";
+            colUpdate.UseColumnTextForButtonValue = true;
 
-            if (dataGridView1.Columns.Contains("colGuncelle")) return;
-            DataGridViewButtonColumn colGuncelle = new DataGridViewButtonColumn();
-            colGuncelle.Name = "colGuncelle";
-            colGuncelle.HeaderText = "Güncelle";
-            colGuncelle.Text = "Güncelle";
-            colGuncelle.UseColumnTextForButtonValue = true;
+            DataGridViewButtonColumn colDelete = new DataGridViewButtonColumn();
+            colDelete.Name = "colDelete";
+            colDelete.HeaderText = "Sil";
+            colDelete.Text = "Sil";
+            colDelete.UseColumnTextForButtonValue = true;
 
-            DataGridViewButtonColumn colSil = new DataGridViewButtonColumn();
-            colSil.Name = "colSil";
-            colSil.HeaderText = "Sil";
-            colSil.Text = "Sil";
-            colSil.UseColumnTextForButtonValue = true;
-
-
-            dataGridView1.Columns.Add(colGuncelle);
-            dataGridView1.Columns.Add(colSil);
-            colGuncelle.DisplayIndex = 0;
-            colSil.DisplayIndex = 1;
-
+            dataGridView1.Columns.Add(colUpdate);
+            dataGridView1.Columns.Add(colDelete);
+            colUpdate.DisplayIndex = 0;
+            colDelete.DisplayIndex = 1;
+            colUpdate.Width = 50;
+            colDelete.Width = 50;
         }
-
         private void btn_Kaydet_Click(object sender, EventArgs e)
+        {
+            Save();
+        }
+        private void Save()
         {
             if (string.IsNullOrWhiteSpace(txt_Deger.Text))
             {
@@ -76,93 +67,111 @@ namespace ClinicalProject.View.Accounting
             }
             if (string.IsNullOrWhiteSpace(txt_Id.Text))
             {
-                Kaydet();
+                Insert();
             }
             else
             {
                 Update();
             }
-            GetList(check_Deleted.Checked);
-            Temizle();
+            Clean();
         }
         private void Update()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand(@"Update StockType Set TypeName=@TypeName, UpdateDateTime=@UpdateDateTime Where StockTypeId=@StockTypeId", Connection);
-            komut.Parameters.AddWithValue("@TypeName", txt_Deger.Text);
-            komut.Parameters.AddWithValue("@StockTypeId", txt_Id.Text);
-            komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("upt_StockType", Connection);
+            cmd.CommandType=CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@TypeName", txt_Deger.Text);
+            cmd.Parameters.AddWithValue("@StockTypeId", txt_Id.Text);
+            cmd.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
+            cmd.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
-        private void Kaydet()
+        private void Insert()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
 
-            SqlCommand komut = new SqlCommand(@"Insert into StockType(TypeName) Values (@TypeName)", Connection);
-            komut.Parameters.AddWithValue("@TypeName", txt_Deger.Text);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("insert_StockType", Connection);
+            cmd.CommandType=CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@TypeName", txt_Deger.Text);
+            cmd.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Kayıt başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
-
-        private void Temizle()
+        private void Clean()
         {
             txt_Deger.Text = "";
             txt_Id.Text = "";
+            check_Deleted.Checked = false;
+            GetFilterList();
         }
-
-        private void btn_Temizle_Click(object sender, EventArgs e)
-        {
-            Temizle();
-        }
-
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
-            int id = dataGridView1.Rows[e.RowIndex].Cells["id"].Value != null ? Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["id"].Value) : 0;
+            int id = dataGridView1.Rows[e.RowIndex].Cells["StockTypeId"].Value != null ? Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["StockTypeId"].Value) : 0;
             string columnName = dataGridView1.Columns[e.ColumnIndex].Name;
-            if (columnName == "colSil")
+            if (columnName == "colDelete")
                 SilVeyaGeriYukle(id);
-
-            else if (columnName == "colGuncelle")
+            else if (columnName == "colUpdate")
                 GuncelleyeHazirla(id, e.RowIndex);
         }
 
         private void GuncelleyeHazirla(int id, int rowIndex)
         {
-            txt_Deger.Text = dataGridView1.Rows[rowIndex].Cells["Çeşit Adı"].Value.ToString();
+            txt_Deger.Text = dataGridView1.Rows[rowIndex].Cells["TypeName"].Value.ToString();
             txt_Id.Text = id.ToString();
         }
 
         private void SilVeyaGeriYukle(int id)
         {
-            bool SilinenlerGosteriliyor = check_Deleted.Checked;
-            int yeniStatus = SilinenlerGosteriliyor ? 1 : 0;
-            string mesaj= SilinenlerGosteriliyor ? "Geri yüklemek istediğinize emin misiniz?" : "Silmek istediğinize emin misiniz?";
-            if (MessageBox.Show(mesaj, "Onay", MessageBoxButtons.YesNo) != DialogResult.Yes)
+            bool ShowDeleted = check_Deleted.Checked;
+            int newStatus = ShowDeleted ? 1 : 0;
+            string message= ShowDeleted ? "Geri yüklemek istediğinize emin misiniz?" : "Silmek istediğinize emin misiniz?";
+            if (MessageBox.Show(message, "Onay", MessageBoxButtons.YesNo) != DialogResult.Yes)
                 return;
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-
-            SqlCommand komut = new SqlCommand("UPDATE StockType Status=@Status where StockTypeId=@StockTypeId", Connection);
-            komut.Parameters.AddWithValue("@Status", yeniStatus);
-            komut.Parameters.AddWithValue("@StockTypeId", id);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("del_StockType", Connection);
+            cmd.CommandType=CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@Status", newStatus);
+            cmd.Parameters.AddWithValue("@StockTypeId", id);
+            cmd.ExecuteNonQuery();
+            if (newStatus == 0)
+            {
+                MessageBox.Show("Kayıt başarıyla silindi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                MessageBox.Show("Kayıt başarıyla geri yüklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            Clean();
             Connection.Close();
         }
-
         private void frmStockType_Load(object sender, EventArgs e)
         {
-          GetList(!check_Deleted.Checked);
+            GetFilterList();
+            dataGridView1.AllowUserToAddRows = false;
         }
-
-        private void check_Deleted_CheckedChanged(object sender, EventArgs e)
+        private void GetFilterList()
         {
             GetList(!check_Deleted.Checked);
+            GridButonlariniEkle();
+            dataGridView1.Columns["colDelete"].HeaderText = check_Deleted.Checked ? "Geri Yükle" : "Sil";
+            ((DataGridViewButtonColumn)dataGridView1.Columns["colDelete"]).Text = check_Deleted.Checked ? "Geri Yükle" : "sil";
+            GetColumns();
+        }
+        private void GetColumns()
+        {
+            dataGridView1.Columns["StockTypeId"].Visible = false;
+            dataGridView1.Columns["TypeName"].HeaderText = "Çalışan Tipi";
+            dataGridView1.Columns["InsertDateTime"].HeaderText = "Kayıt Tarihi";
+            dataGridView1.Columns["UpdateDateTime"].HeaderText = "Güncelleme Tarihi";
+        }
+        private void check_Deleted_CheckedChanged(object sender, EventArgs e)
+        {
+            GetFilterList();
         }
     }
 }

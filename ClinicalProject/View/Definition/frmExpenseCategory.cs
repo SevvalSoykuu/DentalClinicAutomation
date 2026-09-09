@@ -55,6 +55,7 @@ namespace ClinicalProject.View.Accounting
         private void frmExpenseCategory_Load(object sender, EventArgs e)
         {
             GetFilterList();
+            dataGridView1.AllowUserToAddRows = false;
         }
         private void GetFilterList()
         {

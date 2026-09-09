@@ -70,7 +70,8 @@ namespace ClinicalProject.View.Definition
         }
         private void frmCityDesign_Load(object sender, EventArgs e)
         {
-            GetFilterList();   
+            GetFilterList();
+            dataGridView1.AllowUserToAddRows = false;
         }
         private void GetFilterList()
         {

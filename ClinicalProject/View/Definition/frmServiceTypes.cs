@@ -56,6 +56,7 @@ namespace ClinicalProject.View.Definition
         private void frmServiceTypes_Load(object sender, EventArgs e)
         {
             GetFilterList();
+            dataGridView1.AllowUserToAddRows = false;
         }
         private void GetFilterList()
         {
@@ -91,19 +92,27 @@ namespace ClinicalProject.View.Definition
 
         private void SilveyaGeriYukle(int id)
         {
-            bool silinenlerGosteriliyor = check_Deleted.Checked;
-            int newstatus = silinenlerGosteriliyor ? 1 : 0;
-            string mesaj = silinenlerGosteriliyor ? "Geri yüklemek istediğinize emin misiniz?" : "Silmek istediğinize emin misiniz?";
-            if (MessageBox.Show(mesaj, "Onay", MessageBoxButtons.YesNo) != DialogResult.Yes)
+            bool ShowDeleted = check_Deleted.Checked;
+            int newStatus = ShowDeleted ? 1 : 0;
+            string message = ShowDeleted ? "Geri yüklemek istediğinize emin misiniz?" : "Silmek istediğinize emin misiniz?";
+            if (MessageBox.Show(message, "Onay", MessageBoxButtons.YesNo) != DialogResult.Yes)
                 return;
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
             SqlCommand cmd = new SqlCommand("del_ServiceTypes", Connection);
             cmd.CommandType = CommandType.StoredProcedure;
-            cmd.Parameters.AddWithValue("@Status", newstatus);
+            cmd.Parameters.AddWithValue("@Status", newStatus);
             cmd.Parameters.AddWithValue("@ServiceTypeId", id);
             cmd.ExecuteNonQuery();
             Connection.Close();
+            if (newStatus == 0)
+            {
+                MessageBox.Show("Kayıt başarıyla silindi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                MessageBox.Show("Kayıt başarıyla geri yüklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
             Clean();
         }
         private void m_checkDeleted_CheckedChanged(object sender, EventArgs e)
