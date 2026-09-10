@@ -325,16 +325,16 @@
             // 
             // cmb_Employee
             // 
-            this.cmb_Employee.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_Employee.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.cmb_Employee.FormattingEnabled = true;
             this.cmb_Employee.Location = new System.Drawing.Point(138, 258);
             this.cmb_Employee.Name = "cmb_Employee";
-            this.cmb_Employee.Size = new System.Drawing.Size(117, 28);
+            this.cmb_Employee.Size = new System.Drawing.Size(117, 26);
             this.cmb_Employee.TabIndex = 52;
             // 
             // txt_Description
             // 
-            this.txt_Description.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_Description.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txt_Description.ForeColor = System.Drawing.Color.Black;
             this.txt_Description.Location = new System.Drawing.Point(137, 294);
             this.txt_Description.Multiline = true;
@@ -376,7 +376,7 @@
             // 
             // cmb_AppointmentEndHour
             // 
-            this.cmb_AppointmentEndHour.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_AppointmentEndHour.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.cmb_AppointmentEndHour.FormattingEnabled = true;
             this.cmb_AppointmentEndHour.Items.AddRange(new object[] {
             "09:00",
@@ -410,16 +410,16 @@
             "00:00"});
             this.cmb_AppointmentEndHour.Location = new System.Drawing.Point(138, 195);
             this.cmb_AppointmentEndHour.Name = "cmb_AppointmentEndHour";
-            this.cmb_AppointmentEndHour.Size = new System.Drawing.Size(117, 28);
+            this.cmb_AppointmentEndHour.Size = new System.Drawing.Size(117, 26);
             this.cmb_AppointmentEndHour.TabIndex = 43;
             // 
             // dtp_AppointmentTime
             // 
-            this.dtp_AppointmentTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.dtp_AppointmentTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.dtp_AppointmentTime.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtp_AppointmentTime.Location = new System.Drawing.Point(138, 226);
             this.dtp_AppointmentTime.Name = "dtp_AppointmentTime";
-            this.dtp_AppointmentTime.Size = new System.Drawing.Size(117, 27);
+            this.dtp_AppointmentTime.Size = new System.Drawing.Size(117, 24);
             this.dtp_AppointmentTime.TabIndex = 41;
             // 
             // label13
@@ -446,7 +446,7 @@
             // 
             // cmb_AppointmentStartHour
             // 
-            this.cmb_AppointmentStartHour.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_AppointmentStartHour.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.cmb_AppointmentStartHour.FormattingEnabled = true;
             this.cmb_AppointmentStartHour.Items.AddRange(new object[] {
             "09:00",
@@ -480,7 +480,7 @@
             "00:00"});
             this.cmb_AppointmentStartHour.Location = new System.Drawing.Point(138, 164);
             this.cmb_AppointmentStartHour.Name = "cmb_AppointmentStartHour";
-            this.cmb_AppointmentStartHour.Size = new System.Drawing.Size(117, 28);
+            this.cmb_AppointmentStartHour.Size = new System.Drawing.Size(117, 26);
             this.cmb_AppointmentStartHour.TabIndex = 17;
             // 
             // panel2

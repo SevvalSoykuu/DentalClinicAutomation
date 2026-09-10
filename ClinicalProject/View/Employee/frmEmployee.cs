@@ -418,6 +418,7 @@ namespace ClinicalProject.View
             {
                 try
                 {
+                    //MessageBox.Show(id.ToString());
                     Delete(id);
                     GetFilterList();
                 }
@@ -490,7 +491,6 @@ namespace ClinicalProject.View
             frmEmployeeAccounting frmEmployeeAccounting = new frmEmployeeAccounting();
             frmEmployeeAccounting.EmployeeId = SelectedEmployeeId;
             frmEmployeeAccounting.ShowDialog();
-           
         }
     }
 }

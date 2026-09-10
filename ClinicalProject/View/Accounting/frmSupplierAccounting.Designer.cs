@@ -88,11 +88,11 @@
             this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dataGridView1.Location = new System.Drawing.Point(0, 129);
+            this.dataGridView1.Location = new System.Drawing.Point(0, 113);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(875, 471);
+            this.dataGridView1.Size = new System.Drawing.Size(875, 487);
             this.dataGridView1.TabIndex = 2;
             // 
             // panel4
@@ -114,7 +114,7 @@
             this.btn_Edit.ForeColor = System.Drawing.Color.Black;
             this.btn_Edit.Location = new System.Drawing.Point(615, 0);
             this.btn_Edit.Name = "btn_Edit";
-            this.btn_Edit.Size = new System.Drawing.Size(130, 35);
+            this.btn_Edit.Size = new System.Drawing.Size(130, 40);
             this.btn_Edit.TabIndex = 36;
             this.btn_Edit.Text = "Düzenle";
             this.btn_Edit.UseVisualStyleBackColor = true;
@@ -127,7 +127,7 @@
             this.btn_Delete.ForeColor = System.Drawing.Color.Black;
             this.btn_Delete.Location = new System.Drawing.Point(745, 0);
             this.btn_Delete.Name = "btn_Delete";
-            this.btn_Delete.Size = new System.Drawing.Size(130, 35);
+            this.btn_Delete.Size = new System.Drawing.Size(130, 40);
             this.btn_Delete.TabIndex = 35;
             this.btn_Delete.Text = "Sil";
             this.btn_Delete.UseVisualStyleBackColor = true;
@@ -137,11 +137,11 @@
             // 
             this.label11.AutoSize = true;
             this.label11.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label11.ForeColor = System.Drawing.Color.Black;
-            this.label11.Location = new System.Drawing.Point(0, 35);
+            this.label11.Location = new System.Drawing.Point(0, 40);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(163, 28);
+            this.label11.Size = new System.Drawing.Size(138, 23);
             this.label11.TabIndex = 33;
             this.label11.Text = "Firma Muhasebe";
             // 
@@ -160,7 +160,7 @@
             this.panel3.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel3.Location = new System.Drawing.Point(0, 0);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(875, 129);
+            this.panel3.Size = new System.Drawing.Size(875, 113);
             this.panel3.TabIndex = 1;
             // 
             // check_Unpaid
@@ -205,7 +205,7 @@
             this.btn_ExceldeAc.ForeColor = System.Drawing.Color.Black;
             this.btn_ExceldeAc.Location = new System.Drawing.Point(292, 72);
             this.btn_ExceldeAc.Name = "btn_ExceldeAc";
-            this.btn_ExceldeAc.Size = new System.Drawing.Size(130, 40);
+            this.btn_ExceldeAc.Size = new System.Drawing.Size(130, 31);
             this.btn_ExceldeAc.TabIndex = 64;
             this.btn_ExceldeAc.Text = "Excele Çevir";
             this.btn_ExceldeAc.UseVisualStyleBackColor = true;
@@ -227,7 +227,7 @@
             this.btn_Clean.ForeColor = System.Drawing.Color.Black;
             this.btn_Clean.Location = new System.Drawing.Point(155, 72);
             this.btn_Clean.Name = "btn_Clean";
-            this.btn_Clean.Size = new System.Drawing.Size(130, 40);
+            this.btn_Clean.Size = new System.Drawing.Size(130, 31);
             this.btn_Clean.TabIndex = 60;
             this.btn_Clean.Text = "Temizle";
             this.btn_Clean.UseVisualStyleBackColor = true;
@@ -250,7 +250,7 @@
             this.btn_List.ForeColor = System.Drawing.Color.Black;
             this.btn_List.Location = new System.Drawing.Point(19, 72);
             this.btn_List.Name = "btn_List";
-            this.btn_List.Size = new System.Drawing.Size(130, 40);
+            this.btn_List.Size = new System.Drawing.Size(130, 31);
             this.btn_List.TabIndex = 59;
             this.btn_List.Text = "Listele";
             this.btn_List.UseVisualStyleBackColor = true;
@@ -301,11 +301,11 @@
             // txt_SupplierId
             // 
             this.txt_SupplierId.Enabled = false;
-            this.txt_SupplierId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_SupplierId.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txt_SupplierId.Location = new System.Drawing.Point(104, 3);
             this.txt_SupplierId.Margin = new System.Windows.Forms.Padding(5);
             this.txt_SupplierId.Name = "txt_SupplierId";
-            this.txt_SupplierId.Size = new System.Drawing.Size(37, 28);
+            this.txt_SupplierId.Size = new System.Drawing.Size(37, 26);
             this.txt_SupplierId.TabIndex = 88;
             this.txt_SupplierId.Text = "0";
             // 
@@ -323,11 +323,11 @@
             // txt_SupplierAccountingId
             // 
             this.txt_SupplierAccountingId.Enabled = false;
-            this.txt_SupplierAccountingId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_SupplierAccountingId.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txt_SupplierAccountingId.Location = new System.Drawing.Point(34, 3);
             this.txt_SupplierAccountingId.Margin = new System.Windows.Forms.Padding(5);
             this.txt_SupplierAccountingId.Name = "txt_SupplierAccountingId";
-            this.txt_SupplierAccountingId.Size = new System.Drawing.Size(60, 28);
+            this.txt_SupplierAccountingId.Size = new System.Drawing.Size(60, 26);
             this.txt_SupplierAccountingId.TabIndex = 87;
             this.txt_SupplierAccountingId.Text = "0";
             // 
@@ -382,7 +382,7 @@
             this.lblSupplierName.AutoSize = true;
             this.lblSupplierName.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.lblSupplierName.ForeColor = System.Drawing.Color.Black;
-            this.lblSupplierName.Location = new System.Drawing.Point(2, 61);
+            this.lblSupplierName.Location = new System.Drawing.Point(6, 48);
             this.lblSupplierName.Name = "lblSupplierName";
             this.lblSupplierName.Size = new System.Drawing.Size(70, 18);
             this.lblSupplierName.TabIndex = 69;
@@ -437,7 +437,7 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label3.ForeColor = System.Drawing.Color.Black;
-            this.label3.Location = new System.Drawing.Point(-1, 106);
+            this.label3.Location = new System.Drawing.Point(3, 106);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(68, 18);
             this.label3.TabIndex = 66;
@@ -445,11 +445,11 @@
             // 
             // btn_Save
             // 
-            this.btn_Save.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Save.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_Save.ForeColor = System.Drawing.Color.Black;
-            this.btn_Save.Location = new System.Drawing.Point(120, 536);
+            this.btn_Save.Location = new System.Drawing.Point(120, 523);
             this.btn_Save.Name = "btn_Save";
-            this.btn_Save.Size = new System.Drawing.Size(158, 40);
+            this.btn_Save.Size = new System.Drawing.Size(158, 27);
             this.btn_Save.TabIndex = 65;
             this.btn_Save.Text = "Kaydet";
             this.btn_Save.UseVisualStyleBackColor = true;

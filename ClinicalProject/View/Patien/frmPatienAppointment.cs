@@ -83,15 +83,15 @@ namespace ClinicalProject.View.Patien
 
             }
             if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlCommand komut = new SqlCommand("Insert Appointments(PatienId,EmployeeId,Description,AppointmentDate,StartTime,EndTime) values (@PatienId,@EmployeeId,@Description,@AppointmentDate,@StartTime,@EndTime)", Connection);
-            komut.Parameters.AddWithValue("@PatienId", SelectedPatienId);
-            komut.Parameters.AddWithValue("@EmployeeId", cmb_Employee.SelectedValue);
-            komut.Parameters.AddWithValue("@Description", txt_Description.Text);
-            komut.Parameters.AddWithValue("@AppointmentDate", dtp_AppointmentTime.Value.ToString("yyyy-MM-dd"));
-            komut.Parameters.AddWithValue("@StartTime", StartTime);
-            komut.Parameters.AddWithValue("@EndTime", EndTime);
-            //komut.Parameters.AddWithValue("@PatienFileId", SelectedPatienFileId);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("Insert Appointments(PatienId,EmployeeId,Description,AppointmentDate,StartTime,EndTime,RequiresSurgery) values (@PatienId,@EmployeeId,@Description,@AppointmentDate,@StartTime,@EndTime,RequiresSurgery)", Connection);
+            cmd.Parameters.AddWithValue("@PatienId", SelectedPatienId);
+            cmd.Parameters.AddWithValue("@EmployeeId", cmb_Employee.SelectedValue);
+            cmd.Parameters.AddWithValue("@Description", txt_Description.Text);
+            cmd.Parameters.AddWithValue("@AppointmentDate", dtp_AppointmentTime.Value.ToString("yyyy-MM-dd"));
+            cmd.Parameters.AddWithValue("@StartTime", StartTime);
+            cmd.Parameters.AddWithValue("@EndTime", EndTime);
+            cmd.Parameters.AddWithValue("@RequiresSurgery",check_RequiresSurgery.Checked);
+            cmd.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Kayıt başarıyla Eklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
@@ -122,20 +122,20 @@ namespace ClinicalProject.View.Patien
         private void Update()
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlCommand komut = new SqlCommand("UPDATE Appointments SET PatienId=@PatienId ,PatienFileId=@PatienFileId,EmployeeId=@EmployeeId, Description=@Description ,EndTime=@EndTime ,AppointmentDate=@AppointmentDate ,StartTime=@StartTime , UpdateDateTime=@UpdateDateTime WHERE PatienAppointmentId=@PatienAppointmentId", Connection);
-            komut.Parameters.AddWithValue("@PatienAppointmentId", SelectedPatienAppointmentId);
-            komut.Parameters.AddWithValue("@PatienId", Convert.ToInt32(txt_PatienId.Text));
-            komut.Parameters.AddWithValue("@EmployeeId", cmb_Employee.SelectedValue);
-            komut.Parameters.AddWithValue("@Description", txt_Description.Text);
-            komut.Parameters.AddWithValue("@AppointmentDate", dtp_AppointmentTime.Value.ToString("yyyy-MM-dd"));
-            komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
+            SqlCommand cmd = new SqlCommand("UPDATE Appointments SET PatienId=@PatienId ,PatienFileId=@PatienFileId,EmployeeId=@EmployeeId, Description=@Description ,EndTime=@EndTime ,AppointmentDate=@AppointmentDate ,StartTime=@StartTime , UpdateDateTime=@UpdateDateTime WHERE PatienAppointmentId=@PatienAppointmentId", Connection);
+            cmd.Parameters.AddWithValue("@PatienAppointmentId", SelectedPatienAppointmentId);
+            cmd.Parameters.AddWithValue("@PatienId", Convert.ToInt32(txt_PatienId.Text));
+            cmd.Parameters.AddWithValue("@EmployeeId", cmb_Employee.SelectedValue);
+            cmd.Parameters.AddWithValue("@Description", txt_Description.Text);
+            cmd.Parameters.AddWithValue("@AppointmentDate", dtp_AppointmentTime.Value.ToString("yyyy-MM-dd"));
+            cmd.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
             if (SelectedPatienFileId == 0)
             {
-                komut.Parameters.AddWithValue("@PatienFileId",DBNull.Value);
+                cmd.Parameters.AddWithValue("@PatienFileId",DBNull.Value);
             }
             else
             {
-                komut.Parameters.AddWithValue("@PatienFileId", SelectedPatienFileId);
+                cmd.Parameters.AddWithValue("@PatienFileId", SelectedPatienFileId);
             }
 
             TimeSpan StartTime;
@@ -155,9 +155,9 @@ namespace ClinicalProject.View.Patien
                 MessageBox.Show("Randevu bitiş saati, başlangıç saatinden önce olamaz.");
                 return;
             }
-            komut.Parameters.AddWithValue("@StartTime", StartTime);
-            komut.Parameters.AddWithValue("@EndTime", EndTime);
-            komut.ExecuteNonQuery();
+            cmd.Parameters.AddWithValue("@StartTime", StartTime);
+            cmd.Parameters.AddWithValue("@EndTime", EndTime);
+            cmd.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Güncelleme işlemi başarıyla tamamlandı.","Uyarı",MessageBoxButtons.OK,MessageBoxIcon.Information);
         }
@@ -179,7 +179,6 @@ namespace ClinicalProject.View.Patien
                 btn_PatienAppointmentCancel.Enabled = false;
             }
         }
-    //Anlamadım bu metodu
         private void GetAppointmentInfo(int selectedPatienAppointmentId)
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
@@ -283,9 +282,9 @@ namespace ClinicalProject.View.Patien
         private void Delete()
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlCommand komut = new SqlCommand("UPDATE Appointments SET Status = 0 WHERE PatienAppointmentId=@PatienAppointmentId ", Connection);
-            komut.Parameters.AddWithValue("@PatienAppointmentId", SelectedPatienAppointmentId);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("UPDATE Appointments SET Status = 0 WHERE PatienAppointmentId=@PatienAppointmentId ", Connection);
+            cmd.Parameters.AddWithValue("@PatienAppointmentId", SelectedPatienAppointmentId);
+            cmd.ExecuteNonQuery();
             Connection.Close();
         }
 
@@ -295,9 +294,9 @@ namespace ClinicalProject.View.Patien
             //burda hastanın dosyası var mı diye kontrol ediyorum 
             int result = 0;
             if(Connection.State==ConnectionState.Closed) Connection.Open();
-            SqlCommand komut = new SqlCommand("SELECT PatienFileId FROM PatienFile WHERE PatienId = @PatienId AND Status = 1", Connection);
-            komut.Parameters.AddWithValue("@PatienId",PatienId);
-            object obj=komut.ExecuteScalar();  //ExecuteScalar() kullandık çünkü tek bir değer (tek kolon, tek satır) çekiyoruz
+            SqlCommand cmd = new SqlCommand("SELECT PatienFileId FROM PatienFile WHERE PatienId = @PatienId AND Status = 1", Connection);
+            cmd.Parameters.AddWithValue("@PatienId",PatienId);
+            object obj= cmd.ExecuteScalar();  //ExecuteScalar() kullandık çünkü tek bir değer (tek kolon, tek satır) çekiyoruz
             if (obj != null)
             {
                 result = Convert.ToInt32(obj);

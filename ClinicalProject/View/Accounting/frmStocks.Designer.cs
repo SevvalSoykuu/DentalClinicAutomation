@@ -72,7 +72,7 @@
             // btn_Search
             // 
             this.btn_Search.Image = global::ClinicalProject.Properties.Resources.search_25dp_000000_FILL0_wght400_GRAD0_opsz241;
-            this.btn_Search.Location = new System.Drawing.Point(743, 42);
+            this.btn_Search.Location = new System.Drawing.Point(743, 33);
             this.btn_Search.Name = "btn_Search";
             this.btn_Search.Size = new System.Drawing.Size(42, 30);
             this.btn_Search.TabIndex = 49;
@@ -105,7 +105,7 @@
             this.btn_List.ForeColor = System.Drawing.Color.Black;
             this.btn_List.Location = new System.Drawing.Point(144, 35);
             this.btn_List.Name = "btn_List";
-            this.btn_List.Size = new System.Drawing.Size(130, 40);
+            this.btn_List.Size = new System.Drawing.Size(133, 31);
             this.btn_List.TabIndex = 47;
             this.btn_List.Text = "Listele";
             this.btn_List.UseVisualStyleBackColor = true;
@@ -115,7 +115,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label1.Location = new System.Drawing.Point(464, 48);
+            this.label1.Location = new System.Drawing.Point(464, 40);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(63, 18);
             this.label1.TabIndex = 45;
@@ -124,7 +124,7 @@
             // txt_StockNameSearch
             // 
             this.txt_StockNameSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_StockNameSearch.Location = new System.Drawing.Point(533, 43);
+            this.txt_StockNameSearch.Location = new System.Drawing.Point(533, 35);
             this.txt_StockNameSearch.Name = "txt_StockNameSearch";
             this.txt_StockNameSearch.Size = new System.Drawing.Size(204, 27);
             this.txt_StockNameSearch.TabIndex = 1;
@@ -133,7 +133,7 @@
             // 
             this.check_Deleted.AutoSize = true;
             this.check_Deleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.check_Deleted.Location = new System.Drawing.Point(13, 43);
+            this.check_Deleted.Location = new System.Drawing.Point(49, 40);
             this.check_Deleted.Name = "check_Deleted";
             this.check_Deleted.Size = new System.Drawing.Size(89, 22);
             this.check_Deleted.TabIndex = 43;
@@ -147,7 +147,7 @@
             this.btn_ExceldeAc.ForeColor = System.Drawing.Color.Black;
             this.btn_ExceldeAc.Location = new System.Drawing.Point(280, 35);
             this.btn_ExceldeAc.Name = "btn_ExceldeAc";
-            this.btn_ExceldeAc.Size = new System.Drawing.Size(130, 40);
+            this.btn_ExceldeAc.Size = new System.Drawing.Size(133, 31);
             this.btn_ExceldeAc.TabIndex = 42;
             this.btn_ExceldeAc.Text = "Excele Çevir";
             this.btn_ExceldeAc.UseVisualStyleBackColor = true;
@@ -160,7 +160,7 @@
             this.btn_Edit.ForeColor = System.Drawing.Color.Black;
             this.btn_Edit.Location = new System.Drawing.Point(140, 0);
             this.btn_Edit.Name = "btn_Edit";
-            this.btn_Edit.Size = new System.Drawing.Size(133, 59);
+            this.btn_Edit.Size = new System.Drawing.Size(133, 44);
             this.btn_Edit.TabIndex = 40;
             this.btn_Edit.Text = "Düzenle";
             this.btn_Edit.UseVisualStyleBackColor = true;
@@ -182,9 +182,9 @@
             this.panel3.Controls.Add(this.panel5);
             this.panel3.Controls.Add(this.label11);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel3.Location = new System.Drawing.Point(0, 474);
+            this.panel3.Location = new System.Drawing.Point(0, 489);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(1220, 82);
+            this.panel3.Size = new System.Drawing.Size(1220, 67);
             this.panel3.TabIndex = 1;
             // 
             // panel5
@@ -194,7 +194,7 @@
             this.panel5.Dock = System.Windows.Forms.DockStyle.Right;
             this.panel5.Location = new System.Drawing.Point(820, 0);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(400, 59);
+            this.panel5.Size = new System.Drawing.Size(400, 44);
             this.panel5.TabIndex = 56;
             // 
             // btn_Delete
@@ -204,7 +204,7 @@
             this.btn_Delete.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btn_Delete.Location = new System.Drawing.Point(273, 0);
             this.btn_Delete.Name = "btn_Delete";
-            this.btn_Delete.Size = new System.Drawing.Size(127, 59);
+            this.btn_Delete.Size = new System.Drawing.Size(127, 44);
             this.btn_Delete.TabIndex = 55;
             this.btn_Delete.Text = "Sil";
             this.btn_Delete.UseVisualStyleBackColor = true;
@@ -216,7 +216,7 @@
             this.label11.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label11.ForeColor = System.Drawing.Color.Black;
-            this.label11.Location = new System.Drawing.Point(0, 59);
+            this.label11.Location = new System.Drawing.Point(0, 44);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(96, 23);
             this.label11.TabIndex = 48;

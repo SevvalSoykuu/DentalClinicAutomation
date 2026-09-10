@@ -84,7 +84,7 @@
             this.btn_EditPatienAppointment.Location = new System.Drawing.Point(1150, 0);
             this.btn_EditPatienAppointment.Margin = new System.Windows.Forms.Padding(4);
             this.btn_EditPatienAppointment.Name = "btn_EditPatienAppointment";
-            this.btn_EditPatienAppointment.Size = new System.Drawing.Size(217, 59);
+            this.btn_EditPatienAppointment.Size = new System.Drawing.Size(217, 53);
             this.btn_EditPatienAppointment.TabIndex = 18;
             this.btn_EditPatienAppointment.TabStop = false;
             this.btn_EditPatienAppointment.Text = "Hasta Randevusunu Düzenle";
@@ -97,9 +97,9 @@
             this.panel2.Controls.Add(this.label2);
             this.panel2.Controls.Add(this.btn_EditPatienAppointment);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel2.Location = new System.Drawing.Point(0, 702);
+            this.panel2.Location = new System.Drawing.Point(0, 708);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1367, 59);
+            this.panel2.Size = new System.Drawing.Size(1367, 53);
             this.panel2.TabIndex = 10;
             // 
             // btn_Delete
@@ -109,7 +109,7 @@
             this.btn_Delete.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btn_Delete.Location = new System.Drawing.Point(1047, 0);
             this.btn_Delete.Name = "btn_Delete";
-            this.btn_Delete.Size = new System.Drawing.Size(103, 59);
+            this.btn_Delete.Size = new System.Drawing.Size(103, 53);
             this.btn_Delete.TabIndex = 54;
             this.btn_Delete.Text = "Sil";
             this.btn_Delete.UseVisualStyleBackColor = true;
@@ -138,7 +138,7 @@
             this.groupBox1.Dock = System.Windows.Forms.DockStyle.Left;
             this.groupBox1.Location = new System.Drawing.Point(0, 0);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(1189, 152);
+            this.groupBox1.Size = new System.Drawing.Size(1189, 132);
             this.groupBox1.TabIndex = 6;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Listeleme";
@@ -146,12 +146,12 @@
             // btn_CreateFile
             // 
             this.btn_CreateFile.BackColor = System.Drawing.Color.White;
-            this.btn_CreateFile.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_CreateFile.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_CreateFile.ForeColor = System.Drawing.Color.Black;
-            this.btn_CreateFile.Location = new System.Drawing.Point(682, 94);
+            this.btn_CreateFile.Location = new System.Drawing.Point(664, 94);
             this.btn_CreateFile.Margin = new System.Windows.Forms.Padding(4);
             this.btn_CreateFile.Name = "btn_CreateFile";
-            this.btn_CreateFile.Size = new System.Drawing.Size(147, 38);
+            this.btn_CreateFile.Size = new System.Drawing.Size(146, 30);
             this.btn_CreateFile.TabIndex = 63;
             this.btn_CreateFile.Text = "Dosya Oluştur";
             this.btn_CreateFile.UseVisualStyleBackColor = false;
@@ -159,12 +159,12 @@
             // 
             // btn_AddAppointment
             // 
-            this.btn_AddAppointment.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_AddAppointment.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_AddAppointment.ForeColor = System.Drawing.Color.Black;
-            this.btn_AddAppointment.Location = new System.Drawing.Point(527, 94);
+            this.btn_AddAppointment.Location = new System.Drawing.Point(513, 94);
             this.btn_AddAppointment.Margin = new System.Windows.Forms.Padding(4);
             this.btn_AddAppointment.Name = "btn_AddAppointment";
-            this.btn_AddAppointment.Size = new System.Drawing.Size(147, 38);
+            this.btn_AddAppointment.Size = new System.Drawing.Size(146, 30);
             this.btn_AddAppointment.TabIndex = 62;
             this.btn_AddAppointment.Text = "Randevu Ekle";
             this.btn_AddAppointment.UseVisualStyleBackColor = true;
@@ -173,11 +173,11 @@
             // lbl_InsertDate
             // 
             this.lbl_InsertDate.AutoSize = true;
-            this.lbl_InsertDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lbl_InsertDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.lbl_InsertDate.ForeColor = System.Drawing.Color.Black;
-            this.lbl_InsertDate.Location = new System.Drawing.Point(713, 58);
+            this.lbl_InsertDate.Location = new System.Drawing.Point(692, 58);
             this.lbl_InsertDate.Name = "lbl_InsertDate";
-            this.lbl_InsertDate.Size = new System.Drawing.Size(93, 20);
+            this.lbl_InsertDate.Size = new System.Drawing.Size(80, 18);
             this.lbl_InsertDate.TabIndex = 61;
             this.lbl_InsertDate.Text = "Kayıt Tarihi";
             this.lbl_InsertDate.Visible = false;
@@ -185,10 +185,10 @@
             // check_InsertDate
             // 
             this.check_InsertDate.AutoSize = true;
-            this.check_InsertDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.check_InsertDate.Location = new System.Drawing.Point(724, 19);
+            this.check_InsertDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.check_InsertDate.Location = new System.Drawing.Point(776, 24);
             this.check_InsertDate.Name = "check_InsertDate";
-            this.check_InsertDate.Size = new System.Drawing.Size(231, 24);
+            this.check_InsertDate.Size = new System.Drawing.Size(203, 22);
             this.check_InsertDate.TabIndex = 60;
             this.check_InsertDate.Text = "Kayıt Tarihine Göre Filtrele";
             this.check_InsertDate.UseVisualStyleBackColor = true;
@@ -196,21 +196,21 @@
             // 
             // dtp_StartInsertTime
             // 
-            this.dtp_StartInsertTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.dtp_StartInsertTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.dtp_StartInsertTime.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtp_StartInsertTime.Location = new System.Drawing.Point(819, 55);
+            this.dtp_StartInsertTime.Location = new System.Drawing.Point(776, 55);
             this.dtp_StartInsertTime.Name = "dtp_StartInsertTime";
-            this.dtp_StartInsertTime.Size = new System.Drawing.Size(109, 27);
+            this.dtp_StartInsertTime.Size = new System.Drawing.Size(117, 24);
             this.dtp_StartInsertTime.TabIndex = 58;
             this.dtp_StartInsertTime.Visible = false;
             // 
             // dtp_EndInsertTime
             // 
-            this.dtp_EndInsertTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.dtp_EndInsertTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.dtp_EndInsertTime.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtp_EndInsertTime.Location = new System.Drawing.Point(934, 55);
+            this.dtp_EndInsertTime.Location = new System.Drawing.Point(900, 55);
             this.dtp_EndInsertTime.Name = "dtp_EndInsertTime";
-            this.dtp_EndInsertTime.Size = new System.Drawing.Size(109, 27);
+            this.dtp_EndInsertTime.Size = new System.Drawing.Size(117, 24);
             this.dtp_EndInsertTime.TabIndex = 59;
             this.dtp_EndInsertTime.Visible = false;
             // 
@@ -218,7 +218,7 @@
             // 
             this.check_Deleted.AutoSize = true;
             this.check_Deleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.check_Deleted.Location = new System.Drawing.Point(269, 19);
+            this.check_Deleted.Location = new System.Drawing.Point(829, 98);
             this.check_Deleted.Name = "check_Deleted";
             this.check_Deleted.Size = new System.Drawing.Size(100, 24);
             this.check_Deleted.TabIndex = 57;
@@ -229,10 +229,10 @@
             // check_DateFilter
             // 
             this.check_DateFilter.AutoSize = true;
-            this.check_DateFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.check_DateFilter.Location = new System.Drawing.Point(390, 19);
+            this.check_DateFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.check_DateFilter.Location = new System.Drawing.Point(407, 24);
             this.check_DateFilter.Name = "check_DateFilter";
-            this.check_DateFilter.Size = new System.Drawing.Size(259, 24);
+            this.check_DateFilter.Size = new System.Drawing.Size(229, 22);
             this.check_DateFilter.TabIndex = 54;
             this.check_DateFilter.Text = "Randevu Tarihine Göre Filtrele";
             this.check_DateFilter.UseVisualStyleBackColor = true;
@@ -240,44 +240,44 @@
             // 
             // dtp_BeginTime
             // 
-            this.dtp_BeginTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.dtp_BeginTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.dtp_BeginTime.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtp_BeginTime.Location = new System.Drawing.Point(395, 55);
+            this.dtp_BeginTime.Location = new System.Drawing.Point(407, 55);
             this.dtp_BeginTime.Name = "dtp_BeginTime";
-            this.dtp_BeginTime.Size = new System.Drawing.Size(109, 27);
+            this.dtp_BeginTime.Size = new System.Drawing.Size(121, 24);
             this.dtp_BeginTime.TabIndex = 51;
             this.dtp_BeginTime.Visible = false;
             // 
             // dtp_EndTime
             // 
-            this.dtp_EndTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.dtp_EndTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.dtp_EndTime.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtp_EndTime.Location = new System.Drawing.Point(510, 55);
+            this.dtp_EndTime.Location = new System.Drawing.Point(535, 55);
             this.dtp_EndTime.Name = "dtp_EndTime";
-            this.dtp_EndTime.Size = new System.Drawing.Size(109, 27);
+            this.dtp_EndTime.Size = new System.Drawing.Size(121, 24);
             this.dtp_EndTime.TabIndex = 53;
             this.dtp_EndTime.Visible = false;
             // 
             // lbl_DateTime
             // 
             this.lbl_DateTime.AutoSize = true;
-            this.lbl_DateTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lbl_DateTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.lbl_DateTime.ForeColor = System.Drawing.Color.Black;
-            this.lbl_DateTime.Location = new System.Drawing.Point(264, 58);
+            this.lbl_DateTime.Location = new System.Drawing.Point(297, 58);
             this.lbl_DateTime.Name = "lbl_DateTime";
-            this.lbl_DateTime.Size = new System.Drawing.Size(121, 20);
+            this.lbl_DateTime.Size = new System.Drawing.Size(106, 18);
             this.lbl_DateTime.TabIndex = 52;
             this.lbl_DateTime.Text = "Randevu Tarihi";
             this.lbl_DateTime.Visible = false;
             // 
             // btn_ExceldeAc
             // 
-            this.btn_ExceldeAc.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_ExceldeAc.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_ExceldeAc.ForeColor = System.Drawing.Color.Black;
-            this.btn_ExceldeAc.Location = new System.Drawing.Point(372, 94);
+            this.btn_ExceldeAc.Location = new System.Drawing.Point(361, 94);
             this.btn_ExceldeAc.Margin = new System.Windows.Forms.Padding(4);
             this.btn_ExceldeAc.Name = "btn_ExceldeAc";
-            this.btn_ExceldeAc.Size = new System.Drawing.Size(147, 38);
+            this.btn_ExceldeAc.Size = new System.Drawing.Size(146, 30);
             this.btn_ExceldeAc.TabIndex = 50;
             this.btn_ExceldeAc.Text = "Excele Çevir";
             this.btn_ExceldeAc.UseVisualStyleBackColor = true;
@@ -285,12 +285,12 @@
             // 
             // btn_List
             // 
-            this.btn_List.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_List.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_List.ForeColor = System.Drawing.Color.Black;
             this.btn_List.Location = new System.Drawing.Point(62, 94);
             this.btn_List.Margin = new System.Windows.Forms.Padding(4);
             this.btn_List.Name = "btn_List";
-            this.btn_List.Size = new System.Drawing.Size(147, 38);
+            this.btn_List.Size = new System.Drawing.Size(146, 30);
             this.btn_List.TabIndex = 3;
             this.btn_List.Text = "Listele";
             this.btn_List.UseVisualStyleBackColor = true;
@@ -298,12 +298,12 @@
             // 
             // btn_Clean
             // 
-            this.btn_Clean.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Clean.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_Clean.ForeColor = System.Drawing.Color.Black;
-            this.btn_Clean.Location = new System.Drawing.Point(217, 94);
+            this.btn_Clean.Location = new System.Drawing.Point(211, 94);
             this.btn_Clean.Margin = new System.Windows.Forms.Padding(4);
             this.btn_Clean.Name = "btn_Clean";
-            this.btn_Clean.Size = new System.Drawing.Size(147, 38);
+            this.btn_Clean.Size = new System.Drawing.Size(146, 30);
             this.btn_Clean.TabIndex = 45;
             this.btn_Clean.Text = "Temizle";
             this.btn_Clean.UseVisualStyleBackColor = true;
@@ -311,43 +311,43 @@
             // 
             // txt_SearchName
             // 
-            this.txt_SearchName.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_SearchName.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txt_SearchName.Location = new System.Drawing.Point(62, 22);
             this.txt_SearchName.Margin = new System.Windows.Forms.Padding(4);
             this.txt_SearchName.Name = "txt_SearchName";
-            this.txt_SearchName.Size = new System.Drawing.Size(179, 28);
+            this.txt_SearchName.Size = new System.Drawing.Size(179, 26);
             this.txt_SearchName.TabIndex = 1;
             // 
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label8.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label8.ForeColor = System.Drawing.Color.Black;
             this.label8.Location = new System.Drawing.Point(28, 24);
             this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(30, 21);
+            this.label8.Size = new System.Drawing.Size(25, 18);
             this.label8.TabIndex = 46;
             this.label8.Text = "Ad";
             // 
             // txt_SearchSurname
             // 
-            this.txt_SearchSurname.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_SearchSurname.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txt_SearchSurname.Location = new System.Drawing.Point(62, 54);
             this.txt_SearchSurname.Margin = new System.Windows.Forms.Padding(4);
             this.txt_SearchSurname.Name = "txt_SearchSurname";
-            this.txt_SearchSurname.Size = new System.Drawing.Size(179, 28);
+            this.txt_SearchSurname.Size = new System.Drawing.Size(179, 26);
             this.txt_SearchSurname.TabIndex = 2;
             // 
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label9.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label9.ForeColor = System.Drawing.Color.Black;
             this.label9.Location = new System.Drawing.Point(4, 58);
             this.label9.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(54, 21);
+            this.label9.Size = new System.Drawing.Size(48, 18);
             this.label9.TabIndex = 47;
             this.label9.Text = "Soyad";
             // 
@@ -377,11 +377,11 @@
             this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dataGridView1.Location = new System.Drawing.Point(0, 152);
+            this.dataGridView1.Location = new System.Drawing.Point(0, 132);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(1367, 550);
+            this.dataGridView1.Size = new System.Drawing.Size(1367, 576);
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView1_CellFormatting);
             // 
@@ -392,7 +392,7 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1367, 702);
+            this.panel1.Size = new System.Drawing.Size(1367, 708);
             this.panel1.TabIndex = 11;
             // 
             // panel3
@@ -402,7 +402,7 @@
             this.panel3.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel3.Location = new System.Drawing.Point(0, 0);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(1367, 152);
+            this.panel3.Size = new System.Drawing.Size(1367, 132);
             this.panel3.TabIndex = 0;
             // 
             // frmAppointmentsList

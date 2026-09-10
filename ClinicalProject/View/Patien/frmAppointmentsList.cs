@@ -44,12 +44,9 @@ namespace ClinicalProject.View.Patien
             Connection.Close();
             dataGridView1.DataSource = dt;
         }
-
-       
-
         private void btn_List_Click(object sender, EventArgs e)
         {
-            FilterList();
+            GetFilterList();
         }
         private void btn_EditPatienAppointment_Click(object sender, EventArgs e)
         {
@@ -57,7 +54,6 @@ namespace ClinicalProject.View.Patien
             {
                 MessageBox.Show("Lütfen bir kayıt seçiniz!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information); return;
             }
-
             frmPatienAppointment frmPatienAppointment = new frmPatienAppointment();
             SelectedPatienAppointmentId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["PatienAppointmentId"].Value);
             SelectedPatienId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["PatienId"].Value);
@@ -66,11 +62,10 @@ namespace ClinicalProject.View.Patien
             if(frmPatienAppointment.ShowDialog() == DialogResult.OK)
             {
                 Clean();
-                FilterList();
+                GetFilterList();
                 MessageBox.Show("Güncelleme işlemi Sonlandı.");return;
             }
         }
-
         private void btn_Exit_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -97,11 +92,11 @@ namespace ClinicalProject.View.Patien
             string name = txt_SearchName.Text;
             string surname = txt_SearchSurname.Text;
             GetFilterList(name, surname, StartTime, EndTime, false, false, true, StartInsertTime, EndInsertTime);
-            NameTheColumns();
+            GetColumns();
             this.KeyPreview = true;
             this.KeyDown += frmExitToKeyDown;
         }
-        private void NameTheColumns()
+        private void GetColumns()
         {
             dataGridView1.Columns["PatienAppointmentId"].Visible = false;
             dataGridView1.Columns["PatienFileId"].HeaderText = "Dosya Numarası";
@@ -125,7 +120,7 @@ namespace ClinicalProject.View.Patien
                 btn_Exit.PerformClick();
             }
         }
-        private void FilterList()
+        private void GetFilterList()
         {
             DateTime StartTime = dtp_BeginTime.Value;
             DateTime EndTime = dtp_EndTime.Value.AddDays(1).AddSeconds(-1);
@@ -144,13 +139,12 @@ namespace ClinicalProject.View.Patien
                 check_InsertDate.Checked = false;
                 lbl_DateTime.Visible = true;
             }
-            //else
-            //{
-            //    dtp_BeginTime.Visible = false;
-            //    dtp_EndTime.Visible = false;
-            //    check_InsertDate.Checked = true;
-            //    lbl_DateTime.Visible = false;
-            //}
+            else
+            {
+                dtp_BeginTime.Visible = false;
+                dtp_EndTime.Visible = false;
+                lbl_DateTime.Visible = false;
+            }
         }
         private void btn_Delete_Click(object sender, EventArgs e)
         {
@@ -178,7 +172,7 @@ namespace ClinicalProject.View.Patien
             if (secim == DialogResult.Yes)
             {
                 Deleted(id);
-                FilterList();
+                GetFilterList();
             }
             else
             {
@@ -215,13 +209,12 @@ namespace ClinicalProject.View.Patien
                 lbl_InsertDate.Visible = true;
                 check_DateFilter.Checked = false;
             }
-            //else
-            //{
-            //    dtp_StartInsertTime.Visible = false;
-            //    dtp_EndInsertTime.Visible = false;
-            //    lbl_InsertDate.Visible = false;
-            //    check_DateFilter.Checked = true;
-            //}
+            else
+            {
+                dtp_StartInsertTime.Visible = false;
+                dtp_EndInsertTime.Visible = false;
+                lbl_InsertDate.Visible = false;
+            }
         }
 
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
@@ -299,7 +292,7 @@ namespace ClinicalProject.View.Patien
             if (frmPatienFile.ShowDialog() == DialogResult.OK && frmPatienFile.PatienFileId != 0)
             {
                 UpdateAppointmentFileId(SelectedPatienAppointmentId,frmPatienFile.PatienFileId);
-                FilterList();
+                GetFilterList();
             }
         }
         private void UpdateAppointmentFileId(int selectedPatienAppointmentId, int patienFileId)
