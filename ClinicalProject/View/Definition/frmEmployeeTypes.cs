@@ -160,7 +160,7 @@ namespace ClinicalProject.View.Employee
             if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
             if (dataGridView1.Rows[e.RowIndex].IsNewRow) return;
 
-            var id = dataGridView1.Rows[e.RowIndex].Cells["EmployeeTypeId"].Value
+            var id = dataGridView1.Rows[e.RowIndex].Cells["EmployeeTypeId"].Value;
                if (id == null && id == DBNull.Value)
             {
                 MessageBox.Show("Bu satırda geçerli bir kayıt bulunamadı.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);

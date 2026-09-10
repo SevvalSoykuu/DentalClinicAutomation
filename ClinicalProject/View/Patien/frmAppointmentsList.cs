@@ -144,13 +144,13 @@ namespace ClinicalProject.View.Patien
                 check_InsertDate.Checked = false;
                 lbl_DateTime.Visible = true;
             }
-            else
-            {
-                dtp_BeginTime.Visible = false;
-                dtp_EndTime.Visible = false;
-                check_InsertDate.Checked = true;
-                lbl_DateTime.Visible = false;
-            }
+            //else
+            //{
+            //    dtp_BeginTime.Visible = false;
+            //    dtp_EndTime.Visible = false;
+            //    check_InsertDate.Checked = true;
+            //    lbl_DateTime.Visible = false;
+            //}
         }
         private void btn_Delete_Click(object sender, EventArgs e)
         {
@@ -215,13 +215,13 @@ namespace ClinicalProject.View.Patien
                 lbl_InsertDate.Visible = true;
                 check_DateFilter.Checked = false;
             }
-            else
-            {
-                dtp_StartInsertTime.Visible = false;
-                dtp_EndInsertTime.Visible = false;
-                lbl_InsertDate.Visible = false;
-                check_DateFilter.Checked = true;
-            }
+            //else
+            //{
+            //    dtp_StartInsertTime.Visible = false;
+            //    dtp_EndInsertTime.Visible = false;
+            //    lbl_InsertDate.Visible = false;
+            //    check_DateFilter.Checked = true;
+            //}
         }
 
         private void btn_ExceldeAc_Click(object sender, EventArgs e)

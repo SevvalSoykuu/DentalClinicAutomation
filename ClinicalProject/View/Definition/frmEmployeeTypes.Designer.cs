@@ -131,7 +131,7 @@
             this.txt_Deger.Location = new System.Drawing.Point(133, 4);
             this.txt_Deger.Name = "txt_Deger";
             this.txt_Deger.Size = new System.Drawing.Size(232, 24);
-            this.txt_Deger.TabIndex = 41;
+            this.txt_Deger.TabIndex = 1;
             // 
             // panel2
             // 

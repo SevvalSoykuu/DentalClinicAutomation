@@ -160,7 +160,7 @@
             this.txt_Deger.Location = new System.Drawing.Point(79, 6);
             this.txt_Deger.Name = "txt_Deger";
             this.txt_Deger.Size = new System.Drawing.Size(232, 27);
-            this.txt_Deger.TabIndex = 56;
+            this.txt_Deger.TabIndex = 1;
             // 
             // dataGridView1
             // 

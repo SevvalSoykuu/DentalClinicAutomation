@@ -108,6 +108,7 @@ namespace ClinicalProject.View.Patien
             cmb_Employee.SelectedIndex = -1;
             cmb_AppointmentEndHour.SelectedIndex = -1;
             cmb_AppointmentStartHour.SelectedIndex = -1;
+            check_RequiresSurgery.Checked = false;
         }
         private void btn_PatienAppointmentInsert_Click(object sender, EventArgs e)
         {

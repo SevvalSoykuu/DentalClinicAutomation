@@ -54,7 +54,7 @@
             this.cmb_Employee = new System.Windows.Forms.ComboBox();
             this.txt_Description = new System.Windows.Forms.TextBox();
             this.label10 = new System.Windows.Forms.Label();
-            this.checkBox1 = new System.Windows.Forms.CheckBox();
+            this.check_RequiresSurgery = new System.Windows.Forms.CheckBox();
             this.label8 = new System.Windows.Forms.Label();
             this.cmb_AppointmentEndHour = new System.Windows.Forms.ComboBox();
             this.dtp_AppointmentTime = new System.Windows.Forms.DateTimePicker();
@@ -286,7 +286,7 @@
             this.groupBox1.Controls.Add(this.cmb_Employee);
             this.groupBox1.Controls.Add(this.txt_Description);
             this.groupBox1.Controls.Add(this.label10);
-            this.groupBox1.Controls.Add(this.checkBox1);
+            this.groupBox1.Controls.Add(this.check_RequiresSurgery);
             this.groupBox1.Controls.Add(this.label8);
             this.groupBox1.Controls.Add(this.cmb_AppointmentEndHour);
             this.groupBox1.Controls.Add(this.dtp_AppointmentTime);
@@ -353,15 +353,15 @@
             this.label10.TabIndex = 48;
             this.label10.Text = "Açıklama";
             // 
-            // checkBox1
+            // check_RequiresSurgery
             // 
-            this.checkBox1.AutoSize = true;
-            this.checkBox1.Location = new System.Drawing.Point(327, 156);
-            this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(178, 20);
-            this.checkBox1.TabIndex = 46;
-            this.checkBox1.Text = "Cerrahi işlem gerekli mi ?";
-            this.checkBox1.UseVisualStyleBackColor = true;
+            this.check_RequiresSurgery.AutoSize = true;
+            this.check_RequiresSurgery.Location = new System.Drawing.Point(327, 156);
+            this.check_RequiresSurgery.Name = "check_RequiresSurgery";
+            this.check_RequiresSurgery.Size = new System.Drawing.Size(178, 20);
+            this.check_RequiresSurgery.TabIndex = 46;
+            this.check_RequiresSurgery.Text = "Cerrahi işlem gerekli mi ?";
+            this.check_RequiresSurgery.UseVisualStyleBackColor = true;
             // 
             // label8
             // 
@@ -542,7 +542,7 @@
         private System.Windows.Forms.ComboBox cmb_AppointmentEndHour;
         private System.Windows.Forms.DateTimePicker dtp_AppointmentTime;
         private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.CheckBox checkBox1;
+        private System.Windows.Forms.CheckBox check_RequiresSurgery;
         private System.Windows.Forms.TextBox txt_Description;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label12;

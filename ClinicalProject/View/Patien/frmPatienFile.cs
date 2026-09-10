@@ -132,6 +132,7 @@ namespace ClinicalProject.View.Patien
             Insert();
             btn_PatienFileInsert.Enabled = false;
             btn_PatienSearch.Enabled = false;
+           
             this.DialogResult = DialogResult.OK;
             this.Close();
         }

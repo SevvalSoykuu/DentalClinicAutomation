@@ -85,11 +85,11 @@
             // btn_Delete
             // 
             this.btn_Delete.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btn_Delete.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Delete.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_Delete.Location = new System.Drawing.Point(341, 0);
             this.btn_Delete.Margin = new System.Windows.Forms.Padding(4);
             this.btn_Delete.Name = "btn_Delete";
-            this.btn_Delete.Size = new System.Drawing.Size(169, 61);
+            this.btn_Delete.Size = new System.Drawing.Size(169, 58);
             this.btn_Delete.TabIndex = 38;
             this.btn_Delete.Text = "Sil";
             this.btn_Delete.UseVisualStyleBackColor = true;
@@ -98,11 +98,11 @@
             // btn_Edit
             // 
             this.btn_Edit.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btn_Edit.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Edit.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_Edit.Location = new System.Drawing.Point(3, 0);
             this.btn_Edit.Margin = new System.Windows.Forms.Padding(4);
             this.btn_Edit.Name = "btn_Edit";
-            this.btn_Edit.Size = new System.Drawing.Size(169, 61);
+            this.btn_Edit.Size = new System.Drawing.Size(169, 58);
             this.btn_Edit.TabIndex = 37;
             this.btn_Edit.Text = "Düzenle";
             this.btn_Edit.UseVisualStyleBackColor = true;
@@ -110,53 +110,53 @@
             // 
             // txt_SearchSurname
             // 
-            this.txt_SearchSurname.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_SearchSurname.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txt_SearchSurname.Location = new System.Drawing.Point(105, 40);
             this.txt_SearchSurname.Margin = new System.Windows.Forms.Padding(4);
             this.txt_SearchSurname.Name = "txt_SearchSurname";
-            this.txt_SearchSurname.Size = new System.Drawing.Size(179, 28);
-            this.txt_SearchSurname.TabIndex = 21;
+            this.txt_SearchSurname.Size = new System.Drawing.Size(179, 26);
+            this.txt_SearchSurname.TabIndex = 11;
             // 
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label9.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label9.ForeColor = System.Drawing.Color.Black;
             this.label9.Location = new System.Drawing.Point(47, 44);
             this.label9.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(54, 21);
+            this.label9.Size = new System.Drawing.Size(48, 18);
             this.label9.TabIndex = 19;
             this.label9.Text = "Soyad";
             // 
             // txt_SearchName
             // 
-            this.txt_SearchName.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_SearchName.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txt_SearchName.Location = new System.Drawing.Point(105, 8);
             this.txt_SearchName.Margin = new System.Windows.Forms.Padding(4);
             this.txt_SearchName.Name = "txt_SearchName";
-            this.txt_SearchName.Size = new System.Drawing.Size(179, 28);
-            this.txt_SearchName.TabIndex = 22;
+            this.txt_SearchName.Size = new System.Drawing.Size(179, 26);
+            this.txt_SearchName.TabIndex = 10;
             // 
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label8.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label8.ForeColor = System.Drawing.Color.Black;
             this.label8.Location = new System.Drawing.Point(71, 10);
             this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(30, 21);
+            this.label8.Size = new System.Drawing.Size(25, 18);
             this.label8.TabIndex = 20;
             this.label8.Text = "Ad";
             // 
             // btn_Clean
             // 
-            this.btn_Clean.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Clean.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_Clean.Location = new System.Drawing.Point(260, 80);
             this.btn_Clean.Margin = new System.Windows.Forms.Padding(4);
             this.btn_Clean.Name = "btn_Clean";
-            this.btn_Clean.Size = new System.Drawing.Size(147, 38);
+            this.btn_Clean.Size = new System.Drawing.Size(147, 25);
             this.btn_Clean.TabIndex = 18;
             this.btn_Clean.Text = "Temizle";
             this.btn_Clean.UseVisualStyleBackColor = true;
@@ -164,11 +164,11 @@
             // 
             // btn_List
             // 
-            this.btn_List.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_List.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_List.Location = new System.Drawing.Point(105, 80);
             this.btn_List.Margin = new System.Windows.Forms.Padding(4);
             this.btn_List.Name = "btn_List";
-            this.btn_List.Size = new System.Drawing.Size(147, 38);
+            this.btn_List.Size = new System.Drawing.Size(147, 25);
             this.btn_List.TabIndex = 17;
             this.btn_List.Text = "Listele";
             this.btn_List.UseVisualStyleBackColor = true;
@@ -176,7 +176,7 @@
             // 
             // btn_Save
             // 
-            this.btn_Save.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Save.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_Save.ForeColor = System.Drawing.Color.Black;
             this.btn_Save.Location = new System.Drawing.Point(115, 445);
             this.btn_Save.Margin = new System.Windows.Forms.Padding(5);
@@ -197,7 +197,7 @@
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(875, 445);
+            this.dataGridView1.Size = new System.Drawing.Size(875, 453);
             this.dataGridView1.TabIndex = 1;
             // 
             // panel1
@@ -252,11 +252,11 @@
             // txtCustomerId
             // 
             this.txtCustomerId.Enabled = false;
-            this.txtCustomerId.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txtCustomerId.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txtCustomerId.Location = new System.Drawing.Point(115, 3);
             this.txtCustomerId.Margin = new System.Windows.Forms.Padding(5);
             this.txtCustomerId.Name = "txtCustomerId";
-            this.txtCustomerId.Size = new System.Drawing.Size(74, 28);
+            this.txtCustomerId.Size = new System.Drawing.Size(74, 26);
             this.txtCustomerId.TabIndex = 64;
             this.txtCustomerId.Text = "0";
             // 
@@ -264,12 +264,12 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Enabled = false;
-            this.label4.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label4.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label4.ForeColor = System.Drawing.Color.Black;
             this.label4.Location = new System.Drawing.Point(25, 8);
             this.label4.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(88, 21);
+            this.label4.Size = new System.Drawing.Size(75, 18);
             this.label4.TabIndex = 62;
             this.label4.Text = "Çalışan No";
             // 
@@ -278,7 +278,7 @@
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label12.ForeColor = System.Drawing.Color.Black;
-            this.label12.Location = new System.Drawing.Point(4, 412);
+            this.label12.Location = new System.Drawing.Point(8, 404);
             this.label12.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(105, 21);
@@ -287,21 +287,21 @@
             // 
             // cmb_EmployeeType
             // 
-            this.cmb_EmployeeType.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_EmployeeType.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.cmb_EmployeeType.FormattingEnabled = true;
-            this.cmb_EmployeeType.Location = new System.Drawing.Point(115, 409);
+            this.cmb_EmployeeType.Location = new System.Drawing.Point(123, 404);
             this.cmb_EmployeeType.Name = "cmb_EmployeeType";
-            this.cmb_EmployeeType.Size = new System.Drawing.Size(281, 28);
+            this.cmb_EmployeeType.Size = new System.Drawing.Size(297, 26);
             this.cmb_EmployeeType.TabIndex = 8;
             // 
             // txt_Phone
             // 
-            this.txt_Phone.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_Phone.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txt_Phone.ForeColor = System.Drawing.Color.Black;
             this.txt_Phone.Location = new System.Drawing.Point(115, 113);
             this.txt_Phone.Margin = new System.Windows.Forms.Padding(5);
             this.txt_Phone.Name = "txt_Phone";
-            this.txt_Phone.Size = new System.Drawing.Size(305, 28);
+            this.txt_Phone.Size = new System.Drawing.Size(305, 26);
             this.txt_Phone.TabIndex = 3;
             // 
             // label10
@@ -330,7 +330,7 @@
             // 
             // txt_Adres
             // 
-            this.txt_Adres.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_Adres.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txt_Adres.ForeColor = System.Drawing.Color.Black;
             this.txt_Adres.Location = new System.Drawing.Point(115, 185);
             this.txt_Adres.Margin = new System.Windows.Forms.Padding(5);
@@ -365,34 +365,34 @@
             // 
             // cmb_District
             // 
-            this.cmb_District.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_District.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.cmb_District.ForeColor = System.Drawing.Color.Black;
             this.cmb_District.FormattingEnabled = true;
-            this.cmb_District.Location = new System.Drawing.Point(115, 368);
+            this.cmb_District.Location = new System.Drawing.Point(123, 369);
             this.cmb_District.Margin = new System.Windows.Forms.Padding(5);
             this.cmb_District.Name = "cmb_District";
-            this.cmb_District.Size = new System.Drawing.Size(281, 29);
+            this.cmb_District.Size = new System.Drawing.Size(297, 26);
             this.cmb_District.TabIndex = 7;
             // 
             // cmb_City
             // 
-            this.cmb_City.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_City.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.cmb_City.ForeColor = System.Drawing.Color.Black;
             this.cmb_City.FormattingEnabled = true;
-            this.cmb_City.Location = new System.Drawing.Point(115, 331);
+            this.cmb_City.Location = new System.Drawing.Point(123, 332);
             this.cmb_City.Margin = new System.Windows.Forms.Padding(5);
             this.cmb_City.Name = "cmb_City";
-            this.cmb_City.Size = new System.Drawing.Size(281, 29);
+            this.cmb_City.Size = new System.Drawing.Size(297, 26);
             this.cmb_City.TabIndex = 6;
             this.cmb_City.SelectedIndexChanged += new System.EventHandler(this.cmb_City_SelectedIndexChanged);
             // 
             // dtp_BirthDay
             // 
-            this.dtp_BirthDay.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.dtp_BirthDay.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.dtp_BirthDay.Location = new System.Drawing.Point(115, 149);
             this.dtp_BirthDay.Margin = new System.Windows.Forms.Padding(5);
             this.dtp_BirthDay.Name = "dtp_BirthDay";
-            this.dtp_BirthDay.Size = new System.Drawing.Size(305, 28);
+            this.dtp_BirthDay.Size = new System.Drawing.Size(305, 26);
             this.dtp_BirthDay.TabIndex = 4;
             // 
             // label3
@@ -409,12 +409,12 @@
             // 
             // txt_Surname
             // 
-            this.txt_Surname.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_Surname.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txt_Surname.ForeColor = System.Drawing.Color.Black;
             this.txt_Surname.Location = new System.Drawing.Point(115, 77);
             this.txt_Surname.Margin = new System.Windows.Forms.Padding(5);
             this.txt_Surname.Name = "txt_Surname";
-            this.txt_Surname.Size = new System.Drawing.Size(305, 28);
+            this.txt_Surname.Size = new System.Drawing.Size(305, 26);
             this.txt_Surname.TabIndex = 2;
             // 
             // label1
@@ -431,12 +431,12 @@
             // 
             // txt_Name
             // 
-            this.txt_Name.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_Name.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txt_Name.ForeColor = System.Drawing.Color.Black;
             this.txt_Name.Location = new System.Drawing.Point(115, 40);
             this.txt_Name.Margin = new System.Windows.Forms.Padding(5);
             this.txt_Name.Name = "txt_Name";
-            this.txt_Name.Size = new System.Drawing.Size(305, 28);
+            this.txt_Name.Size = new System.Drawing.Size(305, 26);
             this.txt_Name.TabIndex = 1;
             // 
             // label2
@@ -454,11 +454,11 @@
             // btn_frmEmployeeAccounting
             // 
             this.btn_frmEmployeeAccounting.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btn_frmEmployeeAccounting.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_frmEmployeeAccounting.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_frmEmployeeAccounting.Location = new System.Drawing.Point(172, 0);
             this.btn_frmEmployeeAccounting.Margin = new System.Windows.Forms.Padding(4);
             this.btn_frmEmployeeAccounting.Name = "btn_frmEmployeeAccounting";
-            this.btn_frmEmployeeAccounting.Size = new System.Drawing.Size(169, 61);
+            this.btn_frmEmployeeAccounting.Size = new System.Drawing.Size(169, 58);
             this.btn_frmEmployeeAccounting.TabIndex = 40;
             this.btn_frmEmployeeAccounting.Text = "Personel Muahsebe";
             this.btn_frmEmployeeAccounting.UseVisualStyleBackColor = true;
@@ -489,10 +489,10 @@
             // check_EmployeeType
             // 
             this.check_EmployeeType.AutoSize = true;
-            this.check_EmployeeType.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.check_EmployeeType.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.check_EmployeeType.Location = new System.Drawing.Point(645, 14);
             this.check_EmployeeType.Name = "check_EmployeeType";
-            this.check_EmployeeType.Size = new System.Drawing.Size(129, 24);
+            this.check_EmployeeType.Size = new System.Drawing.Size(116, 22);
             this.check_EmployeeType.TabIndex = 75;
             this.check_EmployeeType.Text = "Personel Tipi";
             this.check_EmployeeType.UseVisualStyleBackColor = true;
@@ -501,10 +501,10 @@
             // check_DateFilter
             // 
             this.check_DateFilter.AutoSize = true;
-            this.check_DateFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.check_DateFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.check_DateFilter.Location = new System.Drawing.Point(394, 13);
             this.check_DateFilter.Name = "check_DateFilter";
-            this.check_DateFilter.Size = new System.Drawing.Size(176, 24);
+            this.check_DateFilter.Size = new System.Drawing.Size(156, 22);
             this.check_DateFilter.TabIndex = 47;
             this.check_DateFilter.Text = "Tarihe Göre Filtrele";
             this.check_DateFilter.UseVisualStyleBackColor = true;
@@ -512,53 +512,53 @@
             // 
             // cmb_EmpType
             // 
-            this.cmb_EmpType.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_EmpType.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.cmb_EmpType.FormattingEnabled = true;
             this.cmb_EmpType.Location = new System.Drawing.Point(642, 39);
             this.cmb_EmpType.Name = "cmb_EmpType";
-            this.cmb_EmpType.Size = new System.Drawing.Size(136, 28);
+            this.cmb_EmpType.Size = new System.Drawing.Size(136, 26);
             this.cmb_EmpType.TabIndex = 73;
             this.cmb_EmpType.Visible = false;
             // 
             // dtp_BeginTime
             // 
             this.dtp_BeginTime.Enabled = false;
-            this.dtp_BeginTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.dtp_BeginTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.dtp_BeginTime.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtp_BeginTime.Location = new System.Drawing.Point(394, 40);
             this.dtp_BeginTime.Name = "dtp_BeginTime";
-            this.dtp_BeginTime.Size = new System.Drawing.Size(109, 27);
+            this.dtp_BeginTime.Size = new System.Drawing.Size(109, 24);
             this.dtp_BeginTime.TabIndex = 44;
             // 
             // dtp_EndTime
             // 
             this.dtp_EndTime.Enabled = false;
-            this.dtp_EndTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.dtp_EndTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.dtp_EndTime.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtp_EndTime.Location = new System.Drawing.Point(509, 40);
             this.dtp_EndTime.Name = "dtp_EndTime";
-            this.dtp_EndTime.Size = new System.Drawing.Size(109, 27);
+            this.dtp_EndTime.Size = new System.Drawing.Size(109, 24);
             this.dtp_EndTime.TabIndex = 46;
             // 
             // label13
             // 
             this.label13.AutoSize = true;
-            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label13.ForeColor = System.Drawing.Color.Black;
-            this.label13.Location = new System.Drawing.Point(287, 44);
+            this.label13.Location = new System.Drawing.Point(308, 44);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(93, 20);
+            this.label13.Size = new System.Drawing.Size(80, 18);
             this.label13.TabIndex = 45;
             this.label13.Text = "Kayıt Tarihi";
             // 
             // bttn_ExceldeAc
             // 
-            this.bttn_ExceldeAc.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.bttn_ExceldeAc.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.bttn_ExceldeAc.ForeColor = System.Drawing.Color.Black;
             this.bttn_ExceldeAc.Location = new System.Drawing.Point(415, 80);
             this.bttn_ExceldeAc.Margin = new System.Windows.Forms.Padding(4);
             this.bttn_ExceldeAc.Name = "bttn_ExceldeAc";
-            this.bttn_ExceldeAc.Size = new System.Drawing.Size(147, 38);
+            this.bttn_ExceldeAc.Size = new System.Drawing.Size(147, 25);
             this.bttn_ExceldeAc.TabIndex = 23;
             this.bttn_ExceldeAc.Text = "Excele Çevir";
             this.bttn_ExceldeAc.UseVisualStyleBackColor = true;
@@ -570,9 +570,9 @@
             this.panel4.Controls.Add(this.panel6);
             this.panel4.Controls.Add(this.label11);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel4.Location = new System.Drawing.Point(0, 574);
+            this.panel4.Location = new System.Drawing.Point(0, 582);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(875, 89);
+            this.panel4.Size = new System.Drawing.Size(875, 81);
             this.panel4.TabIndex = 57;
             // 
             // panel6
@@ -583,18 +583,18 @@
             this.panel6.Dock = System.Windows.Forms.DockStyle.Right;
             this.panel6.Location = new System.Drawing.Point(365, 0);
             this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(510, 61);
+            this.panel6.Size = new System.Drawing.Size(510, 58);
             this.panel6.TabIndex = 41;
             // 
             // label11
             // 
             this.label11.AutoSize = true;
             this.label11.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label11.ForeColor = System.Drawing.Color.Black;
-            this.label11.Location = new System.Drawing.Point(0, 61);
+            this.label11.Location = new System.Drawing.Point(0, 58);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(140, 28);
+            this.label11.Size = new System.Drawing.Size(117, 23);
             this.label11.TabIndex = 39;
             this.label11.Text = "Personel Kayıt";
             // 
@@ -604,7 +604,7 @@
             this.panel5.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel5.Location = new System.Drawing.Point(0, 129);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(875, 445);
+            this.panel5.Size = new System.Drawing.Size(875, 453);
             this.panel5.TabIndex = 58;
             // 
             // frmEmployee

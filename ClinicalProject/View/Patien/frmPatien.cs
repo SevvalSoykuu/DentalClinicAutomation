@@ -103,6 +103,7 @@ namespace ClinicalProject.View
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@cityId", cityId);
             SqlDataAdapter da = new SqlDataAdapter(cmd);
+            cmd.Parameters.AddWithValue("@Status", 1);
             da.Fill(dt);
             cmb_District.DataSource = dt;
             cmb_District.DisplayMember = "DistrictName";
@@ -116,6 +117,7 @@ namespace ClinicalProject.View
                 Connection.Open();
             SqlCommand cmd = new SqlCommand("sel_CityByColumn", Connection);
             SqlDataAdapter da = new SqlDataAdapter(cmd);
+            cmd.Parameters.AddWithValue("@Status",1);
             cmd.CommandType = CommandType.StoredProcedure;
             DataTable dt = new DataTable();
             da.Fill(dt);
