@@ -56,20 +56,17 @@ namespace ClinicalProject.View.Patien
                 MessageBox.Show("Lütfen hasta seçiniz.");
                 return;
             }
-
             if (cmb_Employee.SelectedValue == null)
             {
                 MessageBox.Show("Lütfen personel seçiniz.");
                 return;
             }
-
             TimeSpan StartTime;
             if (string.IsNullOrWhiteSpace(cmb_AppointmentStartHour.Text) || !TimeSpan.TryParse(cmb_AppointmentStartHour.Text, out StartTime))
             {
                 MessageBox.Show("Lütfen geçerli bir randevu saati seçiniz.");
                 return;
             }
-
             TimeSpan EndTime;
             if (string.IsNullOrWhiteSpace(cmb_AppointmentEndHour.Text) || !TimeSpan.TryParse(cmb_AppointmentEndHour.Text, out EndTime))
             {
@@ -80,7 +77,6 @@ namespace ClinicalProject.View.Patien
             {
                 MessageBox.Show("Randevu bitiş saati, başlangıç saatinden önce olamaz.");
                 return;
-
             }
             if (Connection.State == ConnectionState.Closed) Connection.Open();
             SqlCommand cmd = new SqlCommand("Insert Appointments(PatienId,EmployeeId,Description,AppointmentDate,StartTime,EndTime,RequiresSurgery) values (@PatienId,@EmployeeId,@Description,@AppointmentDate,@StartTime,@EndTime,RequiresSurgery)", Connection);
