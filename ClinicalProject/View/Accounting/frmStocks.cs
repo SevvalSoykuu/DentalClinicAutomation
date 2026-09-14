@@ -32,23 +32,20 @@ namespace ClinicalProject.View.Accounting
                 Connection.Open();
             da.Fill(dt);
             Connection.Close();
-            dataGridView1.DataSource = dt;
-
             Decimal toplamAlisFiyati = 0;
             int toplamKayit = dt.Rows.Count;
-
             DataRow toplamSatir = dt.NewRow();
             toplamSatir["StockType"] = $"Kayıt Sayısı: {toplamKayit}";
             toplamSatir["TotalPurchasePrice"] = toplamAlisFiyati;
             dt.Rows.Add(toplamSatir);
-
             dataGridView1.AutoGenerateColumns = true;
-
+            dataGridView1.DataSource = dt;
             dataGridView1.AllowUserToAddRows = false;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
         private void frmStocks_Load(object sender, EventArgs e)
         {
+            dataGridView1.MultiSelect = false;
             GetList(txt_StockNameSearch.Text, check_Deleted.Checked);
             try
             {
@@ -161,7 +158,6 @@ namespace ClinicalProject.View.Accounting
                 Connection.Open();
             cmd.ExecuteNonQuery();
             Connection.Close();
-
             MessageBox.Show("Silme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void dataGridView1_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -245,7 +241,8 @@ namespace ClinicalProject.View.Accounting
                 return;
             }
 
-            int SelectedStockId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["StockId"].Value);
+            int SelectedStockId = Convert.ToInt32(dataGridView1.CurrentRow.Cells["StockId"].Value);
+            MessageBox.Show($"Seçilen Stok ID: {SelectedStockId}", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             frmStockEdit frmStockEdit = new frmStockEdit();
             frmStockEdit.StockId = SelectedStockId;
 

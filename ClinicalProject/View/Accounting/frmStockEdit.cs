@@ -17,16 +17,17 @@ namespace ClinicalProject.View.Accounting
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand("Insert Into Stock (StockName,StockTypeId,Count,Unit,Description,ProductCode,PurchasePrice,MinimumStockCount) Values (@StockName,@StockTypeId,@Count,@Unit,@Description,@ProductCode,@PurchasePrice,@MinimumStockCount) ", Connection);
-            komut.Parameters.AddWithValue("@StockName", txt_StockName.Text);
-            komut.Parameters.AddWithValue("@StockTypeId", cmb_StockType.SelectedValue);
-            komut.Parameters.AddWithValue("@Count", nupd_Count.Value);
-            komut.Parameters.AddWithValue("@Unit", cmb_Unit.Text);
-            komut.Parameters.AddWithValue("@Description", txt_Description.Text);
-            komut.Parameters.AddWithValue("@ProductCode", txt_ProductCode.Text);
-            komut.Parameters.AddWithValue("@PurchasePrice", nupd_PurchasePrise.Value);
-            komut.Parameters.AddWithValue("@MinimumStockCount", nupd_MinCount.Value);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("insert_Stocks", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@StockName", txt_StockName.Text);
+            cmd.Parameters.AddWithValue("@StockTypeId", cmb_StockType.SelectedValue);
+            cmd.Parameters.AddWithValue("@Count", nupd_Count.Value);
+            cmd.Parameters.AddWithValue("@Unit", cmb_Unit.Text);
+            cmd.Parameters.AddWithValue("@Description", txt_Description.Text);
+            cmd.Parameters.AddWithValue("@ProductCode", txt_ProductCode.Text);
+            cmd.Parameters.AddWithValue("@PurchasePrice", nupd_PurchasePrise.Value);
+            cmd.Parameters.AddWithValue("@MinimumStockCount", nupd_MinCount.Value);
+            cmd.ExecuteNonQuery();
             Connection.Close();
         }
         private void AddStockLoad()
@@ -36,7 +37,10 @@ namespace ClinicalProject.View.Accounting
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
             DataTable dt = new DataTable();
-            SqlDataAdapter Da = new SqlDataAdapter("Select StockTypeId,TypeName From StockType Order By StockTypeId", Connection);
+            SqlCommand cmd = new SqlCommand("sel_StockTypeByColumn", Connection);
+            cmd.CommandType=CommandType.StoredProcedure;
+            SqlDataAdapter Da = new SqlDataAdapter(cmd);
+            cmd.Parameters.AddWithValue("@Status",1);
             Da.Fill(dt);
             cmb_StockType.DataSource = null;
             cmb_StockType.DataSource = dt;
@@ -60,18 +64,19 @@ namespace ClinicalProject.View.Accounting
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand("Update Stock Set StockName=@StockName,StockTypeId=@StockTypeId,Count=@Count,Unit=@Unit,Description=@Description,ProductCode=@ProductCode,PurchasePrice=@PurchasePrice ,MinimumStockCount=@MinimumStockCount,UpdateDateTime=@UpdateDateTime WHERE StockId= @StockId", Connection);
-            komut.Parameters.AddWithValue("@StockName", txt_StockName.Text);
-            komut.Parameters.AddWithValue("@StockTypeId", cmb_StockType.SelectedValue);
-            komut.Parameters.AddWithValue("@Count", nupd_Count.Value);
-            komut.Parameters.AddWithValue("@Unit", cmb_Unit.Text);
-            komut.Parameters.AddWithValue("@Description", txt_Description.Text);
-            komut.Parameters.AddWithValue("@ProductCode", txt_ProductCode.Text);
-            komut.Parameters.AddWithValue("@PurchasePrice", nupd_PurchasePrise.Value);
-            komut.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
-            komut.Parameters.AddWithValue("@StockId", StockId);
-            komut.Parameters.AddWithValue("@MinimumStockCount", nupd_MinCount.Value);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("upt_Stocks", Connection);
+            cmd.CommandType=CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@StockName", txt_StockName.Text);
+            cmd.Parameters.AddWithValue("@StockTypeId", cmb_StockType.SelectedValue);
+            cmd.Parameters.AddWithValue("@Count", nupd_Count.Value);
+            cmd.Parameters.AddWithValue("@Unit", cmb_Unit.Text);
+            cmd.Parameters.AddWithValue("@Description", txt_Description.Text);
+            cmd.Parameters.AddWithValue("@ProductCode", txt_ProductCode.Text);
+            cmd.Parameters.AddWithValue("@PurchasePrice", nupd_PurchasePrise.Value);
+            cmd.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
+            cmd.Parameters.AddWithValue("@StockId", StockId);
+            cmd.Parameters.AddWithValue("@MinimumStockCount", nupd_MinCount.Value);
+            cmd.ExecuteNonQuery();
             Connection.Close();
             txt_StockId.Text = "";
         }
@@ -82,7 +87,9 @@ namespace ClinicalProject.View.Accounting
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
             DataTable dt = new DataTable();
-            SqlDataAdapter Da = new SqlDataAdapter("Select * From Stock where StockId =@StockId", Connection);
+            SqlCommand cmd = new SqlCommand("sel_StocksById",Connection);
+            SqlDataAdapter Da = new SqlDataAdapter(cmd);
+            cmd.CommandType = CommandType.StoredProcedure;
             Da.SelectCommand.Parameters.AddWithValue("@StockId", StockId);
             Da.Fill(dt);
             if (dt.Rows.Count > 0)
@@ -109,6 +116,7 @@ namespace ClinicalProject.View.Accounting
         private void btn_Save_Click(object sender, EventArgs e)
         {
             Save();
+            this.Close();
         }
         private void Save()
         {

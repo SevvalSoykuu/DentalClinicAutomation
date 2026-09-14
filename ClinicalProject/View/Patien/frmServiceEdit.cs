@@ -26,35 +26,30 @@ namespace ClinicalProject.View.Patien
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@"Select Sr.ServiceId As 'id'
-,Sr.ServiceTypeId 
- ,St.TypeName As 'Hizmet Tipi'
- ,Sr.Description As 'Açıklama'
- ,Sr.Fee 
- ,Sr.UpdateDateTime As 'Güncelleme Tarihi'
-  from Services AS Sr 
- LEFT JOIN ServiceTypes As St ON Sr.ServiceTypeId = St.ServiceTypeId
- WHERE ServiceId =@ServiceId
-Order By St.TypeName asc", Connection); 
+            SqlCommand cmd = new SqlCommand("sel_ServicesById", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            SqlDataAdapter da = new SqlDataAdapter(cmd); 
             DataTable dt = new DataTable();
-            da.SelectCommand.Parameters.AddWithValue("@ServiceId", SecilenId);
+            cmd.Parameters.AddWithValue("@ServiceId", SecilenId);
             da.Fill(dt);
             if (dt.Rows.Count > 0)
             {
                 DataRow satir = dt.Rows[0];
-                txt_Description.Text = satir["Açıklama"].ToString();
+                txt_Description.Text = satir["Description"].ToString();
                 cmb_ServiceType.SelectedValue = satir["ServiceTypeId"];
                 nupd_FeePrice.Value = Convert.ToDecimal(satir["Fee"]);
             }
             Connection.Close();
-          
         }
         private void GetServiceTypes()
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
             DataTable dt = new DataTable();
-            SqlDataAdapter Da = new SqlDataAdapter("Select ServiceTypeId,TypeName From ServiceTypes Order By ServiceTypeId", Connection);
+            SqlCommand cmd = new SqlCommand("sel_ServiceTypesByColumn", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            SqlDataAdapter Da = new SqlDataAdapter(cmd);
+            cmd.Parameters.AddWithValue("@Status",1);
             Da.Fill(dt);
             cmb_ServiceType.DataSource = null;
             cmb_ServiceType.DataSource = dt;
@@ -72,13 +67,14 @@ Order By St.TypeName asc", Connection);
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand("UPDATE Services SET Description=@Description,ServiceTypeId=@ServiceTypeId,Fee=@Fee,UpdateDateTime =@UpdateDateTime WHERE ServiceId=@ServiceId  ", Connection);
-            komut.Parameters.AddWithValue("@ServiceId",SecilenId);
-            komut.Parameters.AddWithValue("@Description", txt_Description.Text);
-            komut.Parameters.AddWithValue("@ServiceTypeId", ((DataRowView)cmb_ServiceType.SelectedItem)["ServiceTypeId"]);
-            komut.Parameters.AddWithValue("@Fee", nupd_FeePrice.Value);
-            komut.Parameters.AddWithValue("@UpdateDateTime",DateTime.Now);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("upt_Services", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@ServiceId",SecilenId);
+            cmd.Parameters.AddWithValue("@Description", txt_Description.Text);
+            cmd.Parameters.AddWithValue("@ServiceTypeId", ((DataRowView)cmb_ServiceType.SelectedItem)["ServiceTypeId"]);
+            cmd.Parameters.AddWithValue("@Fee", nupd_FeePrice.Value);
+            cmd.Parameters.AddWithValue("@UpdateDateTime",DateTime.Now);
+            cmd.ExecuteNonQuery();
             MessageBox.Show("Kayıt başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Connection.Close();
         }
@@ -86,11 +82,12 @@ Order By St.TypeName asc", Connection);
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand("INSERT INTO Services(Description,ServiceTypeId,Fee) VALUES (@Description,@ServiceTypeId,@Fee )", Connection);
-            komut.Parameters.AddWithValue("@Description", txt_Description.Text);
-            komut.Parameters.AddWithValue("@ServiceTypeId", ((DataRowView)cmb_ServiceType.SelectedItem)["ServiceTypeId"]);
-            komut.Parameters.AddWithValue("@Fee", nupd_FeePrice.Value);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("insert_Services", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@Description", txt_Description.Text);
+            cmd.Parameters.AddWithValue("@ServiceTypeId", ((DataRowView)cmb_ServiceType.SelectedItem)["ServiceTypeId"]);
+            cmd.Parameters.AddWithValue("@Fee", nupd_FeePrice.Value);
+            cmd.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Kayıt başarıyla eklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
@@ -108,6 +105,11 @@ Order By St.TypeName asc", Connection);
         private void btn_Save_Click(object sender, EventArgs e)
         {
             Save();
+            this.Close();
+        }
+
+        private void btn_Exit_Click(object sender, EventArgs e)
+        {
             this.Close();
         }
     }
