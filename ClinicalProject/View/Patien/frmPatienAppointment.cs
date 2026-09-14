@@ -35,8 +35,10 @@ namespace ClinicalProject.View.Patien
         private void GetPatienInfo(int selectedPatienId)
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter("Select Name,Surname,Phone,Adress From Patien Where PatienId=@PatienId", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@PatienId", selectedPatienId);
+            SqlCommand cmd = new SqlCommand("sel_PatienById", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            cmd.Parameters.AddWithValue("@PatienId", selectedPatienId);
             DataTable dt = new DataTable();
             da.Fill(dt);
             if (dt.Rows.Count > 0)
@@ -79,9 +81,10 @@ namespace ClinicalProject.View.Patien
                 return;
             }
             if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlCommand cmd = new SqlCommand("Insert Appointments(PatienId,EmployeeId,Description,AppointmentDate,StartTime,EndTime,RequiresSurgery) values (@PatienId,@EmployeeId,@Description,@AppointmentDate,@StartTime,@EndTime,RequiresSurgery)", Connection);
-            cmd.Parameters.AddWithValue("@PatienId", SelectedPatienId);
+            SqlCommand cmd = new SqlCommand("insert_PatienAppointment", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@EmployeeId", cmb_Employee.SelectedValue);
+            cmd.Parameters.AddWithValue("@PatienId",SelectedPatienId);
             cmd.Parameters.AddWithValue("@Description", txt_Description.Text);
             cmd.Parameters.AddWithValue("@AppointmentDate", dtp_AppointmentTime.Value.ToString("yyyy-MM-dd"));
             cmd.Parameters.AddWithValue("@StartTime", StartTime);
@@ -118,13 +121,15 @@ namespace ClinicalProject.View.Patien
         private void Update()
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlCommand cmd = new SqlCommand("UPDATE Appointments SET PatienId=@PatienId ,PatienFileId=@PatienFileId,EmployeeId=@EmployeeId, Description=@Description ,EndTime=@EndTime ,AppointmentDate=@AppointmentDate ,StartTime=@StartTime , UpdateDateTime=@UpdateDateTime WHERE PatienAppointmentId=@PatienAppointmentId", Connection);
+            SqlCommand cmd = new SqlCommand("upt_PatienAppointment", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@PatienAppointmentId", SelectedPatienAppointmentId);
             cmd.Parameters.AddWithValue("@PatienId", Convert.ToInt32(txt_PatienId.Text));
             cmd.Parameters.AddWithValue("@EmployeeId", cmb_Employee.SelectedValue);
             cmd.Parameters.AddWithValue("@Description", txt_Description.Text);
             cmd.Parameters.AddWithValue("@AppointmentDate", dtp_AppointmentTime.Value.ToString("yyyy-MM-dd"));
             cmd.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
+            cmd.Parameters.AddWithValue("@RequiresSurgery", check_RequiresSurgery.Checked);
             if (SelectedPatienFileId == 0)
             {
                 cmd.Parameters.AddWithValue("@PatienFileId",DBNull.Value);
@@ -166,7 +171,7 @@ namespace ClinicalProject.View.Patien
                 btn_PatienAppointmentInsert.Enabled = false;
                 txt_PatienAppointmentId.Text = SelectedPatienAppointmentId.ToString();
                 txt_PatienId.Text = SelectedPatienIdUpdate.ToString();
-                GetPatienInfo();
+                GetPatienInfo(SelectedPatienIdUpdate);
                 GetAppointmentInfo(SelectedPatienAppointmentId);
             }
             else
@@ -175,18 +180,21 @@ namespace ClinicalProject.View.Patien
                 btn_PatienAppointmentCancel.Enabled = false;
             }
         }
+
         private void GetAppointmentInfo(int selectedPatienAppointmentId)
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@"Select StartTime,Description,EmployeeId,EndTime,AppointmentDate,PatienFileId From Appointments Where PatienAppointmentId=@PatienAppointmentId", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@PatienAppointmentId", selectedPatienAppointmentId);
+            SqlCommand cmd = new SqlCommand(@"sel_AppointmentById", Connection);
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            cmd.CommandType=CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@PatienAppointmentId", selectedPatienAppointmentId);
             DataTable dt = new DataTable();
             da.Fill(dt);
             if (dt.Rows.Count > 0)
             {
                 DataRow satir = dt.Rows[0];
                 txt_Description.Text = satir["Description"] == DBNull.Value ? "" : satir["Description"].ToString();
-  
+                check_RequiresSurgery.Checked = satir["RequiresSurgery"] == DBNull.Value ? false : Convert.ToBoolean(satir["RequiresSurgery"]);
                 cmb_Employee.SelectedValue = satir["EmployeeId"].ToString();
                 dtp_AppointmentTime.Value = Convert.ToDateTime(satir["AppointmentDate"]);
                 TimeSpan dtStartValue;
@@ -207,7 +215,6 @@ namespace ClinicalProject.View.Patien
                 {
                     dtStartValue = (TimeSpan)satir["StartTime"];
                 }
-
                 string startStr = dtStartValue.ToString(@"hh\:mm");
                 string endStr = dtEndValue.ToString(@"hh\:mm");
 
@@ -218,26 +225,6 @@ namespace ClinicalProject.View.Patien
             }
             Connection.Close();
         }
-
-        private void GetPatienInfo()
-        {
-            if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@"SELECT Name,Surname,Phone,Adress FROM Patien WHERE PatienId =@PatienId", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@PatienId", SelectedPatienIdUpdate);
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-            if (dt.Rows.Count > 0)
-            {
-                DataRow satir = dt.Rows[0];
-                txt_PhoneNumber.Text = satir["Phone"].ToString();
-                txt_PatienSurname.Text = satir["Surname"].ToString();
-                txt_PatienName.Text = satir["Name"].ToString();
-                txt_Adress.Text = satir["Adress"].ToString();
-
-            }
-            Connection.Close();
-        }
-
         private void GetEmployees()
         {
             if (Connection.State == ConnectionState.Closed)
@@ -245,7 +232,9 @@ namespace ClinicalProject.View.Patien
                 Connection.Open();
             }
             DataTable dt = new DataTable();
-            SqlDataAdapter da = new SqlDataAdapter("Select (Name +' '+  Surname) AS EmployeeName,EmployeeId from Employees WHERE EmployeeTypeId=1 AND Status=1 order by EmployeeId", Connection);
+            SqlCommand cmd = new SqlCommand("sel_EmployeesByType",Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
             da.Fill(dt);
             cmb_Employee.DataSource = null;
             cmb_Employee.DataSource = dt.Copy();
@@ -278,19 +267,19 @@ namespace ClinicalProject.View.Patien
         private void Delete()
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlCommand cmd = new SqlCommand("UPDATE Appointments SET Status = 0 WHERE PatienAppointmentId=@PatienAppointmentId ", Connection);
+            SqlCommand cmd = new SqlCommand("del_Appointments", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@PatienAppointmentId", SelectedPatienAppointmentId);
             cmd.ExecuteNonQuery();
             Connection.Close();
         }
-
-
         private int FindPatienFileId(int PatienId)
         {
             //burda hastanın dosyası var mı diye kontrol ediyorum 
             int result = 0;
             if(Connection.State==ConnectionState.Closed) Connection.Open();
-            SqlCommand cmd = new SqlCommand("SELECT PatienFileId FROM PatienFile WHERE PatienId = @PatienId AND Status = 1", Connection);
+            SqlCommand cmd = new SqlCommand("sel_PatienForFile", Connection);
+            cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@PatienId",PatienId);
             object obj= cmd.ExecuteScalar();  //ExecuteScalar() kullandık çünkü tek bir değer (tek kolon, tek satır) çekiyoruz
             if (obj != null)

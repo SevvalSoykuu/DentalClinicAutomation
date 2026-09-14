@@ -30,13 +30,10 @@ namespace ClinicalProject.View.Patien
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@" Select Pt.Name 
-  ,Pt.Surname
-  ,Pt.Adress
-  ,Pt.Phone
-  from Patien As Pt
-  Where Pt.PatienId = @PatienId", Connection);
-            da.SelectCommand.Parameters.AddWithValue("@PatienId", secilenHastaId);
+            SqlCommand cmd=new SqlCommand("sel_PatienById", Connection);
+            cmd.CommandType=CommandType.StoredProcedure;
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            cmd.Parameters.AddWithValue("@PatienId", secilenHastaId);
             DataTable dt = new DataTable();
             da.Fill(dt);
             if (dt.Rows.Count > 0)
@@ -83,19 +80,16 @@ namespace ClinicalProject.View.Patien
         {
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
+            SqlCommand cmd = new SqlCommand("insert_PatienFile", Connection);  
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@PatienId", SelectedPatienId);
+            int yeniId = Convert.ToInt32(cmd.ExecuteScalar());  // Yeni oluşturduğumuz dosya numarası burda alıyoruz ki randevu tablosuna da ekleyelim
 
-            SqlCommand komut = new SqlCommand(@"
-        Insert Into PatienFile (PatienId) 
-        Values (@PatienId);
-        SELECT CAST(SCOPE_IDENTITY() AS int);", Connection);  //
-
-            komut.Parameters.AddWithValue("@PatienId", SelectedPatienId);
-            int yeniId = Convert.ToInt32(komut.ExecuteScalar());  // Yeni oluşturduğumuz dosya numarası burda alıyoruz ki randevu tablosuna da ekleyelim
-
-            SqlCommand UpdateKomut=new SqlCommand("UPDATE Appointments SET PatienFileId=@PatienFileId WHERE PatienAppointmentId =@PatienAppointmentId", Connection);
-            UpdateKomut.Parameters.AddWithValue("@PatienFileId", yeniId);
-            UpdateKomut.Parameters.AddWithValue("@PatienAppointmentId", SelectedPatienAppointmentId);
-            UpdateKomut.ExecuteNonQuery();
+            SqlCommand UpdateCmd=new SqlCommand("upt_AppointmentsForFile", Connection);
+            UpdateCmd.CommandType = CommandType.StoredProcedure;
+            UpdateCmd.Parameters.AddWithValue("@PatienFileId", yeniId);
+            UpdateCmd.Parameters.AddWithValue("@PatienAppointmentId", SelectedPatienAppointmentId);
+            UpdateCmd.ExecuteNonQuery();
             Connection.Close();
             MessageBox.Show("Hasta Dosyası Başarı ile oluşturuldu");
             txt_PatienFileId.Text = yeniId.ToString();
@@ -118,9 +112,15 @@ namespace ClinicalProject.View.Patien
             var id = Convert.ToInt32(txt_PatienFileId.Text);
             if (Connection.State == ConnectionState.Closed)
                 Connection.Open();
-            SqlCommand komut = new SqlCommand("Update PatienFile Set Status =0 Where PatienFileId =@PatienFileId", Connection);
-            komut.Parameters.AddWithValue("@PatienFileId", id);
-            komut.ExecuteNonQuery();
+            SqlCommand cmd = new SqlCommand("del_PatienFile", Connection);
+            cmd.CommandType= CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@PatienFileId", id);
+            cmd.ExecuteNonQuery();
+            SqlCommand DeleteCmd = new SqlCommand("del_AppointmentsForFile", Connection);
+            DeleteCmd.CommandType = CommandType.StoredProcedure;
+            DeleteCmd.Parameters.AddWithValue("@PatienAppointmentId", SelectedPatienAppointmentId);
+            DeleteCmd.ExecuteNonQuery();
+
             Connection.Close();
         }
         private void btn_PatienFileInsert_Click(object sender, EventArgs e)
@@ -134,7 +134,7 @@ namespace ClinicalProject.View.Patien
             btn_PatienSearch.Enabled = false;
            
             this.DialogResult = DialogResult.OK;
-            this.Close();
+            //this.Close();
         }
         private void btn_PatienFileCancel_Click(object sender, EventArgs e)
         {
@@ -178,6 +178,11 @@ namespace ClinicalProject.View.Patien
         private void btn_Clean_Click(object sender, EventArgs e)
         {
             Clean();
+        }
+
+        private void btn_Exit_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

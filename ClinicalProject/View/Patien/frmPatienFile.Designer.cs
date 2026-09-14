@@ -67,7 +67,7 @@
             this.panel3.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel3.Location = new System.Drawing.Point(0, 143);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(800, 295);
+            this.panel3.Size = new System.Drawing.Size(800, 310);
             this.panel3.TabIndex = 5;
             // 
             // dataGridView1
@@ -79,15 +79,15 @@
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(800, 295);
+            this.dataGridView1.Size = new System.Drawing.Size(800, 310);
             this.dataGridView1.TabIndex = 0;
             // 
             // panel2
             // 
             this.panel2.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel2.Location = new System.Drawing.Point(0, 438);
+            this.panel2.Location = new System.Drawing.Point(0, 453);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(800, 62);
+            this.panel2.Size = new System.Drawing.Size(800, 47);
             this.panel2.TabIndex = 4;
             // 
             // panel1
@@ -104,7 +104,8 @@
             // 
             // btn_Clean
             // 
-            this.btn_Clean.Location = new System.Drawing.Point(644, 120);
+            this.btn_Clean.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_Clean.Location = new System.Drawing.Point(650, 114);
             this.btn_Clean.Name = "btn_Clean";
             this.btn_Clean.Size = new System.Drawing.Size(89, 23);
             this.btn_Clean.TabIndex = 11;
@@ -130,6 +131,7 @@
             this.btn_Exit.Size = new System.Drawing.Size(36, 31);
             this.btn_Exit.TabIndex = 16;
             this.btn_Exit.UseVisualStyleBackColor = true;
+            this.btn_Exit.Click += new System.EventHandler(this.btn_Exit_Click);
             // 
             // groupBox2
             // 
@@ -208,7 +210,7 @@
             // 
             // txt_Adres
             // 
-            this.txt_Adres.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_Adres.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txt_Adres.ForeColor = System.Drawing.Color.Black;
             this.txt_Adres.Location = new System.Drawing.Point(327, 49);
             this.txt_Adres.Margin = new System.Windows.Forms.Padding(4);
@@ -222,22 +224,22 @@
             // 
             this.label7.AutoSize = true;
             this.label7.BackColor = System.Drawing.Color.Transparent;
-            this.label7.Font = new System.Drawing.Font("Tahoma", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label7.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label7.ForeColor = System.Drawing.Color.Black;
             this.label7.Location = new System.Drawing.Point(271, 53);
             this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(53, 21);
+            this.label7.Size = new System.Drawing.Size(45, 18);
             this.label7.TabIndex = 16;
             this.label7.Text = "Adres";
             // 
             // txt_PatienId
             // 
-            this.txt_PatienId.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_PatienId.Location = new System.Drawing.Point(85, 15);
+            this.txt_PatienId.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_PatienId.Location = new System.Drawing.Point(85, 17);
             this.txt_PatienId.Name = "txt_PatienId";
             this.txt_PatienId.ReadOnly = true;
-            this.txt_PatienId.Size = new System.Drawing.Size(162, 27);
+            this.txt_PatienId.Size = new System.Drawing.Size(162, 24);
             this.txt_PatienId.TabIndex = 7;
             this.txt_PatienId.Text = "0";
             // 
@@ -264,11 +266,11 @@
             // 
             // txt_PhoneNumber
             // 
-            this.txt_PhoneNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_PhoneNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txt_PhoneNumber.Location = new System.Drawing.Point(324, 15);
             this.txt_PhoneNumber.Name = "txt_PhoneNumber";
             this.txt_PhoneNumber.ReadOnly = true;
-            this.txt_PhoneNumber.Size = new System.Drawing.Size(162, 27);
+            this.txt_PhoneNumber.Size = new System.Drawing.Size(162, 24);
             this.txt_PhoneNumber.TabIndex = 4;
             // 
             // label3
@@ -284,11 +286,11 @@
             // 
             // txt_PatienName
             // 
-            this.txt_PatienName.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_PatienName.Location = new System.Drawing.Point(85, 48);
+            this.txt_PatienName.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_PatienName.Location = new System.Drawing.Point(85, 50);
             this.txt_PatienName.Name = "txt_PatienName";
             this.txt_PatienName.ReadOnly = true;
-            this.txt_PatienName.Size = new System.Drawing.Size(162, 27);
+            this.txt_PatienName.Size = new System.Drawing.Size(162, 24);
             this.txt_PatienName.TabIndex = 0;
             // 
             // label1
@@ -315,11 +317,11 @@
             // 
             // txt_PatienSurname
             // 
-            this.txt_PatienSurname.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_PatienSurname.Location = new System.Drawing.Point(85, 81);
+            this.txt_PatienSurname.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_PatienSurname.Location = new System.Drawing.Point(85, 83);
             this.txt_PatienSurname.Name = "txt_PatienSurname";
             this.txt_PatienSurname.ReadOnly = true;
-            this.txt_PatienSurname.Size = new System.Drawing.Size(162, 27);
+            this.txt_PatienSurname.Size = new System.Drawing.Size(162, 24);
             this.txt_PatienSurname.TabIndex = 2;
             // 
             // frmPatienFile

@@ -175,7 +175,7 @@
             this.lbl_InsertDate.AutoSize = true;
             this.lbl_InsertDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.lbl_InsertDate.ForeColor = System.Drawing.Color.Black;
-            this.lbl_InsertDate.Location = new System.Drawing.Point(692, 58);
+            this.lbl_InsertDate.Location = new System.Drawing.Point(688, 58);
             this.lbl_InsertDate.Name = "lbl_InsertDate";
             this.lbl_InsertDate.Size = new System.Drawing.Size(80, 18);
             this.lbl_InsertDate.TabIndex = 61;
@@ -217,10 +217,10 @@
             // check_Deleted
             // 
             this.check_Deleted.AutoSize = true;
-            this.check_Deleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.check_Deleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.check_Deleted.Location = new System.Drawing.Point(829, 98);
             this.check_Deleted.Name = "check_Deleted";
-            this.check_Deleted.Size = new System.Drawing.Size(100, 24);
+            this.check_Deleted.Size = new System.Drawing.Size(89, 22);
             this.check_Deleted.TabIndex = 57;
             this.check_Deleted.Text = "Silinenler";
             this.check_Deleted.UseVisualStyleBackColor = true;
@@ -263,7 +263,7 @@
             this.lbl_DateTime.AutoSize = true;
             this.lbl_DateTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.lbl_DateTime.ForeColor = System.Drawing.Color.Black;
-            this.lbl_DateTime.Location = new System.Drawing.Point(297, 58);
+            this.lbl_DateTime.Location = new System.Drawing.Point(292, 58);
             this.lbl_DateTime.Name = "lbl_DateTime";
             this.lbl_DateTime.Size = new System.Drawing.Size(106, 18);
             this.lbl_DateTime.TabIndex = 52;
