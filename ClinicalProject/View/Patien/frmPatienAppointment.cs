@@ -180,7 +180,6 @@ namespace ClinicalProject.View.Patien
                 btn_PatienAppointmentCancel.Enabled = false;
             }
         }
-
         private void GetAppointmentInfo(int selectedPatienAppointmentId)
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();
@@ -263,7 +262,6 @@ namespace ClinicalProject.View.Patien
                 this.Close();
             }
         }
-
         private void Delete()
         {
             if (Connection.State == ConnectionState.Closed) Connection.Open();

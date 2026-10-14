@@ -82,6 +82,7 @@ namespace ClinicalProject.View.Accounting
             SqlDataAdapter da = new SqlDataAdapter(cmd);
             cmd.CommandType = CommandType.StoredProcedure;
             DataTable dt = new DataTable();
+            cmd.Parameters.AddWithValue("@Status",1);
             da.Fill(dt);
             cmb_ProductType.DataSource = null;
             cmb_ProductType.DataSource = dt;
