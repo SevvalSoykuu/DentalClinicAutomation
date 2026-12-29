@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Clinical.Orchestration;
+using Clinical.Types.Contracts;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -17,11 +19,14 @@ namespace ClinicalProject.View.Patien
         {
             InitializeComponent();
         }
-        SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
         public int SelectedPatienAppointmentId { get; set; }
         public int SelectedPatienIdUpdate { get; set; }
         private int SelectedPatienId { get; set; }
         private int SelectedPatienFileId { get; set; }
+
+        private PatienOrchestration _PatienOrch = new PatienOrchestration();
+        private AppointmentOrchestration _AppointmentOrch = new AppointmentOrchestration();
+        private EmployeeTypeDrOrchestration _EmployeeTypeOrch = new EmployeeTypeDrOrchestration();  
         private void btn_PatienSearch_Click(object sender, EventArgs e)
         {
             frmPatientSelection frmPatientSelection = new frmPatientSelection();
@@ -34,65 +39,51 @@ namespace ClinicalProject.View.Patien
         }
         private void GetPatienInfo(int selectedPatienId)
         {
-            if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlCommand cmd = new SqlCommand("sel_PatienById", Connection);
-            cmd.CommandType = CommandType.StoredProcedure;
-            SqlDataAdapter da = new SqlDataAdapter(cmd);
-            cmd.Parameters.AddWithValue("@PatienId", selectedPatienId);
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-            if (dt.Rows.Count > 0)
+            PatienContract patien = _PatienOrch.GetPatienById(selectedPatienId);
+            if (patien != null)
             {
-                DataRow satir = dt.Rows[0];
-                txt_PatienName.Text = satir["Name"].ToString();
-                txt_PatienSurname.Text = satir["Surname"].ToString();
-                txt_PhoneNumber.Text = satir["Phone"].ToString();
-                txt_Adress.Text = satir["Adress"].ToString();
+                txt_Adress.Text = patien.Adress.ToString();
+                txt_PatienName.Text = patien.Name;
+                txt_PatienSurname.Text = patien.Surname;
+                txt_PhoneNumber.Text = patien.Phone.ToString();
             }
-            Connection.Close();
         }
-        private void Insert()
+        private AppointmentContract GetAppointmentFromForm()
         {
-            if (SelectedPatienId == 0)
+            AppointmentContract a = new AppointmentContract();
+            a.PatienAppointmentId =int.TryParse(txt_PatienAppointmentId.Text, out int appId) ? appId : 0;
+            a.AppointmentDate = dtp_AppointmentTime.Value;
+            a.Description = txt_Description.Text;
+            a.PatienFileId = SelectedPatienFileId==0 ? (int?)null:SelectedPatienFileId;
+            if (cmb_Employee.SelectedValue is int)
             {
-                MessageBox.Show("Lütfen hasta seçiniz.");
-                return;
+                a.EmployeeId = (int)cmb_Employee.SelectedValue;
             }
-            if (cmb_Employee.SelectedValue == null)
+            if (cmb_AppointmentEndHour.SelectedIndex > -1)
             {
-                MessageBox.Show("Lütfen personel seçiniz.");
-                return;
+                a.EndTime = TimeSpan.Parse(cmb_AppointmentEndHour.Text);
             }
-            TimeSpan StartTime;
-            if (string.IsNullOrWhiteSpace(cmb_AppointmentStartHour.Text) || !TimeSpan.TryParse(cmb_AppointmentStartHour.Text, out StartTime))
+            if (cmb_AppointmentStartHour.SelectedIndex > -1)
             {
-                MessageBox.Show("Lütfen geçerli bir randevu saati seçiniz.");
-                return;
+                a.StartTime = TimeSpan.Parse(cmb_AppointmentStartHour.Text);
             }
-            TimeSpan EndTime;
-            if (string.IsNullOrWhiteSpace(cmb_AppointmentEndHour.Text) || !TimeSpan.TryParse(cmb_AppointmentEndHour.Text, out EndTime))
+            a.IsSurgeryRequired = check_RequiresSurgery.Checked;
+            a.PatienId = SelectedPatienId;
+            return a;
+        }
+        private bool Insert()
+        {
+            try
             {
-                MessageBox.Show("Lütfen geçerli bir işlem süresi seçiniz.");
-                return;
+                _AppointmentOrch.InsertAppointment(GetAppointmentFromForm());
+                MessageBox.Show("Kayıt başarıyla Eklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return true;
             }
-            if (StartTime > EndTime)
+           catch(ArgumentException ex)
             {
-                MessageBox.Show("Randevu bitiş saati, başlangıç saatinden önce olamaz.");
-                return;
+                MessageBox.Show(ex.Message, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
             }
-            if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlCommand cmd = new SqlCommand("insert_PatienAppointment", Connection);
-            cmd.CommandType = CommandType.StoredProcedure;
-            cmd.Parameters.AddWithValue("@EmployeeId", cmb_Employee.SelectedValue);
-            cmd.Parameters.AddWithValue("@PatienId",SelectedPatienId);
-            cmd.Parameters.AddWithValue("@Description", txt_Description.Text);
-            cmd.Parameters.AddWithValue("@AppointmentDate", dtp_AppointmentTime.Value.ToString("yyyy-MM-dd"));
-            cmd.Parameters.AddWithValue("@StartTime", StartTime);
-            cmd.Parameters.AddWithValue("@EndTime", EndTime);
-            cmd.Parameters.AddWithValue("@RequiresSurgery",check_RequiresSurgery.Checked);
-            cmd.ExecuteNonQuery();
-            Connection.Close();
-            MessageBox.Show("Kayıt başarıyla Eklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void Clean()
         {
@@ -111,34 +102,13 @@ namespace ClinicalProject.View.Patien
         }
         private void btn_PatienAppointmentInsert_Click(object sender, EventArgs e)
         {
-
             if (string.IsNullOrWhiteSpace(txt_PatienAppointmentId.Text))
             {
-                Insert();
-                Clean();
+                if (Insert()) Clean();
             }
         }
         private void Update()
         {
-            if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlCommand cmd = new SqlCommand("upt_PatienAppointment", Connection);
-            cmd.CommandType = CommandType.StoredProcedure;
-            cmd.Parameters.AddWithValue("@PatienAppointmentId", SelectedPatienAppointmentId);
-            cmd.Parameters.AddWithValue("@PatienId", Convert.ToInt32(txt_PatienId.Text));
-            cmd.Parameters.AddWithValue("@EmployeeId", cmb_Employee.SelectedValue);
-            cmd.Parameters.AddWithValue("@Description", txt_Description.Text);
-            cmd.Parameters.AddWithValue("@AppointmentDate", dtp_AppointmentTime.Value.ToString("yyyy-MM-dd"));
-            cmd.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
-            cmd.Parameters.AddWithValue("@RequiresSurgery", check_RequiresSurgery.Checked);
-            if (SelectedPatienFileId == 0)
-            {
-                cmd.Parameters.AddWithValue("@PatienFileId",DBNull.Value);
-            }
-            else
-            {
-                cmd.Parameters.AddWithValue("@PatienFileId", SelectedPatienFileId);
-            }
-
             TimeSpan StartTime;
             if (string.IsNullOrWhiteSpace(cmb_AppointmentStartHour.Text) || !TimeSpan.TryParse(cmb_AppointmentStartHour.Text, out StartTime))
             {
@@ -156,11 +126,8 @@ namespace ClinicalProject.View.Patien
                 MessageBox.Show("Randevu bitiş saati, başlangıç saatinden önce olamaz.");
                 return;
             }
-            cmd.Parameters.AddWithValue("@StartTime", StartTime);
-            cmd.Parameters.AddWithValue("@EndTime", EndTime);
-            cmd.ExecuteNonQuery();
-            Connection.Close();
-            MessageBox.Show("Güncelleme işlemi başarıyla tamamlandı.","Uyarı",MessageBoxButtons.OK,MessageBoxIcon.Information);
+            _AppointmentOrch.UpdateAppointment(GetAppointmentFromForm());
+            MessageBox.Show("Güncelleme işlemi başarıyla tamamlandı.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void frmPatienAppointment_Load(object sender, EventArgs e)
         {
@@ -182,67 +149,28 @@ namespace ClinicalProject.View.Patien
         }
         private void GetAppointmentInfo(int selectedPatienAppointmentId)
         {
-            if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlCommand cmd = new SqlCommand(@"sel_AppointmentById", Connection);
-            SqlDataAdapter da = new SqlDataAdapter(cmd);
-            cmd.CommandType=CommandType.StoredProcedure;
-            cmd.Parameters.AddWithValue("@PatienAppointmentId", selectedPatienAppointmentId);
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-            if (dt.Rows.Count > 0)
+            AppointmentContract appointment =_AppointmentOrch.GetAppointmentById(selectedPatienAppointmentId);
+            if(appointment != null)
             {
-                DataRow satir = dt.Rows[0];
-                txt_Description.Text = satir["Description"] == DBNull.Value ? "" : satir["Description"].ToString();
-                check_RequiresSurgery.Checked = satir["RequiresSurgery"] == DBNull.Value ? false : Convert.ToBoolean(satir["RequiresSurgery"]);
-                cmb_Employee.SelectedValue = satir["EmployeeId"].ToString();
-                dtp_AppointmentTime.Value = Convert.ToDateTime(satir["AppointmentDate"]);
-                TimeSpan dtStartValue;
-                TimeSpan dtEndValue;
-                if (satir["EndTime"] == DBNull.Value)
-                {
-                    dtEndValue = TimeSpan.Zero;
-                }
-                else
-                {
-                    dtEndValue = (TimeSpan)satir["EndTime"];
-                }
-                if (satir["StartTime"] == DBNull.Value)
-                {
-                    dtStartValue = TimeSpan.Zero;
-                }
-                else
-                {
-                    dtStartValue = (TimeSpan)satir["StartTime"];
-                }
-                string startStr = dtStartValue.ToString(@"hh\:mm");
-                string endStr = dtEndValue.ToString(@"hh\:mm");
+                txt_Description.Text = appointment.Description;
+                cmb_AppointmentEndHour.SelectedItem = appointment.EndTime?.ToString(@"hh\:mm");
+                cmb_AppointmentStartHour.SelectedItem=appointment.StartTime?.ToString(@"hh\:mm");
+                check_RequiresSurgery.Checked= appointment.IsSurgeryRequired;
+                dtp_AppointmentTime.Value = appointment.AppointmentDate ?? DateTime.Now;
+                cmb_Employee.SelectedValue = appointment.EmployeeId;
 
-                cmb_AppointmentStartHour.SelectedItem = startStr;
-                cmb_AppointmentEndHour.SelectedItem = endStr;
-
-                SelectedPatienFileId = satir["PatienFileId"] == DBNull.Value ? 0 : Convert.ToInt32(satir["PatienFileId"]); 
             }
-            Connection.Close();
+            SelectedPatienFileId = appointment.PatienFileId ?? 0;
         }
         private void GetEmployees()
         {
-            if (Connection.State == ConnectionState.Closed)
-            {
-                Connection.Open();
-            }
-            DataTable dt = new DataTable();
-            SqlCommand cmd = new SqlCommand("sel_EmployeesByType",Connection);
-            cmd.CommandType = CommandType.StoredProcedure;
-            SqlDataAdapter da = new SqlDataAdapter(cmd);
-            da.Fill(dt);
+            List<EmployeeTypeDrContract> list = _EmployeeTypeOrch.GetEmployeeTypeList();
             cmb_Employee.DataSource = null;
-            cmb_Employee.DataSource = dt.Copy();
             cmb_Employee.DisplayMember = "EmployeeName";
             cmb_Employee.ValueMember = "EmployeeId";
+            cmb_Employee.DataSource = list;
             cmb_Employee.SelectedIndex = -1;
-            Connection.Close();
         }
-
         private void btn_PatienAppointmentCancel_Click(object sender, EventArgs e)
         {
             DialogResult secim = MessageBox.Show("Bu Randevuyu silmek istediğinize emin misiniz?", "İptal Onayı.", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
@@ -250,42 +178,16 @@ namespace ClinicalProject.View.Patien
             {
                 try
                 {
-                    Delete();
+                    _AppointmentOrch.DeleteAppointment(SelectedPatienAppointmentId);
                     Clean();
                 }
                 catch (Exception ex)
                 {
                     MessageBox.Show("Silme işlemi sırasında hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    if (Connection.State == ConnectionState.Open) Connection.Close();
                 }
                 this.DialogResult = DialogResult.OK;
                 this.Close();
             }
-        }
-        private void Delete()
-        {
-            if (Connection.State == ConnectionState.Closed) Connection.Open();
-            SqlCommand cmd = new SqlCommand("del_Appointments", Connection);
-            cmd.CommandType = CommandType.StoredProcedure;
-            cmd.Parameters.AddWithValue("@PatienAppointmentId", SelectedPatienAppointmentId);
-            cmd.ExecuteNonQuery();
-            Connection.Close();
-        }
-        private int FindPatienFileId(int PatienId)
-        {
-            //burda hastanın dosyası var mı diye kontrol ediyorum 
-            int result = 0;
-            if(Connection.State==ConnectionState.Closed) Connection.Open();
-            SqlCommand cmd = new SqlCommand("sel_PatienForFile", Connection);
-            cmd.CommandType = CommandType.StoredProcedure;
-            cmd.Parameters.AddWithValue("@PatienId",PatienId);
-            object obj= cmd.ExecuteScalar();  //ExecuteScalar() kullandık çünkü tek bir değer (tek kolon, tek satır) çekiyoruz
-            if (obj != null)
-            {
-                result = Convert.ToInt32(obj);
-            }
-            Connection.Close();
-            return result; ;
         }
 
         private void btn_Update_Click(object sender, EventArgs e)
@@ -295,7 +197,6 @@ namespace ClinicalProject.View.Patien
             {
                 btn_PatienAppointmentCancel.Enabled = true;
                 Update();
-                MessageBox.Show("Güncelleme işlemi başarıyla tamamlandı.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 Clean();
                 this.DialogResult = DialogResult.OK;
                 this.Close();

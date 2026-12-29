@@ -130,7 +130,7 @@
             // 
             this.check_EmpTypes.AutoSize = true;
             this.check_EmpTypes.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.check_EmpTypes.Location = new System.Drawing.Point(688, 34);
+            this.check_EmpTypes.Location = new System.Drawing.Point(688, 31);
             this.check_EmpTypes.Name = "check_EmpTypes";
             this.check_EmpTypes.Size = new System.Drawing.Size(220, 22);
             this.check_EmpTypes.TabIndex = 60;
@@ -183,9 +183,9 @@
             // 
             this.btn_AddService.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_AddService.ForeColor = System.Drawing.Color.Black;
-            this.btn_AddService.Location = new System.Drawing.Point(431, 43);
+            this.btn_AddService.Location = new System.Drawing.Point(431, 53);
             this.btn_AddService.Name = "btn_AddService";
-            this.btn_AddService.Size = new System.Drawing.Size(130, 40);
+            this.btn_AddService.Size = new System.Drawing.Size(130, 30);
             this.btn_AddService.TabIndex = 56;
             this.btn_AddService.Text = "Hizmet Ekle";
             this.btn_AddService.UseVisualStyleBackColor = true;
@@ -195,9 +195,9 @@
             // 
             this.btn_List.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_List.ForeColor = System.Drawing.Color.Black;
-            this.btn_List.Location = new System.Drawing.Point(160, 43);
+            this.btn_List.Location = new System.Drawing.Point(160, 53);
             this.btn_List.Name = "btn_List";
-            this.btn_List.Size = new System.Drawing.Size(130, 40);
+            this.btn_List.Size = new System.Drawing.Size(130, 30);
             this.btn_List.TabIndex = 55;
             this.btn_List.Text = "Listele";
             this.btn_List.UseVisualStyleBackColor = true;
@@ -207,7 +207,7 @@
             // 
             this.check_Deleted.AutoSize = true;
             this.check_Deleted.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.check_Deleted.Location = new System.Drawing.Point(44, 53);
+            this.check_Deleted.Location = new System.Drawing.Point(52, 59);
             this.check_Deleted.Name = "check_Deleted";
             this.check_Deleted.Size = new System.Drawing.Size(89, 22);
             this.check_Deleted.TabIndex = 51;
@@ -219,9 +219,9 @@
             // 
             this.btn_ExceldeAc.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_ExceldeAc.ForeColor = System.Drawing.Color.Black;
-            this.btn_ExceldeAc.Location = new System.Drawing.Point(295, 43);
+            this.btn_ExceldeAc.Location = new System.Drawing.Point(295, 53);
             this.btn_ExceldeAc.Name = "btn_ExceldeAc";
-            this.btn_ExceldeAc.Size = new System.Drawing.Size(130, 40);
+            this.btn_ExceldeAc.Size = new System.Drawing.Size(130, 30);
             this.btn_ExceldeAc.TabIndex = 50;
             this.btn_ExceldeAc.Text = "Excele Çevir";
             this.btn_ExceldeAc.UseVisualStyleBackColor = true;

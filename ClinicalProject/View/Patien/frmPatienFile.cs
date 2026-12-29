@@ -1,4 +1,6 @@
-﻿using DocumentFormat.OpenXml.Office2010.Excel;
+﻿using Clinical.Orchestration;
+using Clinical.Types.Contracts;
+using DocumentFormat.OpenXml.Office2010.Excel;
 using DocumentFormat.OpenXml.Wordprocessing;
 using System;
 using System.Collections.Generic;
@@ -7,6 +9,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -22,29 +25,23 @@ namespace ClinicalProject.View.Patien
         public int SelectedPatienId;  //Hasta bul için 
         public int PatienId { get; set; }  // Listeden seçtiğimiz hasta
         public int PatienFileId { get; set; }  // listeden seçtiğimiz hastanın dosya idsi
-       public int SelectedPatienAppointmentId { get; set; } // Randevu tablosundan gelen randevu idsi
+        public int SelectedPatienAppointmentId { get; set; } // Randevu tablosundan gelen randevu idsi
 
-        SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
+        private PatienFileOrchestration _ptFileOrch = new PatienFileOrchestration();
+        private AppointmentOrchestration _appointmentOrch = new AppointmentOrchestration();
+        private PatienFileContract _ptFileContract = new PatienFileContract();
+        private PatienOrchestration _patienOrch = new PatienOrchestration();
 
         private void GetPatienInfo(int secilenHastaId)
         {
-            if (Connection.State == ConnectionState.Closed)
-                Connection.Open();
-            SqlCommand cmd=new SqlCommand("sel_PatienById", Connection);
-            cmd.CommandType=CommandType.StoredProcedure;
-            SqlDataAdapter da = new SqlDataAdapter(cmd);
-            cmd.Parameters.AddWithValue("@PatienId", secilenHastaId);
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-            if (dt.Rows.Count > 0)
+            PatienContract patien = _patienOrch.GetPatienById(secilenHastaId);
+            if (patien != null)
             {
-                DataRow satir = dt.Rows[0];
-                txt_Adres.Text = satir["Adress"].ToString();
-                txt_PatienName.Text = satir["Name"].ToString();
-                txt_PatienSurname.Text = satir["Surname"].ToString();
-                txt_PhoneNumber.Text = satir["Phone"].ToString();
+                txt_Adres.Text = patien.Adress;
+                txt_PatienName.Text = patien.Name;
+                txt_PatienSurname.Text = patien.Surname;
+                txt_PhoneNumber.Text = patien.Phone;
             }
-            Connection.Close();
         }
         private void frmPatienFile_Load(object sender, EventArgs e)
         {
@@ -69,31 +66,28 @@ namespace ClinicalProject.View.Patien
             this.KeyPreview = true;
             this.KeyDown += frmExitToKeyDown;
         }
-        private void frmExitToKeyDown(object sender ,KeyEventArgs e)
+        private void frmExitToKeyDown(object sender, KeyEventArgs e)
         {
-            if(e.KeyCode == Keys.Escape)
+            if (e.KeyCode == Keys.Escape)
             {
                 btn_Exit.PerformClick();
             }
         }
-        public void Insert()
+        public bool Insert()
         {
-            if (Connection.State == ConnectionState.Closed)
-                Connection.Open();
-            SqlCommand cmd = new SqlCommand("insert_PatienFile", Connection);  
-            cmd.CommandType = CommandType.StoredProcedure;
-            cmd.Parameters.AddWithValue("@PatienId", SelectedPatienId);
-            int yeniId = Convert.ToInt32(cmd.ExecuteScalar());  // Yeni oluşturduğumuz dosya numarası burda alıyoruz ki randevu tablosuna da ekleyelim
-
-            SqlCommand UpdateCmd=new SqlCommand("upt_AppointmentsForFile", Connection);
-            UpdateCmd.CommandType = CommandType.StoredProcedure;
-            UpdateCmd.Parameters.AddWithValue("@PatienFileId", yeniId);
-            UpdateCmd.Parameters.AddWithValue("@PatienAppointmentId", SelectedPatienAppointmentId);
-            UpdateCmd.ExecuteNonQuery();
-            Connection.Close();
-            MessageBox.Show("Hasta Dosyası Başarı ile oluşturuldu");
-            txt_PatienFileId.Text = yeniId.ToString();
-            PatienFileId = yeniId;
+            try
+            {
+                int newId = _ptFileOrch.CreatePatienFile(SelectedPatienId, SelectedPatienAppointmentId);
+                PatienFileId = newId;
+                txt_PatienFileId.Text = newId.ToString();
+                MessageBox.Show("Hasta dosyası başarıyla oluşturuldu.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return true;
+            }
+            catch (ArgumentException ex)
+            {
+                MessageBox.Show(ex.Message, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
         }
         private void Clean()
         {
@@ -104,24 +98,8 @@ namespace ClinicalProject.View.Patien
             txt_PhoneNumber.Text = "";
             txt_PatienId.Text = "";
             SelectedPatienId = 0;
-            PatienFileId = 0; 
-            PatienId = 0; 
-        }
-        private void Delete()
-        {
-            var id = Convert.ToInt32(txt_PatienFileId.Text);
-            if (Connection.State == ConnectionState.Closed)
-                Connection.Open();
-            SqlCommand cmd = new SqlCommand("del_PatienFile", Connection);
-            cmd.CommandType= CommandType.StoredProcedure;
-            cmd.Parameters.AddWithValue("@PatienFileId", id);
-            cmd.ExecuteNonQuery();
-            SqlCommand DeleteCmd = new SqlCommand("del_AppointmentsForFile", Connection);
-            DeleteCmd.CommandType = CommandType.StoredProcedure;
-            DeleteCmd.Parameters.AddWithValue("@PatienAppointmentId", SelectedPatienAppointmentId);
-            DeleteCmd.ExecuteNonQuery();
-
-            Connection.Close();
+            PatienFileId = 0;
+            PatienId = 0;
         }
         private void btn_PatienFileInsert_Click(object sender, EventArgs e)
         {
@@ -129,12 +107,22 @@ namespace ClinicalProject.View.Patien
             {
                 MessageBox.Show("Lütfen önce kayıtlı bir hasta seçiniz!"); return;
             }
-            Insert();
-            btn_PatienFileInsert.Enabled = false;
-            btn_PatienSearch.Enabled = false;
-           
-            this.DialogResult = DialogResult.OK;
-            //this.Close();
+            if (Insert())
+            {
+                btn_PatienFileInsert.Enabled = false;
+                btn_PatienSearch.Enabled = false;
+                this.DialogResult = DialogResult.OK;
+            }
+        }
+        private void Delete()
+        {
+            if(!int.TryParse(txt_PatienFileId.Text,out int id))
+            {
+                MessageBox.Show("Silinecek bir dosya seçili değil.");
+                return;
+            }
+            _ptFileOrch.DeletePatienFile(id,SelectedPatienAppointmentId);
+            MessageBox.Show("Silme işlemi başarılı.", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void btn_PatienFileCancel_Click(object sender, EventArgs e)
         {
@@ -149,18 +137,19 @@ namespace ClinicalProject.View.Patien
                 try
                 {
                     Delete();
+
                     btn_PatienFileInsert.Enabled = true;
                     btn_PatienSearch.Enabled = true;
                     Clean();
+                    this.DialogResult = DialogResult.OK;
+                    this.Close();
                 }
                 catch (Exception ex)
                 {
                     MessageBox.Show("Silme işlemi sırasında hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    if (Connection.State == ConnectionState.Open) Connection.Close();
                 }
             }
-            this.DialogResult = DialogResult.OK;
-            this.Close();
+            
         }
         private void btn_PatienSearch_Click(object sender, EventArgs e)
         {
@@ -170,9 +159,9 @@ namespace ClinicalProject.View.Patien
                 SelectedPatienId = frmPatientSelection.SelectedPatienId;
                 txt_PatienId.Text = SelectedPatienId.ToString();
                 GetPatienInfo(SelectedPatienId);
-                btn_PatienFileInsert.Enabled = true; 
+                btn_PatienFileInsert.Enabled = true;
                 btn_PatienFileCancel.Enabled = false;
-                PatienId=SelectedPatienId;
+                PatienId = SelectedPatienId;
             }
         }
         private void btn_Clean_Click(object sender, EventArgs e)

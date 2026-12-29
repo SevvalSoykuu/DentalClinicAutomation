@@ -454,5 +454,15 @@
   <ItemGroup>
     <None Include="Resources\search_25dp_000000_FILL0_wght400_GRAD0_opsz241.png" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Clinical.Orchestration\Clinical.Orchestration.csproj">
+      <Project>{1782dd0b-69a0-4c57-b881-ebe1993848b1}</Project>
+      <Name>Clinical.Orchestration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Clinical.Types\Clinical.Types.csproj">
+      <Project>{74b6c273-73b4-4af2-a66b-03b830b330cc}</Project>
+      <Name>Clinical.Types</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

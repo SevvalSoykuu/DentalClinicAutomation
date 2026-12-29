@@ -30,7 +30,6 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmPatien));
             this.btn_Save = new System.Windows.Forms.Button();
-            this.txt_Phone = new System.Windows.Forms.TextBox();
             this.label10 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.txt_Adres = new System.Windows.Forms.TextBox();
@@ -54,6 +53,7 @@
             this.btn_List = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.txt_Phone = new System.Windows.Forms.MaskedTextBox();
             this.panel2 = new System.Windows.Forms.Panel();
             this.bttnExit = new System.Windows.Forms.Button();
             this.btn_Delete = new System.Windows.Forms.Button();
@@ -87,16 +87,6 @@
             this.btn_Save.Text = "Kaydet";
             this.btn_Save.UseVisualStyleBackColor = true;
             this.btn_Save.Click += new System.EventHandler(this.btn_Save_Click);
-            // 
-            // txt_Phone
-            // 
-            this.txt_Phone.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txt_Phone.ForeColor = System.Drawing.Color.Black;
-            this.txt_Phone.Location = new System.Drawing.Point(103, 115);
-            this.txt_Phone.Margin = new System.Windows.Forms.Padding(4);
-            this.txt_Phone.Name = "txt_Phone";
-            this.txt_Phone.Size = new System.Drawing.Size(305, 26);
-            this.txt_Phone.TabIndex = 3;
             // 
             // label10
             // 
@@ -361,12 +351,12 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.panel1.Controls.Add(this.txt_Phone);
             this.panel1.Controls.Add(this.panel2);
             this.panel1.Controls.Add(this.txt_Adres);
             this.panel1.Controls.Add(this.btn_Save);
             this.panel1.Controls.Add(this.txt_Surname);
             this.panel1.Controls.Add(this.label3);
-            this.panel1.Controls.Add(this.txt_Phone);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.dtp_BirthDay);
             this.panel1.Controls.Add(this.label10);
@@ -383,6 +373,14 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(440, 663);
             this.panel1.TabIndex = 17;
+            // 
+            // txt_Phone
+            // 
+            this.txt_Phone.Location = new System.Drawing.Point(104, 116);
+            this.txt_Phone.Mask = "(999) 000-0000";
+            this.txt_Phone.Name = "txt_Phone";
+            this.txt_Phone.Size = new System.Drawing.Size(305, 22);
+            this.txt_Phone.TabIndex = 44;
             // 
             // panel2
             // 
@@ -596,7 +594,6 @@
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.TextBox txt_SearchSurname;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.TextBox txt_Phone;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.TextBox txt_Surname;
         private System.Windows.Forms.Label label1;
@@ -615,5 +612,6 @@
         private System.Windows.Forms.CheckBox chk_DateFilter;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Button bttnExit;
+        private System.Windows.Forms.MaskedTextBox txt_Phone;
     }
 }

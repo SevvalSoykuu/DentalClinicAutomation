@@ -466,7 +466,7 @@ namespace ClinicalProject.View
                     txt_Phone.Text = satir["Phone"].ToString();
                     txt_Adres.Text = satir["Adress"].ToString();
                     dtp_BirthDay.Value = Convert.ToDateTime(satir["BirthDay"]);
-
+                    cmb_EmployeeType.SelectedValue = satir["EmployeeTypeId"];
                     if (satir["CityId"] != DBNull.Value)
                     {
                         cmb_City.SelectedValue = satir["CityId"];

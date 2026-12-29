@@ -1,5 +1,4 @@
 ﻿using ClosedXML.Excel;
-using DevExpress.XtraEditors.Controls;
 using DocumentFormat.OpenXml.Drawing.Diagrams;
 using DocumentFormat.OpenXml.Wordprocessing;
 using System;
@@ -12,6 +11,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Clinical.Types.Contracts;
+using Clinical.Orchestration;
 
 namespace ClinicalProject.View.Patien
 {
@@ -21,32 +22,22 @@ namespace ClinicalProject.View.Patien
         {
             InitializeComponent();
         }
-        SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
-
-        private void GetList(bool checkDeleted, bool checkTypes,int selectedTypeId)
+  
+        private ServicesOrchestration _serviceOrch = new ServicesOrchestration();
+        private void GetList(ServicesRequest filter)
         {
-            if (Connection.State == ConnectionState.Closed)
-                Connection.Open();
-            SqlCommand cmd=new SqlCommand("sel_ServicesByColumn", Connection);
-            cmd.CommandType = CommandType.StoredProcedure;
-            SqlDataAdapter da = new SqlDataAdapter(cmd);
-            cmd.Parameters.AddWithValue("@checkDeleted", checkDeleted);
-            cmd.Parameters.AddWithValue("@checkServiceType", checkTypes);
-            cmd.Parameters.AddWithValue("@ServiceTypeId", selectedTypeId);
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-            dataGridView1.DataSource = dt;
-            Connection.Close();
+            List<ServicesContract> list= new List<ServicesContract>();
+            dataGridView1.DataSource = list;
         }
         private void GetFilterList()
         {
-            bool checkDeleted = check_Deleted.Checked;
-            bool checkTypes = check_EmpTypes.Checked;
-            int selectedTypeId = Convert.ToInt32(cmb_EmployeeTypes.SelectedValue);
-            GetList(checkDeleted, checkTypes, selectedTypeId);
+            ServicesRequest filter = new ServicesRequest();
+            filter.checkDeleted = check_Deleted.Checked;
+            filter.checkServiceType = check_EmpTypes.Checked;
+            filter.ServiceTypeId = Convert.ToInt32(cmb_EmployeeTypes.SelectedValue);
+            GetList(filter);
             GetColumns();
         }
-
         private void GetColumns()
         {
             dataGridView1.Columns["ServiceId"].Visible = false;
@@ -56,7 +47,6 @@ namespace ClinicalProject.View.Patien
             dataGridView1.Columns["UpdateDateTime"].HeaderText="Güncelleme Tarihi";
             dataGridView1.Columns["InsertDateTime"].HeaderText="Kayıt Tarihi";
         }
-
         private void frmServices_Load(object sender, EventArgs e)
         {
             GetFilterList();
@@ -73,27 +63,21 @@ namespace ClinicalProject.View.Patien
         }
         private void GetServiceTypes()
         {
-            Connection.Open();
-            SqlDataAdapter da = new SqlDataAdapter(@"SELECT TypeName,ServiceTypeId FROM ServiceTypes where Status=1 Order By TypeName",Connection);
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-            cmb_EmployeeTypes.DataSource = null;
-            cmb_EmployeeTypes.DataSource = dt.Copy();
-            cmb_EmployeeTypes.DisplayMember= "TypeName";
-            cmb_EmployeeTypes.ValueMember = "ServiceTypeId";
-            cmb_EmployeeTypes.SelectedIndex = -1;
+            //Connection.Open();
+            //SqlDataAdapter da = new SqlDataAdapter(@"SELECT TypeName,ServiceTypeId FROM ServiceTypes where Status=1 Order By TypeName",Connection);
+            //DataTable dt = new DataTable();
+            //da.Fill(dt);
+            //cmb_EmployeeTypes.DataSource = null;
+            //cmb_EmployeeTypes.DataSource = dt.Copy();
+            //cmb_EmployeeTypes.DisplayMember= "TypeName";
+            //cmb_EmployeeTypes.ValueMember = "ServiceTypeId";
+            //cmb_EmployeeTypes.SelectedIndex = -1;
 
-            Connection.Close();
+            //Connection.Close();
         }
         private void Delete(int id)
         {
-            if (Connection.State == ConnectionState.Closed)
-                Connection.Open();
-            SqlCommand komut = new SqlCommand("UPDATE Services Set Status=0 WHERE ServiceId=@ServiceId", Connection);
-            komut.Parameters.AddWithValue("@ServiceId", id);
-            komut.ExecuteNonQuery();
-            Connection.Close();
-            MessageBox.Show("Silme işlemi başarılı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+           _serviceOrch.Delete(id);
         }
         private void check_Deleted_CheckedChanged(object sender, EventArgs e)
         {
@@ -166,7 +150,6 @@ namespace ClinicalProject.View.Patien
             frmServiceEdit frmServiceEdit = new frmServiceEdit();
             frmServiceEdit.ShowDialog();
         }
-
         private void btn_Duzenle_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count <= 0)
@@ -216,7 +199,6 @@ namespace ClinicalProject.View.Patien
         {
             cmb_EmployeeTypes.SelectedIndex = -1;
         }
-
         private void check_EmpTypes_CheckedChanged(object sender, EventArgs e)
         {
             if (!check_EmpTypes.Checked) { cmb_EmployeeTypes.Visible = false; lbl_EmpTypes.Visible = false; }
@@ -230,7 +212,5 @@ namespace ClinicalProject.View.Patien
         {
             GetFilterList();
         }
-
-       
     }
 }

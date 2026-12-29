@@ -54,16 +54,16 @@
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(916, 352);
+            this.dataGridView1.Size = new System.Drawing.Size(916, 384);
             this.dataGridView1.TabIndex = 6;
             // 
             // panel2
             // 
             this.panel2.Controls.Add(this.label11);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel2.Location = new System.Drawing.Point(0, 441);
+            this.panel2.Location = new System.Drawing.Point(0, 473);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(916, 78);
+            this.panel2.Size = new System.Drawing.Size(916, 46);
             this.panel2.TabIndex = 4;
             // 
             // label11
@@ -72,7 +72,7 @@
             this.label11.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label11.ForeColor = System.Drawing.Color.Black;
-            this.label11.Location = new System.Drawing.Point(0, 55);
+            this.label11.Location = new System.Drawing.Point(0, 23);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(176, 23);
             this.label11.TabIndex = 51;
@@ -107,7 +107,7 @@
             // 
             this.lbl_EmpTypes.AutoSize = true;
             this.lbl_EmpTypes.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.lbl_EmpTypes.Location = new System.Drawing.Point(165, 59);
+            this.lbl_EmpTypes.Location = new System.Drawing.Point(172, 61);
             this.lbl_EmpTypes.Name = "lbl_EmpTypes";
             this.lbl_EmpTypes.Size = new System.Drawing.Size(98, 18);
             this.lbl_EmpTypes.TabIndex = 59;
@@ -148,9 +148,9 @@
             // 
             this.btn_List.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_List.ForeColor = System.Drawing.Color.Black;
-            this.btn_List.Location = new System.Drawing.Point(19, 37);
+            this.btn_List.Location = new System.Drawing.Point(21, 57);
             this.btn_List.Name = "btn_List";
-            this.btn_List.Size = new System.Drawing.Size(130, 40);
+            this.btn_List.Size = new System.Drawing.Size(130, 26);
             this.btn_List.TabIndex = 55;
             this.btn_List.Text = "Listele";
             this.btn_List.UseVisualStyleBackColor = true;

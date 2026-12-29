@@ -1,5 +1,4 @@
-﻿using DevExpress.Data.Async;
-using DevExpress.Utils;
+﻿
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -10,6 +9,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Clinical.Orchestration;
+using Clinical.Types.Contracts;
+
 
 namespace ClinicalProject.View.Patien
 {
@@ -19,28 +21,30 @@ namespace ClinicalProject.View.Patien
         {
             InitializeComponent();
         }
-
         SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
         public int SelectedPatienId { get; set; }
-        private void GetPatienInfo(string name,string surname,DateTime BaslangicTarihi ,DateTime BitisTarihi)
+        private PatienOrchestration _patienOrch = new PatienOrchestration();
+
+        private void GetFilterList()
         {
-            if (Connection.State == ConnectionState.Closed)
-                Connection.Open();
-            SqlCommand cmd = new SqlCommand("sel_PatienByColumn", Connection);
-            cmd.CommandType = CommandType.StoredProcedure;
-            SqlDataAdapter da = new SqlDataAdapter(cmd);
-            cmd.Parameters.AddWithValue("@Name", "%" +name + "%");
-            cmd.Parameters.AddWithValue("@Surname", "%" + surname + "%");
-            cmd.Parameters.AddWithValue("@DateFiltreActive", check_DateFilter.Checked ? 1 : 0);
-            cmd.Parameters.AddWithValue("@BeginDate", BaslangicTarihi);
-            cmd.Parameters.AddWithValue("@EndDate", BitisTarihi);
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-            dataGridView1.DataSource = dt;
-            Connection.Close();
+            if (dtp_BeginTime.Value > dtp_EndTime.Value)
+            {
+                MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
+                return;
+            } 
+            PatienRequest filter =new PatienRequest();
+            filter.Surname = txt_SearchSurname.Text;
+            filter.Name= txt_SearchName.Text;    
+            filter.BeginDate = dtp_BeginTime.Value;
+            filter.EndDate = dtp_EndTime.Value;
+            filter.CheckDateFilter = check_DateFilter.Checked;
+            List<PatienContract> list = _patienOrch.GetPatienList(filter);
+            dataGridView1.DataSource = list;
+            
             CreatingSelectionColumns();
             dataGridView1.Columns["colSelect"].HeaderText = "Seç";
             ((DataGridViewButtonColumn)dataGridView1.Columns["colSelect"]).Text = "Seç";
+            GetColumns();
         }
         private void CreatingSelectionColumns()
         {
@@ -55,7 +59,7 @@ namespace ClinicalProject.View.Patien
         }
         private void frmPatientSelection_Load(object sender, EventArgs e)
         {
-            getFilterList();
+            GetFilterList();
             this.Text = "Hasta Seç";
             btn_Exit.Visible = false;
             this.KeyPreview = true;
@@ -76,21 +80,6 @@ namespace ClinicalProject.View.Patien
             dtp_EndTime.Value = DateTime.Now;
             check_DateFilter.Checked = false;
         }
-       private void getFilterList()
-        {
-            DateTime BaslangicTarihi = dtp_BeginTime.Value;
-            DateTime BitisTarihi= dtp_EndTime.Value;
-            string name = txt_SearchName.Text;
-            string surname = txt_SearchSurname.Text;
-            if (BaslangicTarihi > BitisTarihi)
-            {
-                MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
-                return;
-            }
-            GetPatienInfo(name,surname,BaslangicTarihi,BitisTarihi);
-            GetColumns();
-        }
-
         private void GetColumns()
         {
             dataGridView1.Columns["PatienId"].Visible = false;
@@ -107,7 +96,7 @@ namespace ClinicalProject.View.Patien
 
         private void btn_List_Click_1(object sender, EventArgs e)
         {
-            getFilterList();
+            GetFilterList();
         }
         private void check_DateFilter_CheckedChanged_1(object sender, EventArgs e)
         {
@@ -132,6 +121,7 @@ namespace ClinicalProject.View.Patien
         {
             frmPatien frmPatien = new frmPatien();
             frmPatien.ShowDialog();
+            GetFilterList();
         }
         private void btn_Exit_Click(object sender, EventArgs e)
         {

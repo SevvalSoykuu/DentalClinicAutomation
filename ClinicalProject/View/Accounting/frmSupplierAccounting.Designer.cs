@@ -214,11 +214,11 @@
             // dtp_EndTime
             // 
             this.dtp_EndTime.Enabled = false;
-            this.dtp_EndTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.dtp_EndTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.dtp_EndTime.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtp_EndTime.Location = new System.Drawing.Point(292, 39);
             this.dtp_EndTime.Name = "dtp_EndTime";
-            this.dtp_EndTime.Size = new System.Drawing.Size(130, 27);
+            this.dtp_EndTime.Size = new System.Drawing.Size(130, 24);
             this.dtp_EndTime.TabIndex = 63;
             // 
             // btn_Clean
@@ -259,11 +259,11 @@
             // dtp_BeginTime
             // 
             this.dtp_BeginTime.Enabled = false;
-            this.dtp_BeginTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.dtp_BeginTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.dtp_BeginTime.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtp_BeginTime.Location = new System.Drawing.Point(155, 39);
             this.dtp_BeginTime.Name = "dtp_BeginTime";
-            this.dtp_BeginTime.Size = new System.Drawing.Size(130, 27);
+            this.dtp_BeginTime.Size = new System.Drawing.Size(130, 24);
             this.dtp_BeginTime.TabIndex = 61;
             // 
             // panel2
@@ -370,11 +370,11 @@
             // dtp_PaymentDate
             // 
             this.dtp_PaymentDate.Enabled = false;
-            this.dtp_PaymentDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.dtp_PaymentDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.dtp_PaymentDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtp_PaymentDate.Location = new System.Drawing.Point(120, 490);
             this.dtp_PaymentDate.Name = "dtp_PaymentDate";
-            this.dtp_PaymentDate.Size = new System.Drawing.Size(158, 27);
+            this.dtp_PaymentDate.Size = new System.Drawing.Size(158, 24);
             this.dtp_PaymentDate.TabIndex = 70;
             // 
             // lblSupplierName
@@ -390,7 +390,7 @@
             // 
             // nupd_Tutar
             // 
-            this.nupd_Tutar.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.nupd_Tutar.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.nupd_Tutar.Location = new System.Drawing.Point(120, 452);
             this.nupd_Tutar.Maximum = new decimal(new int[] {
             1410065407,
@@ -398,7 +398,7 @@
             0,
             0});
             this.nupd_Tutar.Name = "nupd_Tutar";
-            this.nupd_Tutar.Size = new System.Drawing.Size(158, 27);
+            this.nupd_Tutar.Size = new System.Drawing.Size(158, 24);
             this.nupd_Tutar.TabIndex = 64;
             // 
             // label5
@@ -414,17 +414,17 @@
             // 
             // cmb_ProductType
             // 
-            this.cmb_ProductType.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmb_ProductType.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.cmb_ProductType.ForeColor = System.Drawing.Color.Black;
             this.cmb_ProductType.FormattingEnabled = true;
             this.cmb_ProductType.Location = new System.Drawing.Point(120, 414);
             this.cmb_ProductType.Name = "cmb_ProductType";
-            this.cmb_ProductType.Size = new System.Drawing.Size(158, 28);
+            this.cmb_ProductType.Size = new System.Drawing.Size(158, 26);
             this.cmb_ProductType.TabIndex = 63;
             // 
             // txt_Description
             // 
-            this.txt_Description.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txt_Description.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txt_Description.ForeColor = System.Drawing.Color.Black;
             this.txt_Description.Location = new System.Drawing.Point(0, 129);
             this.txt_Description.Multiline = true;

@@ -145,7 +145,7 @@
             // 
             this.check_DateFilter.AutoSize = true;
             this.check_DateFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.check_DateFilter.Location = new System.Drawing.Point(363, 28);
+            this.check_DateFilter.Location = new System.Drawing.Point(352, 26);
             this.check_DateFilter.Name = "check_DateFilter";
             this.check_DateFilter.Size = new System.Drawing.Size(156, 22);
             this.check_DateFilter.TabIndex = 54;
@@ -167,7 +167,7 @@
             // 
             this.dtp_BeginTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.dtp_BeginTime.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtp_BeginTime.Location = new System.Drawing.Point(363, 55);
+            this.dtp_BeginTime.Location = new System.Drawing.Point(352, 53);
             this.dtp_BeginTime.Name = "dtp_BeginTime";
             this.dtp_BeginTime.Size = new System.Drawing.Size(109, 27);
             this.dtp_BeginTime.TabIndex = 51;
@@ -177,7 +177,7 @@
             // 
             this.dtp_EndTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.dtp_EndTime.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtp_EndTime.Location = new System.Drawing.Point(478, 55);
+            this.dtp_EndTime.Location = new System.Drawing.Point(467, 53);
             this.dtp_EndTime.Name = "dtp_EndTime";
             this.dtp_EndTime.Size = new System.Drawing.Size(109, 27);
             this.dtp_EndTime.TabIndex = 53;
@@ -188,7 +188,7 @@
             this.label13.AutoSize = true;
             this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label13.ForeColor = System.Drawing.Color.Black;
-            this.label13.Location = new System.Drawing.Point(277, 61);
+            this.label13.Location = new System.Drawing.Point(266, 59);
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(80, 18);
             this.label13.TabIndex = 52;
@@ -199,10 +199,10 @@
             // 
             this.btn_List.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_List.ForeColor = System.Drawing.Color.Black;
-            this.btn_List.Location = new System.Drawing.Point(62, 94);
+            this.btn_List.Location = new System.Drawing.Point(64, 94);
             this.btn_List.Margin = new System.Windows.Forms.Padding(4);
             this.btn_List.Name = "btn_List";
-            this.btn_List.Size = new System.Drawing.Size(147, 38);
+            this.btn_List.Size = new System.Drawing.Size(171, 28);
             this.btn_List.TabIndex = 44;
             this.btn_List.Text = "Listele";
             this.btn_List.UseVisualStyleBackColor = true;
@@ -212,10 +212,10 @@
             // 
             this.btn_Clean.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btn_Clean.ForeColor = System.Drawing.Color.Black;
-            this.btn_Clean.Location = new System.Drawing.Point(217, 94);
+            this.btn_Clean.Location = new System.Drawing.Point(241, 94);
             this.btn_Clean.Margin = new System.Windows.Forms.Padding(4);
             this.btn_Clean.Name = "btn_Clean";
-            this.btn_Clean.Size = new System.Drawing.Size(147, 38);
+            this.btn_Clean.Size = new System.Drawing.Size(171, 28);
             this.btn_Clean.TabIndex = 45;
             this.btn_Clean.Text = "Temizle";
             this.btn_Clean.UseVisualStyleBackColor = true;

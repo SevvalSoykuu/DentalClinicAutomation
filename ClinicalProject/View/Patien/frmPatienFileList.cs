@@ -1,4 +1,5 @@
-﻿using ClosedXML.Excel;
+﻿using Clinical.Types.Contracts;
+using ClosedXML.Excel;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -10,35 +11,44 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Forms.VisualStyles;
+using Clinical.Orchestration;
+using Clinical.Types.Contracts;
 
 namespace ClinicalProject.View.Patien
 {
     public partial class frmPatienFileList : Form
     {
         public int SecilenId { get; private set; }   // get herkese açık → PatienFile2 bunu okuyabilir.//set private → sadece frmHastaDosyalari'nin kendi içinden değiştirilebilir, dışarıdan biri yanlışlıkla değiştiremez.
+        private PatienFileOrchestration _ptFileOrchestration = new PatienFileOrchestration();
         public frmPatienFileList()
         {
             InitializeComponent();
         }
-        SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
+      
 
-        private void GetFilterList(string Name, string Surname, DateTime StartDate, DateTime EndDate)
+        private void GetFilterList()
         {
-            if (Connection.State == ConnectionState.Closed)
-                Connection.Open();
-            SqlCommand cmd = new SqlCommand("sel_PatienFileByColumn",Connection);
-            cmd.CommandType=CommandType.StoredProcedure;
-            SqlDataAdapter da = new SqlDataAdapter(cmd);
-            cmd.Parameters.AddWithValue("@Status", check_Deleted.Checked ? 0 : 1);
-            cmd.Parameters.AddWithValue("@Name", "%" + Name + "%");
-            cmd.Parameters.AddWithValue("@Surname", "%" + Surname + "%");
-            cmd.Parameters.AddWithValue("@DateFilterActive", check_DateFilter.Checked ? 1 : 0);
-            cmd.Parameters.AddWithValue("@StartDate", StartDate);
-            cmd.Parameters.AddWithValue("@EndDate", EndDate);
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-            dataGridView1.DataSource = dt;
-            Connection.Close();
+            string Name = txt_SearchName.Text;
+            string Surname = txt_SearchSurname.Text;
+            DateTime StartDate = dtp_BeginTime.Value.Date;
+            DateTime EndDate = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
+            if (StartDate > EndDate)
+            {
+                MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
+                return;
+            }
+            PatienFileRequest filter = new PatienFileRequest
+            {
+                Name = Name,
+                Surname = Surname,
+                StartDate = check_DateFilter.Checked ? StartDate : (DateTime?)null,
+                EndDate = check_DateFilter.Checked ? EndDate : (DateTime?)null,
+                DateFilterActive = check_DateFilter.Checked,
+                Status = check_Deleted.Checked ? 0 : 1
+            };
+
+            List<PatienFileContract> list = _ptFileOrchestration.GetPatienFileList(filter);
+            dataGridView1.DataSource = list;
         }
         private void frmPatienFileList_Load(object sender, EventArgs e)
         {
@@ -46,7 +56,7 @@ namespace ClinicalProject.View.Patien
             DateTime BitisTarihi = DateTime.Today.AddDays(1).AddSeconds(-1);
             string name = txt_SearchName.Text;
             string surname = txt_SearchSurname.Text;
-            GetFilterList(name, surname, BaslangicTarihi, BitisTarihi);
+            GetFilterList();
             GetColumns();
             btn_Exit.Visible = false;
             this.KeyPreview = true;
@@ -55,7 +65,7 @@ namespace ClinicalProject.View.Patien
 
         private void GetColumns()
         {
-            dataGridView1.Columns["PatienFileId"].HeaderText ="Dosya Numarası";
+            dataGridView1.Columns["PatienFileId"].HeaderText = "Dosya Numarası";
             dataGridView1.Columns["PatienId"].Visible = false;
             dataGridView1.Columns["PatienName"].HeaderText = "Hasta Adı";
             dataGridView1.Columns["InsertDateTime"].HeaderText = "Kayıt Tarihi";
@@ -97,7 +107,7 @@ namespace ClinicalProject.View.Patien
                 btn_EditPatienFile.Visible = false;
             }
             else { btn_EditPatienFile.Visible = true; }
-                GetFilterList();
+            GetFilterList();
         }
         private void btn_ExceldeAc_Click(object sender, EventArgs e)
         {
@@ -150,19 +160,6 @@ namespace ClinicalProject.View.Patien
         {
             this.Close();
         }
-        private void GetFilterList()
-        {
-            string Name = txt_SearchName.Text;
-            string Surname = txt_SearchSurname.Text;
-            DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
-            DateTime BitisTarihi = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
-            if (BaslangicTarihi > BitisTarihi)
-            {
-                MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
-                return;
-            }
-            GetFilterList(Name, Surname, BaslangicTarihi, BitisTarihi);
-        }
         private void btn_EditPatienFile_Click(object sender, EventArgs e)
         {
             if (dataGridView1.CurrentRow == null)
@@ -176,6 +173,8 @@ namespace ClinicalProject.View.Patien
             frm.PatienId = patienId;
             frm.PatienFileId = patienFileId;
             frm.ShowDialog();
+            if (frm.ShowDialog() == DialogResult.OK)
+                GetFilterList();
         }
         private void btn_Clean_Click(object sender, EventArgs e)
         {

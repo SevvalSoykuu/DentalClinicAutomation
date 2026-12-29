@@ -13,6 +13,9 @@ using System.Windows.Forms.VisualStyles;
 using ClosedXML.Excel;
 using System.IO;
 using ClinicalProject.View.Patien;
+using Clinical.Orchestration;
+using Clinical.Types.Contracts;
+
 
 namespace ClinicalProject.View
 {
@@ -22,48 +25,41 @@ namespace ClinicalProject.View
         {
             InitializeComponent();
         }
-        SqlConnection Connection = new SqlConnection(@"Data Source=SEVVALL\MSSQLSERVER2;Initial Catalog =Hastane;Integrated Security=True;Connect Timeout=30");
-
-        private void GetFilterList(string Name, string surname, DateTime BaslangicTarihi, DateTime BitisTarihi,bool checkDateFilter)
+        private PatienOrchestration _patienOrch = new PatienOrchestration();
+        private CityOrchestration _cityOrch = new CityOrchestration();
+        private DistrictOrchestration _districtOrch = new DistrictOrchestration();
+        private void GetFilterList(PatienRequest filter)
         {
-            if(Connection.State==ConnectionState.Closed)
-            Connection.Open();
-            SqlCommand cmd = new SqlCommand("sel_PatienByColumn",Connection);
-            SqlDataAdapter da = new SqlDataAdapter(cmd);
-            cmd.CommandType = CommandType.StoredProcedure;
-            DataTable dt = new DataTable();
+            List<PatienContract> list = _patienOrch.GetPatienList(filter);
+            int TotalRecords = list.Count;
+            PatienContract totalRow = new PatienContract();
+            totalRow.Name = $"Kayıt Sayısı: {TotalRecords}";
+            list.Add(totalRow);
 
-            cmd.Parameters.AddWithValue("@Name", "%" + Name + "%");
-            cmd.Parameters.AddWithValue("@Surname", "%" + surname + "%");
-            cmd.Parameters.AddWithValue("@DateFiltreActive", checkDateFilter );
-            cmd.Parameters.AddWithValue("@BeginDate", BaslangicTarihi);
-            cmd.Parameters.AddWithValue("@EndDate", BitisTarihi);
-            da.Fill(dt);
-            dataGridView1.DataSource = dt;
-            Connection.Close();
-            int toplamKayit = dt.Rows.Count;
-            DataRow toplamSatir = dt.NewRow();
-            toplamSatir["Name"] = $"Kayıt Sayısı: {toplamKayit}";
-            dt.Rows.Add(toplamSatir);
-            dataGridView1.Columns["PatienId"].Visible = false;
             dataGridView1.AutoGenerateColumns = true;
             dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.DataSource = list;
+        }
+        private PatienContract GetPatienFromForm()
+        {
+            PatienContract p = new PatienContract();
+            p.PatienId = Convert.ToInt32(txt_PatienId.Text);
+            p.Name = txt_Name.Text;
+            p.Surname = txt_Surname.Text;
+            p.Phone = txt_Phone.Text;
+            p.BirthDay = dtp_BirthDay.Value.Date;
+            p.Adress = txt_Adres.Text;
+            if (cmb_City.SelectedValue is int)
+            {
+                p.CityId = (int)cmb_City.SelectedValue;
+            }
+            if (cmb_District.SelectedValue is int)
+                p.DistrictId = (int)cmb_District.SelectedValue;
+            return p;
         }
         void Save()
         {
-            if (Connection.State == ConnectionState.Closed)
-                Connection.Open();
-            SqlCommand cmd = new SqlCommand("insert_Patien", Connection);
-            cmd.CommandType = CommandType.StoredProcedure;
-            cmd.Parameters.AddWithValue("@Name", txt_Name.Text);
-            cmd.Parameters.AddWithValue("@Surname", txt_Surname.Text);
-            cmd.Parameters.AddWithValue("@BirthDay", dtp_BirthDay.Value.ToString("yyyy-MM-dd"));
-            cmd.Parameters.AddWithValue("@Phone", txt_Phone.Text);
-            cmd.Parameters.AddWithValue("@Adress", txt_Adres.Text);
-            cmd.Parameters.AddWithValue("@CityId", cmb_City.SelectedValue);
-            cmd.Parameters.AddWithValue("@DistrictId", cmb_District.SelectedValue);
-            cmd.ExecuteNonQuery();
-            Connection.Close();
+            _patienOrch.Insert(GetPatienFromForm());
             MessageBox.Show("Kayıt başarıyla Eklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void Clean()
@@ -78,89 +74,35 @@ namespace ClinicalProject.View
             dtp_BirthDay.Value = DateTime.Now;
             txt_Adres.Text = string.Empty;
             cmb_City.SelectedIndex = -1;
-            //m_comDistrict.SelectedIndex = -1; // İlçe seçimini temizler ama içindeki değeri temizlemez , o yüzden aşağıdaki gibi ek bir temizleme yapabiliriz:
             cmb_District.DataSource = null;
             txt_PatienId.Text = "0";
             txt_Name.Focus();
             txt_Name.Select();
-        }
-        void Delete(int PatienId)
-        {
-            if (Connection.State == ConnectionState.Closed)
-                Connection.Open();
-            SqlCommand cmd = new SqlCommand("del_Patien", Connection);
-            cmd.CommandType = CommandType.StoredProcedure;
-            cmd.Parameters.AddWithValue("@PatienId", PatienId); // parametre ekler // id'ye id değeri atanır // id değeri fonksiyonun parametresidir
-            cmd.ExecuteNonQuery();
-            Connection.Close();
+            chk_DateFilter.Checked = false;
         }
         void IlceleriGetir(int cityId)
         {
-            if (Connection.State == ConnectionState.Closed)
-                Connection.Open();
-            DataTable dt = new DataTable();
-            SqlCommand cmd = new SqlCommand( "sel_DistrictsByColumn", Connection);
-            cmd.CommandType = CommandType.StoredProcedure;
-            cmd.Parameters.AddWithValue("@cityId", cityId);
-            SqlDataAdapter da = new SqlDataAdapter(cmd);
-            cmd.Parameters.AddWithValue("@Status", 1);
-            da.Fill(dt);
-            cmb_District.DataSource = dt;
+            List<DistrictContract> list = _districtOrch.GetActiveDistricts(cityId);
             cmb_District.DisplayMember = "DistrictName";
             cmb_District.ValueMember = "DistrictId";
+            cmb_District.DataSource = list;
             cmb_District.SelectedIndex = -1;
-            Connection.Close();
         }
         private void CitySelect()
         {
-            if (Connection.State == ConnectionState.Closed)
-                Connection.Open();
-            SqlCommand cmd = new SqlCommand("sel_CityByColumn", Connection);
-            SqlDataAdapter da = new SqlDataAdapter(cmd);
-            cmd.Parameters.AddWithValue("@Status",1);
-            cmd.CommandType = CommandType.StoredProcedure;
-            DataTable dt = new DataTable();
-            da.Fill(dt);
+            List<CityContract> list = _cityOrch.GetActiveCities();
             cmb_City.DisplayMember = "CityName";
             cmb_City.ValueMember = "CityId";
-            cmb_City.DataSource = dt;
+            cmb_City.DataSource = list;
             cmb_City.SelectedIndex = -1;
-            Connection.Close();
         }
         public void Update()
         {
-            if (dataGridView1.SelectedRows[0].Cells["Name"].Value == DBNull.Value)
+            if (dataGridView1.SelectedRows.Count > 0 && Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["PatienId"].Value) == 0)
             {
-                MessageBox.Show("Lütfen geçerli bir Hasta seçin.");
-                return;
+                MessageBox.Show("Lütfen geçerli bir Hasta seçin."); return;
             }
-            if (Connection.State == ConnectionState.Closed)
-                Connection.Open();
-
-            SqlCommand cmd = new SqlCommand("upt_Patien", Connection);
-            cmd.CommandType = CommandType.StoredProcedure;
-            cmd.Parameters.AddWithValue("@Name", txt_Name.Text);
-            cmd.Parameters.AddWithValue("@Surname", txt_Surname.Text);
-            cmd.Parameters.AddWithValue("@BirthDay", dtp_BirthDay.Value);
-            cmd.Parameters.AddWithValue("@Phone", txt_Phone.Text);
-            cmd.Parameters.AddWithValue("@Adress", txt_Adres.Text);
-            cmd.Parameters.AddWithValue("@UpdateDateTime", DateTime.Now);
-            cmd.Parameters.AddWithValue("@CityId", cmb_City.SelectedValue);
-            cmd.Parameters.AddWithValue("@DistrictId", cmb_District.SelectedValue);
-            cmd.Parameters.AddWithValue("@PatienId", Convert.ToInt32(txt_PatienId.Text));
-            cmd.ExecuteNonQuery();
-            Connection.Close();
-           
-        }
-        private void m_comCity_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (cmb_City.SelectedValue == null || cmb_City.SelectedValue is DataRowView)
-                return;
-
-            int secilenSehirId;
-            int cityId = Convert.ToInt32(cmb_City.SelectedValue);
-
-            IlceleriGetir(cityId);
+            _patienOrch.Update(GetPatienFromForm());
         }
         private void frmPatien_Load(object sender, EventArgs e)
         {
@@ -179,21 +121,13 @@ namespace ClinicalProject.View
         }
         private void btn_Listele_Click(object sender, EventArgs e)
         {
-            DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
-            DateTime BitisTarihi = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
-            if (BaslangicTarihi > BitisTarihi)
-            {
-                MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
-                return;
-            }
             GetFilterList();
         }
         private void m_comCity_SelectedIndexChanged_1(object sender, EventArgs e)
         {
-            if (cmb_City.SelectedValue == null || cmb_City.SelectedValue is DataRowView)
+            if (!(cmb_City.SelectedValue is int))  //
                 return;
 
-            int secilenSehirId;
             int cityId = Convert.ToInt32(cmb_City.SelectedValue);
 
             IlceleriGetir(cityId);
@@ -224,8 +158,6 @@ namespace ClinicalProject.View
                     }
                 }
                 worksheet.Columns().AdjustToContents(); // Sütun genişliklerini otomatik ayarla
-
-                //Kaydetme yeri:Kullanıcıya dosya seçtiriyoruz.
                 SaveFileDialog saveDialog = new SaveFileDialog();
                 saveDialog.Filter = "Excel Dosyası|*.xlsx";  // Sadece Excel dosyası olarak kaydetme seçeneği
                 saveDialog.FileName = $"Patien_{DateTime.Now:yyyyMMdd_HHmm}.xlsx"; // Varsayılan dosya adı tarih ve saat ile oluşturulur  
@@ -268,17 +200,19 @@ namespace ClinicalProject.View
         }
         private void GetFilterList()
         {
-            string Name = txt_SearchName.Text;
-            string Surname = txt_SearchSurname.Text;
-            DateTime BaslangicTarihi = dtp_BeginTime.Value.Date;
-            DateTime BitisTarihi = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
-            bool checkDateFilter = chk_DateFilter.Checked;
-            if (BaslangicTarihi > BitisTarihi)
+            if (dtp_BeginTime.Value.Date > dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1))
             {
                 MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.");
                 return;
             }
-            GetFilterList(Name, Surname, BaslangicTarihi, BitisTarihi, checkDateFilter);
+
+            PatienRequest filter = new PatienRequest();
+            filter.Name = txt_SearchName.Text;
+            filter.Surname = txt_SearchSurname.Text;
+            filter.CheckDateFilter = chk_DateFilter.Checked;
+            filter.EndDate = dtp_EndTime.Value.Date.AddDays(1).AddSeconds(-1);
+            filter.BeginDate = dtp_BeginTime.Value.Date;
+            GetFilterList(filter);
             GetColumns();
         }
         private void GetColumns()
@@ -289,12 +223,11 @@ namespace ClinicalProject.View
             dataGridView1.Columns["BirthDay"].HeaderText = "Doğum Tarihi";
             dataGridView1.Columns["Phone"].HeaderText = "Telefon";
             dataGridView1.Columns["Adress"].HeaderText = "Adres";
-            dataGridView1.Columns["CityName"].HeaderText="Şehir";
-            dataGridView1.Columns["DistrictName"].HeaderText="İlçe";
-            dataGridView1.Columns["InsertDateTime"].HeaderText="Kayıt Tarihi";
-            dataGridView1.Columns["UpdateDateTime"].HeaderText="Güncelleme Tarihi";
+            dataGridView1.Columns["CityName"].HeaderText = "Şehir";
+            dataGridView1.Columns["DistrictName"].HeaderText = "İlçe";
+            dataGridView1.Columns["InsertDateTime"].HeaderText = "Kayıt Tarihi";
+            dataGridView1.Columns["UpdateDateTime"].HeaderText = "Güncelleme Tarihi";
         }
-
         private void btn_Clean_Click(object sender, EventArgs e)
         {
             Clean();
@@ -306,40 +239,34 @@ namespace ClinicalProject.View
             if (dataGridView1.SelectedRows.Count > 0)
             {
                 int secilenPatienId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["PatienId"].Value);
-
-                // DataReader yerine DataTable kullanarak veriyi hafızaya alıyoruz
-                DataTable dtHasta = new DataTable();
-                SqlCommand cmd= new SqlCommand("sel_PatienById", Connection);   
-                SqlDataAdapter da = new SqlDataAdapter(cmd);
-                cmd.CommandType = CommandType.StoredProcedure;
-                da.SelectCommand.Parameters.AddWithValue("@PatienId", secilenPatienId);
-                da.Fill(dtHasta); // Bağlantı burada açılır, veriyi çeker ve hemen kapanır!
-                if (dtHasta.Rows.Count > 0)
+                if (secilenPatienId == 0)
+                    return;
+                PatienContract patien = _patienOrch.GetPatienById(secilenPatienId);
+                if (patien != null)
                 {
-                    DataRow satir = dtHasta.Rows[0]; // İlk satırı alıyoruz
-
-                    txt_PatienId.Text = satir["PatienId"].ToString();
-                    txt_Name.Text = satir["Name"].ToString();
-                    txt_Surname.Text = satir["Surname"].ToString();
-                    txt_Phone.Text = satir["Phone"].ToString();
-                    txt_Adres.Text = satir["Adress"].ToString();
-                    dtp_BirthDay.Value = Convert.ToDateTime(satir["BirthDay"]);
-                    if (satir["CityId"] != DBNull.Value)
+                    txt_PatienId.Text = patien.PatienId.ToString();
+                    txt_Name.Text = patien.Name.ToString();
+                    txt_Surname.Text = patien.Surname.ToString();
+                    txt_Phone.Text = patien.Phone.ToString();
+                    txt_Adres.Text = patien.Adress.ToString();
+                    if (patien.BirthDay.HasValue)
                     {
-                        cmb_City.SelectedValue = satir["CityId"];
+                        dtp_BirthDay.Value = patien.BirthDay.Value;
                     }
-                    if (satir["DistrictId"] != DBNull.Value)
+                    if (patien.CityId.HasValue)
                     {
-                        cmb_District.SelectedValue = satir["DistrictId"];
+                        cmb_City.SelectedValue = patien.CityId.Value;
                     }
-                    MessageBox.Show("Hasta bilgileri başarıyla getirildi.");
+                    if (patien.DistrictId.HasValue)
+                    {
+                        cmb_District.SelectedValue = patien.DistrictId.Value;
+                    }
+                    MessageBox.Show("Hasta Bilgileri başarıyla getirildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
         }
-
         private void btn_Delete_Click(object sender, EventArgs e)
         {
-           
             if (dataGridView1.SelectedRows.Count == 0)
             {
                 MessageBox.Show("Lütfen önce listeden silmek istediğiniz hastayı seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -347,7 +274,7 @@ namespace ClinicalProject.View
             }
             if (dataGridView1.SelectedRows[0].Cells["Name"].Value == DBNull.Value)
             {
-                MessageBox.Show("Lütfen geçerli bir personel seçin.");
+                MessageBox.Show("Lütfen geçerli bir personel seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             int id;
@@ -369,12 +296,12 @@ namespace ClinicalProject.View
             {
                 try
                 {
-                    Delete(id);
+                    _patienOrch.Delete(id);
                 }
                 catch (Exception ex)
                 {
                     MessageBox.Show("Silme işlemi sırasında hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    if (Connection.State == ConnectionState.Open) Connection.Close();
+
                     GetFilterList();
                 }
             }
@@ -387,7 +314,6 @@ namespace ClinicalProject.View
         private void btn_Save_Click(object sender, EventArgs e)
         {
             #region Validasyon Kontrolleri
-            //Validasyon: Ad, Soyad ve Telefon alanlarının boş olup olmadığını kontrol ediyoruz. Eğer herhangi biri boşsa, kullanıcıya uyarı veriyoruz ve işlemi durduruyoruz.
             if (string.IsNullOrWhiteSpace(txt_Name.Text) || string.IsNullOrWhiteSpace(txt_Surname.Text) || string.IsNullOrWhiteSpace(txt_Phone.Text))
             {
                 MessageBox.Show("Lütfen tüm bilgileri eksiksiz giriniz!");
@@ -399,25 +325,21 @@ namespace ClinicalProject.View
                 MessageBox.Show("Lütfen geçerli bir şehir ve ilçe seçiniz!");
                 return;
             }
-
             if (dtp_BirthDay.Value > DateTime.Now)
             {
                 MessageBox.Show("Doğum tarihi bugünden büyük olamaz!");
                 return;
             }
-
-            if (txt_Phone.Text.Length < 10 || txt_Phone.Text.Length > 12)
+            if (txt_Phone.Text.Length < 12 || txt_Phone.Text.Length > 14)
             {
                 MessageBox.Show("Lütfen geçerli bir telefon numarası giriniz!");
                 return;
             }
-
-            if (!txt_Phone.Text.All(char.IsDigit))
-            {
-                MessageBox.Show("Telefon numarası sadece rakamlardan oluşmalıdır!");
-                return;
-            }
-
+            //if (!txt_Phone.Text.All(char.IsDigit))
+            //{
+            //    MessageBox.Show("Telefon numarası sadece rakamlardan oluşmalıdır!");
+            //    return;
+            //}
             if (txt_Name.Text.Length > 50 || txt_Surname.Text.Length > 50)
             {
                 MessageBox.Show("Ad ve soyad 50 karakteri geçemez!");

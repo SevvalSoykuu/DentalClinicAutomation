@@ -126,7 +126,7 @@ namespace ClinicalProject.View.Accounting
             check_IsPaid.Checked = false;
             check_Unpaid.Checked = false;
             check_DateFilter.Checked = false;   
-            txt_SupplierAccountingId.Text = "";
+            txt_SupplierAccountingId.Text = "0";
             txt_Description.Text = "";
             cmb_ProductType.SelectedIndex = -1;
             nupd_Tutar.Value = 0;
@@ -285,7 +285,7 @@ namespace ClinicalProject.View.Accounting
             Clean();
         }
         private void btn_Save_Click(object sender, EventArgs e)
-        {   
+        {
                 if (Convert.ToInt32(txt_SupplierAccountingId.Text) > 0)
                 {
                     if (string.IsNullOrWhiteSpace(txt_SupplierAccountingId.Text))
